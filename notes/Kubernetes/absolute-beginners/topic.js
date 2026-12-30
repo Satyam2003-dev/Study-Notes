@@ -5,6 +5,8 @@ window.topic = {
   summary: "Ten chapters from containers to cloud clusters, with labs for YAML, scaling, rollouts and Services, and a quiz.",
   colour: "#1f4fa3",
   cover: "images/cover.svg",
+  logo: "../images/logo.svg",
+  logoWidth: 42,
   tags: ["k8s","kubectl","docker","pods"],
 
   // Files you add to images/ and books/ here. They appear on the Overview page.

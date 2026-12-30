@@ -1,6 +1,8 @@
 // The Kubernetes subject page.
 window.topic = {
   title: "Kubernetes",
+  logo: "images/logo.svg",
+  logoWidth: 42,
 
   // The sheets inside this folder, in the order you want to study them.
   sheets: ["absolute-beginners", "simulation-lab"],

@@ -5,6 +5,8 @@ window.topic = {
   summary: "Eleven full lessons for the Solutions Architect Associate exam, with tables, option-by-option question breakdowns and recall cards.",
   colour: "#8a3d12",
   cover: "images/cover.svg",
+  logo: "../images/logo.svg",
+  logoWidth: 54,
   tags: ["solutions architect","associate","saa"],
 
   // Files you add to images/ and books/ here. They appear on the Overview page.

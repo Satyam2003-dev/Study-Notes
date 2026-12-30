@@ -166,6 +166,9 @@
   }; });
   const phone = matchMedia("(max-width:900px)");
 
+  // The official logo above the title of a subject or sheet.
+  if (topic.logo && !here) $(".page-head", first)?.prepend(sheetTile(topic, ""));
+
   /* A subject page, such as notes/AWS, lists the sheets inside it: put <div data-sheets></div> on it */
   const shelf = $("[data-sheets]");
   if (topic.sheets) $(".app-search", bar).style.visibility = "hidden";

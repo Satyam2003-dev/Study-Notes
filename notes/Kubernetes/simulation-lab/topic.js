@@ -5,6 +5,8 @@ window.topic = {
   summary: "Animated scenes and live simulations of a cluster in Hinglish, with a glossary, incident drill and quiz.",
   colour: "#0f5f63",
   cover: "images/cover.svg",
+  logo: "../images/logo.svg",
+  logoWidth: 42,
   tags: ["k8s","kubectl","hinglish","simulation"],
 
   // Files you add to images/ and books/ here. They appear on the Overview page.

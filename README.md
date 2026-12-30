@@ -54,6 +54,9 @@ Inside a sheet such as `notes/AWS/saa-c03-full-notes`, copy one of its own topic
 1. Copy `notes/_template` and rename the copy, for example `notes/Docker`.
 2. Fill in its `topic.js` and `index.html`.
 3. Add the folder name to `library.js`.
+4. To show an official logo, save it in the subject's `images/` folder and add `logo: "images/logo.svg",` to `topic.js`. It sits in a white box of the same size for every subject. `logoWidth: 60,` sets how much of the box it fills: about 85 for a wide logo, 40 for a square one.
+
+The logos belong to their owners (Amazon, The Linux Foundation, CompTIA and ISACA; Tux was drawn by Larry Ewing with The GIMP). They only mark the subject here.
 
 ## While studying
 

@@ -5,6 +5,8 @@ window.topic = {
   summary: "Seven lessons and 33 topics for the DOP exam: CI/CD, infrastructure as code, monitoring, policy, incident response and high availability.",
   colour: "#17466e",
   cover: "images/cover.svg",
+  logo: "../images/logo.svg",
+  logoWidth: 54,
   tags: ["dop-c02","codepipeline","cicd","devops","iac"],
 
   // Files you add to images/ and books/ here. They appear on the Overview page.

@@ -246,7 +246,11 @@ details.qa .inside{padding-top:0}
 .file .tile{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--accent-bg);color:var(--accent);font-weight:600;font-size:.95rem;overflow:hidden}
 .file .tile.art{border-radius:14px;background:var(--topic,var(--accent))}
 .file .tile img{width:38px;margin-top:9px}
-.file .count{justify-self:end;font-size:.8rem;font-weight:500;color:var(--soft)}
+/* Every official logo sits in the same white box. logoWidth in topic.js balances wide and tall logos inside it. */
+.tile.official,.file .tile.official{--box:58px;display:inline-grid;place-items:center;justify-self:start;width:var(--box);height:calc(var(--box)/2);border-radius:calc(var(--box)/9);background:#fff;border:1px solid var(--line);overflow:hidden}
+.tile.official img,.file .tile.official img{width:var(--logo,60%);height:auto;margin:0}
+.page-head .tile.official{--box:128px;margin-bottom:12px}
+.file .count{justify-self:end;white-space:nowrap;font-size:.8rem;font-weight:500;color:var(--soft)}
 .file b{grid-column:1/-1;font-size:.92rem;line-height:1.4;align-self:start}
 .file .state{grid-column:1/-1;font-size:.78rem;color:var(--soft);line-height:1.4}
 .file .about{display:none;grid-column:1/-1;color:var(--soft);font-size:1rem;line-height:1.6}
@@ -256,6 +260,8 @@ details.qa .inside{padding-top:0}
 [data-view=list] .file{grid-template-columns:auto minmax(0,1fr) auto auto;grid-template-rows:auto;gap:4px 16px;padding:9px 16px}
 [data-view=list] .file .tile{width:38px;height:38px;font-size:.84rem}
 [data-view=list] .file .tile img{width:30px}
+[data-view=list] .file .tile.official{--box:67px;width:var(--box);height:calc(var(--box)/2)}
+[data-view=list] .file .tile.official img{width:var(--logo,60%)}
 [data-view=list] .file b,[data-view=list] .file .state{grid-column:auto;grid-row:1;align-self:center}
 [data-view=list] .file b{grid-column:2}
 [data-view=list] .file .state{grid-column:3}
@@ -269,6 +275,8 @@ details.qa .inside{padding-top:0}
   [data-view=grid] .big .file{grid-template-rows:auto 1fr auto auto;padding:24px 26px;border-radius:18px}
   [data-view=grid] .big .file .tile{width:88px;height:88px;border-radius:22px}
   [data-view=grid] .big .file .tile img{width:74px;margin-top:16px}
+  [data-view=grid] .big .file .tile.official{--box:147px;width:var(--box);height:calc(var(--box)/2);border-radius:16px}
+  [data-view=grid] .big .file .tile.official img{width:var(--logo,60%);margin:0}
   [data-view=grid] .big .file .count{align-self:start;font-size:.95rem}
   [data-view=grid] .big .file b{font-size:1.45rem;align-self:end}
   [data-view=grid] .big .file:has(.about){grid-template-rows:auto 1fr auto auto auto}
@@ -281,6 +289,8 @@ details.qa .inside{padding-top:0}
   [data-view=grid] .big .file{padding:34px 38px}
   [data-view=grid] .big .file .tile{width:132px;height:132px;border-radius:32px}
   [data-view=grid] .big .file .tile img{width:110px;margin-top:22px}
+  [data-view=grid] .big .file .tile.official{--box:224px;width:var(--box);height:calc(var(--box)/2)}
+  [data-view=grid] .big .file .tile.official img{width:var(--logo,60%);margin:0}
   [data-view=grid] .big .file b{font-size:2rem}
   [data-view=grid] .big .file :is(.count,.state,.about){font-size:1.1rem}
 }

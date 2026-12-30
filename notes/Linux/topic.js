@@ -5,6 +5,8 @@ window.topic = {
   summary: "24 lessons and 312 commands explained in simple words, with examples for the Red Hat and Ubuntu families.",
   colour: "#22624a",
   cover: "images/cover.svg",
+  logo: "images/logo.svg",
+  logoWidth: 37,
   tags: ["bash","rhel","ubuntu","commands","sysadmin"],
 
   // Files you add to images/ and books/ here. They appear on the Overview page.

@@ -5,6 +5,8 @@ window.topic = {
   summary: "64 topics across the five exam domains, with exam-style questions and 384 flashcards.",
   colour: "#4a4a63",
   cover: "images/cover.svg",
+  logo: "images/logo.png",
+  logoWidth: 80,
   tags: ["isaca","audit","governance","exam"],
 
   // Files you add to images/ and books/ here. They appear on the Overview page.

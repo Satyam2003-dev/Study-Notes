@@ -5,6 +5,8 @@ window.topic = {
   summary: "55 topics across the five exam domains, with worked examples, exam-style questions and 330 flashcards.",
   colour: "#1f6f7d",
   cover: "images/cover.svg",
+  logo: "images/logo.svg",
+  logoWidth: 86,
   tags: ["comptia","security+","cybersecurity","exam"],
 
   // Files you add to images/ and books/ here. They appear on the Overview page.

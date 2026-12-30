@@ -53,8 +53,13 @@ function viewButtons(...more) {
   return el("div", { className: "view" }, ...more, ...all);
 }
 
-// A small coloured picture for a sheet, from its cover.
+// The picture for a sheet: its official logo on white, or its own cover on a colour.
 function sheetTile(t, path, name = "tile art") {
+  if (t.logo) {
+    const box = el("span", { className: "tile official" }, el("img", { src: path + link(t.logo), alt: "" }));
+    box.style.setProperty("--logo", (t.logoWidth || 60) + "%");
+    return box;
+  }
   const tile = el("span", { className: name });
   if (t.colour) tile.style.setProperty("--topic", t.colour);
   if (t.cover) tile.append(el("img", { src: path + link(t.cover), alt: "" }));
