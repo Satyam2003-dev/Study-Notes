@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>29. Wireless security | CompTIA Security+ SY0-701</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 4: Security Operations. Exam objective 4.1. Course lessons 14.2, 14.3</p>
+<h1>Wireless security</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Radio passes through walls, so plan where the signal goes and use WPA3 (Wi-Fi Protected Access 3). At home a shared password is normal. In a company each person logs in with their own identity.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Use a site survey and a heat map</li>
+<li>Compare WPA2 and WPA3</li>
+<li>Explain enterprise login with RADIUS</li>
+</ul>
+<h2>Planning</h2>
+<ul>
+<li><b>Site survey</b>: measure existing networks, walls, noise and needs. A <b>predictive</b> survey calculates with software. An <b>active</b> or <b>passive</b> one measures at the place.</li>
+<li><b>Heat map</b>: a floor plan with colors for signal strength. It shows holes and also signal that reaches the street.</li>
+<li><b>Placement</b>: near the users, away from metal and microwaves. Neighboring access points should use channels that do not overlap. In the 2.4 GHz band these are 1, 6 and 11.</li>
+<li><b>Power</b>: only as strong as needed.</li>
+</ul>
+<h2>Standards</h2>
+<div class="table-wrap"><table><thead><tr><th>Name</th><th>State</th><th>Reason</th></tr></thead>
+<tbody><tr><td>WEP (Wired Equivalent Privacy)</td><td>Broken</td><td>Weak use of RC4 (Rivest Cipher 4)</td></tr>
+<tr><td>WPA</td><td>Outdated</td><td>A bridge solution</td></tr>
+<tr><td>WPA2 (Wi-Fi Protected Access 2)</td><td>Common</td><td>AES (Advanced Encryption Standard), but the captured handshake allows offline guessing</td></tr>
+<tr><td>WPA3</td><td>Recommended</td><td>SAE, protected management frames</td></tr></tbody></table></div>
+<p><b>SAE</b> (Simultaneous Authentication of Equals) replaces the shared-key handshake of WPA2. Both sides prove that they know the password without giving material for offline guessing. It also gives <b>forward secrecy</b>.</p>
+<h2>Personal and enterprise</h2>
+<div class="table-wrap"><table><thead><tr><th></th><th>Personal</th><th>Enterprise</th></tr></thead>
+<tbody><tr><td>Login</td><td>One shared password</td><td>Own account or certificate</td></tr>
+<tr><td>When an employee leaves</td><td>Change the password for everyone</td><td>Turn off one account</td></tr>
+<tr><td>Technology</td><td>Pre-shared key or SAE</td><td>802.1X, EAP (Extensible Authentication Protocol), RADIUS (Remote Authentication Dial-In User Service)</td></tr></tbody></table></div>
+<h2>Enterprise login</h2>
+<div class="flow"><span>Device</span><span>Access point</span><span>RADIUS server</span><span>Directory</span></div>
+<p><b>RADIUS</b> provides authentication, authorization and accounting for the network. <b>EAP</b> carries the method.</p>
+<div class="table-wrap"><table><thead><tr><th>Method</th><th>How it proves</th></tr></thead>
+<tbody><tr><td>EAP-TLS</td><td>Certificates on both sides. Strongest, more work</td></tr>
+<tr><td>PEAP (Protected Extensible Authentication Protocol)</td><td>Certificate on the server, password inside a TLS (Transport Layer Security) tunnel</td></tr>
+<tr><td>EAP-TTLS</td><td>Like PEAP, with more kinds of inner login</td></tr></tbody></table></div>
+<p>Users must check the server's certificate. If not, an evil twin can collect their logins.</p>
+<div class="callout trap"><strong>Common mistake</strong><p>Hiding the network name or filtering hardware addresses is not real security. Both can be seen and copied with free tools.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p>WPA<b>3</b> gives <b>3</b> things: SAE, forward secrecy, protected management frames.</p></div>
+<h2>Worked example: a two-floor office</h2>
+<div class="table-wrap"><table><thead><tr><th>Observation</th><th>Meaning</th><th>Action</th></tr></thead>
+<tbody><tr><td>Heat map is red in the car park</td><td>Signal leaves the building</td><td>Lower power, move the access point inward</td></tr>
+<tr><td>Meeting room is blue</td><td>Too weak</td><td>Add an access point there</td></tr>
+<tr><td>Three neighbors use channel 6</td><td>Interference</td><td>Use 1 or 11, or the 5 GHz band</td></tr>
+<tr><td>60 people share one password</td><td>Former employees still know it</td><td>Move to enterprise login</td></tr>
+<tr><td>Visitors use the same network</td><td>They can reach servers</td><td>Guest network with internet only</td></tr></tbody></table></div>
+<p>The team chooses WPA3-Enterprise with EAP-TLS for company laptops, because they already have certificates. Ten old scanners support only WPA2. They get their own network with access to one server and a replacement date.</p>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>AAA</td><td>Authentication, authorization and accounting</td></tr>
+<tr><td>AES</td><td>Advanced Encryption Standard</td></tr>
+<tr><td>RADIUS</td><td>Remote Authentication Dial-In User Service</td></tr>
+<tr><td>TLS</td><td>Transport Layer Security</td></tr>
+<tr><td>WEP</td><td>Wired Equivalent Privacy</td></tr>
+<tr><td>WPA</td><td>Wi-Fi Protected Access</td></tr>
+<tr><td>WPA2</td><td>Wi-Fi Protected Access 2</td></tr>
+<tr><td>WPA3</td><td>Wi-Fi Protected Access 3</td></tr>
+<tr><td>EAP</td><td>Extensible Authentication Protocol</td></tr>
+<tr><td>PEAP</td><td>Protected Extensible Authentication Protocol</td></tr>
+<tr><td>RC4</td><td>Rivest Cipher 4</td></tr>
+<tr><td>SAE</td><td>Simultaneous Authentication of Equals</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 4: Security Operations. Exam objective 4.1. Course lessons 14.2, 14.3</p>
+<h1>Wireless security: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>Which tool shows weak and strong signal on a floor plan?</p>
+<ol class="options"><li>Heat map</li><li>Risk register</li><li>Packet capture</li><li>Gap analysis</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>A. Heat map.</b> Colors show the signal strength at each place.</p></details></li>
+<li><p>Which WPA3 feature protects against offline guessing from a captured handshake?</p>
+<ol class="options"><li>Hidden network name</li><li>SAE</li><li>RC4</li><li>WEP</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>B. SAE.</b> The exchange gives an observer nothing to test guesses against.</p></details></li>
+<li><p>A company wants each employee to join Wi-Fi with their own account and to block one person quickly. What does it need?</p>
+<ol class="options"><li>802.1X with RADIUS</li><li>A second access point</li><li>Address filtering</li><li>A longer shared key</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>A. 802.1X with RADIUS.</b> Each login is checked by a central server, so one account can be turned off.</p></details></li>
+<li><p>Which EAP method uses certificates on the client and the server?</p>
+<ol class="options"><li>SAE</li><li>WPA2-Personal</li><li>EAP-TLS</li><li>PEAP</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>C. EAP-TLS.</b> Both sides prove their identity with a certificate and no password is needed.</p></details></li>
+<li><p>A manager asks to hide the network name "so that hackers do not find it". What do you answer?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>Devices and access points still send the name in other messages, and free tools show it at once. Hiding also makes devices search for it everywhere. Use WPA3 with a strong login instead.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 4: Security Operations. Exam objective 4.1. Course lessons 14.2, 14.3</p>
+<h1>Wireless security: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Radio passes through walls, so plan where the signal goes and use WPA3 (Wi-Fi Protected Access 3). At home a shared password is normal. In a company each person logs in with their own identity.</p></div>
+<div class="callout trap"><strong>Common mistake</strong><p>Hiding the network name or filtering hardware addresses is not real security. Both can be seen and copied with free tools.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p>WPA<b>3</b> gives <b>3</b> things: SAE, forward secrecy, protected management frames.</p></div>
+<h2>Self-check</h2>
+<details class="qa"><summary>What does a site survey study?</summary><div class="inside">Signal, walls, noise, other networks and the needs of users.</div></details>
+<details class="qa"><summary>What does SAE replace?</summary><div class="inside">The pre-shared key handshake of WPA2.</div></details>
+<details class="qa"><summary>Personal compared with enterprise mode?</summary><div class="inside">Personal uses one shared password. Enterprise uses individual logins through RADIUS.</div></details>
+<details class="qa"><summary>What does AAA mean for RADIUS?</summary><div class="inside">Authentication, authorization and accounting.</div></details>
+<details class="qa"><summary>Which channels do not overlap in the 2.4 GHz band?</summary><div class="inside">1, 6 and 11.</div></details>
+<details class="qa"><summary>Why check the server certificate in PEAP?</summary><div class="inside">To avoid giving the login to an evil twin.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

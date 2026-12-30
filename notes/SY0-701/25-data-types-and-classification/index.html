@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>25. Data types and classification | CompTIA Security+ SY0-701</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 3: Security Architecture. Exam objective 3.3. Course lessons 12.1, 12.2</p>
+<h1>Data types and classification</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>First know what kind of data it is, then how bad a leak or loss would be. The label then decides the protection.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Sort data into the exam's types</li>
+<li>Apply classification labels</li>
+<li>Separate sensitivity from criticality</li>
+</ul>
+<h2>Data types</h2>
+<div class="table-wrap"><table><thead><tr><th>Type</th><th>Example</th><th>Special point</th></tr></thead>
+<tbody><tr><td>Regulated</td><td>Health or card data</td><td>A law or industry standard sets the rules</td></tr>
+<tr><td>Trade secret</td><td>A recipe, an algorithm</td><td>Protected only while it stays secret</td></tr>
+<tr><td>Intellectual property</td><td>Patent, copyright, trademark</td><td>The law protects it even if it is public</td></tr>
+<tr><td>Legal information</td><td>Court papers, contracts</td><td>Often very private</td></tr>
+<tr><td>Financial information</td><td>Accounts, salaries</td><td>Useful for fraud</td></tr>
+<tr><td>Human-readable</td><td>A letter, a table</td><td>A person can read it directly</td></tr>
+<tr><td>Non-human-readable</td><td>Barcode, binary file</td><td>Still sensitive if a program can read it</td></tr></tbody></table></div>
+<p>Terms you will meet in scenarios: <b>personally identifiable information</b>, PII (name with ID number), <b>protected health information</b>, PHI (patient data) and <b>cardholder data</b>.</p>
+<h2>Rules to know by name</h2>
+<div class="table-wrap"><table><thead><tr><th>Rule</th><th>Covers</th></tr></thead>
+<tbody><tr><td>GDPR (General Data Protection Regulation)</td><td>Personal data of people in the European Union</td></tr>
+<tr><td>HIPAA (Health Insurance Portability and Accountability Act)</td><td>Health data in the United States</td></tr>
+<tr><td>PCI DSS (Payment Card Industry Data Security Standard)</td><td>Payment cards. An industry standard, not a law</td></tr>
+<tr><td>GLBA (Gramm-Leach-Bliley Act)</td><td>Customer data of financial companies in the United States</td></tr>
+<tr><td>FERPA (Family Educational Rights and Privacy Act)</td><td>Education records in the United States</td></tr>
+<tr><td>CCPA (California Consumer Privacy Act)</td><td>Personal data of people in California</td></tr></tbody></table></div>
+<p><b>Jurisdiction</b> is the area in which an authority may apply its law. It depends on where the data is and whose data it is.</p>
+<h2>Classifications on the exam list</h2>
+<div class="table-wrap"><table><thead><tr><th>Label</th><th>Meaning</th></tr></thead>
+<tbody><tr><td>Public</td><td>Anyone may see it</td></tr>
+<tr><td>Private</td><td>About a person or for a small group</td></tr>
+<tr><td>Sensitive</td><td>A leak would harm people or the company</td></tr>
+<tr><td>Confidential</td><td>Only for approved people</td></tr>
+<tr><td>Restricted</td><td>The tightest limits</td></tr>
+<tr><td>Critical</td><td>Must always be available</td></tr></tbody></table></div>
+<p>Names differ between organizations. The idea is always the same: more harm, more protection. Governments use fixed levels such as confidential, secret and top secret, and people need a <b>clearance</b>.</p>
+<h2>Two measures</h2>
+<p><b>Sensitivity</b> asks: how bad is it if others see it? <b>Criticality</b> asks: how bad is it if we lose it or cannot use it? A public timetable of a railway has low sensitivity and high criticality.</p>
+<div class="flow"><span>Find the data</span><span>Name an owner</span><span>Classify</span><span>Label</span><span>Protect</span><span>Review</span></div>
+<p>The <b>owner</b> chooses the label. The <b>custodian</b> applies the protection. <b>Labeling</b> tells people and software which rules apply.</p>
+<div class="callout trap"><strong>Common mistake</strong><p>Encoded is not encrypted. A barcode or Base64 text cannot be read by eye, but any program can read it. It gives no protection.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>Sens</b>itivity = <b>se</b>crecy. <b>Crit</b>icality = <b>c</b>ontinuity.</p></div>
+<h2>Worked example: classifying one school's data</h2>
+<div class="table-wrap"><table><thead><tr><th>Data</th><th>Sensitivity</th><th>Criticality</th><th>Label</th><th>Main protection</th></tr></thead>
+<tbody><tr><td>Prospectus on the website</td><td>Low</td><td>Low</td><td>Public</td><td>Protect from change</td></tr>
+<tr><td>Student health notes</td><td>High</td><td>Medium</td><td>Restricted</td><td>Encryption, named access, log</td></tr>
+<tr><td>Fire alarm contact list</td><td>Low</td><td>High</td><td>Critical</td><td>Copies on paper and on two systems</td></tr>
+<tr><td>Exam paper before the exam</td><td>High</td><td>High</td><td>Confidential until the day</td><td>Encryption, release date</td></tr>
+<tr><td>Exam paper after the exam</td><td>Low</td><td>Low</td><td>Public</td><td>None special</td></tr></tbody></table></div>
+<p>Look at the last two rows. The same file <b>changes its class with time</b>. This is why a review date belongs to every classification. If everything is marked "restricted", people stop taking the label seriously.</p>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>CCPA</td><td>California Consumer Privacy Act</td></tr>
+<tr><td>DSS</td><td>Data Security Standard (in PCI DSS), or Deliver, Service and Support (in COBIT)</td></tr>
+<tr><td>GDPR</td><td>General Data Protection Regulation</td></tr>
+<tr><td>GLBA</td><td>Gramm-Leach-Bliley Act</td></tr>
+<tr><td>HIPAA</td><td>Health Insurance Portability and Accountability Act</td></tr>
+<tr><td>PCI</td><td>Payment Card Industry</td></tr>
+<tr><td>PCI DSS</td><td>Payment Card Industry Data Security Standard</td></tr>
+<tr><td>QR</td><td>Quick response</td></tr>
+<tr><td>FERPA</td><td>Family Educational Rights and Privacy Act</td></tr>
+<tr><td>PHI</td><td>Protected health information</td></tr>
+<tr><td>PII</td><td>Personally identifiable information</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 3: Security Architecture. Exam objective 3.3. Course lessons 12.1, 12.2</p>
+<h1>Data types and classification: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>A drink company protects its recipe by telling only three people. What kind of data is it?</p>
+<ol class="options"><li>Public</li><li>Patent</li><li>Copyright</li><li>Trade secret</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>D. Trade secret.</b> The protection comes from secrecy. A patent would publish the recipe.</p></details></li>
+<li><p>Which rule is an industry standard and not a law?</p>
+<ol class="options"><li>PCI DSS</li><li>GLBA</li><li>GDPR</li><li>HIPAA</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>A. PCI DSS.</b> The card brands require it through contracts.</p></details></li>
+<li><p>Which label fits data that must always be available for patient care, even if it is not very secret?</p>
+<ol class="options"><li>Private</li><li>Confidential</li><li>Public</li><li>Critical</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>D. Critical.</b> It is about availability, not secrecy.</p></details></li>
+<li><p>Who decides the classification of a data set?</p>
+<ol class="options"><li>The cloud provider</li><li>The auditor</li><li>The data owner</li><li>The backup operator</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>C. The data owner.</b> The owner answers for the data and knows its value. A custodian only applies the controls.</p></details></li>
+<li><p>A colleague says that customer numbers in QR codes are safe because "nobody can read them". What do you say?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>A QR code is non-human-readable, but any phone can read it. Treat the content by its class: remove the data, use a random token, or encrypt it.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 3: Security Architecture. Exam objective 3.3. Course lessons 12.1, 12.2</p>
+<h1>Data types and classification: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>First know what kind of data it is, then how bad a leak or loss would be. The label then decides the protection.</p></div>
+<div class="callout trap"><strong>Common mistake</strong><p>Encoded is not encrypted. A barcode or Base64 text cannot be read by eye, but any program can read it. It gives no protection.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>Sens</b>itivity = <b>se</b>crecy. <b>Crit</b>icality = <b>c</b>ontinuity.</p></div>
+<h2>Self-check</h2>
+<details class="qa"><summary>Trade secret compared with patent?</summary><div class="inside">A trade secret is protected by staying secret. A patent is published and protected by law for a limited time.</div></details>
+<details class="qa"><summary>Sensitivity compared with criticality?</summary><div class="inside">Sensitivity is the harm from disclosure. Criticality is the harm from loss or downtime.</div></details>
+<details class="qa"><summary>What is regulated data?</summary><div class="inside">Data with rules from a law or an industry standard.</div></details>
+<details class="qa"><summary>What is non-human-readable data?</summary><div class="inside">Data that needs a machine to read it, such as a barcode or binary file.</div></details>
+<details class="qa"><summary>Why label data?</summary><div class="inside">So that people and systems know which protection applies.</div></details>
+<details class="qa"><summary>Name four common classification labels.</summary><div class="inside">Public, private, confidential and restricted. Sensitive and critical also count.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

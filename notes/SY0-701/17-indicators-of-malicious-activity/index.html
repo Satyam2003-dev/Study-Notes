@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>17. Indicators of malicious activity | CompTIA Security+ SY0-701</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 2: Threats, Vulnerabilities, and Mitigations. Exam objective 2.4. Course lessons 8.1</p>
+<h1>Indicators of malicious activity</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>An indicator is a clue, not a proof. One clue has many explanations. Several that fit together tell a story.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Explain nine common indicators</li>
+<li>Connect clues into a timeline</li>
+<li>Avoid jumping to a conclusion</li>
+</ul>
+<h2>The indicators on the exam list</h2>
+<div class="table-wrap"><table><thead><tr><th>Indicator</th><th>What you see</th><th>It may mean</th></tr></thead>
+<tbody><tr><td>Account lockout</td><td>Many locked accounts</td><td>Password guessing, or a service with an old password</td></tr>
+<tr><td>Concurrent session usage</td><td>One user active in two places at once</td><td>Shared or stolen account</td></tr>
+<tr><td>Blocked content</td><td>Security sites and updates cannot be reached</td><td>Malware protects itself</td></tr>
+<tr><td>Impossible travel</td><td>Login in Delhi, then in Paris 20 minutes later</td><td>Stolen login, or a VPN (Virtual private network)</td></tr>
+<tr><td>Resource consumption</td><td>High CPU, memory or traffic at night</td><td>Crypto mining, data leaving</td></tr>
+<tr><td>Resource inaccessibility</td><td>Files or servers cannot be opened</td><td>Ransomware, denial of service</td></tr>
+<tr><td>Out-of-cycle logging</td><td>Entries at a time when nothing should run</td><td>A task started by an attacker</td></tr>
+<tr><td>Published or documented</td><td>Your data appears online, or the attack is described in a report</td><td>The leak has already happened</td></tr>
+<tr><td>Missing logs</td><td>A gap in the record</td><td>Someone deleted the traces</td></tr></tbody></table></div>
+<h2>Two kinds of indicator</h2>
+<p>An <b>indicator of compromise</b> (IoC) says that something has happened, such as the hash of known malware on a disk. An <b>indicator of attack</b> (IoA) says that something is happening now, such as many login attempts.</p>
+<h2>The stages of an attack</h2>
+<p>The course uses the <b>cyber kill chain</b> of Lockheed Martin:</p>
+<div class="flow"><span>Reconnaissance</span><span>Weaponization</span><span>Delivery</span><span>Exploitation</span><span>Installation</span><span>Command and control</span><span>Actions on objectives</span></div>
+<p>The earlier you break the chain, the smaller the damage. A blocked mail stops it at delivery. A blocked call to the control server stops it at command and control.</p>
+<h2>How to judge a clue</h2>
+<ul>
+<li>Is it normal for this user, system and time? You need a baseline to answer.</li>
+<li>Does a second, independent source say the same?</li>
+<li>Is there a harmless reason, such as a backup, a VPN or a holiday?</li>
+</ul>
+<div class="callout trap"><strong>Common mistake</strong><p>Impossible travel is not proof of theft. A user who turns on a VPN seems to jump to another country. Check the device and the address first.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p>Missing logs are a log entry too: <b>silence is a sign</b>.</p></div>
+<h2>Worked example: putting the clues together</h2>
+<div class="table-wrap"><table><thead><tr><th>Time</th><th>Source</th><th>Event</th></tr></thead>
+<tbody><tr><td>09:12</td><td>Mail</td><td>Priya reports a strange invoice, after opening it</td></tr>
+<tr><td>09:14</td><td>Endpoint</td><td>Word starts PowerShell on Priya's laptop</td></tr>
+<tr><td>09:20</td><td>DNS (Domain Name System)</td><td>The laptop asks for an unknown domain every 60 seconds</td></tr>
+<tr><td>13:05</td><td>Login server</td><td>Priya's account logs in from a server where she never works</td></tr>
+<tr><td>13:30</td><td>Firewall</td><td>8 GB go to a cloud storage address</td></tr>
+<tr><td>13:40</td><td>File server</td><td>Logs from 13:00 to 13:35 are missing</td></tr></tbody></table></div>
+<p><b>The story:</b> the attachment ran a script, the script called its controller, the attacker used the account to move to the server, copied data and deleted the traces.</p>
+<p><b>What decides it:</b> not one line, but the order. A single DNS question every 60 seconds could be a software updater. Together with the script and the 8 GB, it is an incident. <b>Next step:</b> isolate both machines and protect the remaining logs.</p>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>CPU</td><td>Central processing unit</td></tr>
+<tr><td>DNS</td><td>Domain Name System</td></tr>
+<tr><td>VPN</td><td>Virtual private network</td></tr>
+<tr><td>IoA</td><td>Indicator of attack</td></tr>
+<tr><td>IoC</td><td>Indicator of compromise</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 2: Threats, Vulnerabilities, and Mitigations. Exam objective 2.4. Course lessons 8.1</p>
+<h1>Indicators of malicious activity: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>A user logs in from Mumbai at 10:00 and from Toronto at 10:25. Which indicator is it?</p>
+<ol class="options"><li>Impossible travel</li><li>Out-of-cycle logging</li><li>Concurrent session usage</li><li>Resource inaccessibility</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>A. Impossible travel.</b> The distance cannot be covered in that time. Check for a VPN before you decide.</p></details></li>
+<li><p>Several computers cannot open antivirus websites, but all other sites work. What does it suggest?</p>
+<ol class="options"><li>An expired domain</li><li>Malware is blocking security sites</li><li>A weak Wi-Fi signal</li><li>A full disk</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>B. Malware is blocking security sites.</b> Blocked content of this kind is a common way for malware to protect itself.</p></details></li>
+<li><p>Which finding is an indicator of compromise and not of an attack in progress?</p>
+<ol class="options"><li>A scan of open ports</li><li>A file on the server with a known malware hash</li><li>Many login attempts right now</li><li>A flood of requests</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>B. A file on the server with a known malware hash.</b> It shows that the malicious file is already there.</p></details></li>
+<li><p>A log review shows no entries from 02:00 to 02:45 on a server that writes every minute. What is the BEST next step?</p>
+<ol class="options"><li>Compare with copies on the central log server</li><li>Delete the older logs</li><li>Ignore it</li><li>Restart the server</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>A. Compare with copies on the central log server.</b> A central copy may still have the entries. The gap can mean deleted evidence, so the server must also be protected from changes.</p></details></li>
+<li><p>A database server uses 100 percent of its CPU every Sunday at 03:00. How do you decide whether it is harmful?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>Compare it with the schedule: a backup, index job or antivirus scan may run then. Look at which process uses the CPU and who started it. If no planned job matches, treat it as suspicious.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 2: Threats, Vulnerabilities, and Mitigations. Exam objective 2.4. Course lessons 8.1</p>
+<h1>Indicators of malicious activity: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>An indicator is a clue, not a proof. One clue has many explanations. Several that fit together tell a story.</p></div>
+<div class="callout trap"><strong>Common mistake</strong><p>Impossible travel is not proof of theft. A user who turns on a VPN seems to jump to another country. Check the device and the address first.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p>Missing logs are a log entry too: <b>silence is a sign</b>.</p></div>
+<h2>Self-check</h2>
+<details class="qa"><summary>What is impossible travel?</summary><div class="inside">Logins from places that are too far apart for the time between them.</div></details>
+<details class="qa"><summary>Why are missing logs an indicator?</summary><div class="inside">Attackers often delete entries to hide what they did.</div></details>
+<details class="qa"><summary>What can high CPU use at night mean?</summary><div class="inside">Crypto mining or other malware, or a planned job.</div></details>
+<details class="qa"><summary>Indicator of attack compared with indicator of compromise?</summary><div class="inside">One shows an attack in progress. The other shows that a break-in has happened.</div></details>
+<details class="qa"><summary>What are the seven steps of the kill chain?</summary><div class="inside">Reconnaissance, weaponization, delivery, exploitation, installation, command and control, actions on objectives.</div></details>
+<details class="qa"><summary>What does concurrent session usage suggest?</summary><div class="inside">The account is used by more than one person or place at once.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

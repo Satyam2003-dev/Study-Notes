@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>39. Identity life cycle, single sign-on and federation | CompTIA Security+ SY0-701</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 4: Security Operations. Exam objective 4.6. Course lessons 19.1, 19.2</p>
+<h1>Identity life cycle, single sign-on and federation</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Accounts follow the person: created on arrival, changed on a move, disabled on exit. Federation lets one organization trust the login of another.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Handle joiner, mover and leaver</li>
+<li>Match LDAP, SAML, OAuth and OpenID Connect</li>
+<li>Explain attestation</li>
+</ul>
+<h2>Life of an account</h2>
+<div class="flow"><span>Identity proofing</span><span>Provision</span><span>Use</span><span>Change role</span><span>Review</span><span>Deprovision</span></div>
+<ul>
+<li><b>Identity proofing</b>: check that the person is who they claim, for example with a passport, before giving an account.</li>
+<li><b>Provisioning</b>: create the account and give rights by role.</li>
+<li><b>Deprovisioning</b>: disable at once when the person leaves. Disable first and delete later, so that files and keys are not lost.</li>
+<li><b>Permission implications</b>: each right you give can be misused, so think of the effect before you agree.</li>
+<li><b>Attestation</b> has two meanings here. A manager confirms that access is still right (<b>recertification</b>). A device can also prove its state to a server.</li>
+</ul>
+<p>Old rights that stay after a move are <b>privilege creep</b>.</p>
+<h2>Single sign-on and federation</h2>
+<p><b>Single sign-on</b> (SSO): one login opens many systems. Good for users, but one stolen login opens many doors, so add a second factor.</p>
+<p><b>Federation</b>: two organizations trust each other. The <b>identity provider</b> checks the login. The <b>service provider</b> offers the service.</p>
+<div class="table-wrap"><table><thead><tr><th>Technology</th><th>Purpose</th><th>Typical use</th></tr></thead>
+<tbody><tr><td>LDAP (Lightweight Directory Access Protocol)</td><td>Ask and change a directory</td><td>Company directory</td></tr>
+<tr><td>Kerberos</td><td>Tickets inside a Windows domain</td><td>Office login</td></tr>
+<tr><td>SAML (Security Assertion Markup Language)</td><td>XML (Extensible Markup Language) message that says "this user has logged in"</td><td>Company login to a cloud service</td></tr>
+<tr><td>OAuth (Open Authorization) 2.0</td><td>Gives an app limited access, without the password</td><td>"Allow this app to read your calendar"</td></tr>
+<tr><td>OpenID Connect</td><td>Login built on top of OAuth</td><td>"Sign in with ..."</td></tr></tbody></table></div>
+<p><b>Interoperability</b> means that the systems can work together. Check which standards both sides support before you buy.</p>
+<div class="callout trap"><strong>Common mistake</strong><p>OAuth is about <b>authorization</b>. If the question is only about login with an identity from another site, think of OpenID Connect or SAML.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p>S<b>AM</b>L: "<b>I AM</b> logged in". O<b>Auth</b>: "you are <b>auth</b>orized for this much".</p></div>
+<h2>Worked example: one person, three moves</h2>
+<div class="table-wrap"><table><thead><tr><th>Day</th><th>Event</th><th>Right action</th><th>Frequent mistake</th></tr></thead>
+<tbody><tr><td>1 March</td><td>Asha joins purchasing</td><td>Check identity, role "purchasing", second factor</td><td>Copying the account of a colleague with too many rights</td></tr>
+<tr><td>1 June</td><td>Asha moves to finance</td><td>Add finance role, <b>remove</b> purchasing role</td><td>Only adding</td></tr>
+<tr><td>20 Nov</td><td>Asha leaves at 17:00</td><td>Disable the central login, end sessions, take back laptop and badge</td><td>Forgetting the cloud service with its own login</td></tr></tbody></table></div>
+<p>With both roles in June, Asha could create a supplier and also approve its payment. Nobody planned this. It is a <b>separation of duties</b> problem made by privilege creep. A review every quarter, signed by the manager, would find it. With federation, the last row is one action, because the cloud service has no own password.</p>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>LDAP</td><td>Lightweight Directory Access Protocol</td></tr>
+<tr><td>OAuth</td><td>Open Authorization</td></tr>
+<tr><td>RADIUS</td><td>Remote Authentication Dial-In User Service</td></tr>
+<tr><td>SAML</td><td>Security Assertion Markup Language</td></tr>
+<tr><td>SSO</td><td>Single sign-on</td></tr>
+<tr><td>EAP</td><td>Extensible Authentication Protocol</td></tr>
+<tr><td>XML</td><td>Extensible Markup Language</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 4: Security Operations. Exam objective 4.6. Course lessons 19.1, 19.2</p>
+<h1>Identity life cycle, single sign-on and federation: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>An employee changes department three times and keeps all old rights. What is this?</p>
+<ol class="options"><li>Federation</li><li>Privilege creep</li><li>Attestation</li><li>Identity proofing</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>B. Privilege creep.</b> Rights add up over time. Role changes should remove the old role.</p></details></li>
+<li><p>Which standard sends an XML statement from the identity provider to a cloud service?</p>
+<ol class="options"><li>RADIUS</li><li>Kerberos</li><li>SAML</li><li>LDAP</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>C. SAML.</b> The service trusts the signed statement and does not see the password.</p></details></li>
+<li><p>A photo printing app may read one album of a user, without getting the password. What is used?</p>
+<ol class="options"><li>EAP</li><li>SAML</li><li>LDAP</li><li>OAuth</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>D. OAuth.</b> It gives limited, revocable access to a resource.</p></details></li>
+<li><p>An administrator is dismissed. What should happen FIRST to the account?</p>
+<ol class="options"><li>Delete it with all files</li><li>Disable it and end active sessions</li><li>Change its role</li><li>Wait until the end of the month</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>B. Disable it and end active sessions.</b> Access stops at once, and data stays available for handover and evidence.</p></details></li>
+<li><p>A manager gets a list of 25 people with their rights and must confirm it each quarter. What is this process, and how can it fail?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>It is access attestation or recertification. It fails if the manager approves everything without reading. Show changes and unusual rights first, and remove access when no answer comes.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 4: Security Operations. Exam objective 4.6. Course lessons 19.1, 19.2</p>
+<h1>Identity life cycle, single sign-on and federation: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Accounts follow the person: created on arrival, changed on a move, disabled on exit. Federation lets one organization trust the login of another.</p></div>
+<div class="callout trap"><strong>Common mistake</strong><p>OAuth is about <b>authorization</b>. If the question is only about login with an identity from another site, think of OpenID Connect or SAML.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p>S<b>AM</b>L: "<b>I AM</b> logged in". O<b>Auth</b>: "you are <b>auth</b>orized for this much".</p></div>
+<h2>Self-check</h2>
+<details class="qa"><summary>What is identity proofing?</summary><div class="inside">Checking that a person is who they claim to be before giving an account.</div></details>
+<details class="qa"><summary>Identity provider compared with service provider?</summary><div class="inside">The identity provider checks the login. The service provider trusts it and gives the service.</div></details>
+<details class="qa"><summary>What is OAuth for?</summary><div class="inside">Giving limited access to a resource without sharing a password.</div></details>
+<details class="qa"><summary>Why disable an account before deleting it?</summary><div class="inside">To stop access at once and keep files, keys and evidence.</div></details>
+<details class="qa"><summary>What is the risk of single sign-on?</summary><div class="inside">One stolen login can open many systems.</div></details>
+<details class="qa"><summary>What does LDAP do?</summary><div class="inside">It is a protocol for reading and changing a directory.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>11. Social engineering | CompTIA Security+ SY0-701</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 2: Threats, Vulnerabilities, and Mitigations. Exam objective 2.2. Course lessons 6.3</p>
+<h1>Social engineering</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>The attacker uses trust, fear or hurry in place of technical skill. The best defense is to stop and check through a channel you already know.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Name the technique in a message or call</li>
+<li>Spot the pressure that is used</li>
+<li>Handle a payment request safely</li>
+</ul>
+<h2>Why it works</h2>
+<div class="table-wrap"><table><thead><tr><th>Pressure</th><th>Sounds like</th></tr></thead>
+<tbody><tr><td>Authority</td><td>"This is the director"</td></tr>
+<tr><td>Urgency</td><td>"In ten minutes your account is closed"</td></tr>
+<tr><td>Fear</td><td>"Your computer has a virus"</td></tr>
+<tr><td>Scarcity</td><td>"Only two places left"</td></tr>
+<tr><td>Consensus</td><td>"Your colleagues already did it"</td></tr>
+<tr><td>Familiarity</td><td>"We met at the conference"</td></tr>
+<tr><td>Trust</td><td>"I am here to help you"</td></tr></tbody></table></div>
+<h2>Techniques</h2>
+<div class="table-wrap"><table><thead><tr><th>Technique</th><th>What it is</th></tr></thead>
+<tbody><tr><td>Phishing</td><td>False email or site that steals data or logins</td></tr>
+<tr><td>Spear phishing</td><td>Phishing written for one person or team</td></tr>
+<tr><td>Whaling</td><td>Spear phishing against top managers</td></tr>
+<tr><td>Vishing</td><td>Phishing by voice call</td></tr>
+<tr><td>Smishing</td><td>Phishing by text message</td></tr>
+<tr><td>Pretexting</td><td>An invented story that explains the request</td></tr>
+<tr><td>Impersonation</td><td>Pretending to be a real person or role</td></tr>
+<tr><td>Business email compromise (BEC)</td><td>A real or look-alike business account asks for money or data</td></tr>
+<tr><td>Brand impersonation</td><td>A page or advert that looks like a known company</td></tr>
+<tr><td>Typosquatting</td><td>A domain with a small mistake, such as <code>exarnple.com</code></td></tr>
+<tr><td>Watering hole</td><td>A site that the target group visits is infected</td></tr>
+<tr><td>Misinformation</td><td>False information, shared without knowing</td></tr>
+<tr><td>Disinformation</td><td>False information, shared on purpose</td></tr></tbody></table></div>
+<p>Older techniques are still useful to know: <b>tailgating</b> (following someone through a door), <b>shoulder surfing</b> (watching the screen), <b>dumpster diving</b> (searching the rubbish) and <b>baiting</b> (a gift such as a USB drive). Deepfakes make voice and video less reliable as proof.</p>
+<h2>Defense in simple steps</h2>
+<div class="flow"><span>Stop</span><span>Look at the sender and address</span><span>Do not use the link or number in the message</span><span>Contact the person through a known channel</span><span>Report</span></div>
+<p>For the company: mark external mail, use DMARC (Domain-based Message Authentication, Reporting and Conformance), require two people for payments, make reporting easy and never punish an honest report.</p>
+<div class="callout trap"><strong>Common mistake</strong><p>A watering hole does not send you anything. The attacker waits on a site that you already trust and visit.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>V</b>ishing = <b>v</b>oice. <b>Sm</b>ishing = <b>SM</b>S. <b>W</b>haling = the <b>big</b> fish.</p></div>
+<h2>Worked example: the new bank account</h2>
+<p>Accounts payable gets this mail at 16:40 on a Friday: "Our bank details have changed. Please pay invoice 7741 today to avoid a late fee. I am in meetings, so please answer by email only."</p>
+<div class="table-wrap"><table><thead><tr><th>Sign</th><th>What it means</th></tr></thead>
+<tbody><tr><td>Friday afternoon, "today", "late fee"</td><td>Urgency and fear</td></tr>
+<tr><td>"By email only"</td><td>The attacker avoids a voice check</td></tr>
+<tr><td>Reply address is <code>finance@supp1ier.com</code></td><td>Typosquatting: the digit 1 replaces the letter l</td></tr>
+<tr><td>The invoice number is real</td><td>Someone has read earlier mail, so this may be a business email compromise</td></tr></tbody></table></div>
+<p><b>Right action:</b> do not pay. Call the supplier on the number in the contract, not the one in the mail. Report it. Ask the supplier to check its mailbox. <b>Wrong action:</b> answering the mail to ask whether it is genuine, because the attacker answers.</p>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>DMARC</td><td>Domain-based Message Authentication, Reporting and Conformance</td></tr>
+<tr><td>IT</td><td>Information technology</td></tr>
+<tr><td>USB</td><td>Universal Serial Bus</td></tr>
+<tr><td>BEC</td><td>Business email compromise</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 2: Threats, Vulnerabilities, and Mitigations. Exam objective 2.2. Course lessons 6.3</p>
+<h1>Social engineering: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>The finance head receives a mail that uses their name, their project and the style of the chief executive, and asks for a transfer. What is the MOST exact name?</p>
+<ol class="options"><li>Whaling</li><li>Misinformation</li><li>Watering hole</li><li>Smishing</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>A. Whaling.</b> It is a targeted message to a senior person. It is also a form of business email compromise.</p></details></li>
+<li><p>Attackers infect the website of a regional engineering association to reach engineers at a power company. What is this?</p>
+<ol class="options"><li>Vishing</li><li>Brand impersonation</li><li>Typosquatting</li><li>Watering hole</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>D. Watering hole.</b> They attack a place that the targets visit by themselves.</p></details></li>
+<li><p>A caller says "I am from IT, we are repairing your mailbox, please tell me the code on your phone". Which two techniques are used?</p>
+<ol class="options"><li>Whaling and tailgating</li><li>Smishing and baiting</li><li>Vishing and pretexting</li><li>Typosquatting and phishing</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>C. Vishing and pretexting.</b> It is a voice call with an invented story. The code would let the caller pass the second factor.</p></details></li>
+<li><p>What is the difference between misinformation and disinformation?</p>
+<ol class="options"><li>The size of the audience</li><li>The language</li><li>The use of images</li><li>The intention</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>D. The intention.</b> Disinformation is spread on purpose to deceive. Misinformation is spread by people who believe it.</p></details></li>
+<li><p>Write a two-line rule for staff who receive a request to change bank details.</p>
+<details class="answer-box"><summary>Show a solution</summary><p>Never act on the message alone. Call a contact from our own records and get a second person to approve the change. The rule works even when the mailbox of a real supplier is stolen.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 2: Threats, Vulnerabilities, and Mitigations. Exam objective 2.2. Course lessons 6.3</p>
+<h1>Social engineering: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>The attacker uses trust, fear or hurry in place of technical skill. The best defense is to stop and check through a channel you already know.</p></div>
+<div class="callout trap"><strong>Common mistake</strong><p>A watering hole does not send you anything. The attacker waits on a site that you already trust and visit.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>V</b>ishing = <b>v</b>oice. <b>Sm</b>ishing = <b>SM</b>S. <b>W</b>haling = the <b>big</b> fish.</p></div>
+<h2>Self-check</h2>
+<details class="qa"><summary>What is pretexting?</summary><div class="inside">An invented story that makes a request sound reasonable.</div></details>
+<details class="qa"><summary>What is typosquatting?</summary><div class="inside">Registering a domain that looks like a real one, with a small spelling change.</div></details>
+<details class="qa"><summary>What is business email compromise?</summary><div class="inside">Using a real or look-alike business account to get money or data.</div></details>
+<details class="qa"><summary>Vishing compared with smishing?</summary><div class="inside">Vishing uses voice calls. Smishing uses text messages.</div></details>
+<details class="qa"><summary>What is a safe way to check a strange request?</summary><div class="inside">Contact the person through a number or address that you already know.</div></details>
+<details class="qa"><summary>What is brand impersonation?</summary><div class="inside">Pretending to be a known company through a false site, mail or advert.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

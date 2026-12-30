@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>23. Firewall types | CompTIA Security+ SY0-701</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 3: Security Architecture. Exam objective 3.2. Course lessons 11.3</p>
+<h1>Firewall types</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>The higher the layer a firewall understands, the smarter its decision and the more work it needs. Match the type to what you protect.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Tell layer 4 from layer 7</li>
+<li>Choose WAF, UTM or NGFW</li>
+<li>Explain stateful inspection</li>
+</ul>
+<h2>The layers in one line each</h2>
+<div class="table-wrap"><table><thead><tr><th>Layer</th><th>Name</th><th>Firewall can use</th></tr></thead>
+<tbody><tr><td>3</td><td>Network</td><td>Source and destination address</td></tr>
+<tr><td>4</td><td>Transport</td><td>Port, TCP (Transmission Control Protocol) or UDP (User Datagram Protocol), connection state</td></tr>
+<tr><td>7</td><td>Application</td><td>Program, user, content</td></tr></tbody></table></div>
+<h2>Types</h2>
+<div class="table-wrap"><table><thead><tr><th>Type</th><th>What it understands</th><th>Best for</th></tr></thead>
+<tbody><tr><td>Packet filter (stateless)</td><td>Each packet alone</td><td>Very fast, simple rules</td></tr>
+<tr><td>Stateful</td><td>Whole connections</td><td>Normal network borders</td></tr>
+<tr><td>Next-generation firewall (NGFW)</td><td>Application, user, known attacks</td><td>Company internet edge</td></tr>
+<tr><td>Web application firewall (WAF)</td><td>HTTP (Hypertext Transfer Protocol) requests</td><td>Protecting a website or API (Application programming interface)</td></tr>
+<tr><td>Unified threat management (UTM)</td><td>Many functions in one box</td><td>Small offices</td></tr>
+<tr><td>Host-based</td><td>One device and its programs</td><td>Laptops and servers</td></tr>
+<tr><td>Virtual or cloud</td><td>Traffic between virtual machines</td><td>Data center and cloud</td></tr></tbody></table></div>
+<p>A <b>stateful</b> firewall remembers that you opened a connection, so the answer may come back without an extra rule. A stateless one needs a rule in both directions.</p>
+<h2>Layer 4 or layer 7?</h2>
+<p>A layer 4 rule says "allow port 443". Everything that uses 443 passes: web pages, file sharing and malware that hides there. A layer 7 rule says "allow the web, refuse unknown file sharing, although it uses 443".</p>
+<p>To see inside encrypted traffic, a firewall must decrypt and encrypt again (<b>TLS (Transport Layer Security) inspection</b>). This needs a company certificate on the devices. Banks and health pages are often excluded for privacy.</p>
+<h2>WAF compared with a next-generation firewall</h2>
+<p>A web application firewall reads requests to <b>your</b> website and looks for SQL (Structured Query Language) injection and cross-site scripting. A next-generation firewall watches <b>all</b> traffic at the network edge. Many companies need both.</p>
+<div class="callout trap"><strong>Common mistake</strong><p>SQL injection to a public website: choose <b>WAF</b>. Social media blocked by user group: choose <b>NGFW</b>. A single box for a small branch: choose <b>UTM</b>.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>W</b>AF = <b>W</b>eb. <b>U</b>TM = <b>U</b>nited in one box. <b>N</b>GFW = k<b>n</b>ows the application.</p></div>
+<h2>Worked example: one attack, three firewalls</h2>
+<p>The request <code>GET /item?id=1 OR 1=1</code> arrives on port 443.</p>
+<div class="table-wrap"><table><thead><tr><th>Firewall</th><th>What it sees</th><th>Decision</th></tr></thead>
+<tbody><tr><td>Packet filter</td><td>Address and port 443</td><td>Allows</td></tr>
+<tr><td>Stateful</td><td>A correct, new connection to the web server</td><td>Allows</td></tr>
+<tr><td>Web application firewall</td><td>Database words inside an input field</td><td>Blocks and logs</td></tr></tbody></table></div>
+<p>Now a laptop sends company files to an unknown storage service on port 443.</p>
+<div class="table-wrap"><table><thead><tr><th>Firewall</th><th>Decision</th></tr></thead>
+<tbody><tr><td>Stateful</td><td>Allows, because port 443 is open to the outside</td></tr>
+<tr><td>Web application firewall</td><td>Does not see it, because it protects only the website</td></tr>
+<tr><td>Next-generation firewall</td><td>Recognizes the application and blocks it</td></tr></tbody></table></div>
+<p><b>Lesson:</b> no single type is "best". The question always contains a word that decides: website, application, small office or speed.</p>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>API</td><td>Application programming interface</td></tr>
+<tr><td>HTTP</td><td>Hypertext Transfer Protocol</td></tr>
+<tr><td>NGFW</td><td>Next-generation firewall</td></tr>
+<tr><td>SQL</td><td>Structured Query Language</td></tr>
+<tr><td>TCP</td><td>Transmission Control Protocol</td></tr>
+<tr><td>TLS</td><td>Transport Layer Security</td></tr>
+<tr><td>UDP</td><td>User Datagram Protocol</td></tr>
+<tr><td>UTM</td><td>Unified threat management</td></tr>
+<tr><td>VPN</td><td>Virtual private network</td></tr>
+<tr><td>WAF</td><td>Web application firewall</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 3: Security Architecture. Exam objective 3.2. Course lessons 11.3</p>
+<h1>Firewall types: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>A company wants to protect its online shop from cross-site scripting. Which is BEST?</p>
+<ol class="options"><li>Packet filter</li><li>UTM</li><li>VPN gateway</li><li>Web application firewall</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>D. Web application firewall.</b> It reads the web requests and finds script in the input.</p></details></li>
+<li><p>A branch with ten people needs a firewall, web filter, antivirus and VPN with little work. What fits?</p>
+<ol class="options"><li>UTM</li><li>Load balancer</li><li>Host firewall only</li><li>Three separate devices</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>A. UTM.</b> One box with several functions is simple to run. Its limit is speed and a single point of failure.</p></details></li>
+<li><p>Which feature lets a firewall allow a reply because an inside user opened the connection?</p>
+<ol class="options"><li>Default deny</li><li>Stateful inspection</li><li>TLS inspection</li><li>Content filter</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>B. Stateful inspection.</b> It keeps a table of open connections.</p></details></li>
+<li><p>A rule must allow video meetings but block games, although both use port 443. Which firewall is needed?</p>
+<ol class="options"><li>Layer 4</li><li>Layer 7 or next generation</li><li>Packet filter</li><li>Stateless</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>B. Layer 7 or next generation.</b> The port is the same, so the firewall must recognize the application.</p></details></li>
+<li><p>What must a company do before it decrypts employees' web traffic at the firewall?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>Decide and write a policy, inform the employees, check the law, exclude private areas such as banking and health, install the company certificate, and protect the device well, because it sees clear text.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 3: Security Architecture. Exam objective 3.2. Course lessons 11.3</p>
+<h1>Firewall types: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>The higher the layer a firewall understands, the smarter its decision and the more work it needs. Match the type to what you protect.</p></div>
+<div class="callout trap"><strong>Common mistake</strong><p>SQL injection to a public website: choose <b>WAF</b>. Social media blocked by user group: choose <b>NGFW</b>. A single box for a small branch: choose <b>UTM</b>.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>W</b>AF = <b>W</b>eb. <b>U</b>TM = <b>U</b>nited in one box. <b>N</b>GFW = k<b>n</b>ows the application.</p></div>
+<h2>Self-check</h2>
+<details class="qa"><summary>What does a layer 7 firewall add?</summary><div class="inside">It understands the application and its content.</div></details>
+<details class="qa"><summary>What is the purpose of a WAF?</summary><div class="inside">To protect web applications from attacks such as SQL injection and cross-site scripting.</div></details>
+<details class="qa"><summary>Stateless compared with stateful?</summary><div class="inside">Stateless judges each packet alone. Stateful remembers connections.</div></details>
+<details class="qa"><summary>What is a UTM?</summary><div class="inside">One device that combines a firewall with filtering, antivirus, VPN and more.</div></details>
+<details class="qa"><summary>What is the weak point of a UTM?</summary><div class="inside">It can be slow with everything turned on and it is a single point of failure.</div></details>
+<details class="qa"><summary>What does TLS inspection do?</summary><div class="inside">It decrypts traffic to check it and then encrypts it again.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

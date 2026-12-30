@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>28. Secure baselines and hardening | CompTIA Security+ SY0-701</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 4: Security Operations. Exam objective 4.1. Course lessons 14.1</p>
+<h1>Secure baselines and hardening</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>A baseline is the approved minimum setting for a type of system. Establish it, deploy it, and then keep checking, because systems drift.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Run the three steps of a baseline</li>
+<li>Harden each kind of target</li>
+<li>Read a hardening check</li>
+</ul>
+<h2>Life of a baseline</h2>
+<div class="flow"><span>Establish: choose and test settings</span><span>Deploy: apply by tool</span><span>Maintain: check, correct, update</span></div>
+<ul>
+<li><b>Establish</b>: start from a good source, such as the CIS Benchmarks, a government guide (STIG) or the maker's guide. Change it to fit and test it.</li>
+<li><b>Deploy</b>: use Group Policy, device management or scripts. Doing it by hand gives 100 different results.</li>
+<li><b>Maintain</b>: scan for differences and update the baseline when a new version or threat appears.</li>
+</ul>
+<p>A system that slowly moves away from its baseline has <b>configuration drift</b>.</p>
+<h2>Hardening targets</h2>
+<div class="table-wrap"><table><thead><tr><th>Target</th><th>First things to do</th></tr></thead>
+<tbody><tr><td>Mobile devices</td><td>Updates, screen lock, encryption, separate work data</td></tr>
+<tr><td>Workstations</td><td>Patches, no local administrator, remove unneeded programs</td></tr>
+<tr><td>Switches and routers</td><td>Change default login, turn off Telnet and web login, protect the management network, update firmware</td></tr>
+<tr><td>Cloud infrastructure</td><td>Least privilege, second factor, a safe computer for administrators, logging, backup</td></tr>
+<tr><td>Servers</td><td>Few services, separate accounts for each service, patches, host firewall</td></tr>
+<tr><td>ICS (Industrial control system) and SCADA (Supervisory control and data acquisition)</td><td>Separate network, no internet</td></tr>
+<tr><td>Embedded systems</td><td>Firmware updates if they exist, segment</td></tr>
+<tr><td>RTOS (Real-time operating system)</td><td>Only needed services, segment, protect from outside contact</td></tr>
+<tr><td>IoT (Internet of Things) devices</td><td>Change default password, own network</td></tr></tbody></table></div>
+<p><b>Least functionality</b> is the common idea: only what the system needs for its job.</p>
+<h2>A small check on Linux</h2>
+<figure class="code"><figcaption><span>Terminal</span></figcaption><pre><code>$ ss -tlnp
+$ grep -i '^PermitRootLogin' /etc/ssh/sshd_config
+$ systemctl list-unit-files --state=enabled</code></pre></figure>
+<p>The first command lists listening ports. The second shows whether root may log in directly over SSH (Secure Shell). The third shows services that start by themselves. Ask for each line: who needs this?</p>
+<div class="callout trap"><strong>Common mistake</strong><p>The baseline is not finished after deployment. If a question describes systems that were correct last year and are now different, the missing step is <b>maintain</b>.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>E</b>stablish, <b>D</b>eploy, <b>M</b>aintain: "<b>E</b>very <b>D</b>evice <b>M</b>atters".</p></div>
+<h2>Worked example: from 61 to 94 percent</h2>
+<p>A company compares 80 servers with its baseline. The average result is 61 percent.</p>
+<div class="table-wrap"><table><thead><tr><th>Finding</th><th>Number of servers</th><th>Fix</th></tr></thead>
+<tbody><tr><td>Old TLS (Transport Layer Security) versions allowed</td><td>52</td><td>One central setting</td></tr>
+<tr><td>Local administrator with the same password</td><td>80</td><td>Tool that gives each server its own password</td></tr>
+<tr><td>Print service running</td><td>71</td><td>Turn off by policy</td></tr>
+<tr><td>No central logging</td><td>18</td><td>Install the agent</td></tr>
+<tr><td>One old program needs TLS 1.0</td><td>2</td><td>Exception with date, separate segment</td></tr></tbody></table></div>
+<p>After two weeks the result is 94 percent. The last 6 percent are written <b>exceptions</b>. That is a healthy result. A report of 100 percent with hidden problems is worse than 94 percent with a clear list. The weekly scan now sends an alert when a server falls below 90.</p>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>CIS</td><td>Center for Internet Security</td></tr>
+<tr><td>IoT</td><td>Internet of Things</td></tr>
+<tr><td>SCADA</td><td>Supervisory control and data acquisition</td></tr>
+<tr><td>SSH</td><td>Secure Shell</td></tr>
+<tr><td>TLS</td><td>Transport Layer Security</td></tr>
+<tr><td>VLAN</td><td>Virtual local area network</td></tr>
+<tr><td>ICS</td><td>Industrial control system</td></tr>
+<tr><td>RTOS</td><td>Real-time operating system</td></tr>
+<tr><td>STIG</td><td>Security Technical Implementation Guide</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 4: Security Operations. Exam objective 4.1. Course lessons 14.1</p>
+<h1>Secure baselines and hardening: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>Which step finds a server whose settings were changed by hand last month?</p>
+<ol class="options"><li>Maintain</li><li>Deploy</li><li>Establish</li><li>Decommission</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>A. Maintain.</b> Regular checks after deployment find the drift.</p></details></li>
+<li><p>Which is the BEST starting point for a new server baseline?</p>
+<ol class="options"><li>An industry benchmark, adjusted and tested</li><li>Settings from a colleague's laptop</li><li>The factory defaults</li><li>The settings of the oldest server</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>A. An industry benchmark, adjusted and tested.</b> Benchmarks are written and reviewed by experts. Testing makes sure that your programs still work.</p></details></li>
+<li><p>A new switch is taken out of the box. What should be done FIRST?</p>
+<ol class="options"><li>Connect it and wait for alerts</li><li>Print the manual</li><li>Change the default login</li><li>Add more VLANs</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>C. Change the default login.</b> The default login is public. It must be changed before the switch is on the network.</p></details></li>
+<li><p>Which method applies the same settings to 2,000 Windows computers?</p>
+<ol class="options"><li>Group Policy</li><li>Email with instructions</li><li>A site survey</li><li>A tabletop exercise</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>A. Group Policy.</b> It delivers and refreshes settings from one place.</p></details></li>
+<li><p>A program works only if one baseline setting is turned off. What do you do?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>Do not change the baseline for everyone. Write an exception for this system with the reason, the owner, a compensating control such as segmentation, and an end date.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 4: Security Operations. Exam objective 4.1. Course lessons 14.1</p>
+<h1>Secure baselines and hardening: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>A baseline is the approved minimum setting for a type of system. Establish it, deploy it, and then keep checking, because systems drift.</p></div>
+<div class="callout trap"><strong>Common mistake</strong><p>The baseline is not finished after deployment. If a question describes systems that were correct last year and are now different, the missing step is <b>maintain</b>.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>E</b>stablish, <b>D</b>eploy, <b>M</b>aintain: "<b>E</b>very <b>D</b>evice <b>M</b>atters".</p></div>
+<h2>Self-check</h2>
+<details class="qa"><summary>What is a secure baseline?</summary><div class="inside">The approved minimum security settings for a type of system.</div></details>
+<details class="qa"><summary>What are its three steps?</summary><div class="inside">Establish, deploy and maintain.</div></details>
+<details class="qa"><summary>What is configuration drift?</summary><div class="inside">Slow change away from the approved settings.</div></details>
+<details class="qa"><summary>What is least functionality?</summary><div class="inside">Turning on only what the system needs for its job.</div></details>
+<details class="qa"><summary>Name a source for baselines.</summary><div class="inside">CIS Benchmarks, government guides such as STIGs, or the maker's guide.</div></details>
+<details class="qa"><summary>How do you harden an IoT device?</summary><div class="inside">Change the default password, update it, and put it on its own network.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

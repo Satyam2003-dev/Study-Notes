@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>7. Hashing, signatures and hiding data | CompTIA Security+ SY0-701</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 1: General Security Concepts. Exam objective 1.4. Course lessons 4.3, 4.5, 4.6</p>
+<h1>Hashing, signatures and hiding data</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>A hash is a one-way fingerprint that shows change. A signature is a hash locked with the sender's private key, so it also shows who sent it.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Explain what a hash can and cannot prove</li>
+<li>Follow a digital signature step by step</li>
+<li>Choose between steganography, tokenization and masking</li>
+</ul>
+<h2>Hashing</h2>
+<p>A hash function turns input of any size into a short value of fixed size. The same input always gives the same value. A tiny change gives a very different one. You cannot turn the value back into the input.</p>
+<figure class="code"><figcaption><span>Terminal</span></figcaption><pre><code>$ echo -n "pay 100" | shasum -a 256
+$ echo -n "pay 900" | shasum -a 256</code></pre></figure>
+<p>Run both lines and compare. One changed digit gives two completely different values.</p>
+<div class="table-wrap"><table><thead><tr><th>Use</th><th>How the hash helps</th></tr></thead>
+<tbody><tr><td>Checking a download</td><td>Compare your value with the publisher's value</td></tr>
+<tr><td>Storing passwords</td><td>The site never keeps the password itself</td></tr>
+<tr><td>Forensics</td><td>Shows that the copy equals the original disk</td></tr></tbody></table></div>
+<p>A <b>collision</b> is two different inputs with the same hash. MD5 and SHA-1 have practical collisions, so use SHA-256 or newer.</p>
+<h2>Salting and key stretching</h2>
+<p>A <b>salt</b> is a random value that is added to each password before hashing. Two users with the same password then have different hashes, and tables made in advance (<b>rainbow tables</b>) become useless. The salt is stored next to the hash. It does not need to be secret.</p>
+<p><b>Key stretching</b> repeats the calculation many times, so each guess costs the attacker more. Known tools are PBKDF2, bcrypt and Argon2.</p>
+<h2>Digital signatures</h2>
+<div class="flow"><span>Sender hashes the message</span><span>Encrypts the hash with own private key</span><span>Sends both</span><span>Receiver decrypts with sender's public key</span><span>Hashes the message again</span><span>Compares</span></div>
+<div class="table-wrap"><table><thead><tr><th>Method</th><th>Integrity</th><th>Who sent it</th><th>Non-repudiation</th><th>Secrecy</th></tr></thead>
+<tbody><tr><td>Hash</td><td>Yes, if the hash itself is protected</td><td>No</td><td>No</td><td>No</td></tr>
+<tr><td>HMAC (hash with a shared key)</td><td>Yes</td><td>One of the key holders</td><td>No</td><td>No</td></tr>
+<tr><td>Digital signature</td><td>Yes</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+<tr><td>Encryption</td><td>Not always</td><td>No</td><td>No</td><td>Yes</td></tr></tbody></table></div>
+<h2>Obfuscation: making data hard to see</h2>
+<div class="table-wrap"><table><thead><tr><th>Method</th><th>What happens</th><th>Can it be reversed?</th><th>Example</th></tr></thead>
+<tbody><tr><td>Steganography</td><td>A message is hidden inside an image, sound or video</td><td>Yes, if you know how</td><td>Secret text in a photo</td></tr>
+<tr><td>Tokenization</td><td>A value is replaced by a random token. The real one stays in a vault</td><td>Only through the vault</td><td>Card number in a phone payment</td></tr>
+<tr><td>Data masking</td><td>Part of the value is hidden or replaced</td><td>Usually not from the masked copy</td><td><code>**** **** **** 2640</code></td></tr></tbody></table></div>
+<p>Steganography hides that a message exists. Cryptography hides what it says. Tokenization does not use mathematics on the original number, so there is no key to break.</p>
+<h2>Blockchain and open public ledger</h2>
+<p>A <b>blockchain</b> is a list of records copied to many computers. Each block contains the hash of the block before it. Changing an old record changes every later hash, and the other copies disagree. It gives integrity and openness, not secrecy.</p>
+<h2>New directions</h2>
+<p><b>Homomorphic encryption</b> allows calculation on encrypted data. <b>Post-quantum cryptography</b> uses algorithms that should also resist quantum computers. Know the names for this exam.</p>
+<div class="callout trap"><strong>Common mistake</strong><p>Signing does not hide the message. If a question asks for secrecy and proof of sender, you need encryption and a signature.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>Salt</b> makes each hash different. <b>Stretching</b> makes each guess slow.</p></div>
+<h2>Worked example: a stolen password database</h2>
+<p>A site with 5,000 users stores plain SHA-256 hashes. The table is stolen. In the list, 212 rows have the same value.</p>
+<div class="table-wrap"><table><thead><tr><th>Question</th><th>Answer</th></tr></thead>
+<tbody><tr><td>What do equal hashes tell the attacker?</td><td>212 people use the same password. One guess opens all of them</td></tr>
+<tr><td>Does the strength of SHA-256 help?</td><td>Little. The attacker does not reverse it, but hashes common passwords very fast and compares</td></tr>
+<tr><td>What would a salt change?</td><td>All 5,000 values differ, and each must be attacked alone</td></tr>
+<tr><td>What would key stretching change?</td><td>Each guess takes, for example, 0.2 seconds instead of almost nothing</td></tr>
+<tr><td>What should the site do now?</td><td>Force new passwords, store them with a unique salt and Argon2 or bcrypt, and offer a second factor</td></tr></tbody></table></div>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>HMAC</td><td>Hash-based message authentication code</td></tr>
+<tr><td>MD5</td><td>Message Digest 5</td></tr>
+<tr><td>PBKDF2</td><td>Password-Based Key Derivation Function 2</td></tr>
+<tr><td>SHA</td><td>Secure Hash Algorithm</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 1: General Security Concepts. Exam objective 1.4. Course lessons 4.3, 4.5, 4.6</p>
+<h1>Hashing, signatures and hiding data: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>What does a salt prevent?</p>
+<ol class="options"><li>Eavesdropping on the network</li><li>Use of tables calculated in advance</li><li>Phishing</li><li>Password reuse on other sites</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>B. Use of tables calculated in advance.</b> Each password gets its own random value, so a prepared table does not fit. It does not change how people choose passwords.</p></details></li>
+<li><p>A payment app stores a random number in place of the card number, and only the payment company can match it. What is this?</p>
+<ol class="options"><li>Key escrow</li><li>Tokenization</li><li>Steganography</li><li>Hashing</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>B. Tokenization.</b> The token has no mathematical link to the card number. The match exists only in a protected vault.</p></details></li>
+<li><p>You download a program and its hash from the same web page. The hash matches. What do you know for certain?</p>
+<ol class="options"><li>The publisher signed the file</li><li>The file is the same as the one the hash was made from</li><li>The program is safe</li><li>The page was not attacked</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>B. The file is the same as the one the hash was made from.</b> An attacker who controls the page can replace both. A signature would connect the file to the publisher.</p></details></li>
+<li><p>Which method is used when a call center employee sees only the last four digits of a card?</p>
+<ol class="options"><li>Blockchain</li><li>Full-disk encryption</li><li>Data masking</li><li>Key stretching</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>C. Data masking.</b> Part of the value is hidden from this viewer. The full number can still exist in the system.</p></details></li>
+<li><p>A message must be secret, unchanged and provably from Anil to Sara. Which keys are used?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>Anil signs with Anil's private key. The message is encrypted for Sara with Sara's public key, normally by protecting a symmetric key. Sara opens it with Sara's private key and checks the signature with Anil's public key.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 1: General Security Concepts. Exam objective 1.4. Course lessons 4.3, 4.5, 4.6</p>
+<h1>Hashing, signatures and hiding data: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>A hash is a one-way fingerprint that shows change. A signature is a hash locked with the sender's private key, so it also shows who sent it.</p></div>
+<div class="callout trap"><strong>Common mistake</strong><p>Signing does not hide the message. If a question asks for secrecy and proof of sender, you need encryption and a signature.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>Salt</b> makes each hash different. <b>Stretching</b> makes each guess slow.</p></div>
+<h2>Self-check</h2>
+<details class="qa"><summary>What are three properties of a good hash?</summary><div class="inside">One-way, fixed length, and no practical collisions.</div></details>
+<details class="qa"><summary>What does a digital signature provide?</summary><div class="inside">Integrity, authentication of the sender and non-repudiation.</div></details>
+<details class="qa"><summary>What is key stretching?</summary><div class="inside">Repeating the hash calculation many times to make each guess slow.</div></details>
+<details class="qa"><summary>Steganography compared with cryptography?</summary><div class="inside">Steganography hides that a message exists. Cryptography hides its meaning.</div></details>
+<details class="qa"><summary>Why is a blockchain hard to change?</summary><div class="inside">Each block holds the hash of the previous one, and many computers keep copies.</div></details>
+<details class="qa"><summary>Does a salt have to be secret?</summary><div class="inside">No. It must be random and different for each password.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

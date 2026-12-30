@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>53. Audits, assessments and attestation | CompTIA Security+ SY0-701</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 5: Security Program Management and Oversight. Exam objective 5.5. Course lessons 27.1</p>
+<h1>Audits, assessments and attestation</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>An audit compares reality with fixed criteria and needs evidence. An attestation is a signed statement about the result. Independence gives it weight.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Compare internal and external audits</li>
+<li>Read SOC reports</li>
+<li>Prepare good evidence</li>
+</ul>
+<h2>Words</h2>
+<div class="table-wrap"><table><thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody><tr><td>Assessment</td><td>A check of how well something works. It may give advice</td></tr>
+<tr><td>Audit</td><td>A formal, independent check against criteria</td></tr>
+<tr><td>Attestation</td><td>A signed statement that something is true or correct</td></tr>
+<tr><td>Examination</td><td>Interviews, reading, observing and testing</td></tr>
+<tr><td>Assurance</td><td>How sure we can be that controls work</td></tr></tbody></table></div>
+<h2>Internal</h2>
+<div class="table-wrap"><table><thead><tr><th>Kind</th><th>Work</th></tr></thead>
+<tbody><tr><td>Compliance</td><td>Do we follow our rules and the law?</td></tr>
+<tr><td>Audit committee</td><td>Part of the board. Receives results, protects independence</td></tr>
+<tr><td>Self-assessment</td><td>A department checks itself. Quick, less independent</td></tr></tbody></table></div>
+<h2>External</h2>
+<div class="table-wrap"><table><thead><tr><th>Kind</th><th>Work</th></tr></thead>
+<tbody><tr><td>Regulatory</td><td>An authority checks</td></tr>
+<tr><td>Examination</td><td>A detailed outside look at controls and records</td></tr>
+<tr><td>Assessment</td><td>Outside experts measure the state</td></tr>
+<tr><td>Independent third-party audit</td><td>A neutral firm gives an opinion that others can trust</td></tr></tbody></table></div>
+<h2>SOC reports</h2>
+<div class="table-wrap"><table><thead><tr><th>Report</th><th>About</th><th>For</th></tr></thead>
+<tbody><tr><td>SOC 1</td><td>Controls that affect a customer's financial reports</td><td>Auditors of customers</td></tr>
+<tr><td>SOC 2 (System and Organization Controls 2)</td><td>Security, availability, processing integrity, confidentiality, privacy</td><td>Customers, under NDA</td></tr>
+<tr><td>SOC 3</td><td>Short public version of SOC 2 topics</td><td>Everyone</td></tr></tbody></table></div>
+<p><b>Type I</b>: controls are well designed on one date. <b>Type II</b>: they also worked over a period, for example six months. Type II is stronger.</p>
+<p>An <b>unqualified</b> opinion is the good one: no serious reservations. A <b>qualified</b> opinion contains reservations.</p>
+<h2>Course of an audit</h2>
+<div class="flow"><span>Scope and criteria</span><span>Plan</span><span>Collect evidence</span><span>Test samples</span><span>Findings</span><span>Report</span><span>Fix</span><span>Check again</span></div>
+<p>Good evidence is complete, dated, from the system itself and easy to repeat. A screenshot without date is weak.</p>
+<div class="callout trap"><strong>Common mistake</strong><p>"Unqualified opinion" sounds bad, but it is the best result.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p>Type <b>I</b> = one <b>I</b>nstant. Type <b>II</b> = two dates, so a period.</p></div>
+<h2>Worked example: evidence for one control</h2>
+<p>Control: "When a person leaves, access is removed within 24 hours."</p>
+<div class="table-wrap"><table><thead><tr><th>Evidence offered</th><th>Value</th><th>Why</th></tr></thead>
+<tbody><tr><td>"We always do this"</td><td>None</td><td>A statement without proof</td></tr>
+<tr><td>The written procedure</td><td>Weak</td><td>Shows the plan, not the action</td></tr>
+<tr><td>List of 48 people who left, from HR</td><td>Good</td><td>The complete group</td></tr>
+<tr><td>Sample of 10 with ticket and time of removal</td><td>Strong</td><td>Compares two independent sources</td></tr></tbody></table></div>
+<p>Result: 9 in time, 1 after six days. The auditor writes the finding: <b>criteria</b> (24 hours), <b>condition</b> (1 of 10 late), <b>cause</b> (contractors are not in the HR system), <b>effect</b> (a former contractor could log in for six days), <b>recommendation</b> (include contractors in the process).</p>
+<p>The company should not argue that 90 percent is good. It should fix the cause and offer proof in the next quarter.</p>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>HR</td><td>Human resources</td></tr>
+<tr><td>NDA</td><td>Non-disclosure agreement</td></tr>
+<tr><td>SOC</td><td>System and Organization Controls (reports), or security operations center (team)</td></tr>
+<tr><td>SOC 2</td><td>System and Organization Controls 2</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 5: Security Program Management and Oversight. Exam objective 5.5. Course lessons 27.1</p>
+<h1>Audits, assessments and attestation: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>A customer wants proof that a cloud provider's controls worked during the last year. What should it request?</p>
+<ol class="options"><li>SOC 2 Type II</li><li>SOC 1 Type I</li><li>A marketing brochure</li><li>SOC 2 Type I</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>A. SOC 2 Type II.</b> Type II covers how controls worked over a period.</p></details></li>
+<li><p>Which opinion is BEST for the company?</p>
+<ol class="options"><li>Disclaimer</li><li>Qualified</li><li>Adverse</li><li>Unqualified</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>D. Unqualified.</b> The auditor has no serious reservations.</p></details></li>
+<li><p>A department answers a checklist about its own controls. What is this?</p>
+<ol class="options"><li>Regulatory examination</li><li>Self-assessment</li><li>Penetration test</li><li>Independent third-party audit</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>B. Self-assessment.</b> It is useful and quick, but less independent.</p></details></li>
+<li><p>To whom should the head of internal audit report results, so that independence is protected?</p>
+<ol class="options"><li>The help desk</li><li>The network manager</li><li>The audit committee</li><li>The supplier</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>C. The audit committee.</b> It is part of the board and stands above those who are checked.</p></details></li>
+<li><p>An auditor asks for proof that backups are tested. What would you prepare?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>The rule with the test frequency, the schedule, dated reports of the last tests with result and duration, tickets for failed tests, and the name of the person who approved them. Offer to show one restore live.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 5: Security Program Management and Oversight. Exam objective 5.5. Course lessons 27.1</p>
+<h1>Audits, assessments and attestation: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>An audit compares reality with fixed criteria and needs evidence. An attestation is a signed statement about the result. Independence gives it weight.</p></div>
+<div class="callout trap"><strong>Common mistake</strong><p>"Unqualified opinion" sounds bad, but it is the best result.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p>Type <b>I</b> = one <b>I</b>nstant. Type <b>II</b> = two dates, so a period.</p></div>
+<h2>Self-check</h2>
+<details class="qa"><summary>Audit compared with assessment?</summary><div class="inside">An audit is a formal, independent check against criteria. An assessment measures the state and may advise.</div></details>
+<details class="qa"><summary>What is attestation?</summary><div class="inside">A signed statement that something is true or correct.</div></details>
+<details class="qa"><summary>SOC 1 compared with SOC 2?</summary><div class="inside">SOC 1 is about controls for financial reporting. SOC 2 is about security and related principles.</div></details>
+<details class="qa"><summary>Type I compared with Type II?</summary><div class="inside">Type I is one date. Type II is a period.</div></details>
+<details class="qa"><summary>What does an audit committee do?</summary><div class="inside">It oversees audits for the board and protects their independence.</div></details>
+<details class="qa"><summary>What is an unqualified opinion?</summary><div class="inside">A clean opinion without serious reservations.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

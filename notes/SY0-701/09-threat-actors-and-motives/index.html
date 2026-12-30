@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>9. Threat actors and motives | CompTIA Security+ SY0-701</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 2: Threats, Vulnerabilities, and Mitigations. Exam objective 2.1. Course lessons 5.1, 5.2</p>
+<h1>Threat actors and motives</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Look at three things: where the actor stands, how much money and skill they have, and what they want. Together they point to one kind of attacker.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Recognize six threat actors from a short story</li>
+<li>Link an actor to a likely motive</li>
+<li>Use threat intelligence to prepare</li>
+</ul>
+<h2>Attributes that separate actors</h2>
+<ul>
+<li><b>Internal or external</b>: an insider already has access and knows the systems.</li>
+<li><b>Resources and funding</b>: from nothing to the budget of a country.</li>
+<li><b>Sophistication and capability</b>: from ready-made scripts to self-made exploits.</li>
+</ul>
+<h2>Six actors</h2>
+<div class="table-wrap"><table><thead><tr><th>Actor</th><th>Position</th><th>Money</th><th>Skill</th><th>Typical motive</th></tr></thead>
+<tbody><tr><td>Nation-state</td><td>External</td><td>Very high</td><td>Very high</td><td>Espionage, war, politics</td></tr>
+<tr><td>Unskilled attacker</td><td>Usually external</td><td>Low</td><td>Low</td><td>Disruption, attention, curiosity</td></tr>
+<tr><td>Hacktivist</td><td>Usually external</td><td>Low to medium</td><td>Mixed</td><td>Political or social beliefs</td></tr>
+<tr><td>Insider threat</td><td>Internal</td><td>The company's own access</td><td>Mixed, but knows the place</td><td>Revenge, money</td></tr>
+<tr><td>Organized crime</td><td>External</td><td>High</td><td>High</td><td>Money</td></tr>
+<tr><td>Shadow IT</td><td>Internal</td><td>The department's budget</td><td>Low in security</td><td>To work faster, no bad intent</td></tr></tbody></table></div>
+<p>An <b>advanced persistent threat</b> (APT) is a skilled group, often from a nation-state, that enters quietly and stays for months.</p>
+<p><b>Shadow IT</b> is a team that buys or builds technology without the IT department. Nobody patches it, backs it up or checks its contracts. It is on the exam list as a threat actor, although nobody means harm.</p>
+<h2>Motivations on the exam list</h2>
+<div class="table-wrap"><table><thead><tr><th>Motive</th><th>Looks like</th></tr></thead>
+<tbody><tr><td>Data exfiltration</td><td>Large files leave the network</td></tr>
+<tr><td>Espionage</td><td>Secrets are copied, nothing is broken</td></tr>
+<tr><td>Service disruption</td><td>A site or factory stops</td></tr>
+<tr><td>Blackmail</td><td>"Pay, or we publish"</td></tr>
+<tr><td>Financial gain</td><td>Ransom, fraud, stolen cards</td></tr>
+<tr><td>Philosophical or political beliefs</td><td>A message on the home page</td></tr>
+<tr><td>Ethical</td><td>A tester with permission</td></tr>
+<tr><td>Revenge</td><td>A dismissed employee deletes files</td></tr>
+<tr><td>Disruption and chaos</td><td>Damage only for the effect</td></tr>
+<tr><td>War</td><td>Power, water or communication is attacked</td></tr></tbody></table></div>
+<h2>Threat modeling and intelligence</h2>
+<p><b>Threat modeling</b> asks early: who could attack this, how, and what would hurt most? You can start from the assets, from the design of the system or from the attacker.</p>
+<p><b>Threat intelligence</b> is knowledge about attackers that is based on evidence. Sources include public information (<b>OSINT</b>), paid feeds, sharing groups for one industry (<b>ISAC</b>), government advisories and the dark web. MITRE ATT&amp;CK lists the methods that real groups use.</p>
+<div class="callout trap"><strong>Common mistake</strong><p>High skill alone does not mean nation-state. Look at the goal. If the group wants money, choose organized crime.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>Spy</b> = nation-state. <b>Slogan</b> = hacktivist. <b>Salary</b> = organized crime. <b>Script</b> = unskilled. <b>Staff</b> = insider. <b>Shortcut</b> = shadow IT.</p></div>
+<h2>Worked example: four short stories</h2>
+<div class="table-wrap"><table><thead><tr><th>Story</th><th>Decision</th><th>The clue</th></tr></thead>
+<tbody><tr><td>A ministry finds that its mail was read for 14 months. Nothing was deleted</td><td>Nation-state</td><td>Patience, espionage, no request for money</td></tr>
+<tr><td>A teenager runs a downloaded tool against a school</td><td>Unskilled attacker</td><td>Ready-made tool, easy target</td></tr>
+<tr><td>A fur company's page is replaced with an animal rights message</td><td>Hacktivist</td><td>Belief, public message</td></tr>
+<tr><td>Marketing stores customer lists in a free cloud app</td><td>Shadow IT</td><td>Good intention, no approval</td></tr></tbody></table></div>
+<p><b>What to do with the answer:</b> a nation-state needs long log storage and hunting. An unskilled attacker is stopped by basic patching. Shadow IT is solved with a fast, friendly approval process, not only with a ban.</p>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>APT</td><td>Advanced persistent threat</td></tr>
+<tr><td>ATT&amp;CK</td><td>Adversarial Tactics, Techniques, and Common Knowledge</td></tr>
+<tr><td>ISAC</td><td>Information Sharing and Analysis Center</td></tr>
+<tr><td>IT</td><td>Information technology</td></tr>
+<tr><td>MITRE</td><td>The name of a US non-profit organization, not a short form</td></tr>
+<tr><td>OSINT</td><td>Open source intelligence</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 2: Threats, Vulnerabilities, and Mitigations. Exam objective 2.1. Course lessons 5.1, 5.2</p>
+<h1>Threat actors and motives: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>Attackers encrypt a hospital's files, run a help desk for victims and ask for payment in cryptocurrency. Which actor is MOST likely?</p>
+<ol class="options"><li>Nation-state</li><li>Shadow IT</li><li>Organized crime</li><li>Hacktivist</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>C. Organized crime.</b> The structure is professional and the goal is money.</p></details></li>
+<li><p>An administrator who was told about dismissal creates a hidden account. Which pair fits BEST?</p>
+<ol class="options"><li>Nation-state and war</li><li>Unskilled attacker and chaos</li><li>Insider threat and revenge</li><li>Hacktivist and politics</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>C. Insider threat and revenge.</b> The person has internal access and a personal reason.</p></details></li>
+<li><p>Which actor normally has the MOST resources?</p>
+<ol class="options"><li>Nation-state</li><li>Insider</li><li>Unskilled attacker</li><li>Hacktivist</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>A. Nation-state.</b> A government can pay for research, staff and time that others cannot.</p></details></li>
+<li><p>A sales team pays for an online file sharing tool with a credit card and tells nobody. What is the MAIN security problem?</p>
+<ol class="options"><li>No one manages its access, updates or data</li><li>The tool is slow</li><li>The price is too high</li><li>It uses encryption</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>A. No one manages its access, updates or data.</b> Unknown systems cannot be protected, monitored or included in backups.</p></details></li>
+<li><p>A company in the energy industry wants early warnings about attacks on similar companies. Which source would you suggest and why?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>The information sharing group (ISAC) of the energy industry. Its members see similar attackers and share indicators quickly. Government advisories are a good second source.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 2: Threats, Vulnerabilities, and Mitigations. Exam objective 2.1. Course lessons 5.1, 5.2</p>
+<h1>Threat actors and motives: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Look at three things: where the actor stands, how much money and skill they have, and what they want. Together they point to one kind of attacker.</p></div>
+<div class="callout trap"><strong>Common mistake</strong><p>High skill alone does not mean nation-state. Look at the goal. If the group wants money, choose organized crime.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>Spy</b> = nation-state. <b>Slogan</b> = hacktivist. <b>Salary</b> = organized crime. <b>Script</b> = unskilled. <b>Staff</b> = insider. <b>Shortcut</b> = shadow IT.</p></div>
+<h2>Self-check</h2>
+<details class="qa"><summary>What are the three attributes of threat actors?</summary><div class="inside">Internal or external, resources and funding, and sophistication or capability.</div></details>
+<details class="qa"><summary>What is the usual motive of organized crime?</summary><div class="inside">Financial gain.</div></details>
+<details class="qa"><summary>What is shadow IT?</summary><div class="inside">Technology used without the knowledge or approval of the IT department.</div></details>
+<details class="qa"><summary>What makes insiders dangerous?</summary><div class="inside">They already have access and know what is valuable.</div></details>
+<details class="qa"><summary>What is an advanced persistent threat?</summary><div class="inside">A skilled group that enters quietly and stays for a long time.</div></details>
+<details class="qa"><summary>What does OSINT mean?</summary><div class="inside">Open source intelligence: information collected from public sources.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

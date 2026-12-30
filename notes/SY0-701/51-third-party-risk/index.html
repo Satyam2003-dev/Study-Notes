@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>51. Third-party risk and agreements | CompTIA Security+ SY0-701</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 5: Security Program Management and Oversight. Exam objective 5.3. Course lessons 25.1</p>
+<h1>Third-party risk and agreements</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>You can hand over the work but not the risk. Check before signing, write it into the contract, and keep checking until the end.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Assess a vendor</li>
+<li>Match eight agreements to their purpose</li>
+<li>Plan the end of a relationship</li>
+</ul>
+<h2>Life of a relationship</h2>
+<div class="flow"><span>Need</span><span>Due diligence</span><span>Contract</span><span>Monitoring</span><span>Renewal or exit</span></div>
+<h2>Vendor assessment</h2>
+<div class="table-wrap"><table><thead><tr><th>Method</th><th>What it gives</th></tr></thead>
+<tbody><tr><td>Penetration test</td><td>Shows real weak points. Needs permission of all sides</td></tr>
+<tr><td>Right-to-audit clause</td><td>The contract lets you check</td></tr>
+<tr><td>Evidence of internal audits</td><td>Reports of the vendor's own checks</td></tr>
+<tr><td>Independent assessment</td><td>A report by an outside expert, such as SOC 2 (System and Organization Controls 2)</td></tr>
+<tr><td>Supply chain analysis</td><td>Who supplies the supplier?</td></tr>
+<tr><td>Questionnaire</td><td>Quick, but the vendor describes itself</td></tr></tbody></table></div>
+<h2>Selection</h2>
+<p><b>Due diligence</b> checks money, history, legal problems, security and references. A <b>conflict of interest</b> exists when personal gain can influence the choice, for example when the buyer's brother owns the vendor.</p>
+<h2>Agreements</h2>
+<div class="table-wrap"><table><thead><tr><th>Agreement</th><th>Purpose</th><th>Clue</th></tr></thead>
+<tbody><tr><td>SLA: service-level agreement</td><td>Measurable service, with penalties</td><td>"99.9 percent", "answer in 1 hour"</td></tr>
+<tr><td>MOA: memorandum of agreement</td><td>Both sides agree on duties for a goal</td><td>More binding</td></tr>
+<tr><td>MOU: memorandum of understanding</td><td>Shared intention</td><td>Usually not a contract</td></tr>
+<tr><td>MSA: master service agreement</td><td>General terms for all later work</td><td>"Framework"</td></tr>
+<tr><td>WO or SOW: work order, statement of work</td><td>One job: tasks, dates, price</td><td>"Deliverables"</td></tr>
+<tr><td>NDA: non-disclosure agreement</td><td>Keep information secret, one-sided or both</td><td>"Confidential"</td></tr>
+<tr><td>BPA: business partners agreement</td><td>Partners share money, duties and decisions</td><td>"Share of profit"</td></tr></tbody></table></div>
+<p>Normal order: NDA first, so you can talk openly. Then MSA. Then a SOW for each project, with an SLA for operation.</p>
+<h2>Monitoring</h2>
+<p>Watch news, reports, incidents and SLA numbers. Repeat the questionnaire each year or after an incident. <b>Rules of engagement</b> say what a tester may touch, when, and whom to call.</p>
+<p>At the end: close access, take back or delete data with proof, return devices, remind people that the NDA still applies.</p>
+<div class="callout trap"><strong>Common mistake</strong><p>An MOU is usually only a statement of intention. If the question asks for penalties when the service is slow, choose SLA.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>M</b>S<b>A</b> = <b>m</b>other of all orders. S<b>O</b>W = <b>o</b>ne project. <b>N</b>DA = <b>n</b>ot a word.</p></div>
+<h2>Worked example: choosing a payroll provider</h2>
+<div class="table-wrap"><table><thead><tr><th>Check</th><th>Provider A</th><th>Provider B</th></tr></thead>
+<tbody><tr><td>Price per year</td><td>18,000</td><td>24,000</td></tr>
+<tr><td>SOC 2 Type II report</td><td>"In progress"</td><td>Current, two small findings</td></tr>
+<tr><td>Right to audit</td><td>Refused</td><td>Accepted once a year</td></tr>
+<tr><td>Reports an incident within</td><td>"As soon as possible"</td><td>24 hours</td></tr>
+<tr><td>Sub-suppliers</td><td>Not named</td><td>List with countries</td></tr></tbody></table></div>
+<p>A is cheaper by 6,000. But payroll contains bank details of 900 employees. A leak would cost much more, and A refuses to be checked. <b>Choice: B</b>, with these conditions: both findings fixed in 90 days, deletion with certificate at the end, SLA of 99.5 percent and complete availability in the last five days of each month.</p>
+<p>Note the word "in progress". It sounds like a promise, but it is <b>no evidence</b>.</p>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>BPA</td><td>Business partnership agreement</td></tr>
+<tr><td>MOA</td><td>Memorandum of agreement</td></tr>
+<tr><td>MOU</td><td>Memorandum of understanding</td></tr>
+<tr><td>MSA</td><td>Master service agreement</td></tr>
+<tr><td>NDA</td><td>Non-disclosure agreement</td></tr>
+<tr><td>SLA</td><td>Service-level agreement</td></tr>
+<tr><td>SOC</td><td>System and Organization Controls (reports), or security operations center (team)</td></tr>
+<tr><td>SOC 2</td><td>System and Organization Controls 2</td></tr>
+<tr><td>SOW</td><td>Statement of work</td></tr>
+<tr><td>WO</td><td>Work order</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 5: Security Program Management and Oversight. Exam objective 5.3. Course lessons 25.1</p>
+<h1>Third-party risk and agreements: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>Which agreement states that a service must be available 99.9 percent of the time?</p>
+<ol class="options"><li>NDA</li><li>SLA</li><li>BPA</li><li>MOU</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>B. SLA.</b> It contains measurable service levels and what happens if they are missed.</p></details></li>
+<li><p>Two companies will do many projects together and want general terms once. What do they sign?</p>
+<ol class="options"><li>MSA</li><li>MOU</li><li>SLA</li><li>SOW</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>A. MSA.</b> Later work orders refer to the master agreement.</p></details></li>
+<li><p>Before showing a vendor the network plan, what should be signed?</p>
+<ol class="options"><li>BPA</li><li>NDA</li><li>WO</li><li>SLA</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>B. NDA.</b> It protects confidential information before talks begin.</p></details></li>
+<li><p>The purchasing manager owns shares in one of the bidders. What is this?</p>
+<ol class="options"><li>Supply chain attack</li><li>Risk appetite</li><li>Due care</li><li>Conflict of interest</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>D. Conflict of interest.</b> The manager should disclose it and leave the decision to others.</p></details></li>
+<li><p>A vendor sends a questionnaire with "yes" on all 80 questions. How far do you trust it?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>Little. It is the vendor's own statement. Ask for evidence on the most important points, such as an independent report, the last test summary and the patch rule, and use the right to audit for high risk.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 5: Security Program Management and Oversight. Exam objective 5.3. Course lessons 25.1</p>
+<h1>Third-party risk and agreements: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>You can hand over the work but not the risk. Check before signing, write it into the contract, and keep checking until the end.</p></div>
+<div class="callout trap"><strong>Common mistake</strong><p>An MOU is usually only a statement of intention. If the question asks for penalties when the service is slow, choose SLA.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>M</b>S<b>A</b> = <b>m</b>other of all orders. S<b>O</b>W = <b>o</b>ne project. <b>N</b>DA = <b>n</b>ot a word.</p></div>
+<h2>Self-check</h2>
+<details class="qa"><summary>MOU compared with MOA?</summary><div class="inside">An MOU states intention. An MOA describes agreed duties and is more binding.</div></details>
+<details class="qa"><summary>MSA compared with SOW?</summary><div class="inside">An MSA gives general terms. A SOW describes one project.</div></details>
+<details class="qa"><summary>What is a right-to-audit clause?</summary><div class="inside">A contract term that lets the customer check the vendor.</div></details>
+<details class="qa"><summary>What is a business partners agreement?</summary><div class="inside">A contract on how partners share money, duties and decisions.</div></details>
+<details class="qa"><summary>What are rules of engagement?</summary><div class="inside">Agreed limits for a test: scope, time, methods and contacts.</div></details>
+<details class="qa"><summary>What is due diligence with vendors?</summary><div class="inside">Checking a vendor before and during the contract.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

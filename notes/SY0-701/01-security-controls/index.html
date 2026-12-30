@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>1. Security controls | CompTIA Security+ SY0-701</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 1: General Security Concepts. Exam objective 1.1. Course lessons 1.1, 1.2</p>
+<h1>Security controls</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Every control has two labels. The category says who or what carries it out. The type says what it does to an attack. The exam often gives one control and asks for both.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Put any control in one of four categories</li>
+<li>Name its type from its effect</li>
+<li>Choose a compensating control when the normal one is impossible</li>
+</ul>
+<h2>The words behind controls</h2>
+<p>A <b>vulnerability</b> is a weakness. A <b>threat</b> is something that could cause harm. <b>Risk</b> is the chance and size of the loss when a threat meets a weakness. A <b>control</b> is anything that lowers that risk.</p>
+<p>A <b>control objective</b> states the result you want, such as "only staff can read salary data". You choose controls after the objective is clear, not before.</p>
+<h2>Four categories: who or what does the work</h2>
+<div class="table-wrap"><table><thead><tr><th>Category</th><th>Carried out by</th><th>Examples</th></tr></thead>
+<tbody><tr><td>Technical</td><td>Hardware, software, firmware</td><td>Firewall, encryption, antivirus, permissions</td></tr>
+<tr><td>Managerial</td><td>Decisions and oversight by leaders</td><td>Risk assessment, security policy, vendor review</td></tr>
+<tr><td>Operational</td><td>People doing daily work</td><td>Awareness training, guard patrol, log review</td></tr>
+<tr><td>Physical</td><td>Things you can touch</td><td>Fence, lock, badge reader, lighting</td></tr></tbody></table></div>
+<h2>Six types: what the control does</h2>
+<div class="table-wrap"><table><thead><tr><th>Type</th><th>Effect</th><th>Example</th><th>Clue in the question</th></tr></thead>
+<tbody><tr><td>Preventive</td><td>Stops the event</td><td>Locked door, firewall rule</td><td>Blocks, denies</td></tr>
+<tr><td>Deterrent</td><td>Makes a person decide not to try</td><td>Warning sign, visible guard</td><td>Discourages</td></tr>
+<tr><td>Detective</td><td>Finds that it happened or is happening</td><td>Log review, motion sensor, intrusion detection</td><td>Identifies, alerts</td></tr>
+<tr><td>Corrective</td><td>Repairs or limits the damage afterwards</td><td>Restore from backup, patch after an attack</td><td>Fixes, restores</td></tr>
+<tr><td>Compensating</td><td>Replaces a control you cannot use</td><td>Isolating a machine that cannot be patched</td><td>Instead of, alternative</td></tr>
+<tr><td>Directive</td><td>Tells people what to do</td><td>Policy, "authorized staff only" rule</td><td>Instructs, requires</td></tr></tbody></table></div>
+<p>One control can have several types. A guard deters by being visible, prevents by refusing entry and detects by noticing something odd. Answer with the role that the question describes.</p>
+<h2>Category and type together</h2>
+<div class="table-wrap"><table><thead><tr><th>Control</th><th>Category</th><th>Main type</th></tr></thead>
+<tbody><tr><td>Firewall rule</td><td>Technical</td><td>Preventive</td></tr>
+<tr><td>Security camera</td><td>Physical</td><td>Detective, and deterrent when visible</td></tr>
+<tr><td>Acceptable use policy</td><td>Managerial</td><td>Directive</td></tr>
+<tr><td>Restoring a server from backup</td><td>Technical</td><td>Corrective</td></tr>
+<tr><td>Reviewing access every quarter</td><td>Operational</td><td>Detective</td></tr>
+<tr><td>Warning banner at login</td><td>Technical</td><td>Deterrent</td></tr></tbody></table></div>
+<h2>Choosing a good set</h2>
+<ul>
+<li><b>Defense in depth</b> uses several layers, so one failure is not the end.</li>
+<li><b>Diversity</b> means different types and different vendors. Two firewalls with the same flaw fall together.</li>
+<li><b>Proportionality</b> means the control should not cost more than the loss it prevents.</li>
+<li>A <b>baseline</b> is a minimum set of controls. <b>Scoping</b> removes what does not apply. <b>Tailoring</b> adjusts what is left to your organization.</li>
+</ul>
+<div class="callout trap"><strong>Common mistake</strong><p>A policy is a directive control, not a preventive one. It tells people what to do, but it cannot physically stop them.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p>The four categories spell <b>TOMP</b>: Technical, Operational, Managerial, Physical.</p></div>
+<h2>Worked example: the old X-ray machine</h2>
+<p>A clinic has an X-ray machine that runs an operating system with no more patches. A replacement costs more than this year's budget.</p>
+<div class="table-wrap"><table><thead><tr><th>Step</th><th>Control</th><th>Category</th><th>Type</th></tr></thead>
+<tbody><tr><td>Put the machine on its own network segment</td><td>Firewall rules</td><td>Technical</td><td>Compensating</td></tr>
+<tr><td>Alert on any connection that is not from the image server</td><td>Monitoring</td><td>Technical</td><td>Detective</td></tr>
+<tr><td>Tell staff not to plug in USB drives</td><td>Written rule and training</td><td>Managerial and operational</td><td>Directive</td></tr>
+<tr><td>Keep a tested image of the disk</td><td>Restore</td><td>Technical</td><td>Corrective</td></tr></tbody></table></div>
+<p><b>Why it is compensating:</b> the right control is patching. It is impossible here, so segmentation gives similar protection until the machine is replaced. The clinic also writes down the risk and a date to review it.</p>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>USB</td><td>Universal Serial Bus</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 1: General Security Concepts. Exam objective 1.1. Course lessons 1.1, 1.2</p>
+<h1>Security controls: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>A company cannot install a patch on a production controller, so it blocks all network access except from one management station. What type of control is this?</p>
+<ol class="options"><li>Directive</li><li>Corrective</li><li>Deterrent</li><li>Compensating</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>D. Compensating.</b> The preferred control, patching, is not possible, so another control gives comparable protection. Nothing was repaired, so it is not corrective.</p></details></li>
+<li><p>Which of the following is a managerial control?</p>
+<ol class="options"><li>Disk encryption</li><li>Yearly risk assessment</li><li>Guard patrol</li><li>Badge reader</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>B. Yearly risk assessment.</b> A risk assessment is oversight and decision making. A badge reader is physical, encryption is technical, and a patrol is operational work done by people.</p></details></li>
+<li><p>A bank puts up signs that say the area is under video surveillance, although the cameras are not working. Which control type do the signs provide?</p>
+<ol class="options"><li>Deterrent</li><li>Preventive</li><li>Detective</li><li>Corrective</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>A. Deterrent.</b> The signs can only change a person's mind. Without working cameras nothing is detected, and a sign does not block anyone.</p></details></li>
+<li><p>After ransomware, the team rebuilds the server from last night's backup. Which control type is the restore?</p>
+<ol class="options"><li>Preventive</li><li>Corrective</li><li>Detective</li><li>Compensating</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>B. Corrective.</b> It returns the system to normal after the event. The backup job itself did not stop or notice the attack.</p></details></li>
+<li><p>Name the category and main type of these three: a fence, an acceptable use policy, a log alert.</p>
+<details class="answer-box"><summary>Show a solution</summary><p>The fence is physical and preventive, and it also deters. The policy is managerial and directive. The log alert is technical and detective.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 1: General Security Concepts. Exam objective 1.1. Course lessons 1.1, 1.2</p>
+<h1>Security controls: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Every control has two labels. The category says who or what carries it out. The type says what it does to an attack. The exam often gives one control and asks for both.</p></div>
+<div class="callout trap"><strong>Common mistake</strong><p>A policy is a directive control, not a preventive one. It tells people what to do, but it cannot physically stop them.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p>The four categories spell <b>TOMP</b>: Technical, Operational, Managerial, Physical.</p></div>
+<h2>Self-check</h2>
+<details class="qa"><summary>Name the four control categories.</summary><div class="inside">Technical, managerial, operational and physical.</div></details>
+<details class="qa"><summary>Name the six control types.</summary><div class="inside">Preventive, deterrent, detective, corrective, compensating and directive.</div></details>
+<details class="qa"><summary>Deterrent compared with preventive?</summary><div class="inside">A deterrent changes the attacker's decision. A preventive control stops the action even if the attacker tries.</div></details>
+<details class="qa"><summary>When is a control called compensating?</summary><div class="inside">When it replaces a required control that cannot be used and gives similar protection.</div></details>
+<details class="qa"><summary>Is awareness training technical, managerial or operational?</summary><div class="inside">Operational, because people carry it out.</div></details>
+<details class="qa"><summary>What are scoping and tailoring?</summary><div class="inside">Scoping removes baseline controls that do not apply. Tailoring adjusts the remaining ones to the organization.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>37. Endpoint, system and behavior controls | CompTIA Security+ SY0-701</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 4: Security Operations. Exam objective 4.5. Course lessons 17.1, 18.1, 18.4</p>
+<h1>Endpoint, system and behavior controls</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Control the device from the inside: set the rules by policy, watch files and behavior, and check health before it joins the network.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Compare antivirus, EDR and XDR</li>
+<li>Explain Group Policy and SELinux</li>
+<li>Use file integrity monitoring and NAC</li>
+</ul>
+<h2>Operating system controls</h2>
+<p><b>Group Policy</b> sends settings to Windows computers and users in Active Directory: password rules, screen lock, blocked USB drives, firewall settings. A set of settings is a Group Policy Object.</p>
+<p><b>SELinux</b> (Security-Enhanced Linux) adds mandatory access control to Linux. The policy limits each process, even one that runs as root.</p>
+<div class="table-wrap"><table><thead><tr><th>Mode</th><th>Effect</th></tr></thead>
+<tbody><tr><td>Enforcing</td><td>Blocks and logs</td></tr>
+<tr><td>Permissive</td><td>Only logs. Good for tests</td></tr>
+<tr><td>Disabled</td><td>Off</td></tr></tbody></table></div>
+<figure class="code"><figcaption><span>Terminal</span></figcaption><pre><code>$ getenforce
+Enforcing
+$ ls -Z /var/www/html/index.html</code></pre></figure>
+<p>The second command shows the label that SELinux uses for its decision.</p>
+<h2>Endpoint and wider detection</h2>
+<div class="table-wrap"><table><thead><tr><th>Tool</th><th>Sees</th><th>Can do</th></tr></thead>
+<tbody><tr><td>Antivirus</td><td>Files</td><td>Delete or quarantine</td></tr>
+<tr><td>EDR (Endpoint detection and response)</td><td>Processes, files, connections on one device</td><td>Find the cause, isolate, undo</td></tr>
+<tr><td>XDR (Extended detection and response)</td><td>Endpoints, network, mail and cloud together</td><td>One story from many sources</td></tr>
+<tr><td>User behavior analytics (UBA)</td><td>What is normal for each user</td><td>Alert on differences</td></tr></tbody></table></div>
+<p><b>User behavior analytics</b> finds the clerk who suddenly downloads 5,000 files at night. No malware is needed for this alert.</p>
+<h2>File integrity monitoring</h2>
+<p>File integrity monitoring (FIM) stores hashes of important files and reports changes. Watch files that should rarely change: system programs, settings, web pages. Do not watch log files, because they change all the time.</p>
+<h2>Data loss prevention and network access control</h2>
+<p><b>DLP</b> stops sensitive data at USB, mail and web. <b>NAC</b> checks a device before and after it connects.</p>
+<div class="flow"><span>Device connects</span><span>Identity and health check</span><span>Healthy: normal network</span><span>Not healthy: repair network</span></div>
+<p>The check looks at patches, antivirus and encryption. The agent can be <b>permanent</b> or <b>dissolvable</b> (runs once and disappears).</p>
+<div class="callout trap"><strong>Common mistake</strong><p>EDR covers endpoints. If the question joins endpoint, mail, network and cloud data, the answer is XDR.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>E</b>DR = <b>e</b>ndpoint. <b>X</b>DR = e<b>x</b>tended. <b>F</b>IM = <b>f</b>ingerprints of files.</p></div>
+<h2>Worked example: which tool noticed what</h2>
+<p>A web server is attacked at night.</p>
+<div class="table-wrap"><table><thead><tr><th>Time</th><th>Event</th><th>Noticed by</th></tr></thead>
+<tbody><tr><td>01:10</td><td>The web process tries to read <code>/etc/shadow</code></td><td>SELinux blocks and logs it</td></tr>
+<tr><td>01:15</td><td><code>index.php</code> changes</td><td>File integrity monitoring</td></tr>
+<tr><td>01:16</td><td>The web process starts a shell</td><td>EDR</td></tr>
+<tr><td>01:30</td><td>A service account logs in to the file server for the first time</td><td>User behavior analytics</td></tr>
+<tr><td>01:31</td><td>All four are joined in one case</td><td>XDR</td></tr></tbody></table></div>
+<p>If SELinux had been in <b>permissive</b> mode, the first line would only be a log entry and the passwords would be gone. Many administrators turn it off when a program has trouble. The better way is to use permissive mode for a short test, read the log, correct the policy and return to enforcing.</p>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>DLP</td><td>Data loss prevention</td></tr>
+<tr><td>DNS</td><td>Domain Name System</td></tr>
+<tr><td>EDR</td><td>Endpoint detection and response</td></tr>
+<tr><td>FIM</td><td>File integrity monitoring</td></tr>
+<tr><td>NAC</td><td>Network access control</td></tr>
+<tr><td>SELinux</td><td>Security-Enhanced Linux</td></tr>
+<tr><td>SIEM</td><td>Security information and event management</td></tr>
+<tr><td>UBA</td><td>User behavior analytics</td></tr>
+<tr><td>USB</td><td>Universal Serial Bus</td></tr>
+<tr><td>XDR</td><td>Extended detection and response</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 4: Security Operations. Exam objective 4.5. Course lessons 17.1, 18.1, 18.4</p>
+<h1>Endpoint, system and behavior controls: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>Which tool alerts when a system file changes?</p>
+<ol class="options"><li>DNS filter</li><li>Web filter</li><li>NetFlow</li><li>File integrity monitoring</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>D. File integrity monitoring.</b> It compares the current hash with the stored one.</p></details></li>
+<li><p>SELinux writes messages but blocks nothing. Which mode is active?</p>
+<ol class="options"><li>Enforcing</li><li>Disabled</li><li>Permissive</li><li>Mandatory</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>C. Permissive.</b> It is used to test a policy before blocking.</p></details></li>
+<li><p>An employee downloads ten times more files than usual, with a valid login. Which tool finds this BEST?</p>
+<ol class="options"><li>Port scan</li><li>Group Policy</li><li>User behavior analytics</li><li>Antivirus</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>C. User behavior analytics.</b> It compares actions with the person's normal pattern.</p></details></li>
+<li><p>A visitor's laptop has no patches and is placed in a separate network with only update servers. Which control did this?</p>
+<ol class="options"><li>DLP</li><li>SIEM</li><li>FIM</li><li>NAC</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>D. NAC.</b> It checks health and decides which network the device may join.</p></details></li>
+<li><p>Why is "disable SELinux" a poor answer when an application fails?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>It removes the protection for all programs. Set permissive mode for a short test, read which action was denied, change the label or policy for that action, and turn enforcing on again.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 4: Security Operations. Exam objective 4.5. Course lessons 17.1, 18.1, 18.4</p>
+<h1>Endpoint, system and behavior controls: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Control the device from the inside: set the rules by policy, watch files and behavior, and check health before it joins the network.</p></div>
+<div class="callout trap"><strong>Common mistake</strong><p>EDR covers endpoints. If the question joins endpoint, mail, network and cloud data, the answer is XDR.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>E</b>DR = <b>e</b>ndpoint. <b>X</b>DR = e<b>x</b>tended. <b>F</b>IM = <b>f</b>ingerprints of files.</p></div>
+<h2>Self-check</h2>
+<details class="qa"><summary>What is a Group Policy Object?</summary><div class="inside">A set of settings that is applied to users or computers in Active Directory.</div></details>
+<details class="qa"><summary>What are the three SELinux modes?</summary><div class="inside">Enforcing, permissive and disabled.</div></details>
+<details class="qa"><summary>EDR compared with XDR?</summary><div class="inside">EDR works on endpoints. XDR also uses network, mail and cloud data.</div></details>
+<details class="qa"><summary>What does network access control check?</summary><div class="inside">Identity and health of a device before it joins.</div></details>
+<details class="qa"><summary>Which files fit file integrity monitoring?</summary><div class="inside">Files that rarely change, such as system files and settings.</div></details>
+<details class="qa"><summary>What does user behavior analytics look for?</summary><div class="inside">Actions that differ from a user's normal pattern.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

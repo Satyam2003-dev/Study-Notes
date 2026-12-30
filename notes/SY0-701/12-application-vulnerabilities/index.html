@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>12. Application and web vulnerabilities | CompTIA Security+ SY0-701</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 2: Threats, Vulnerabilities, and Mitigations. Exam objective 2.3. Course lessons 7.1, 7.2, 8.5</p>
+<h1>Application and web vulnerabilities</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Most application flaws come from trusting input or from bad timing. The program treats data as an instruction, or something changes between a check and its use.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Recognize SQL injection and cross-site scripting</li>
+<li>Explain a race condition with an example</li>
+<li>Suggest the right fix for each flaw</li>
+</ul>
+<h2>Flaws in memory and timing</h2>
+<div class="table-wrap"><table><thead><tr><th>Flaw</th><th>What happens</th><th>Fix</th></tr></thead>
+<tbody><tr><td>Memory injection</td><td>Malicious code is placed inside the memory of a running, trusted process</td><td>Endpoint detection, memory protection</td></tr>
+<tr><td>Buffer overflow</td><td>More data is written than the space can hold and it spills into the next area</td><td>Check length, safe languages</td></tr>
+<tr><td>Race condition</td><td>Two actions run at once and the result depends on the order</td><td>Locks, one combined step</td></tr>
+<tr><td>Time of check to time of use (TOCTOU)</td><td>A value is checked, then changes before it is used</td><td>Check and use in one step</td></tr>
+<tr><td>Malicious update</td><td>A real update channel delivers bad code</td><td>Signed updates from the vendor, test first</td></tr></tbody></table></div>
+<p>A <b>DLL (Dynamic-link library) injection</b> is a common memory injection on Windows. The attacker makes a trusted process load a bad library, so the code runs with that process's rights.</p>
+<h2>Web flaws</h2>
+<p><b>SQL (Structured Query Language) injection</b> (SQLi): input becomes part of a database command.</p>
+<figure class="code"><figcaption><span>How the input changes the query</span></figcaption><pre><code>Normal input:  42
+SELECT * FROM orders WHERE id = 42
+Harmful input: 42 OR 1=1
+SELECT * FROM orders WHERE id = 42 OR 1=1</code></pre></figure>
+<p>The second query is true for every row, so all orders are returned. The fix is a <b>parameterized query</b>, which always treats input as a value.</p>
+<p><b>Cross-site scripting</b> (XSS): input becomes script in another user's browser.</p>
+<div class="table-wrap"><table><thead><tr><th>Kind</th><th>Where the script lives</th></tr></thead>
+<tbody><tr><td>Stored (persistent)</td><td>On the server, for example in a comment. Every visitor runs it</td></tr>
+<tr><td>Reflected</td><td>In a link. Only the person who clicks runs it</td></tr></tbody></table></div>
+<p>The script can steal a session cookie or show a false form. The fix is to validate input and to encode output so that the browser shows it as text.</p>
+<p><b>Cross-site request forgery</b> (CSRF) is different: the browser of a logged-in user is tricked into sending a real request. A secret token in each form stops it.</p>
+<h2>Two habits that prevent most of this</h2>
+<ul>
+<li><b>Input validation</b>: accept only what you expect, such as digits only, and check on the server.</li>
+<li><b>Least privilege</b>: the web application's database account should not be able to delete tables.</li>
+</ul>
+<div class="callout trap"><strong>Common mistake</strong><p>SQL injection attacks the <b>database</b> through the server. Cross-site scripting attacks <b>other users</b> through the server. If the question mentions a script in a victim's browser, it is XSS.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p>TOCTOU: "<b>T</b>rust <b>O</b>nce, <b>C</b>hange, <b>T</b>hen <b>O</b>ops <b>U</b>sed".</p></div>
+<h2>Worked example: the double withdrawal</h2>
+<p>An account holds 100. Two requests to take 100 arrive in the same moment.</p>
+<div class="table-wrap"><table><thead><tr><th>Time</th><th>Request A</th><th>Request B</th><th>Balance</th></tr></thead>
+<tbody><tr><td>1</td><td>Checks: 100 is enough</td><td></td><td>100</td></tr>
+<tr><td>2</td><td></td><td>Checks: 100 is enough</td><td>100</td></tr>
+<tr><td>3</td><td>Pays 100</td><td></td><td>0</td></tr>
+<tr><td>4</td><td></td><td>Pays 100</td><td>−100</td></tr></tbody></table></div>
+<p>Both checks were correct when they were made. The balance changed between the check and the use. <b>Fix:</b> the database must check and subtract in one locked step, so request B waits and then sees 0. A stronger firewall would not help, because both requests look normal.</p>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>CSRF</td><td>Cross-site request forgery</td></tr>
+<tr><td>SQL</td><td>Structured Query Language</td></tr>
+<tr><td>TOCTOU</td><td>Time of check to time of use</td></tr>
+<tr><td>DLL</td><td>Dynamic-link library</td></tr>
+<tr><td>SQLi</td><td>SQL injection</td></tr>
+<tr><td>XSS</td><td>Cross-site scripting</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 2: Threats, Vulnerabilities, and Mitigations. Exam objective 2.3. Course lessons 7.1, 7.2, 8.5</p>
+<h1>Application and web vulnerabilities: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>A search field returns all customer records when the text <code>' OR '1'='1</code> is entered. Which flaw is it?</p>
+<ol class="options"><li>Buffer overflow</li><li>Race condition</li><li>SQL injection</li><li>Cross-site scripting</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>C. SQL injection.</b> The input changed the logic of the database query.</p></details></li>
+<li><p>A comment on a forum contains a script that runs for every reader. What is it?</p>
+<ol class="options"><li>Request forgery</li><li>Reflected cross-site scripting</li><li>Stored cross-site scripting</li><li>SQL injection</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>C. Stored cross-site scripting.</b> The script is saved on the server and served to all visitors.</p></details></li>
+<li><p>Which is the BEST fix for SQL injection?</p>
+<ol class="options"><li>Hiding error messages only</li><li>Longer passwords</li><li>A faster database</li><li>Parameterized queries</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>D. Parameterized queries.</b> The database then never treats input as a command. Hidden errors make the attack harder but do not remove the flaw.</p></details></li>
+<li><p>A program checks that a file is safe, and an attacker swaps the file before it is opened. Which flaw is this?</p>
+<ol class="options"><li>Side loading</li><li>Time of check to time of use</li><li>Memory leak</li><li>Malicious update</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>B. Time of check to time of use.</b> The object changed between the check and the use.</p></details></li>
+<li><p>A developer says "the browser already checks that the age is a number, so the server is safe". What do you answer?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>An attacker can send a request without the browser page, or change it on the way. Checks in the browser help honest users. The server must validate again.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 2: Threats, Vulnerabilities, and Mitigations. Exam objective 2.3. Course lessons 7.1, 7.2, 8.5</p>
+<h1>Application and web vulnerabilities: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Most application flaws come from trusting input or from bad timing. The program treats data as an instruction, or something changes between a check and its use.</p></div>
+<div class="callout trap"><strong>Common mistake</strong><p>SQL injection attacks the <b>database</b> through the server. Cross-site scripting attacks <b>other users</b> through the server. If the question mentions a script in a victim's browser, it is XSS.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p>TOCTOU: "<b>T</b>rust <b>O</b>nce, <b>C</b>hange, <b>T</b>hen <b>O</b>ops <b>U</b>sed".</p></div>
+<h2>Self-check</h2>
+<details class="qa"><summary>What is a buffer overflow?</summary><div class="inside">Writing more data than the reserved space can hold, so it overwrites nearby memory.</div></details>
+<details class="qa"><summary>Who is harmed by cross-site scripting?</summary><div class="inside">Other users, because the script runs in their browser.</div></details>
+<details class="qa"><summary>What stops SQL injection?</summary><div class="inside">Parameterized queries, together with input validation and least privilege.</div></details>
+<details class="qa"><summary>What is a race condition?</summary><div class="inside">A flaw where the result depends on the timing of actions that run at the same time.</div></details>
+<details class="qa"><summary>Why is a malicious update so dangerous?</summary><div class="inside">It comes through a trusted channel and is installed on many systems with high rights.</div></details>
+<details class="qa"><summary>What is memory injection?</summary><div class="inside">Placing malicious code in the memory of a trusted running process.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>27. Resilience, sites and backups | CompTIA Security+ SY0-701</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 3: Security Architecture. Exam objective 3.4. Course lessons 13.1, 13.2, 13.3</p>
+<h1>Resilience, sites and backups</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Redundancy keeps a service running when a part fails. A backup brings data back when it is lost. You need both, and an untested plan is only a hope.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Choose between hot, warm and cold sites</li>
+<li>Calculate which backups are needed for a restore</li>
+<li>Pick the right kind of test</li>
+</ul>
+<h2>High availability</h2>
+<div class="table-wrap"><table><thead><tr><th>Idea</th><th>How it works</th></tr></thead>
+<tbody><tr><td>Load balancing</td><td>A device shares requests between servers that work independently</td></tr>
+<tr><td>Clustering</td><td>Servers act as one system and know about each other</td></tr>
+<tr><td>RAID (Redundant array of independent disks)</td><td>Several disks. One can fail, except in RAID 0</td></tr>
+<tr><td>Platform diversity</td><td>Different makers or systems, so one flaw does not hit all</td></tr>
+<tr><td>Multi-cloud</td><td>Two providers, so one outage does not stop you</td></tr></tbody></table></div>
+<p><b>RAID 1</b> is a mirror. <b>RAID 5</b> survives one lost disk. <b>RAID 6</b> survives two. RAID is not a backup: a deleted file is deleted on all disks.</p>
+<div class="table-wrap"><table><thead><tr><th>Availability</th><th>Downtime in one year</th></tr></thead>
+<tbody><tr><td>99.9%</td><td>About 8.8 hours</td></tr>
+<tr><td>99.99%</td><td>About 53 minutes</td></tr>
+<tr><td>99.999%</td><td>About 5.3 minutes</td></tr></tbody></table></div>
+<h2>Recovery sites</h2>
+<div class="table-wrap"><table><thead><tr><th>Site</th><th>What is ready</th><th>Time to work</th><th>Cost</th></tr></thead>
+<tbody><tr><td>Hot</td><td>Equipment, software and current data</td><td>Minutes to hours</td><td>Highest</td></tr>
+<tr><td>Warm</td><td>Equipment, some systems, older data</td><td>Hours to days</td><td>Medium</td></tr>
+<tr><td>Cold</td><td>Room, power and cooling</td><td>Days to weeks</td><td>Lowest</td></tr></tbody></table></div>
+<p><b>Geographic dispersion</b> puts the second site far enough away that one flood or power failure does not hit both.</p>
+<h2>Capacity and continuity</h2>
+<p><b>Capacity planning</b> covers three areas: <b>people</b> (enough trained staff), <b>technology</b> (servers, licenses) and <b>infrastructure</b> (network, power, rooms). <b>Continuity of operations</b> (COOP) means that the work goes on by other means, for example on paper.</p>
+<h2>Backups</h2>
+<div class="table-wrap"><table><thead><tr><th>Type</th><th>Copies</th><th>Needed for a restore</th></tr></thead>
+<tbody><tr><td>Full</td><td>Everything</td><td>The last full</td></tr>
+<tr><td>Differential</td><td>Changes since the last full</td><td>Last full + last differential</td></tr>
+<tr><td>Incremental</td><td>Changes since the last backup of any kind</td><td>Last full + every incremental after it</td></tr></tbody></table></div>
+<ul>
+<li><b>Snapshot</b>: the state of a system at one moment. Fast, but often on the same storage.</li>
+<li><b>Replication</b>: constant copy to another place. Synchronous loses nothing and is slower. Asynchronous may lose the last seconds. It also copies mistakes and encryption by ransomware.</li>
+<li><b>Journaling</b>: each change is written to a log first, so that the state can be rebuilt after a crash.</li>
+<li><b>Frequency</b> follows the data loss you can accept. <b>On-site</b> copies are fast. <b>Off-site</b> copies survive a fire.</li>
+<li><b>Encrypt</b> backups and keep the key in another place.</li>
+</ul>
+<p>A good rule is <b>3-2-1</b>: three copies, two kinds of storage, one off-site. Keep one copy that cannot be changed or is offline.</p>
+<h2>Power</h2>
+<p>An <b>uninterruptible power supply</b> (UPS) is a battery for minutes. It bridges the gap until a <b>generator</b> starts, which can run for days with fuel.</p>
+<h2>Tests</h2>
+<div class="table-wrap"><table><thead><tr><th>Test</th><th>What happens</th><th>Risk</th></tr></thead>
+<tbody><tr><td>Tabletop exercise</td><td>People talk through a story</td><td>None</td></tr>
+<tr><td>Simulation</td><td>An imitated event, such as a test phishing mail</td><td>Low</td></tr>
+<tr><td>Parallel processing</td><td>The second system runs next to the real one</td><td>Low</td></tr>
+<tr><td>Fail over</td><td>The real service moves to the second system</td><td>Highest, and best proof</td></tr></tbody></table></div>
+<div class="callout trap"><strong>Common mistake</strong><p>Replication is not a backup. If a file is encrypted by ransomware, the copy is encrypted seconds later.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>D</b>ifferential = <b>d</b>istance from the full. <b>I</b>ncremental = <b>i</b>nstallments.</p></div>
+<h2>Worked example: restore after a Thursday crash</h2>
+<p>Full backup on Sunday night. The server dies on Thursday at 15:00, before that day's backup.</p>
+<div class="table-wrap"><table><thead><tr><th>Plan</th><th>Backups to load</th><th>Number</th><th>Data lost</th></tr></thead>
+<tbody><tr><td>Full + incremental every night</td><td>Sunday, Monday, Tuesday, Wednesday</td><td>4</td><td>Since Wednesday night</td></tr>
+<tr><td>Full + differential every night</td><td>Sunday, Wednesday</td><td>2</td><td>Since Wednesday night</td></tr>
+<tr><td>Full + incremental every hour</td><td>Sunday and all hours after it</td><td>Many</td><td>Less than one hour</td></tr></tbody></table></div>
+<p><b>Reading the result:</b> differential restores faster but needs more space each night. Incremental saves space but one broken piece breaks the chain. If the shop can lose only one hour of orders, none of the nightly plans is good enough. The acceptable loss decides the frequency.</p>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>RAID</td><td>Redundant array of independent disks</td></tr>
+<tr><td>UPS</td><td>Uninterruptible power supply</td></tr>
+<tr><td>COOP</td><td>Continuity of operations</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 3: Security Architecture. Exam objective 3.4. Course lessons 13.1, 13.2, 13.3</p>
+<h1>Resilience, sites and backups: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>A full backup runs on Sunday and an incremental every night. The disk fails on Wednesday morning. What is needed?</p>
+<ol class="options"><li>Sunday, Monday and Tuesday</li><li>Sunday only</li><li>Sunday and Tuesday</li><li>Tuesday only</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>A. Sunday, Monday and Tuesday.</b> Each incremental contains only the changes since the backup before it, so all are needed.</p></details></li>
+<li><p>A company must be working again within one hour after losing its building. Which site fits?</p>
+<ol class="options"><li>None</li><li>Warm</li><li>Cold</li><li>Hot</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>D. Hot.</b> Only a hot site has running systems and current data.</p></details></li>
+<li><p>Managers and technicians sit together and discuss "what would we do if". Which test is it?</p>
+<ol class="options"><li>Fail over</li><li>Penetration test</li><li>Tabletop exercise</li><li>Parallel processing</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>C. Tabletop exercise.</b> It is a discussion without touching systems.</p></details></li>
+<li><p>The power fails for ten seconds, and servers must not notice. What helps?</p>
+<ol class="options"><li>Cold site</li><li>Snapshot</li><li>Generator only</li><li>Uninterruptible power supply</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>D. Uninterruptible power supply.</b> The battery takes over at once. A generator needs time to start.</p></details></li>
+<li><p>All servers use one operating system and one cloud. Which two ideas from this topic lower the risk, and what do they cost?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>Platform diversity and multi-cloud. One flaw or outage then does not stop everything. The cost is more knowledge, more tools and more work to keep rules equal.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 3: Security Architecture. Exam objective 3.4. Course lessons 13.1, 13.2, 13.3</p>
+<h1>Resilience, sites and backups: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Redundancy keeps a service running when a part fails. A backup brings data back when it is lost. You need both, and an untested plan is only a hope.</p></div>
+<div class="callout trap"><strong>Common mistake</strong><p>Replication is not a backup. If a file is encrypted by ransomware, the copy is encrypted seconds later.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>D</b>ifferential = <b>d</b>istance from the full. <b>I</b>ncremental = <b>i</b>nstallments.</p></div>
+<h2>Self-check</h2>
+<details class="qa"><summary>Load balancing compared with clustering?</summary><div class="inside">Load balancing shares requests between separate servers. A cluster is a group that works as one system.</div></details>
+<details class="qa"><summary>Hot, warm and cold site?</summary><div class="inside">Hot is ready with data. Warm has equipment and older data. Cold has only space, power and cooling.</div></details>
+<details class="qa"><summary>Differential compared with incremental backup?</summary><div class="inside">Differential copies changes since the last full. Incremental copies changes since the last backup.</div></details>
+<details class="qa"><summary>Why is replication not a backup?</summary><div class="inside">Errors, deletions and ransomware are copied too.</div></details>
+<details class="qa"><summary>What are the three areas of capacity planning?</summary><div class="inside">People, technology and infrastructure.</div></details>
+<details class="qa"><summary>UPS compared with generator?</summary><div class="inside">A UPS gives battery power for minutes at once. A generator gives power for a long time after it starts.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

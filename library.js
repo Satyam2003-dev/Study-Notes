@@ -7,5 +7,6 @@ window.library = [
   "Kubernetes/simulation-lab",
   "Linux",
   "SY0-801",
+  "SY0-701",
   "CISA",
 ];

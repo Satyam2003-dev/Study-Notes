@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>40. Access control models and privileged access | CompTIA Security+ SY0-701</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 4: Security Operations. Exam objective 4.6. Course lessons 19.5, 19.6</p>
+<h1>Access control models and privileged access</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Ask who decides: the system label, the owner, the job, a rule or many attributes. Administrator rights should exist only for the minutes in which they are needed.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Name the model in a scenario</li>
+<li>Apply least privilege and time limits</li>
+<li>Explain just-in-time access, vaulting and ephemeral credentials</li>
+</ul>
+<h2>Models</h2>
+<div class="table-wrap"><table><thead><tr><th>Model</th><th>Who or what decides</th><th>Example</th></tr></thead>
+<tbody><tr><td>Mandatory (MAC)</td><td>Central labels and clearance. Users cannot change it</td><td>Secret and top secret files</td></tr>
+<tr><td>Discretionary (DAC)</td><td>The owner of the object</td><td>You share your own folder</td></tr>
+<tr><td>Role-based (RBAC)</td><td>The job</td><td>All nurses can open patient charts</td></tr>
+<tr><td>Rule-based</td><td>A general rule for everyone</td><td>Firewall rule, no login after 20:00</td></tr>
+<tr><td>Attribute-based (ABAC)</td><td>A combination of facts</td><td>Doctor + own ward + on shift + hospital device</td></tr></tbody></table></div>
+<p><b>Time-of-day restrictions</b> allow access only at certain hours. <b>Least privilege</b> is not a model. It is a principle that belongs to all models.</p>
+<p><b>Separation of duties</b> splits a sensitive task between people. <b>Dual control</b> needs two people at the same time.</p>
+<h2>Permissions on Linux</h2>
+<figure class="code"><figcaption><span>Terminal</span></figcaption><pre><code>$ chmod 640 salary.csv
+$ ls -l salary.csv
+-rw-r----- 1 asha finance 2140 May 20 10:02 salary.csv</code></pre></figure>
+<p>The owner reads and writes (6 = 4 + 2). The group reads (4). Others get nothing (0). This is discretionary access, because the owner can change it.</p>
+<h2>Privileged access management</h2>
+<p>Privileged access management (PAM) protects administrator rights with three tools:</p>
+<div class="table-wrap"><table><thead><tr><th>Tool</th><th>Idea</th></tr></thead>
+<tbody><tr><td>Just-in-time permissions</td><td>Rights are given for a task and time, then removed</td></tr>
+<tr><td>Password vault</td><td>The password is kept in a safe. People borrow access and may never see it</td></tr>
+<tr><td>Ephemeral credentials</td><td>A login that is made for one use and then ends</td></tr></tbody></table></div>
+<p>Together they lead to <b>zero standing privilege</b>: normally nobody is an administrator.</p>
+<div class="flow"><span>Request with reason</span><span>Approve</span><span>Temporary rights</span><span>Session is recorded</span><span>Rights end</span><span>Password changes</span></div>
+<div class="callout trap"><strong>Common mistake</strong><p>Role-based and rule-based have the same first letter. "Because she is a nurse" is role. "Because it is after 20:00" is rule.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>M</b>AC = <b>m</b>ilitary labels. <b>D</b>AC = <b>d</b>ecided by the owner. <b>A</b>BAC = <b>a</b> lot of facts.</p></div>
+<h2>Worked example: from standing to borrowed rights</h2>
+<p>A company has 14 domain administrators, all day, every day.</p>
+<div class="table-wrap"><table><thead><tr><th></th><th>Before</th><th>After</th></tr></thead>
+<tbody><tr><td>People with permanent rights</td><td>14</td><td>0, plus 2 emergency accounts in a safe</td></tr>
+<tr><td>Hours in which stolen rights are useful</td><td>24 × 7</td><td>About 3 per week</td></tr>
+<tr><td>Shared password</td><td>Same for two years</td><td>Changed after each use</td></tr>
+<tr><td>Evidence</td><td>"Someone in IT"</td><td>Name, reason, recording</td></tr></tbody></table></div>
+<p>Now a phishing mail catches one administrator. <b>Before:</b> the attacker controls the domain. <b>After:</b> the attacker has a normal account. To get more, a request with a reason must be approved by another person. The two <b>emergency accounts</b> ("break glass") are for the day when the vault itself is down. Their use triggers an alert.</p>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>ABAC</td><td>Attribute-based access control</td></tr>
+<tr><td>AC</td><td>Actual cost</td></tr>
+<tr><td>DAC</td><td>Discretionary access control</td></tr>
+<tr><td>IT</td><td>Information technology</td></tr>
+<tr><td>MAC</td><td>Media Access Control address (networks), or mandatory access control (permissions)</td></tr>
+<tr><td>RBAC</td><td>Role-based access control</td></tr>
+<tr><td>PAM</td><td>Privileged access management</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 4: Security Operations. Exam objective 4.6. Course lessons 19.5, 19.6</p>
+<h1>Access control models and privileged access: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>A file is labeled "secret", and only people with that clearance can open it. The author cannot change this. Which model is it?</p>
+<ol class="options"><li>Mandatory</li><li>Discretionary</li><li>Role-based</li><li>Rule-based</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>A. Mandatory.</b> The central authority and labels decide, not the owner.</p></details></li>
+<li><p>Access depends on department, device health, location and time together. Which model?</p>
+<ol class="options"><li>Role-based</li><li>Attribute-based</li><li>Mandatory</li><li>Discretionary</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>B. Attribute-based.</b> Several attributes are evaluated for one decision.</p></details></li>
+<li><p>An administrator receives rights for two hours to do one approved change. What is this?</p>
+<ol class="options"><li>Just-in-time permissions</li><li>Time-of-day restriction</li><li>Federation</li><li>Password vaulting</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>A. Just-in-time permissions.</b> The rights are created for the task and end by themselves.</p></details></li>
+<li><p>A login for a script is created for each run and ends after it. What is it?</p>
+<ol class="options"><li>A security key</li><li>A shared account</li><li>A smart card</li><li>An ephemeral credential</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>D. An ephemeral credential.</b> It is short-lived, so a stolen copy is soon useless.</p></details></li>
+<li><p>One person can create a supplier and approve payments to it. Which principle is missing, and how do you fix it?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>Separation of duties. Put the two rights in two roles, block one person from having both, and let a second person approve. Review old payments too.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 4: Security Operations. Exam objective 4.6. Course lessons 19.5, 19.6</p>
+<h1>Access control models and privileged access: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Ask who decides: the system label, the owner, the job, a rule or many attributes. Administrator rights should exist only for the minutes in which they are needed.</p></div>
+<div class="callout trap"><strong>Common mistake</strong><p>Role-based and rule-based have the same first letter. "Because she is a nurse" is role. "Because it is after 20:00" is rule.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>M</b>AC = <b>m</b>ilitary labels. <b>D</b>AC = <b>d</b>ecided by the owner. <b>A</b>BAC = <b>a</b> lot of facts.</p></div>
+<h2>Self-check</h2>
+<details class="qa"><summary>Who decides in discretionary access control?</summary><div class="inside">The owner of the resource.</div></details>
+<details class="qa"><summary>Role-based compared with rule-based?</summary><div class="inside">Role-based uses the job. Rule-based uses general conditions for everyone.</div></details>
+<details class="qa"><summary>What does <code>chmod 640</code> allow?</summary><div class="inside">The owner reads and writes, the group reads, and others have no access.</div></details>
+<details class="qa"><summary>What is a password vault?</summary><div class="inside">A protected store for privileged passwords, with control and logging of use.</div></details>
+<details class="qa"><summary>What is zero standing privilege?</summary><div class="inside">No one has permanent administrator rights. They are given only when needed.</div></details>
+<details class="qa"><summary>What is dual control?</summary><div class="inside">Two people must act together to complete a sensitive task.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

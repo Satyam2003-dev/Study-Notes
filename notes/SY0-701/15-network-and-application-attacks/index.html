@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>15. Network and application attacks | CompTIA Security+ SY0-701</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 2: Threats, Vulnerabilities, and Mitigations. Exam objective 2.4. Course lessons 8.4, 8.5, 8.6</p>
+<h1>Network and application attacks</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Ask what the attacker does with the traffic: flood it, redirect it, sit in the middle of it, or send it again. The verb gives the name.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Separate amplified from reflected attacks</li>
+<li>Recognize DNS, wireless and on-path attacks</li>
+<li>Read an attack from a web log</li>
+</ul>
+<h2>Denial of service</h2>
+<p>A <b>DDoS</b> attack uses many machines at once, often a <b>botnet</b>.</p>
+<div class="table-wrap"><table><thead><tr><th>Kind</th><th>How it works</th></tr></thead>
+<tbody><tr><td>Reflected</td><td>Requests carry the victim's address as sender, so innocent servers answer the victim</td></tr>
+<tr><td>Amplified</td><td>A small question gets a very large answer. Often combined with reflection</td></tr></tbody></table></div>
+<p>Typical helpers are open DNS (Domain Name System) and NTP (Network Time Protocol) servers. Defense: a protection service with a large network, rate limits and filters at the provider. Your own firewall cannot help if the line in front of it is full.</p>
+<h2>DNS attacks</h2>
+<div class="table-wrap"><table><thead><tr><th>Attack</th><th>What changes</th></tr></thead>
+<tbody><tr><td>DNS poisoning</td><td>A false address is placed in a DNS server or cache</td></tr>
+<tr><td>Domain hijacking</td><td>The attacker takes over the account at the registrar</td></tr>
+<tr><td>URL (Uniform Resource Locator) hijacking</td><td>A misspelled domain catches visitors</td></tr>
+<tr><td>Hosts file change</td><td>One computer is sent to a false address</td></tr></tbody></table></div>
+<h2>On-path attacks</h2>
+<p>The older name is man-in-the-middle. The attacker sits between two sides and can read or change traffic. In a local network this is often done with <b>ARP (Address Resolution Protocol) poisoning</b>: the attacker says "I am the gateway". Encryption with checked certificates makes the captured data useless.</p>
+<h2>Wireless attacks</h2>
+<div class="table-wrap"><table><thead><tr><th>Attack</th><th>Sign</th></tr></thead>
+<tbody><tr><td>Deauthentication</td><td>Users are disconnected again and again</td></tr>
+<tr><td>Jamming</td><td>Signal is there, but nothing works</td></tr>
+<tr><td>Evil twin</td><td>Two networks with the same name, the false one is stronger</td></tr>
+<tr><td>Rogue access point</td><td>An unknown access point on your own cable</td></tr></tbody></table></div>
+<p>Protected management frames (part of WPA3) stop simple deauthentication.</p>
+<h2>Replay</h2>
+<p><b>Credential replay</b> uses captured login data again. <b>Session replay</b> uses a stolen session cookie, so no password is needed. Protection: encryption everywhere, time stamps, one-time values and short sessions.</p>
+<h2>Application attacks</h2>
+<div class="table-wrap"><table><thead><tr><th>Attack</th><th>Trace</th></tr></thead>
+<tbody><tr><td>Injection</td><td><code>' OR 1=1</code>, or a command after a semicolon</td></tr>
+<tr><td>Buffer overflow</td><td>Very long input, then a crash</td></tr>
+<tr><td>Replay</td><td>The same request or token from another place</td></tr>
+<tr><td>Privilege escalation</td><td>A normal account does something only an administrator may do</td></tr>
+<tr><td>Cross-site or server-side forgery</td><td>A trusted browser or server sends a request it was tricked into</td></tr>
+<tr><td>Directory traversal</td><td><code>../../etc/passwd</code> in the address</td></tr></tbody></table></div>
+<p>Privilege escalation can be <b>vertical</b> (to a higher level) or <b>horizontal</b> (to another user's data).</p>
+<div class="callout trap"><strong>Common mistake</strong><p>Reflected and amplified are not the same. Reflection hides the sender and uses other servers. Amplification makes the answer bigger than the question.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>D</b>eauth <b>d</b>isconnects. <b>J</b>amming <b>j</b>ust makes noise. <b>Evil twin</b> copies the name.</p></div>
+<h2>Worked example: reading a web log</h2>
+<figure class="code"><figcaption><span>access log</span></figcaption><pre><code>203.0.113.7 GET /item?id=12                      200
+203.0.113.7 GET /item?id=12'                     500
+203.0.113.7 GET /item?id=12 OR 1=1               200
+203.0.113.7 GET /download?f=../../../etc/passwd  403
+203.0.113.7 GET /admin                           302</code></pre></figure>
+<div class="table-wrap"><table><thead><tr><th>Line</th><th>Meaning</th></tr></thead>
+<tbody><tr><td>1</td><td>A normal page</td></tr>
+<tr><td>2</td><td>One quote causes a server error. The input reaches the database: a flaw is likely</td></tr>
+<tr><td>3</td><td>An injection attempt that was answered with 200. Check what was returned</td></tr>
+<tr><td>4</td><td>Directory traversal, refused</td></tr>
+<tr><td>5</td><td>Search for the admin page, sent to the login</td></tr></tbody></table></div>
+<p><b>First action:</b> treat line 3 as a possible data leak and look at the size of the answer. Then block the address for now and fix the query. Blocking alone is weak, because the attacker can change address.</p>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>ARP</td><td>Address Resolution Protocol</td></tr>
+<tr><td>DDoS</td><td>Distributed denial of service</td></tr>
+<tr><td>DNS</td><td>Domain Name System</td></tr>
+<tr><td>NTP</td><td>Network Time Protocol</td></tr>
+<tr><td>SQL</td><td>Structured Query Language</td></tr>
+<tr><td>WPA3</td><td>Wi-Fi Protected Access 3</td></tr>
+<tr><td>URL</td><td>Uniform Resource Locator</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 2: Threats, Vulnerabilities, and Mitigations. Exam objective 2.4. Course lessons 8.4, 8.5, 8.6</p>
+<h1>Network and application attacks: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>A small request to open DNS servers creates huge answers to a victim whose address was faked. What is the BEST description?</p>
+<ol class="options"><li>Reflected and amplified DDoS</li><li>Replay</li><li>Brute force</li><li>DNS poisoning</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>A. Reflected and amplified DDoS.</b> The faked sender reflects the answers to the victim, and the size amplifies them.</p></details></li>
+<li><p>Users in one office are thrown off the Wi-Fi every few seconds. What is the MOST likely attack?</p>
+<ol class="options"><li>Domain hijacking</li><li>Buffer overflow</li><li>Deauthentication</li><li>Evil twin</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>C. Deauthentication.</b> False management messages tell devices to disconnect. It is often the first step before an evil twin.</p></details></li>
+<li><p>A log shows <code>GET /img?file=..%2f..%2fetc%2fshadow</code>. Which attack is it?</p>
+<ol class="options"><li>Directory traversal</li><li>Privilege escalation</li><li>SQL injection</li><li>Cross-site scripting</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>A. Directory traversal.</b> The encoded dots and slashes try to leave the web folder.</p></details></li>
+<li><p>An attacker steals a session cookie and opens the victim's account without a password. What is it?</p>
+<ol class="options"><li>Session replay</li><li>Domain hijacking</li><li>Password spraying</li><li>Birthday attack</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>A. Session replay.</b> The valid session is used again. The Secure flag, encryption and short sessions reduce the risk.</p></details></li>
+<li><p>Employees in one building see a certificate warning on every site, but home workers do not. What do you suspect and what do you check?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>An on-path attack in that building, for example ARP poisoning or a false access point. Check the gateway's hardware address on the affected computers, look for unknown devices, and tell users not to continue past the warning.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 2: Threats, Vulnerabilities, and Mitigations. Exam objective 2.4. Course lessons 8.4, 8.5, 8.6</p>
+<h1>Network and application attacks: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Ask what the attacker does with the traffic: flood it, redirect it, sit in the middle of it, or send it again. The verb gives the name.</p></div>
+<div class="callout trap"><strong>Common mistake</strong><p>Reflected and amplified are not the same. Reflection hides the sender and uses other servers. Amplification makes the answer bigger than the question.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>D</b>eauth <b>d</b>isconnects. <b>J</b>amming <b>j</b>ust makes noise. <b>Evil twin</b> copies the name.</p></div>
+<h2>Self-check</h2>
+<details class="qa"><summary>What does amplification mean in DDoS?</summary><div class="inside">A small request creates a much larger answer.</div></details>
+<details class="qa"><summary>What is an evil twin?</summary><div class="inside">A false access point that uses the name of a real network.</div></details>
+<details class="qa"><summary>What is ARP poisoning used for?</summary><div class="inside">To place the attacker between a device and its gateway.</div></details>
+<details class="qa"><summary>Vertical compared with horizontal privilege escalation?</summary><div class="inside">Vertical gains higher rights. Horizontal reaches another user's data at the same level.</div></details>
+<details class="qa"><summary>What does <code>../</code> in a web address suggest?</summary><div class="inside">Directory traversal.</div></details>
+<details class="qa"><summary>How do you defend against replay?</summary><div class="inside">Encryption, time stamps, one-time values and short sessions.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

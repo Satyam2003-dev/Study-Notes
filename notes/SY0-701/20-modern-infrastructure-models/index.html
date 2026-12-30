@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>20. Virtual machines, containers, serverless and code | CompTIA Security+ SY0-701</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 3: Security Architecture. Exam objective 3.1. Course lessons 10.4, 10.5</p>
+<h1>Virtual machines, containers, serverless and code</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>The smaller the unit you run, the less you must patch yourself and the more you depend on correct settings and trusted images.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Compare virtual machines, containers and serverless</li>
+<li>Explain infrastructure as code</li>
+<li>Weigh an architecture by cost, recovery and patching</li>
+</ul>
+<h2>What you can run</h2>
+<div class="table-wrap"><table><thead><tr><th>Model</th><th>Shares</th><th>Strength</th><th>Main risk</th></tr></thead>
+<tbody><tr><td>Virtual machine</td><td>Hardware, through a hypervisor</td><td>Strong separation, any system</td><td>Escape, forgotten machines</td></tr>
+<tr><td>Container</td><td>The host's kernel</td><td>Small, fast start</td><td>Weak kernel separation, bad images</td></tr>
+<tr><td>Serverless</td><td>Everything except your function</td><td>No server to patch</td><td>Too many rights for a function</td></tr>
+<tr><td>Microservices</td><td>Many small services talk through interfaces</td><td>Change one part at a time</td><td>Many interfaces to protect</td></tr></tbody></table></div>
+<p><b>Monolithic</b> applications keep all functions in one program. Microservices split them. A flaw in one service then does not have to stop the rest, but each interface needs authentication.</p>
+<h2>Hypervisors</h2>
+<p><b>Type 1</b> runs directly on the hardware and is used in data centers. <b>Type 2</b> runs as a program on a normal operating system, for example on a laptop. Too many uncontrolled machines are called <b>virtual machine sprawl</b>.</p>
+<h2>Infrastructure as code</h2>
+<p>In infrastructure as code (IaC), servers, networks and rules are written in files, and a tool builds them.</p>
+<figure class="code"><figcaption><span>Example of a rule written as code</span></figcaption><pre><code>rule "web" {
+  protocol = "tcp"
+  port     = 443
+  source   = "0.0.0.0/0"
+}</code></pre></figure>
+<p>Benefits: the same result every time, review before use, history and fast rebuild. Risk: one error is copied everywhere, and secrets in the file can leak. Scan the files before you apply them.</p>
+<h2>Software-defined networking</h2>
+<p>Software-defined networking (SDN) has three planes:</p>
+<div class="table-wrap"><table><thead><tr><th>Plane</th><th>Job</th></tr></thead>
+<tbody><tr><td>Control plane</td><td>Decides where traffic goes</td></tr>
+<tr><td>Data plane</td><td>Moves the packets</td></tr>
+<tr><td>Management plane</td><td>Where administrators configure</td></tr></tbody></table></div>
+<p>Splitting control from forwarding lets software change the whole network at once. The controller becomes a very valuable target.</p>
+<h2>On-premises, centralized and decentralized</h2>
+<div class="table-wrap"><table><thead><tr><th>Choice</th><th>Plus</th><th>Minus</th></tr></thead>
+<tbody><tr><td>On-premises</td><td>Full control</td><td>You pay and patch everything</td></tr>
+<tr><td>Centralized</td><td>One view, one set of rules</td><td>One failure or break-in affects all</td></tr>
+<tr><td>Decentralized</td><td>Local work continues</td><td>Harder to keep the same rules</td></tr></tbody></table></div>
+<h2>Considerations on the exam list</h2>
+<div class="table-wrap"><table><thead><tr><th>Word</th><th>Question to ask</th></tr></thead>
+<tbody><tr><td>Availability</td><td>Will it be there when needed?</td></tr>
+<tr><td>Resilience</td><td>How well does it take a hit and continue?</td></tr>
+<tr><td>Cost</td><td>Start, running and exit cost?</td></tr>
+<tr><td>Responsiveness</td><td>How fast does it answer?</td></tr>
+<tr><td>Scalability</td><td>Can it grow and shrink?</td></tr>
+<tr><td>Ease of deployment</td><td>How much work is a new copy?</td></tr>
+<tr><td>Risk transference</td><td>Can insurance or a contract carry part of the loss?</td></tr>
+<tr><td>Ease of recovery</td><td>How fast can we rebuild?</td></tr>
+<tr><td>Patch availability</td><td>Does someone still make patches?</td></tr>
+<tr><td>Inability to patch</td><td>What protects it if not?</td></tr>
+<tr><td>Power and compute</td><td>Is there enough electricity and calculation capacity?</td></tr></tbody></table></div>
+<div class="callout trap"><strong>Common mistake</strong><p>Containers are not small virtual machines. They share the host's kernel. A kernel flaw can affect all containers on that host.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>VM</b> = own house. <b>Container</b> = own flat, shared walls. <b>Serverless</b> = hotel room.</p></div>
+<h2>Worked example: choosing for three systems</h2>
+<div class="table-wrap"><table><thead><tr><th>System</th><th>Need</th><th>Choice</th><th>Reason</th></tr></thead>
+<tbody><tr><td>Old accounting program</td><td>Needs an old operating system</td><td>Virtual machine in its own segment</td><td>Strong separation, whole system needed</td></tr>
+<tr><td>Online shop</td><td>Grows five times in sale week</td><td>Containers with orchestration</td><td>Copies start in seconds</td></tr>
+<tr><td>Create a small picture after each upload</td><td>Runs a few seconds per hour</td><td>Serverless function</td><td>No server to patch or pay for while idle</td></tr></tbody></table></div>
+<p><b>Security for each:</b> the virtual machine needs monitoring because patches are missing. The containers need scanned images and no root user. The function needs rights to one folder only.</p>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>VM</td><td>Virtual machine</td></tr>
+<tr><td>IaC</td><td>Infrastructure as code</td></tr>
+<tr><td>SDN</td><td>Software-defined networking</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 3: Security Architecture. Exam objective 3.1. Course lessons 10.4, 10.5</p>
+<h1>Virtual machines, containers, serverless and code: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>What do containers on one host share?</p>
+<ol class="options"><li>The operating system kernel</li><li>The same application files</li><li>Nothing</li><li>The hypervisor only</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>A. The operating system kernel.</b> This makes them light, and it is also their main security limit.</p></details></li>
+<li><p>What is the MAIN security benefit of infrastructure as code?</p>
+<ol class="options"><li>Each environment is built the same way from a reviewed file</li><li>Servers never fail</li><li>It hides the network</li><li>No patches are needed</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>A. Each environment is built the same way from a reviewed file.</b> The definition can be checked, versioned and used again, which removes differences made by hand.</p></details></li>
+<li><p>A serverless function that resizes images can also read the customer database. What is wrong?</p>
+<ol class="options"><li>Too few resources</li><li>Missing patch</li><li>Virtual machine sprawl</li><li>Excessive permissions</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>D. Excessive permissions.</b> It should be allowed to reach only what its job needs.</p></details></li>
+<li><p>Which risk grows MOST when a network is run by one central controller?</p>
+<ol class="options"><li>Fewer addresses</li><li>Weak passwords on laptops</li><li>Slow cables</li><li>A break-in at the controller affects the whole network</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>D. A break-in at the controller affects the whole network.</b> The controller can change every path and rule, so it needs strong protection.</p></details></li>
+<li><p>A factory computer cannot be patched because the maker closed. Which considerations from the list apply, and what follows?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>Patch availability and inability to patch. Compensating controls follow: a separate segment, few allowed connections, monitoring, a tested image and a plan for replacement.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 3: Security Architecture. Exam objective 3.1. Course lessons 10.4, 10.5</p>
+<h1>Virtual machines, containers, serverless and code: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>The smaller the unit you run, the less you must patch yourself and the more you depend on correct settings and trusted images.</p></div>
+<div class="callout trap"><strong>Common mistake</strong><p>Containers are not small virtual machines. They share the host's kernel. A kernel flaw can affect all containers on that host.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>VM</b> = own house. <b>Container</b> = own flat, shared walls. <b>Serverless</b> = hotel room.</p></div>
+<h2>Self-check</h2>
+<details class="qa"><summary>Type 1 compared with type 2 hypervisor?</summary><div class="inside">Type 1 runs on the hardware. Type 2 runs on top of an operating system.</div></details>
+<details class="qa"><summary>What is infrastructure as code?</summary><div class="inside">Building servers and networks from definition files.</div></details>
+<details class="qa"><summary>What is serverless computing?</summary><div class="inside">Running a function when an event happens, while the provider manages the servers.</div></details>
+<details class="qa"><summary>What is virtual machine sprawl?</summary><div class="inside">Many virtual machines that nobody tracks or maintains.</div></details>
+<details class="qa"><summary>What does the control plane do in a software-defined network?</summary><div class="inside">It decides how traffic is forwarded.</div></details>
+<details class="qa"><summary>What is a benefit of microservices?</summary><div class="inside">One part can be changed, scaled or fail without stopping the whole application.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

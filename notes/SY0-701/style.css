@@ -1,0 +1,3 @@
+/* Styles only this topic needs, shared by all its lessons. The library's look is in shared/library.css. */
+.options{list-style:upper-alpha;margin:8px 0 12px;padding-left:28px}
+.options li{margin:4px 0;padding-left:4px}

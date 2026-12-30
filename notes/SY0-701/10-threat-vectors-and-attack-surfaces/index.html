@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>10. Threat vectors and attack surfaces | CompTIA Security+ SY0-701</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 2: Threats, Vulnerabilities, and Mitigations. Exam objective 2.2. Course lessons 6.1, 6.2</p>
+<h1>Threat vectors and attack surfaces</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>A vector is one way in. The attack surface is all the ways in together. Every open port, account, message and supplier adds to it.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Name the vector in an incident</li>
+<li>Reduce an attack surface step by step</li>
+<li>Explain how a supplier can become the way in</li>
+</ul>
+<h2>Two definitions</h2>
+<p>A <b>threat vector</b> (or attack vector) is the path an attacker uses. The <b>attack surface</b> is the sum of all paths. You cannot remove every path, but you can make fewer of them.</p>
+<h2>Message, image, file and voice</h2>
+<div class="table-wrap"><table><thead><tr><th>Vector</th><th>How it is used</th><th>Defense</th></tr></thead>
+<tbody><tr><td>Email</td><td>Links, attachments, false invoices</td><td>Filter, DMARC (Domain-based Message Authentication, Reporting and Conformance), training</td></tr>
+<tr><td>Text message</td><td>A short link to a false parcel page</td><td>Do not open, use the official app</td></tr>
+<tr><td>Instant messaging</td><td>A message from a stolen friend account</td><td>Verify in another way</td></tr>
+<tr><td>Image</td><td>An SVG (Scalable Vector Graphics) file can contain script, a QR code can hide an address</td><td>Block active content, check the address</td></tr>
+<tr><td>File</td><td>Macros in documents, programs inside archives</td><td>Block macros from the internet, scan</td></tr>
+<tr><td>Voice call</td><td>False help desk, call forwarding fraud</td><td>Call back on a known number</td></tr>
+<tr><td>Removable device</td><td>A found USB drive, or one that acts as a keyboard</td><td>Block ports, no unknown devices</td></tr></tbody></table></div>
+<h2>Software and systems</h2>
+<ul>
+<li><b>Client-based</b> scanning or software installs an agent on each device. <b>Agentless</b> runs from outside or only when needed. Both can be vulnerable: the installed program needs updates, and the web version depends on the server.</li>
+<li><b>Unsupported systems</b> get no more patches. Remove them, or isolate them if you must keep them.</li>
+<li><b>Open service ports</b>: every listening service is a door. Close what you do not use.</li>
+<li><b>Default credentials</b>: device passwords such as admin/admin are published online. Change them before the device joins the network.</li>
+</ul>
+<h2>Networks</h2>
+<div class="table-wrap"><table><thead><tr><th>Network</th><th>Weakness</th></tr></thead>
+<tbody><tr><td>Wireless</td><td>Old protocols such as WEP (Wired Equivalent Privacy) and WPA, open networks, false access points</td></tr>
+<tr><td>Wired</td><td>A free socket in a meeting room without 802.1X</td></tr>
+<tr><td>Bluetooth</td><td>Devices left discoverable, weak pairing</td></tr></tbody></table></div>
+<h2>Supply chain</h2>
+<p>The <b>supply chain</b> is every organization and person that helps make or deliver what you use.</p>
+<ul>
+<li><b>Managed service providers</b> (MSP) have access to many customers. One stolen account opens all of them.</li>
+<li><b>Vendors</b> may ship software with a hidden change.</li>
+<li><b>Suppliers</b> may deliver false or changed hardware.</li>
+</ul>
+<p>Before and during a contract, do <b>due diligence</b>: ask how they patch, who has access and how quickly they report an incident. Watch for <b>dependency</b> on a single supplier and for uncontrolled growth of systems (<b>sprawl</b>).</p>
+<div class="callout trap"><strong>Common mistake</strong><p>A vector is not a vulnerability. The email is the vector. The missing patch that the attachment uses is the vulnerability.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p>One <b>V</b>ector is a <b>V</b>ia. The <b>S</b>urface is the <b>S</b>um.</p></div>
+<h2>Worked example: shrinking the surface of a small shop</h2>
+<div class="table-wrap"><table><thead><tr><th>Found in the scan</th><th>Risk</th><th>Action</th><th>Result</th></tr></thead>
+<tbody><tr><td>Remote Desktop open to the internet</td><td>Password guessing, all day</td><td>Close it, use a VPN (Virtual private network) with a second factor</td><td>One path removed</td></tr>
+<tr><td>Router password is the factory one</td><td>Anyone can read the manual</td><td>Change it, turn off outside management</td><td>Default removed</td></tr>
+<tr><td>Old photo server with no updates since 2019</td><td>Known exploits</td><td>Move the photos, switch it off</td><td>System removed</td></tr>
+<tr><td>Guest Wi-Fi reaches the cash register</td><td>A visitor becomes an insider</td><td>Separate network</td><td>Paths split</td></tr>
+<tr><td>The billing provider uses one shared account</td><td>No proof of who did what</td><td>Named accounts with a second factor</td><td>Supplier path controlled</td></tr></tbody></table></div>
+<p>Five changes, no new product. <b>Removing</b> things is often the cheapest control.</p>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>DMARC</td><td>Domain-based Message Authentication, Reporting and Conformance</td></tr>
+<tr><td>IT</td><td>Information technology</td></tr>
+<tr><td>QR</td><td>Quick response</td></tr>
+<tr><td>USB</td><td>Universal Serial Bus</td></tr>
+<tr><td>VPN</td><td>Virtual private network</td></tr>
+<tr><td>WEP</td><td>Wired Equivalent Privacy</td></tr>
+<tr><td>WPA</td><td>Wi-Fi Protected Access</td></tr>
+<tr><td>MSP</td><td>Managed service provider</td></tr>
+<tr><td>SVG</td><td>Scalable Vector Graphics</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 2: Threats, Vulnerabilities, and Mitigations. Exam objective 2.2. Course lessons 6.1, 6.2</p>
+<h1>Threat vectors and attack surfaces: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>What is the BEST description of an attack surface?</p>
+<ol class="options"><li>One unpatched server</li><li>The damage after an attack</li><li>The tool used by the attacker</li><li>All points where an attacker could try to enter or take data</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>D. All points where an attacker could try to enter or take data.</b> It is the total of all possible paths. One server is only a part of it.</p></details></li>
+<li><p>Attackers break into a company that manages IT for 60 small firms and then reach all 60. Which vector was used?</p>
+<ol class="options"><li>Supply chain through a managed service provider</li><li>Bluetooth</li><li>Removable device</li><li>Default credentials</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>A. Supply chain through a managed service provider.</b> The trusted provider's access was the path to its customers.</p></details></li>
+<li><p>An employee finds a USB drive in the car park. What is the BEST action?</p>
+<ol class="options"><li>Give it to the security team unopened</li><li>Plug it into an old laptop</li><li>Ask colleagues whose it is and open it to check</li><li>Format it and use it</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>A. Give it to the security team unopened.</b> Any connection can start an attack, even on an old laptop, if that device is on the network.</p></details></li>
+<li><p>A new camera system is installed with the login from the manual. Which vector is open?</p>
+<ol class="options"><li>Image-based</li><li>Agentless software</li><li>Open source intelligence</li><li>Default credentials</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>D. Default credentials.</b> The login is public knowledge.</p></details></li>
+<li><p>A company keeps an old machine that runs an unsupported system for one important program. Name three steps to lower the risk.</p>
+<details class="answer-box"><summary>Show a solution</summary><p>Put it on its own network segment, allow only the few connections it needs, and monitor it. Also remove internet access and email, keep a tested image, and plan a replacement date.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 2: Threats, Vulnerabilities, and Mitigations. Exam objective 2.2. Course lessons 6.1, 6.2</p>
+<h1>Threat vectors and attack surfaces: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>A vector is one way in. The attack surface is all the ways in together. Every open port, account, message and supplier adds to it.</p></div>
+<div class="callout trap"><strong>Common mistake</strong><p>A vector is not a vulnerability. The email is the vector. The missing patch that the attachment uses is the vulnerability.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p>One <b>V</b>ector is a <b>V</b>ia. The <b>S</b>urface is the <b>S</b>um.</p></div>
+<h2>Self-check</h2>
+<details class="qa"><summary>Threat vector compared with attack surface?</summary><div class="inside">A vector is one path. The attack surface is all paths together.</div></details>
+<details class="qa"><summary>Why are default credentials dangerous?</summary><div class="inside">They are printed in manuals and lists on the internet.</div></details>
+<details class="qa"><summary>What is the risk of a managed service provider?</summary><div class="inside">One break-in can reach all of its customers.</div></details>
+<details class="qa"><summary>How can an image be a threat vector?</summary><div class="inside">Some formats, such as SVG, can contain script, and a QR code can hide a bad address.</div></details>
+<details class="qa"><summary>Client-based compared with agentless?</summary><div class="inside">Client-based installs software on each device. Agentless works without a permanent installation.</div></details>
+<details class="qa"><summary>What should you do with an unsupported system that must stay?</summary><div class="inside">Isolate it, allow only needed traffic, monitor it and plan its replacement.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

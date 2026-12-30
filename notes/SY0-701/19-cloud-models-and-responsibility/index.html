@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>19. Cloud models and shared responsibility | CompTIA Security+ SY0-701</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 3: Security Architecture. Exam objective 3.1. Course lessons 10.1, 10.2, 10.3</p>
+<h1>Cloud models and shared responsibility</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>The cloud provider always protects the building and hardware. The customer always protects the data and the accounts. Everything between depends on the service model.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Say who patches what in IaaS, PaaS and SaaS</li>
+<li>List the risks of hybrid cloud and other suppliers</li>
+<li>Choose a region with law and failure in mind</li>
+</ul>
+<h2>Three service models</h2>
+<div class="table-wrap"><table><thead><tr><th>Layer</th><th>On your own site</th><th>IaaS (Infrastructure as a service)</th><th>PaaS (Platform as a service)</th><th>SaaS (Software as a service)</th></tr></thead>
+<tbody><tr><td>Data and access rights</td><td>You</td><td>You</td><td>You</td><td>You</td></tr>
+<tr><td>Application</td><td>You</td><td>You</td><td>You</td><td>Provider</td></tr>
+<tr><td>Operating system</td><td>You</td><td>You</td><td>Provider</td><td>Provider</td></tr>
+<tr><td>Virtualization</td><td>You</td><td>Provider</td><td>Provider</td><td>Provider</td></tr>
+<tr><td>Hardware and building</td><td>You</td><td>Provider</td><td>Provider</td><td>Provider</td></tr></tbody></table></div>
+<ul>
+<li><b>IaaS</b>: you rent virtual machines. You patch them.</li>
+<li><b>PaaS</b>: you bring only your code. The platform is patched for you.</li>
+<li><b>SaaS</b>: you use a finished program. You still set who may log in and share.</li>
+</ul>
+<p>The table is a <b>responsibility matrix</b>. Real contracts differ in detail, so read the provider's own version.</p>
+<h2>Deployment models</h2>
+<div class="table-wrap"><table><thead><tr><th>Model</th><th>Used by</th><th>Think about</th></tr></thead>
+<tbody><tr><td>Public</td><td>Many customers</td><td>Isolation between customers, settings</td></tr>
+<tr><td>Private</td><td>One organization</td><td>Cost, own staff</td></tr>
+<tr><td>Community</td><td>A group with the same needs</td><td>Common rules</td></tr>
+<tr><td>Hybrid</td><td>Private and public together</td><td>Two sets of rules, data moving between</td></tr></tbody></table></div>
+<p><b>Hybrid considerations</b>: logins, firewall rules and logs must fit together on both sides. Data crossing between them needs encryption. Different teams often use different settings, and gaps appear at the border.</p>
+<p><b>Third-party vendors</b> add services from a marketplace. Each one is a new supplier with access to your data, so include them in risk reviews and incident plans.</p>
+<h2>Regions and zones</h2>
+<p>A <b>region</b> is an area with several data centers. An <b>availability zone</b> is one or more data centers in the region with its own power and cooling. Two zones protect against a fire. Two regions protect against a regional disaster. The region also decides which law applies to the data.</p>
+<h2>Tools for the customer side</h2>
+<ul>
+<li>A <b>cloud access security broker</b> (CASB) sits between users and cloud services. It shows which services are used and applies rules.</li>
+<li><b>Security groups</b> are firewall rules for cloud machines.</li>
+<li>Configuration checks find open storage and weak settings.</li>
+</ul>
+<div class="callout trap"><strong>Common mistake</strong><p>"The provider is certified, so we are compliant" is wrong. The certificate covers the provider's part. Your settings and data are still your part.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p>Going from <b>I</b> to <b>P</b> to <b>S</b>, the provider does more. Your <b>data</b> never moves off your list.</p></div>
+<h2>Worked example: who fixes it?</h2>
+<p>A company runs three systems. On one day four problems are found.</p>
+<div class="table-wrap"><table><thead><tr><th>Problem</th><th>Service</th><th>Who acts</th></tr></thead>
+<tbody><tr><td>Missing patch on a virtual machine's Linux</td><td>IaaS</td><td>Customer</td></tr>
+<tr><td>Flaw in the managed database engine</td><td>PaaS</td><td>Provider patches, the customer may choose the time</td></tr>
+<tr><td>A former employee still has a login to the CRM (Customer relationship management)</td><td>SaaS</td><td>Customer</td></tr>
+<tr><td>A broken disk in the data center</td><td>Any</td><td>Provider</td></tr></tbody></table></div>
+<p>The former employee is the most dangerous item, and no provider will ever notice it. <b>Action:</b> connect the SaaS login to the company's own identity system, so that one removal closes everything.</p>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>IaaS</td><td>Infrastructure as a service</td></tr>
+<tr><td>PaaS</td><td>Platform as a service</td></tr>
+<tr><td>SaaS</td><td>Software as a service</td></tr>
+<tr><td>CASB</td><td>Cloud access security broker</td></tr>
+<tr><td>CRM</td><td>Customer relationship management</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 3: Security Architecture. Exam objective 3.1. Course lessons 10.1, 10.2, 10.3</p>
+<h1>Cloud models and shared responsibility: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>In IaaS, who installs security patches on the guest operating system?</p>
+<ol class="options"><li>The provider</li><li>The customer</li><li>The hardware maker</li><li>The auditor</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>B. The customer.</b> The customer controls everything from the operating system upward.</p></details></li>
+<li><p>A company uses SaaS for email. Which task stays with the company?</p>
+<ol class="options"><li>Patching the mail server</li><li>Replacing disks</li><li>Managing user access and data sharing</li><li>Cooling the data center</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>C. Managing user access and data sharing.</b> Accounts and data are the customer's part in every model.</p></details></li>
+<li><p>Which document shows which duties belong to the provider and which to the customer?</p>
+<ol class="options"><li>Acceptable use policy</li><li>Network diagram</li><li>Service catalog</li><li>Responsibility matrix</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>D. Responsibility matrix.</b> It lists each layer and the side that is responsible.</p></details></li>
+<li><p>Which design survives the loss of one data center building but keeps data in the same country?</p>
+<ol class="options"><li>Two regions on different continents</li><li>One larger server</li><li>A community cloud</li><li>Two zones in one region</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>D. Two zones in one region.</b> Zones are separate sites within one region, so data does not leave the region.</p></details></li>
+<li><p>A company connects its data center to a public cloud. Name three security questions for this hybrid design.</p>
+<details class="answer-box"><summary>Show a solution</summary><p>Is traffic between the sides encrypted? Are identities and access rules the same on both sides? Do logs from both sides reach one place? A fourth is who patches which part.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 3: Security Architecture. Exam objective 3.1. Course lessons 10.1, 10.2, 10.3</p>
+<h1>Cloud models and shared responsibility: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>The cloud provider always protects the building and hardware. The customer always protects the data and the accounts. Everything between depends on the service model.</p></div>
+<div class="callout trap"><strong>Common mistake</strong><p>"The provider is certified, so we are compliant" is wrong. The certificate covers the provider's part. Your settings and data are still your part.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p>Going from <b>I</b> to <b>P</b> to <b>S</b>, the provider does more. Your <b>data</b> never moves off your list.</p></div>
+<h2>Self-check</h2>
+<details class="qa"><summary>What does the customer protect in every cloud model?</summary><div class="inside">The data and the access rights.</div></details>
+<details class="qa"><summary>Who patches the operating system in PaaS?</summary><div class="inside">The provider.</div></details>
+<details class="qa"><summary>What is a hybrid cloud?</summary><div class="inside">Private or on-site systems connected with a public cloud.</div></details>
+<details class="qa"><summary>Region compared with availability zone?</summary><div class="inside">A region is a geographic area. A zone is a separate site inside it with its own power and cooling.</div></details>
+<details class="qa"><summary>What does a cloud access security broker do?</summary><div class="inside">It shows and controls the use of cloud services.</div></details>
+<details class="qa"><summary>What is a community cloud?</summary><div class="inside">A cloud for a group of organizations with the same needs.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

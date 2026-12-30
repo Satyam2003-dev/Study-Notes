@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>2. Security principles and AAA | CompTIA Security+ SY0-701</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 1: General Security Concepts. Exam objective 1.2. Course lessons 2.1</p>
+<h1>Security principles and AAA</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Confidentiality, integrity and availability describe what you protect. Authentication, authorization and accounting describe how you control the people and systems that touch it.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Decide which principle an incident broke</li>
+<li>Keep authentication, authorization and accounting apart</li>
+<li>Run a simple gap analysis</li>
+</ul>
+<h2>The CIA triad</h2>
+<div class="table-wrap"><table><thead><tr><th>Principle</th><th>Promise</th><th>Broken by</th><th>Protected by</th></tr></thead>
+<tbody><tr><td>Confidentiality</td><td>Only approved people can read it</td><td>A stolen laptop, a wrong recipient</td><td>Encryption, permissions, masking</td></tr>
+<tr><td>Integrity</td><td>It is complete, correct and not changed without approval</td><td>A changed bank account number, a faulty disk</td><td>Hashing, digital signatures, change control</td></tr>
+<tr><td>Availability</td><td>It works when it is needed</td><td>A flood of traffic, a power cut, ransomware</td><td>Redundancy, backups, patching</td></tr></tbody></table></div>
+<p>One incident can break more than one. Ransomware that also steals files breaks availability and confidentiality.</p>
+<p><b>Privacy</b> is not the same as confidentiality. Confidentiality is about keeping data secret. Privacy is a person's right to control how their data is collected, used and shared. A company can keep data perfectly secret and still break privacy by using it for a purpose nobody agreed to.</p>
+<h2>Non-repudiation</h2>
+<p><b>Non-repudiation</b> means that the sender cannot believably deny an action. A digital signature gives it, because only the owner holds the private key. It gives proof of origin and proof of integrity together. A shared account destroys it.</p>
+<h2>AAA</h2>
+<div class="flow"><span>Identify: I am Asha</span><span>Authenticate: prove it</span><span>Authorize: what may I do</span><span>Account: what did I do</span></div>
+<ul>
+<li><b>Authenticating people</b> uses factors: something you know, have or are, or where you are.</li>
+<li><b>Authenticating systems</b> uses certificates. A laptop with a certificate signed by the company's own authority can prove that it is a company laptop.</li>
+<li><b>Authorization models</b> connect people to rights through something in between, such as a role or a group. Without that, 1,000 users and 200 resources would need up to 200,000 separate decisions.</li>
+<li><b>Accounting</b> keeps login times, data sent and actions taken.</li>
+</ul>
+<h2>Gap analysis</h2>
+<p>A gap analysis compares where you are with where you want to be. It is a study and a plan, not a scan.</p>
+<div class="flow"><span>Choose the target</span><span>Study people, process and systems today</span><span>Compare</span><span>List the gaps</span><span>Rank them</span><span>Plan with owner, cost and date</span></div>
+<p>The target can be a published standard, such as ISO/IEC 27001 or NIST (National Institute of Standards and Technology) SP 800-171, or your own baseline. The final report often uses colors to show which areas are close and which are far away.</p>
+<div class="callout trap"><strong>Common mistake</strong><p>Hashing alone does not give non-repudiation. It shows that data changed, not who sent it. You need the sender's private key for that.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p>CIA is about the <b>data</b>. AAA is about the <b>user</b>.</p></div>
+<h2>Worked example: reading one incident</h2>
+<p>On Monday a payroll clerk logs in with a password and a phone code. The clerk opens the salary file, which the role allows. At 11:04 the file's bank details are changed. On Friday, salaries go to the wrong account, and the clerk says "it was not me".</p>
+<div class="table-wrap"><table><thead><tr><th>Question</th><th>Answer</th></tr></thead>
+<tbody><tr><td>Which principle was broken?</td><td>Integrity, because data was changed without approval</td></tr>
+<tr><td>Which A let the clerk in?</td><td>Authentication, with two factors</td></tr>
+<tr><td>Which A let the clerk open the file?</td><td>Authorization, through the role</td></tr>
+<tr><td>Which A helps the investigation?</td><td>Accounting, through the log entry at 11:04</td></tr>
+<tr><td>Can the clerk's denial be tested?</td><td>Only partly. The log shows the account, not the person. A signed approval by a second person would be stronger</td></tr></tbody></table></div>
+<p><b>Lesson:</b> the login was good and the damage still happened. Add a second approver for bank detail changes and alert on them.</p>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>AAA</td><td>Authentication, authorization and accounting</td></tr>
+<tr><td>CIA</td><td>Confidentiality, integrity and availability</td></tr>
+<tr><td>IEC</td><td>International Electrotechnical Commission</td></tr>
+<tr><td>ISO</td><td>International Organization for Standardization</td></tr>
+<tr><td>NIST</td><td>National Institute of Standards and Technology</td></tr>
+<tr><td>SP</td><td>Special Publication</td></tr>
+<tr><td>VPN</td><td>Virtual private network</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 1: General Security Concepts. Exam objective 1.2. Course lessons 2.1</p>
+<h1>Security principles and AAA: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>A message carries a digital signature that verifies correctly. Which property lets the receiver prove to others who sent it?</p>
+<ol class="options"><li>Non-repudiation</li><li>Availability</li><li>Authorization</li><li>Confidentiality</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>A. Non-repudiation.</b> Only the sender's private key could make the signature, so the sender cannot believably deny it. A signature does not hide the content.</p></details></li>
+<li><p>After login, a user sees only the reports for their own department. Which concept decides this?</p>
+<ol class="options"><li>Authorization</li><li>Authentication</li><li>Identification</li><li>Accounting</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>A. Authorization.</b> Authorization sets what a proven identity may do. Authentication was already finished at login.</p></details></li>
+<li><p>A company wants to know how far it is from meeting ISO/IEC 27001 before it books an audit. What should it do FIRST?</p>
+<ol class="options"><li>A gap analysis</li><li>A penetration test</li><li>A vulnerability scan</li><li>A tabletop exercise</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>A. A gap analysis.</b> A gap analysis compares the present state with the target and lists what is missing. The tests look at technical flaws only.</p></details></li>
+<li><p>How should a VPN gateway check that a laptop belongs to the company, not only that the user is an employee?</p>
+<ol class="options"><li>Send a code to the user's phone</li><li>Ask for a longer password</li><li>Check the user's department</li><li>Check a certificate installed on the laptop</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>D. Check a certificate installed on the laptop.</b> A device certificate authenticates the system. The other choices say something about the person.</p></details></li>
+<li><p>A shop keeps customer emails encrypted and never leaks them, but sells the list to an advertiser without consent. What is broken?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>Privacy. The data stayed protected from outsiders, but it was used for a purpose that the customers did not agree to.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 1: General Security Concepts. Exam objective 1.2. Course lessons 2.1</p>
+<h1>Security principles and AAA: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Confidentiality, integrity and availability describe what you protect. Authentication, authorization and accounting describe how you control the people and systems that touch it.</p></div>
+<div class="callout trap"><strong>Common mistake</strong><p>Hashing alone does not give non-repudiation. It shows that data changed, not who sent it. You need the sender's private key for that.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p>CIA is about the <b>data</b>. AAA is about the <b>user</b>.</p></div>
+<h2>Self-check</h2>
+<details class="qa"><summary>Which principle does a denial-of-service attack break?</summary><div class="inside">Availability.</div></details>
+<details class="qa"><summary>What do proof of origin and proof of integrity give together?</summary><div class="inside">Non-repudiation, normally through a digital signature.</div></details>
+<details class="qa"><summary>What is the difference between authentication and authorization?</summary><div class="inside">Authentication proves who you are. Authorization decides what you may do.</div></details>
+<details class="qa"><summary>How does a system prove its identity?</summary><div class="inside">With a certificate and its private key.</div></details>
+<details class="qa"><summary>What does a gap analysis compare?</summary><div class="inside">The current state with a chosen target, such as a standard or baseline.</div></details>
+<details class="qa"><summary>How is privacy different from confidentiality?</summary><div class="inside">Privacy is a person's right to control the use of their data. Confidentiality keeps data from unauthorized people.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

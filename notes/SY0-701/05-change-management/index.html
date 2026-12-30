@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>5. Change management | CompTIA Security+ SY0-701</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 1: General Security Concepts. Exam objective 1.3. Course lessons 3.1, 3.2</p>
+<h1>Change management</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Many outages and security holes are made by the company itself. A change needs an owner, an impact analysis, a test, a way back and updated documents.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Put the steps of a change in order</li>
+<li>Predict the technical side effects</li>
+<li>Say what to do when a change fails</li>
+</ul>
+<h2>Why it is a security topic</h2>
+<p>An unplanned change can stop a service, open a port or switch off a control. A controlled change keeps the <b>baseline configuration</b> known. If you know what a system should look like, you can see when an attacker changes it.</p>
+<h2>The business process</h2>
+<div class="table-wrap"><table><thead><tr><th>Step</th><th>Question it answers</th></tr></thead>
+<tbody><tr><td>Ownership</td><td>Who needs this change and answers for it? The owner does not always do the technical work</td></tr>
+<tr><td>Stakeholders</td><td>Who will feel it? Often more people than expected</td></tr>
+<tr><td>Impact analysis</td><td>What can go wrong if we do it, and if we do not?</td></tr>
+<tr><td>Test results</td><td>Did it work in a place that is like production?</td></tr>
+<tr><td>Backout plan</td><td>How do we return to the old state?</td></tr>
+<tr><td>Maintenance window</td><td>When does it hurt least?</td></tr>
+<tr><td>Approval</td><td>Does the change advisory board or manager agree?</td></tr>
+<tr><td>Standard operating procedure</td><td>Where is the normal way of doing this written down?</td></tr></tbody></table></div>
+<div class="flow"><span>Request</span><span>Impact and risk</span><span>Test</span><span>Approve</span><span>Do it in the window</span><span>Check</span><span>Close and document</span></div>
+<h2>Kinds of change</h2>
+<p>A <b>standard</b> change is routine and approved in advance, such as a monthly browser update. A <b>normal</b> change goes through the full review. An <b>emergency</b> change is done fast, with short approval, and the full record is written right after.</p>
+<h2>Technical implications</h2>
+<div class="table-wrap"><table><thead><tr><th>Item</th><th>What to think about</th></tr></thead>
+<tbody><tr><td>Allow lists and deny lists</td><td>A new program version may be blocked, or a new address may need a rule</td></tr>
+<tr><td>Restricted activities</td><td>The approval covers only what is written. Do not add "one more small thing"</td></tr>
+<tr><td>Downtime</td><td>Plan it, or avoid it by updating one of two servers at a time</td></tr>
+<tr><td>Service or application restart</td><td>Users may lose work or sessions</td></tr>
+<tr><td>Legacy applications</td><td>Nobody may know how they react. Test more, touch less</td></tr>
+<tr><td>Dependencies</td><td>One service needs another. Updating a library can break three applications</td></tr></tbody></table></div>
+<h2>Documentation and version control</h2>
+<p>Update network diagrams, policies and procedures as part of the change, not "later". <b>Version control</b> keeps each version of a file or configuration. You can see who changed what, compare versions and go back.</p>
+<h2>Configuration management ideas from the course</h2>
+<ul>
+<li><b>Configuration item</b>: anything you track, such as a server, router or application.</li>
+<li><b>Idempotence</b>: running the same script again gives the same result.</li>
+<li><b>Immutability</b>: do not repair a running system. Build a new one from the approved image and remove the old one.</li>
+</ul>
+<div class="callout trap"><strong>Common mistake</strong><p>If the change fails and the window is ending, use the backout plan. Do not try new ideas on the production system.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>O</b>wner, <b>I</b>mpact, <b>T</b>est, <b>B</b>ackout, <b>A</b>pproval, <b>W</b>indow. Without the <b>B</b>, do not start.</p></div>
+<h2>Worked example: one firewall rule</h2>
+<p>A project asks for port 8443 from the internet to a new customer portal by tomorrow.</p>
+<div class="table-wrap"><table><thead><tr><th>Part of the request</th><th>What the team writes</th></tr></thead>
+<tbody><tr><td>Owner</td><td>Head of customer service</td></tr>
+<tr><td>Stakeholders</td><td>Portal team, network team, help desk</td></tr>
+<tr><td>Impact</td><td>The portal is reachable by everyone. The old rule for port 8080 stays until the test is done</td></tr>
+<tr><td>Test</td><td>Same rule in staging, then a scan from outside</td></tr>
+<tr><td>Backout</td><td>Remove rule 41, saved configuration of 20 May</td></tr>
+<tr><td>Window</td><td>Tuesday 22:00 to 23:00</td></tr>
+<tr><td>After</td><td>External scan shows only 8443, diagram updated, rule for 8080 removed</td></tr></tbody></table></div>
+<p><b>What was avoided:</b> without the last line, port 8080 would stay open for years. Forgotten rules are a common finding in audits.</p>
+
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 1: General Security Concepts. Exam objective 1.3. Course lessons 3.1, 3.2</p>
+<h1>Change management: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>A patch breaks an application at 01:30, and the maintenance window ends at 02:00. What should the administrator do?</p>
+<ol class="options"><li>Follow the backout plan</li><li>Try other settings until it works</li><li>Turn off the application's logging</li><li>Extend the window without telling anyone</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>A. Follow the backout plan.</b> The backout plan returns the service to a known state in time. The problem is then studied outside production.</p></details></li>
+<li><p>Which document shows the possible effects of doing, or not doing, a change?</p>
+<ol class="options"><li>Impact analysis</li><li>Standard operating procedure</li><li>Version history</li><li>Acceptable use policy</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>A. Impact analysis.</b> It lists the risks on both sides, so approvers can decide.</p></details></li>
+<li><p>During an approved update of one server, a technician also changes the settings of a second server. Which rule was broken?</p>
+<ol class="options"><li>Dependencies</li><li>Version control</li><li>Downtime</li><li>Restricted activities</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>D. Restricted activities.</b> Work must stay inside the approved scope. The second change was never reviewed.</p></details></li>
+<li><p>Why does version control help security?</p>
+<ol class="options"><li>It blocks malware</li><li>It shows who changed what and allows return to an earlier version</li><li>It encrypts files</li><li>It replaces testing</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>B. It shows who changed what and allows return to an earlier version.</b> The history gives accountability and a fast way back.</p></details></li>
+<li><p>A library used by four applications must be updated. What do you check before you ask for approval?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>The dependencies. List the four applications, test each with the new library, tell their owners, plan any restarts and write how to return to the old library.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 1: General Security Concepts. Exam objective 1.3. Course lessons 3.1, 3.2</p>
+<h1>Change management: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Many outages and security holes are made by the company itself. A change needs an owner, an impact analysis, a test, a way back and updated documents.</p></div>
+<div class="callout trap"><strong>Common mistake</strong><p>If the change fails and the window is ending, use the backout plan. Do not try new ideas on the production system.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>O</b>wner, <b>I</b>mpact, <b>T</b>est, <b>B</b>ackout, <b>A</b>pproval, <b>W</b>indow. Without the <b>B</b>, do not start.</p></div>
+<h2>Self-check</h2>
+<details class="qa"><summary>Who owns a change?</summary><div class="inside">The person or team that needs it and answers for it, which may not be the technician.</div></details>
+<details class="qa"><summary>What is a backout plan?</summary><div class="inside">Tested steps that return the system to its old state.</div></details>
+<details class="qa"><summary>What is a maintenance window?</summary><div class="inside">An agreed time when a change causes the least harm.</div></details>
+<details class="qa"><summary>What must be updated after a change?</summary><div class="inside">Diagrams, policies and procedures, and the record of the change.</div></details>
+<details class="qa"><summary>Standard change compared with emergency change?</summary><div class="inside">A standard change is routine and approved in advance. An emergency change is urgent, with short approval and a full record afterwards.</div></details>
+<details class="qa"><summary>What is immutability?</summary><div class="inside">Systems are not changed after deployment. They are replaced by a new build.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

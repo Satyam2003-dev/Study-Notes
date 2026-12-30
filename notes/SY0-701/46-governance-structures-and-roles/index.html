@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>46. Governance structures and roles | CompTIA Security+ SY0-701</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 5: Security Program Management and Oversight. Exam objective 5.1. Course lessons 23.1</p>
+<h1>Governance structures and roles</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Governance decides direction and who answers for the result. Management carries it out. Accountability stays with leaders, even when the work is given to others.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Compare boards, committees and government bodies</li>
+<li>Choose centralized or decentralized governance</li>
+<li>Separate owner, controller, processor and custodian</li>
+</ul>
+<h2>Structures</h2>
+<div class="table-wrap"><table><thead><tr><th>Structure</th><th>Work</th></tr></thead>
+<tbody><tr><td>Board</td><td>Sets the goals, approves risk and budget, answers to owners and the law</td></tr>
+<tr><td>Committee</td><td>Experts from several departments prepare and follow decisions</td></tr>
+<tr><td>Government entity</td><td>Follows laws and public rules, often works openly</td></tr>
+<tr><td>Centralized</td><td>One group decides for everyone. Same rules, slower</td></tr>
+<tr><td>Decentralized</td><td>Each unit decides. Faster and local, but uneven</td></tr></tbody></table></div>
+<p>Many companies mix: central minimum rules and local details.</p>
+<h2>Roles for data and systems</h2>
+<div class="table-wrap"><table><thead><tr><th>Role</th><th>Decides or does</th><th>Example</th></tr></thead>
+<tbody><tr><td>Owner</td><td>Accountable. Decides class, access and use</td><td>Head of sales owns customer data</td></tr>
+<tr><td>Controller</td><td>Decides why and how personal data is processed</td><td>The shop</td></tr>
+<tr><td>Processor</td><td>Processes personal data on the controller's order</td><td>The payroll company</td></tr>
+<tr><td>Custodian or steward</td><td>Protects and maintains daily</td><td>Database administrator</td></tr></tbody></table></div>
+<p><b>Accountable</b> means answering for the result. <b>Responsible</b> means doing the work. Work can be given away. Accountability cannot.</p>
+<h2>External considerations</h2>
+<div class="table-wrap"><table><thead><tr><th>Kind</th><th>Example</th></tr></thead>
+<tbody><tr><td>Regulatory</td><td>Rules for banks or health</td></tr>
+<tr><td>Legal</td><td>Duty to report a breach</td></tr>
+<tr><td>Industry</td><td>Payment card standard</td></tr>
+<tr><td>Local or regional</td><td>State privacy law</td></tr>
+<tr><td>National</td><td>Law about critical services</td></tr>
+<tr><td>Global</td><td>Rules of several countries at once</td></tr></tbody></table></div>
+<h2>Monitoring and revision</h2>
+<p>Rules get old. Review them at least once a year and after an incident, a new law or a big change. Each document needs an owner and a date.</p>
+<p><b>Due diligence</b> is learning about the risk before a decision. <b>Due care</b> is doing what a sensible person would do about it.</p>
+<div class="callout trap"><strong>Common mistake</strong><p>A cloud provider that stores your customer data is a processor. You remain the controller and answer to your customers.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>D</b>iligence = <b>d</b>etect the risk. <b>C</b>are = <b>c</b>orrect it.</p></div>
+<h2>Worked example: who is who in a clinic</h2>
+<p>A clinic uses an online booking system from a software company. A leak shows 2,000 appointments.</p>
+<div class="table-wrap"><table><thead><tr><th>Person or company</th><th>Role</th><th>Duty now</th></tr></thead>
+<tbody><tr><td>Board of the clinic</td><td>Governance</td><td>Asks for facts, answers to the public</td></tr>
+<tr><td>Head of patient service</td><td>Data owner</td><td>Decides who had access and what changes</td></tr>
+<tr><td>Clinic as organization</td><td>Controller</td><td>Tells authority and patients</td></tr>
+<tr><td>Software company</td><td>Processor</td><td>Tells the clinic quickly, helps with facts</td></tr>
+<tr><td>Clinic's system administrator</td><td>Custodian</td><td>Blocks access, saves logs</td></tr></tbody></table></div>
+<p>The clinic's first reaction was: "It is the software company's problem". That is wrong. The patients gave their data to the clinic, and the clinic chose the company. The contract can bring money back later, but <b>accountability was never sold</b>.</p>
+
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 5: Security Program Management and Oversight. Exam objective 5.1. Course lessons 23.1</p>
+<h1>Governance structures and roles: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>A company decides which personal data it collects and why. What is its role?</p>
+<ol class="options"><li>Controller</li><li>Data subject</li><li>Processor</li><li>Custodian</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>A. Controller.</b> It decides purpose and means. A processor acts only on its order.</p></details></li>
+<li><p>Which role runs backups and sets the permissions that were ordered?</p>
+<ol class="options"><li>Custodian</li><li>Controller</li><li>Board</li><li>Owner</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>A. Custodian.</b> The custodian does daily technical protection. The owner decides.</p></details></li>
+<li><p>Each country office of a company makes its own security rules. What is the MAIN disadvantage?</p>
+<ol class="options"><li>No local knowledge</li><li>Too much paper</li><li>Uneven protection</li><li>Slow decisions</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>C. Uneven protection.</b> Decentralized governance fits local needs, but the level can differ widely.</p></details></li>
+<li><p>Who has the final accountability for cyber risk?</p>
+<ol class="options"><li>The firewall maker</li><li>The auditor</li><li>The board or senior management</li><li>The help desk</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>C. The board or senior management.</b> Tasks can be given away, but leaders answer for the result.</p></details></li>
+<li><p>A company checks a supplier's security before signing, then patches its own link to the supplier every month. Which part is due diligence and which is due care?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>The check before signing is due diligence, because it finds the risk. The monthly patching is due care, because it is sensible action to control the risk.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 5: Security Program Management and Oversight. Exam objective 5.1. Course lessons 23.1</p>
+<h1>Governance structures and roles: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Governance decides direction and who answers for the result. Management carries it out. Accountability stays with leaders, even when the work is given to others.</p></div>
+<div class="callout trap"><strong>Common mistake</strong><p>A cloud provider that stores your customer data is a processor. You remain the controller and answer to your customers.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>D</b>iligence = <b>d</b>etect the risk. <b>C</b>are = <b>c</b>orrect it.</p></div>
+<h2>Self-check</h2>
+<details class="qa"><summary>Accountable compared with responsible?</summary><div class="inside">Accountable answers for the result. Responsible does the work.</div></details>
+<details class="qa"><summary>Controller compared with processor?</summary><div class="inside">The controller decides why and how personal data is used. The processor works on its order.</div></details>
+<details class="qa"><summary>Centralized compared with decentralized governance?</summary><div class="inside">Centralized gives equal rules from one place. Decentralized lets each unit decide.</div></details>
+<details class="qa"><summary>What does a custodian do?</summary><div class="inside">It protects and maintains data as the owner decided.</div></details>
+<details class="qa"><summary>When should governance documents be revised?</summary><div class="inside">Regularly, and after incidents, new laws or big changes.</div></details>
+<details class="qa"><summary>Due diligence compared with due care?</summary><div class="inside">Diligence is finding out about risk. Care is acting sensibly on it.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>21. Embedded, IoT and industrial systems | CompTIA Security+ SY0-701</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 3: Security Architecture. Exam objective 3.1. Course lessons 10.6, 10.7</p>
+<h1>Embedded, IoT and industrial systems</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>These devices do one job for many years and are hard to patch. In factories, safety and availability come before secrecy. Separate them from everything else.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Tell ICS, SCADA, RTOS and IoT apart</li>
+<li>Explain why patching is difficult</li>
+<li>Design protection for a device you cannot change</li>
+</ul>
+<h2>Definitions</h2>
+<div class="table-wrap"><table><thead><tr><th>Term</th><th>Meaning</th><th>Example</th></tr></thead>
+<tbody><tr><td>Embedded system</td><td>A computer built into a product for one task</td><td>Washing machine, traffic light</td></tr>
+<tr><td>Real-time operating system (RTOS)</td><td>Must answer within a fixed time</td><td>Car brakes, medical pump</td></tr>
+<tr><td>Internet of Things (IoT)</td><td>Everyday devices with sensors and a network</td><td>Camera, smart light</td></tr>
+<tr><td>Industrial control system (ICS)</td><td>Controls machines in industry</td><td>Bottling line</td></tr>
+<tr><td>SCADA (Supervisory control and data acquisition)</td><td>Watches and controls industrial systems over large areas</td><td>Water supply, power grid</td></tr></tbody></table></div>
+<p><b>Operational technology</b> (OT) is the common name for the industrial side. Information technology handles data. Operational technology moves real things.</p>
+<h2>Why they are weak</h2>
+<ul>
+<li>The maker gives few updates, or none.</li>
+<li>Default passwords and old protocols without encryption are common.</li>
+<li>There is little memory for security software.</li>
+<li>They run for 15 years or more.</li>
+<li>A restart may stop production.</li>
+</ul>
+<h2>What matters most</h2>
+<div class="table-wrap"><table><thead><tr><th></th><th>Office IT</th><th>Industrial systems</th></tr></thead>
+<tbody><tr><td>First priority</td><td>Often confidentiality</td><td>Safety and availability</td></tr>
+<tr><td>Patch rhythm</td><td>Monthly</td><td>In a planned stop, maybe yearly</td></tr>
+<tr><td>Life</td><td>3 to 5 years</td><td>15 years or more</td></tr>
+<tr><td>Effect of failure</td><td>Lost data or time</td><td>Injury, damage, no water or power</td></tr></tbody></table></div>
+<h2>Protection</h2>
+<div class="flow"><span>Inventory</span><span>Change default passwords</span><span>Separate network</span><span>Allow only needed connections</span><span>Watch passively</span><span>Plan replacement</span></div>
+<p>Active scanning can crash an old controller. Use passive monitoring that only listens. Remote service by the maker should go through a jump server with a second factor, only when needed.</p>
+<div class="callout trap"><strong>Common mistake</strong><p>Do not choose "install antivirus" or "patch immediately" for an industrial controller. The usual best answer is segmentation, because it does not change the device.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>RTOS</b> = right on time. <b>SCADA</b> = seen from afar. <b>IoT</b> = in your home.</p></div>
+<h2>Worked example: the water plant</h2>
+<p>A water plant has 12 controllers from 2009. An engineer connects from home with remote desktop software and a shared password.</p>
+<div class="table-wrap"><table><thead><tr><th>Weak point</th><th>Danger</th><th>Improvement</th></tr></thead>
+<tbody><tr><td>Remote desktop from the internet</td><td>Anyone who knows the password can change chemicals</td><td>Close it. VPN (Virtual private network) with second factor, then a jump server</td></tr>
+<tr><td>Shared password</td><td>Nobody knows who acted</td><td>Named accounts</td></tr>
+<tr><td>Office and plant on one network</td><td>A phishing mail reaches the controllers</td><td>Firewall between, only one server may talk to the plant</td></tr>
+<tr><td>No alert on unusual values</td><td>Changes are noticed late</td><td>Physical limit in the pump, alarm for values outside the range</td></tr></tbody></table></div>
+<p>The last row is important. A <b>physical limit</b> works even when every computer control has failed. In industrial security, the final layer is often mechanical.</p>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>IT</td><td>Information technology</td></tr>
+<tr><td>IoT</td><td>Internet of Things</td></tr>
+<tr><td>OT</td><td>Operational technology</td></tr>
+<tr><td>SCADA</td><td>Supervisory control and data acquisition</td></tr>
+<tr><td>SaaS</td><td>Software as a service</td></tr>
+<tr><td>TPM</td><td>Trusted Platform Module</td></tr>
+<tr><td>VPN</td><td>Virtual private network</td></tr>
+<tr><td>ICS</td><td>Industrial control system</td></tr>
+<tr><td>RTOS</td><td>Real-time operating system</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 3: Security Architecture. Exam objective 3.1. Course lessons 10.6, 10.7</p>
+<h1>Embedded, IoT and industrial systems: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>Which system is MOST likely to monitor pumps across a whole region?</p>
+<ol class="options"><li>SaaS</li><li>TPM</li><li>SCADA</li><li>RTOS</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>C. SCADA.</b> It collects data from distant sites and controls them from a center.</p></details></li>
+<li><p>A medical pump must react within a fixed number of milliseconds. Which kind of operating system does it need?</p>
+<ol class="options"><li>Mobile system</li><li>Real-time operating system</li><li>Server system</li><li>Hypervisor</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>B. Real-time operating system.</b> It guarantees the time of the answer.</p></details></li>
+<li><p>What is the BEST way to protect a controller that cannot be patched?</p>
+<ol class="options"><li>Put it in a separate network with few allowed connections</li><li>Install three antivirus programs</li><li>Give it a public address for remote help</li><li>Restart it every day</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>A. Put it in a separate network with few allowed connections.</b> The device stays unchanged and is hard to reach.</p></details></li>
+<li><p>Why can a normal vulnerability scan be dangerous in a factory?</p>
+<ol class="options"><li>It is illegal</li><li>It changes the passwords</li><li>Old controllers may stop when they get unexpected traffic</li><li>It uses too much paper</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>C. Old controllers may stop when they get unexpected traffic.</b> Many controllers were built for simple, known messages. Passive monitoring is safer.</p></details></li>
+<li><p>An office installs 40 smart lamps on the staff Wi-Fi. What do you recommend?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>Move them to their own network with no access to staff systems, change default passwords, update the firmware, block internet access that is not needed, and add them to the inventory with an owner and end-of-support date.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 3: Security Architecture. Exam objective 3.1. Course lessons 10.6, 10.7</p>
+<h1>Embedded, IoT and industrial systems: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>These devices do one job for many years and are hard to patch. In factories, safety and availability come before secrecy. Separate them from everything else.</p></div>
+<div class="callout trap"><strong>Common mistake</strong><p>Do not choose "install antivirus" or "patch immediately" for an industrial controller. The usual best answer is segmentation, because it does not change the device.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>RTOS</b> = right on time. <b>SCADA</b> = seen from afar. <b>IoT</b> = in your home.</p></div>
+<h2>Self-check</h2>
+<details class="qa"><summary>What does SCADA do?</summary><div class="inside">It monitors and controls industrial systems, often over large distances.</div></details>
+<details class="qa"><summary>What is special about a real-time operating system?</summary><div class="inside">It must react within a guaranteed time.</div></details>
+<details class="qa"><summary>What comes first in industrial systems?</summary><div class="inside">Safety and availability.</div></details>
+<details class="qa"><summary>Why are IoT devices a common weakness?</summary><div class="inside">Default passwords, few updates and little room for security software.</div></details>
+<details class="qa"><summary>Why is passive monitoring preferred for old controllers?</summary><div class="inside">It only listens and does not send traffic that could crash them.</div></details>
+<details class="qa"><summary>What is the best general protection for devices that cannot be patched?</summary><div class="inside">Segmentation with only the needed connections.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

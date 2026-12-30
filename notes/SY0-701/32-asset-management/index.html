@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>32. Asset management and disposal | CompTIA Security+ SY0-701</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 4: Security Operations. Exam objective 4.2. Course lessons 15.1, 15.2</p>
+<h1>Asset management and disposal</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>You cannot protect what you do not know. Every asset needs an owner, a class and a safe end.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Follow an asset from purchase to disposal</li>
+<li>Choose the right way to destroy data</li>
+<li>Explain retention and certificates of destruction</li>
+</ul>
+<h2>The life of an asset</h2>
+<div class="flow"><span>Request and buy</span><span>Record and tag</span><span>Assign an owner</span><span>Classify</span><span>Monitor</span><span>Maintain</span><span>Retire</span></div>
+<div class="table-wrap"><table><thead><tr><th>Phase</th><th>Security task</th></tr></thead>
+<tbody><tr><td>Acquisition and procurement</td><td>Approved list, trusted sellers, security questions before buying</td></tr>
+<tr><td>Assignment and accounting</td><td>Owner, user, value, class</td></tr>
+<tr><td>Monitoring and tracking</td><td>Inventory, tags, enumeration</td></tr>
+<tr><td>Disposal and decommissioning</td><td>Sanitize, destroy, certify, keep what the law requires</td></tr></tbody></table></div>
+<p><b>Inventory</b> is the list. <b>Enumeration</b> is finding out what is really there and what parts it has. The two are compared. A device in the network but not in the list is unknown. A device in the list but not in the network may be lost.</p>
+<p>Include software and data, not only hardware. A software list shows licenses and old versions.</p>
+<h2>Dates to watch</h2>
+<div class="table-wrap"><table><thead><tr><th>Date</th><th>Meaning</th></tr></thead>
+<tbody><tr><td>End of sale</td><td>You cannot buy it any more</td></tr>
+<tr><td>End of life</td><td>No new features</td></tr>
+<tr><td>End of support</td><td>No more security fixes. Replace before this date</td></tr></tbody></table></div>
+<h2>Removing data</h2>
+<p>Deleting a file only removes the pointer. What remains on the medium is <b>data remanence</b>.</p>
+<div class="table-wrap"><table><thead><tr><th>Method</th><th>How</th><th>Use again?</th></tr></thead>
+<tbody><tr><td>Overwrite or wipe</td><td>New data over all areas</td><td>Yes</td></tr>
+<tr><td>Cryptographic erase</td><td>Destroy the key of an encrypted disk</td><td>Yes</td></tr>
+<tr><td>Degaussing</td><td>Strong magnet</td><td>No. Works on magnetic media only, not on SSDs</td></tr>
+<tr><td>Shredding, crushing, burning</td><td>Physical destruction</td><td>No</td></tr></tbody></table></div>
+<p>For <b>SSDs</b>, overwriting may miss hidden areas. Use the maker's secure erase, cryptographic erase or destruction.</p>
+<p>NIST (National Institute of Standards and Technology) SP 800-88 names three levels: <b>clear</b>, <b>purge</b> and <b>destroy</b>.</p>
+<p><b>Certification</b>: a company that destroys media gives a certificate with serial numbers, method and date. Keep it for the audit.</p>
+<h2>Retention</h2>
+<p><b>Data retention</b> says what must be kept and for how long, by law or by need. Keeping data for ever is not safer: it costs money and can leak. A <b>legal hold</b> stops all deletion for data that may be needed in court.</p>
+<div class="callout trap"><strong>Common mistake</strong><p>Degaussing an SSD does nothing useful, because it has no magnetic storage. The exam likes this trick.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>C</b>lear, <b>P</b>urge, <b>D</b>estroy: each one is <b>harder to undo</b>.</p></div>
+<h2>Worked example: 60 laptops leave the company</h2>
+<div class="table-wrap"><table><thead><tr><th>Group</th><th>Data</th><th>Disk</th><th>Decision</th></tr></thead>
+<tbody><tr><td>40 from sales</td><td>Internal</td><td>SSD, encrypted</td><td>Cryptographic erase, then sell</td></tr>
+<tr><td>15 from human resources</td><td>Restricted</td><td>SSD, encrypted</td><td>Erase and shred the disks</td></tr>
+<tr><td>3 from the laboratory</td><td>Restricted</td><td>Old magnetic disk, not encrypted</td><td>Shred</td></tr>
+<tr><td>2 from a legal case</td><td>Under legal hold</td><td>Any</td><td>Do <b>not</b> touch. Store locked</td></tr></tbody></table></div>
+<p>Afterwards the team compares serial numbers: 58 in the certificate, 2 in the safe, 60 in the inventory. If the count did not match, one laptop would be missing, and that would be an incident. <b>Counting is part of the control.</b></p>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>NIST</td><td>National Institute of Standards and Technology</td></tr>
+<tr><td>SP</td><td>Special Publication</td></tr>
+<tr><td>SSD</td><td>Solid-state drive</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 4: Security Operations. Exam objective 4.2. Course lessons 15.1, 15.2</p>
+<h1>Asset management and disposal: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>An SSD with secret data must be made unreadable and will not be used again. What is BEST?</p>
+<ol class="options"><li>Shredding</li><li>Emptying the recycle bin</li><li>Degaussing</li><li>Quick format</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>A. Shredding.</b> Physical destruction works for all media. A magnet has no effect on flash memory.</p></details></li>
+<li><p>What is the FIRST step when a company wants to improve protection of its devices?</p>
+<ol class="options"><li>Make a complete inventory with owners</li><li>Write a retention policy</li><li>Buy a scanner</li><li>Encrypt all servers</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>A. Make a complete inventory with owners.</b> Without knowing what exists, other controls have gaps.</p></details></li>
+<li><p>A company hires a firm to destroy disks. What should it receive?</p>
+<ol class="options"><li>A new contract</li><li>A responsibility matrix</li><li>A warranty</li><li>A certificate of destruction with serial numbers</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>D. A certificate of destruction with serial numbers.</b> It is the evidence for auditors that each disk was destroyed.</p></details></li>
+<li><p>A court case is expected about project mails. The normal rule deletes mails after one year. What applies?</p>
+<ol class="options"><li>Delete as normal</li><li>Legal hold, so nothing is deleted</li><li>Encrypt and delete</li><li>Ask each user</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>B. Legal hold, so nothing is deleted.</b> The duty to keep evidence is stronger than the normal rule.</p></details></li>
+<li><p>Why is keeping all data for ever a bad idea?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>Every stored record can leak, costs money and may have to be handed over in a legal case. Privacy laws often demand deletion. Keep what the law or business needs, then delete it in a controlled way.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 4: Security Operations. Exam objective 4.2. Course lessons 15.1, 15.2</p>
+<h1>Asset management and disposal: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>You cannot protect what you do not know. Every asset needs an owner, a class and a safe end.</p></div>
+<div class="callout trap"><strong>Common mistake</strong><p>Degaussing an SSD does nothing useful, because it has no magnetic storage. The exam likes this trick.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>C</b>lear, <b>P</b>urge, <b>D</b>estroy: each one is <b>harder to undo</b>.</p></div>
+<h2>Self-check</h2>
+<details class="qa"><summary>Inventory compared with enumeration?</summary><div class="inside">Inventory is the list of assets. Enumeration finds what is really present and its parts.</div></details>
+<details class="qa"><summary>What is data remanence?</summary><div class="inside">Data that remains on a medium after deletion.</div></details>
+<details class="qa"><summary>Why does degaussing not work on an SSD?</summary><div class="inside">It stores data in flash memory, not magnetically.</div></details>
+<details class="qa"><summary>What is cryptographic erase?</summary><div class="inside">Destroying the key so that the encrypted data can never be read.</div></details>
+<details class="qa"><summary>What is a certificate of destruction?</summary><div class="inside">Proof that named media were destroyed, with method and date.</div></details>
+<details class="qa"><summary>What does a legal hold do?</summary><div class="inside">It stops deletion of data that may be evidence.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>24. Secure communication and access | CompTIA Security+ SY0-701</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 3: Security Architecture. Exam objective 3.2. Course lessons 11.4</p>
+<h1>Secure communication and access</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>A tunnel wraps private traffic so that it can cross a public network. Choose the tunnel by who connects: one person, one site or many cloud services.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Compare TLS and IPsec VPNs</li>
+<li>Explain tunnel mode, transport mode and split tunneling</li>
+<li>Say when SD-WAN and SASE help</li>
+</ul>
+<h2>VPN types</h2>
+<div class="table-wrap"><table><thead><tr><th>Type</th><th>Connects</th><th>Common protocol</th></tr></thead>
+<tbody><tr><td>Remote access</td><td>One user to the company</td><td>TLS (Transport Layer Security) or IPsec (Internet Protocol Security)</td></tr>
+<tr><td>Site-to-site</td><td>Two offices, always on</td><td>IPsec</td></tr>
+<tr><td>Clientless</td><td>A browser to a few applications</td><td>TLS</td></tr></tbody></table></div>
+<h2>TLS and IPsec</h2>
+<div class="table-wrap"><table><thead><tr><th>Point</th><th>TLS</th><th>IPsec</th></tr></thead>
+<tbody><tr><td>Layer</td><td>Above transport</td><td>Network layer</td></tr>
+<tr><td>Protects</td><td>One application or a TLS tunnel</td><td>All traffic between two addresses</td></tr>
+<tr><td>Port</td><td>Often 443, passes most firewalls</td><td>UDP (User Datagram Protocol) 500 and 4500</td></tr>
+<tr><td>Use</td><td>Web, remote access</td><td>Offices, remote access</td></tr></tbody></table></div>
+<p>IPsec parts: <b>AH</b> (Authentication Header) gives integrity and origin, but no encryption. <b>ESP</b> (Encapsulating Security Payload) gives encryption, and normally integrity too. <b>IKE</b> (Internet Key Exchange) agrees on the keys.</p>
+<div class="table-wrap"><table><thead><tr><th>Mode</th><th>What is protected</th><th>Use</th></tr></thead>
+<tbody><tr><td>Tunnel</td><td>The whole original packet, with a new header outside</td><td>Between sites</td></tr>
+<tr><td>Transport</td><td>Only the content. The original header stays visible</td><td>Between two hosts</td></tr></tbody></table></div>
+<p>All versions of SSL (Secure Sockets Layer) and TLS 1.0 and 1.1 are outdated. Use TLS 1.2 or 1.3.</p>
+<h2>Full or split tunnel</h2>
+<p><b>Full tunnel</b>: all traffic goes through the company. Safer to inspect, but slower. <b>Split tunnel</b>: only company traffic uses the tunnel and the rest goes directly to the internet. Faster, but the direct part is not inspected.</p>
+<h2>Newer designs</h2>
+<ul>
+<li><b>SD-WAN</b> (Software-defined wide area network): software chooses the best line for each application and connects branches directly to the cloud. It is about the network path. It does not give full security by itself.</li>
+<li><b>SASE</b> (Secure access service edge): network and security functions come together from the cloud. Users get the same rules at home, in a branch or on the road.</li>
+</ul>
+<h2>Remote access without a full tunnel</h2>
+<p>A gateway for remote desktop, a jump server or Zero Trust access gives one application in place of the network.</p>
+<h2>Selecting effective controls</h2>
+<div class="flow"><span>What must be protected?</span><span>From whom?</span><span>Which users and places?</span><span>What happens on failure?</span><span>Cost and work</span><span>Test</span></div>
+<div class="callout trap"><strong>Common mistake</strong><p>SD-WAN is not a security product. If the question asks for security and networking together from the cloud, the answer is SASE.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>T</b>unnel mode = <b>t</b>otal packet. <b>A</b>H = <b>a</b>uthentication only. <b>E</b>SP = <b>e</b>ncryption.</p></div>
+<h2>Worked example: three requests on one day</h2>
+<div class="table-wrap"><table><thead><tr><th>Request</th><th>Choice</th><th>Reason</th></tr></thead>
+<tbody><tr><td>Two warehouses need to be on one network, all day</td><td>Site-to-site IPsec in tunnel mode</td><td>Permanent, for all systems, no user action</td></tr>
+<tr><td>40 home workers need only two web applications</td><td>Zero Trust access or a TLS portal</td><td>No need to open the whole network</td></tr>
+<tr><td>90 shops use cloud software. All traffic goes through headquarters and is slow</td><td>SD-WAN with security from the cloud, which is SASE</td><td>Direct path to the cloud, same rules everywhere</td></tr></tbody></table></div>
+<p>For the home workers a full VPN (Virtual private network) would also work, but a stolen laptop would then see the whole network. The smaller access is the better control.</p>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>AH</td><td>Authentication Header</td></tr>
+<tr><td>ESP</td><td>Encapsulating Security Payload</td></tr>
+<tr><td>IPsec</td><td>Internet Protocol Security</td></tr>
+<tr><td>RADIUS</td><td>Remote Authentication Dial-In User Service</td></tr>
+<tr><td>SASE</td><td>Secure access service edge</td></tr>
+<tr><td>SP</td><td>Special Publication</td></tr>
+<tr><td>SSL</td><td>Secure Sockets Layer</td></tr>
+<tr><td>TLS</td><td>Transport Layer Security</td></tr>
+<tr><td>UDP</td><td>User Datagram Protocol</td></tr>
+<tr><td>UTM</td><td>Unified threat management</td></tr>
+<tr><td>VPN</td><td>Virtual private network</td></tr>
+<tr><td>IKE</td><td>Internet Key Exchange</td></tr>
+<tr><td>SD-WAN</td><td>Software-defined wide area network</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 3: Security Architecture. Exam objective 3.2. Course lessons 11.4</p>
+<h1>Secure communication and access: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>In which IPsec mode is the entire original packet encapsulated?</p>
+<ol class="options"><li>Split</li><li>Transport</li><li>Clientless</li><li>Tunnel</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>D. Tunnel.</b> A new header is added outside, which is why it fits site-to-site links.</p></details></li>
+<li><p>Remote users complain that video calls are slow because all traffic passes headquarters. Which change helps, and what is the cost?</p>
+<ol class="options"><li>Full tunnel, with more encryption</li><li>Transport mode, with no keys</li><li>AH, with no login</li><li>Split tunnel, with less inspection of direct traffic</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>D. Split tunnel, with less inspection of direct traffic.</b> Only company traffic uses the tunnel. The rest is faster but bypasses company inspection.</p></details></li>
+<li><p>Which solution brings network connection and security functions together from the cloud?</p>
+<ol class="options"><li>SD-WAN</li><li>UTM</li><li>AH</li><li>SASE</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>D. SASE.</b> It adds security services to the network path. SD-WAN handles only the path.</p></details></li>
+<li><p>Which IPsec part encrypts the data?</p>
+<ol class="options"><li>RADIUS</li><li>ESP</li><li>IKE</li><li>AH</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>B. ESP.</b> AH protects integrity only, and IKE agrees on the keys.</p></details></li>
+<li><p>A scan shows that a VPN gateway accepts TLS 1.0. What is the risk and what do you do?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>An attacker can force the connection down to the weak version. Turn off TLS 1.0 and 1.1, allow 1.2 and 1.3 with strong ciphers, check that clients support them, and scan again.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 3: Security Architecture. Exam objective 3.2. Course lessons 11.4</p>
+<h1>Secure communication and access: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>A tunnel wraps private traffic so that it can cross a public network. Choose the tunnel by who connects: one person, one site or many cloud services.</p></div>
+<div class="callout trap"><strong>Common mistake</strong><p>SD-WAN is not a security product. If the question asks for security and networking together from the cloud, the answer is SASE.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>T</b>unnel mode = <b>t</b>otal packet. <b>A</b>H = <b>a</b>uthentication only. <b>E</b>SP = <b>e</b>ncryption.</p></div>
+<h2>Self-check</h2>
+<details class="qa"><summary>Site-to-site compared with remote access VPN?</summary><div class="inside">Site-to-site connects two networks permanently. Remote access connects one user.</div></details>
+<details class="qa"><summary>AH compared with ESP?</summary><div class="inside">AH gives integrity without encryption. ESP encrypts.</div></details>
+<details class="qa"><summary>What is split tunneling?</summary><div class="inside">Only company traffic uses the VPN. Other traffic goes directly to the internet.</div></details>
+<details class="qa"><summary>What does SD-WAN do?</summary><div class="inside">It chooses the best network path for each application by software.</div></details>
+<details class="qa"><summary>What does SASE combine?</summary><div class="inside">Wide area networking and security services, delivered from the cloud.</div></details>
+<details class="qa"><summary>Which TLS versions should be used?</summary><div class="inside">1.2 and 1.3.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

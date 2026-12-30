@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>43. Incident response | CompTIA Security+ SY0-701</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 4: Security Operations. Exam objective 4.8. Course lessons 21.1, 21.2</p>
+<h1>Incident response</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Prepare before the attack. During it: detect, analyze, contain, remove, recover. Afterwards, learn. Contain before you clean.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Put the seven steps in order</li>
+<li>Choose the first action</li>
+<li>Compare tabletop and simulation</li>
+</ul>
+<h2>Words</h2>
+<p>An <b>event</b> is anything that happens. An <b>incident</b> is an event that harms security or breaks a rule. A <b>breach</b> is an incident in which data was exposed.</p>
+<h2>The process</h2>
+<div class="flow"><span>Preparation</span><span>Detection</span><span>Analysis</span><span>Containment</span><span>Eradication</span><span>Recovery</span><span>Lessons learned</span></div>
+<div class="table-wrap"><table><thead><tr><th>Step</th><th>Main work</th><th>Example</th></tr></thead>
+<tbody><tr><td>Preparation</td><td>Plan, team, contacts, tools, training</td><td>Playbook for ransomware</td></tr>
+<tr><td>Detection</td><td>Notice it</td><td>Alert, call from a user</td></tr>
+<tr><td>Analysis</td><td>Is it real? How large? How serious?</td><td>Compare logs</td></tr>
+<tr><td>Containment</td><td>Stop the spread</td><td>Isolate a laptop, block an account</td></tr>
+<tr><td>Eradication</td><td>Remove cause and leftovers</td><td>Delete malware, close the flaw</td></tr>
+<tr><td>Recovery</td><td>Return to normal and watch</td><td>Restore, test, monitor</td></tr>
+<tr><td>Lessons learned</td><td>Meeting within about two weeks</td><td>What do we change?</td></tr></tbody></table></div>
+<p>The order can go in circles. During containment you may find another infected machine and return to analysis.</p>
+<h2>Roles and playbooks</h2>
+<p>A leader decides, technicians act, one person writes the time line, and legal, HR, management and communication are included when needed. A <b>playbook</b> gives steps for one type of incident. The <b>escalation</b> rule says when to call whom.</p>
+<p>Use a separate channel for talks. If mail is broken into, the attacker may read it.</p>
+<h2>Training and testing</h2>
+<div class="table-wrap"><table><thead><tr><th>Type</th><th>How</th></tr></thead>
+<tbody><tr><td>Training</td><td>Teach roles before the event</td></tr>
+<tr><td>Tabletop exercise</td><td>Talk through a story</td></tr>
+<tr><td>Simulation</td><td>Imitate an attack, for example false phishing</td></tr></tbody></table></div>
+<h2>Two more terms</h2>
+<p><b>Root cause analysis</b> (RCA) asks why until the true reason is found. <b>Threat hunting</b> searches for attackers although no alert exists. It starts from an idea: "If someone were inside, what would I see?"</p>
+<div class="callout trap"><strong>Common mistake</strong><p>Do not restore before containment and eradication. The restored system is infected again within minutes.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>P</b>lease <b>D</b>o <b>A</b>sk <b>C</b>lever <b>E</b>xperts, <b>R</b>eally <b>L</b>isten.</p></div>
+<h2>Worked example: ransomware at 08:15</h2>
+<div class="table-wrap"><table><thead><tr><th>Time</th><th>Step</th><th>Action</th></tr></thead>
+<tbody><tr><td>08:15</td><td>Detection</td><td>A user calls: files have strange names</td></tr>
+<tr><td>08:20</td><td>Analysis</td><td>Two file shares are affected. Source: one laptop</td></tr>
+<tr><td>08:24</td><td>Containment</td><td>Laptop and shares off the network. <b>Not</b> powered off, because memory may hold evidence</td></tr>
+<tr><td>09:30</td><td>Analysis again</td><td>A second laptop calls the same address. It is isolated too</td></tr>
+<tr><td>11:00</td><td>Eradication</td><td>Both rebuilt, mail removed from all mailboxes, flaw patched</td></tr>
+<tr><td>14:00</td><td>Recovery</td><td>Files restored from last night, watched for 72 hours</td></tr>
+<tr><td>Day 9</td><td>Lessons learned</td><td>Why did the mail pass? Why did the user have write access to both shares?</td></tr></tbody></table></div>
+<p><b>Five times why:</b> Files were encrypted. Why? The user had write rights. Why? The group had not been checked for three years. Why? No owner. The <b>root cause</b> is the missing owner, not "a user clicked". A user will always click one day.</p>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>HR</td><td>Human resources</td></tr>
+<tr><td>RCA</td><td>Root cause analysis</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 4: Security Operations. Exam objective 4.8. Course lessons 21.1, 21.2</p>
+<h1>Incident response: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>Malware is confirmed on one laptop. What is the BEST next step?</p>
+<ol class="options"><li>Tell the press</li><li>Hold the lessons learned meeting</li><li>Restore from backup</li><li>Isolate the laptop</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>D. Isolate the laptop.</b> Containment stops the spread. Cleaning and recovery follow.</p></details></li>
+<li><p>In which step is the exploited flaw patched?</p>
+<ol class="options"><li>Eradication</li><li>Lessons learned</li><li>Containment</li><li>Detection</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>A. Eradication.</b> The cause is removed, so the attack cannot simply be repeated.</p></details></li>
+<li><p>Analysts search logs for signs of an attacker although no alert was raised. What is this?</p>
+<ol class="options"><li>Tabletop exercise</li><li>Recovery</li><li>Root cause analysis</li><li>Threat hunting</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>D. Threat hunting.</b> It is an active search that starts from an idea.</p></details></li>
+<li><p>Which activity belongs to preparation?</p>
+<ol class="options"><li>Writing a playbook</li><li>Removing malware</li><li>Restoring a server</li><li>Isolating a host</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>A. Writing a playbook.</b> Plans, tools and training must exist before an incident.</p></details></li>
+<li><p>A manager wants to skip the lessons learned meeting because "everything works again". What do you answer?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>Without it the cause remains and the next attack will use it again. One hour gives a list of changes with owners and dates. The meeting looks for causes, not for someone to blame.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 4: Security Operations. Exam objective 4.8. Course lessons 21.1, 21.2</p>
+<h1>Incident response: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Prepare before the attack. During it: detect, analyze, contain, remove, recover. Afterwards, learn. Contain before you clean.</p></div>
+<div class="callout trap"><strong>Common mistake</strong><p>Do not restore before containment and eradication. The restored system is infected again within minutes.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>P</b>lease <b>D</b>o <b>A</b>sk <b>C</b>lever <b>E</b>xperts, <b>R</b>eally <b>L</b>isten.</p></div>
+<h2>Self-check</h2>
+<details class="qa"><summary>What are the seven steps?</summary><div class="inside">Preparation, detection, analysis, containment, eradication, recovery and lessons learned.</div></details>
+<details class="qa"><summary>Event compared with incident?</summary><div class="inside">An event is anything that happens. An incident harms security or breaks a rule.</div></details>
+<details class="qa"><summary>What is the goal of containment?</summary><div class="inside">To limit the damage and stop the spread.</div></details>
+<details class="qa"><summary>What is root cause analysis?</summary><div class="inside">Finding the true reason, so that the problem does not return.</div></details>
+<details class="qa"><summary>Tabletop compared with simulation?</summary><div class="inside">A tabletop is a discussion. A simulation imitates a real event.</div></details>
+<details class="qa"><summary>What is a playbook?</summary><div class="inside">Step-by-step instructions for one kind of incident.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>4. Physical security and deception | CompTIA Security+ SY0-701</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 1: General Security Concepts. Exam objective 1.2. Course lessons 2.3, 2.4, 2.5</p>
+<h1>Physical security and deception</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Physical security delays and notices a person at the site. Deception gives an attacker something fake to touch, so that any contact is a warning.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Match a physical control to a threat</li>
+<li>Choose the right sensor</li>
+<li>Tell a honeypot, honeynet, honeyfile and honeytoken apart</li>
+</ul>
+<h2>Layers around a building</h2>
+<div class="flow"><span>Street: bollards</span><span>Border: fence and lighting</span><span>Door: guard and badge</span><span>Inside: vestibule and cameras</span><span>Room: lock and sensors</span></div>
+<div class="table-wrap"><table><thead><tr><th>Control</th><th>Purpose</th><th>Remember</th></tr></thead>
+<tbody><tr><td>Bollards</td><td>Stop vehicles but let people pass</td><td>Also guide people to one entrance</td></tr>
+<tr><td>Access control vestibule (older name: mantrap)</td><td>A small space with two doors. Only one is open at a time</td><td>Stops tailgating</td></tr>
+<tr><td>Fencing</td><td>Marks and protects the border</td><td>See-through or solid, with height for the need</td></tr>
+<tr><td>Video surveillance</td><td>Records, and can detect motion or faces</td><td>Needs light and a storage period</td></tr>
+<tr><td>Security guard</td><td>Can judge and react</td><td>Cannot be everywhere, costs most</td></tr>
+<tr><td>Access badge</td><td>Name, photo and often an electronic log</td><td>Must be worn and visible</td></tr>
+<tr><td>Lighting</td><td>Removes hiding places and helps cameras</td><td>Avoid deep shadows and glare</td></tr></tbody></table></div>
+<p>Two people together for a sensitive task is <b>two-person integrity</b>. No single guard or worker can then act alone.</p>
+<h2>Sensors</h2>
+<div class="table-wrap"><table><thead><tr><th>Sensor</th><th>Notices</th><th>Good for</th></tr></thead>
+<tbody><tr><td>Infrared</td><td>Heat that moves</td><td>Rooms and halls</td></tr>
+<tr><td>Pressure</td><td>A change in weight</td><td>Floor mats, display cases</td></tr>
+<tr><td>Microwave</td><td>Movement, by reflected radio waves</td><td>Large areas</td></tr>
+<tr><td>Ultrasonic</td><td>Movement or distance, by reflected sound</td><td>Closed rooms</td></tr></tbody></table></div>
+<h2>When something fails</h2>
+<p>A door that is <b>fail-safe</b> opens when power is lost, so people can leave. A door that is <b>fail-secure</b> stays locked. Life always comes first, so exits must let people out.</p>
+<h2>The environment of a server room</h2>
+<p>The course spends time here although the exam list is short. Hot aisle and cold aisle rows keep warm and cool air apart. Clean-agent fire systems put out a fire without water on the equipment. A brownout is long low voltage, a surge is long high voltage, and a spike is a very short one. Antistatic straps prevent electrostatic discharge.</p>
+<h2>Deception technology</h2>
+<p>Real users have no reason to touch these things. An alert is therefore rarely a false alarm.</p>
+<div class="table-wrap"><table><thead><tr><th>Trap</th><th>What it is</th><th>Typical alert</th></tr></thead>
+<tbody><tr><td>Honeypot</td><td>One fake system that looks weak</td><td>Someone scans or logs in</td></tr>
+<tr><td>Honeynet</td><td>Several honeypots linked as a fake network</td><td>Someone moves between them</td></tr>
+<tr><td>Honeyfile</td><td>A fake file with a tempting name, such as <code>passwords.txt</code></td><td>Someone opens it</td></tr>
+<tr><td>Honeytoken</td><td>Fake data that you can track, such as an API (Application programming interface) key, a database row or an email address</td><td>It is used somewhere</td></tr></tbody></table></div>
+<p>A <b>DNS (Domain Name System) sinkhole</b> gives a false answer for a bad domain. Infected machines then call a harmless server and reveal themselves.</p>
+<div class="callout trap"><strong>Common mistake</strong><p>A honeypot must be isolated from real systems. A badly isolated one becomes the attacker's first foothold.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p>Pot = one machine. Net = many. File = document. Token = traceable data.</p></div>
+<h2>Worked example: the uniform at the loading dock</h2>
+<p>A person in a delivery uniform walks past a guard, follows an employee through the dock door and reaches the hallway of the clean room. They try to cover a camera and are noticed.</p>
+<div class="table-wrap"><table><thead><tr><th>Layer</th><th>What happened</th><th>Better</th></tr></thead>
+<tbody><tr><td>Guard</td><td>Trusted the uniform</td><td>Check every delivery against a list</td></tr>
+<tr><td>Door</td><td>Employee held it open</td><td>Vestibule with one person at a time</td></tr>
+<tr><td>Hallway sensors</td><td>No alert, because they were off in the day</td><td>Alert on the clean room door at all hours</td></tr>
+<tr><td>Camera</td><td>Worked, someone was watching</td><td>Keep, and add a second angle</td></tr></tbody></table></div>
+<p><b>Lesson:</b> social engineering beat the first two layers. The last layer worked because layers did not depend on each other.</p>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>API</td><td>Application programming interface</td></tr>
+<tr><td>CEO</td><td>Chief executive officer</td></tr>
+<tr><td>DNS</td><td>Domain Name System</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 1: General Security Concepts. Exam objective 1.2. Course lessons 2.3, 2.4, 2.5</p>
+<h1>Physical security and deception: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>Which control BEST stops an unknown person from following an employee through a door?</p>
+<ol class="options"><li>Fence</li><li>Bollards</li><li>Access control vestibule</li><li>Lighting</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>C. Access control vestibule.</b> Its two doors let one person pass and be checked at a time. The others work farther away from the door.</p></details></li>
+<li><p>A security team places a file named <code>CEO-bonus-list.xlsx</code> on a share and gets an alert when it is opened. What is it?</p>
+<ol class="options"><li>Honeyfile</li><li>Honeynet</li><li>Honeypot</li><li>DNS sinkhole</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>A. Honeyfile.</b> It is a decoy file. A honeypot would be a whole system.</p></details></li>
+<li><p>A fake access key is stored in a code repository. Weeks later it is used from another country. What was the key?</p>
+<ol class="options"><li>A salt</li><li>An ephemeral credential</li><li>A session cookie</li><li>A honeytoken</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>D. A honeytoken.</b> It is traceable fake data. Its use proves that someone read the repository.</p></details></li>
+<li><p>Which sensor would you put under a museum display to notice that an object was lifted?</p>
+<ol class="options"><li>Ultrasonic</li><li>Pressure</li><li>Microwave</li><li>Infrared</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>B. Pressure.</b> It reacts to a change in weight. The others react to heat or movement nearby.</p></details></li>
+<li><p>A new office is next to a busy road and has glass doors at the front. Name two physical controls and say what each one stops.</p>
+<details class="answer-box"><summary>Show a solution</summary><p>Bollards stop a vehicle from driving into the glass. Badge readers with a vestibule stop people without permission and prevent tailgating. Lighting and cameras would add deterrence and evidence.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 1: General Security Concepts. Exam objective 1.2. Course lessons 2.3, 2.4, 2.5</p>
+<h1>Physical security and deception: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Physical security delays and notices a person at the site. Deception gives an attacker something fake to touch, so that any contact is a warning.</p></div>
+<div class="callout trap"><strong>Common mistake</strong><p>A honeypot must be isolated from real systems. A badly isolated one becomes the attacker's first foothold.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p>Pot = one machine. Net = many. File = document. Token = traceable data.</p></div>
+<h2>Self-check</h2>
+<details class="qa"><summary>What do bollards stop?</summary><div class="inside">Vehicles, while people can still walk through.</div></details>
+<details class="qa"><summary>What is an access control vestibule?</summary><div class="inside">A small space between two doors where only one door opens at a time.</div></details>
+<details class="qa"><summary>Which sensor reacts to body heat?</summary><div class="inside">Infrared.</div></details>
+<details class="qa"><summary>Honeypot compared with honeynet?</summary><div class="inside">One fake system, compared with a network of several fake systems.</div></details>
+<details class="qa"><summary>What is a honeytoken?</summary><div class="inside">Fake, traceable data. Its use shows that someone accessed the place where it was kept.</div></details>
+<details class="qa"><summary>Fail-safe compared with fail-secure for a door?</summary><div class="inside">Fail-safe opens so people can leave. Fail-secure stays locked.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

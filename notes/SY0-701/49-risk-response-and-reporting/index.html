@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>49. Risk appetite, response and reporting | CompTIA Security+ SY0-701</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 5: Security Program Management and Oversight. Exam objective 5.2. Course lessons 24.1, 24.3</p>
+<h1>Risk appetite, response and reporting</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Leaders decide how much risk is acceptable. For each risk choose one of four answers: mitigate, transfer, avoid or accept. Then write it down and watch it.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Separate appetite, tolerance and threshold</li>
+<li>Choose a response</li>
+<li>Read a risk register</li>
+</ul>
+<h2>How much is acceptable?</h2>
+<div class="table-wrap"><table><thead><tr><th>Term</th><th>Meaning</th><th>Example with speed</th></tr></thead>
+<tbody><tr><td>Appetite</td><td>The general amount of risk we want to take</td><td>We drive about 100</td></tr>
+<tr><td>Tolerance</td><td>How far we may differ from it</td><td>Up to 110 for a short time</td></tr>
+<tr><td>Threshold</td><td>The point where action is needed</td><td>At 110 a warning sounds</td></tr></tbody></table></div>
+<p>The appetite can be one of three kinds:</p>
+<div class="table-wrap"><table><thead><tr><th>Appetite</th><th>Attitude</th></tr></thead>
+<tbody><tr><td>Expansionary</td><td>More risk for more growth</td></tr>
+<tr><td>Neutral</td><td>Balance</td></tr>
+<tr><td>Conservative</td><td>Little risk, safety first</td></tr></tbody></table></div>
+<h2>Four responses</h2>
+<div class="table-wrap"><table><thead><tr><th>Response</th><th>What you do</th><th>Example</th></tr></thead>
+<tbody><tr><td>Mitigate</td><td>Lower likelihood or impact</td><td>Add a second factor</td></tr>
+<tr><td>Transfer</td><td>Move part of the financial loss</td><td>Insurance, contract</td></tr>
+<tr><td>Avoid</td><td>Stop the activity</td><td>Do not collect the data</td></tr>
+<tr><td>Accept</td><td>Live with it, by a decision</td><td>Small risk, expensive control</td></tr></tbody></table></div>
+<p>Acceptance has two special forms. An <b>exception</b> lets a system break a rule for a limited time. An <b>exemption</b> frees it from the rule. Both are written, approved and reviewed.</p>
+<h2>Risk register</h2>
+<div class="table-wrap"><table><thead><tr><th>Field</th><th>Example</th></tr></thead>
+<tbody><tr><td>Risk</td><td>Payroll system fails in the last week of the month</td></tr>
+<tr><td>Owner</td><td>Head of finance</td></tr>
+<tr><td>Likelihood and impact</td><td>Low, high</td></tr>
+<tr><td>Key risk indicator</td><td>Free disk space below 15 percent</td></tr>
+<tr><td>Threshold</td><td>At 10 percent, call the owner</td></tr>
+<tr><td>Response</td><td>Mitigate: second server</td></tr>
+<tr><td>Date of review</td><td>30 June</td></tr></tbody></table></div>
+<p>A <b>key risk indicator</b> (KRI) warns early. A key performance indicator tells how well something worked.</p>
+<p>The <b>risk owner</b> can decide and has the budget. The security team advises.</p>
+<h2>Reporting</h2>
+<p>Management needs trends, top risks and decisions, not 2,000 lines from a scanner. Say what changed, what it means and what you ask for.</p>
+<div class="callout trap"><strong>Common mistake</strong><p>Insurance transfers the money, not the accountability. Customers still blame you.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>MATA</b>: <b>M</b>itigate, <b>A</b>void, <b>T</b>ransfer, <b>A</b>ccept.</p></div>
+<h2>Worked example: one risk, four answers</h2>
+<p>A small shop stores card numbers for faster repeat orders.</p>
+<div class="table-wrap"><table><thead><tr><th>Response</th><th>What it looks like</th><th>Judgment</th></tr></thead>
+<tbody><tr><td>Accept</td><td>Do nothing</td><td>Not acceptable. The loss could close the shop</td></tr>
+<tr><td>Mitigate</td><td>Encrypt, limit access, test each year</td><td>Possible, costs 30,000 a year</td></tr>
+<tr><td>Transfer</td><td>Insurance for 6,000 a year</td><td>Pays part, does not protect customers or name</td></tr>
+<tr><td>Avoid</td><td>Store no numbers. The payment company gives a token</td><td>Costs almost nothing</td></tr></tbody></table></div>
+<p>The owner chose <b>avoid</b>. The question "Do we need this data at all?" often gives the cheapest answer. A small risk remains: the payment company may fail. This residual risk was <b>accepted</b> in writing by the owner, with a review in one year. Real cases often use two responses together.</p>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>KRI</td><td>Key risk indicator</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 5: Security Program Management and Oversight. Exam objective 5.2. Course lessons 24.1, 24.3</p>
+<h1>Risk appetite, response and reporting: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>A company buys cyber insurance. Which response is this?</p>
+<ol class="options"><li>Avoid</li><li>Transfer</li><li>Accept</li><li>Mitigate</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>B. Transfer.</b> Part of the financial loss moves to the insurer.</p></details></li>
+<li><p>A risky old service is switched off for good. Which response is it?</p>
+<ol class="options"><li>Transfer</li><li>Avoid</li><li>Exempt</li><li>Accept</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>B. Avoid.</b> The activity ends, so its risk ends too.</p></details></li>
+<li><p>A start-up takes high risks to grow fast. How is its appetite described?</p>
+<ol class="options"><li>Expansionary</li><li>Residual</li><li>Neutral</li><li>Conservative</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>A. Expansionary.</b> It accepts more risk for more gain.</p></details></li>
+<li><p>Which value gives an early warning that a risk is rising?</p>
+<ol class="options"><li>Statement of work</li><li>Asset value</li><li>Exemption</li><li>Key risk indicator</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>D. Key risk indicator.</b> It is measured regularly and compared with a threshold.</p></details></li>
+<li><p>A department wants to use an old system for six more months against the rule. How do you handle it correctly?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>As an exception. The risk owner signs the reason, the risk, the compensating controls and the end date. It is entered in the register and reviewed. Without an end date it would become a silent permanent risk.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 5: Security Program Management and Oversight. Exam objective 5.2. Course lessons 24.1, 24.3</p>
+<h1>Risk appetite, response and reporting: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Leaders decide how much risk is acceptable. For each risk choose one of four answers: mitigate, transfer, avoid or accept. Then write it down and watch it.</p></div>
+<div class="callout trap"><strong>Common mistake</strong><p>Insurance transfers the money, not the accountability. Customers still blame you.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>MATA</b>: <b>M</b>itigate, <b>A</b>void, <b>T</b>ransfer, <b>A</b>ccept.</p></div>
+<h2>Self-check</h2>
+<details class="qa"><summary>What are the four risk responses?</summary><div class="inside">Mitigate, transfer, avoid and accept.</div></details>
+<details class="qa"><summary>Appetite compared with tolerance?</summary><div class="inside">Appetite is the general amount of risk wanted. Tolerance is the allowed difference from it.</div></details>
+<details class="qa"><summary>What is a risk threshold?</summary><div class="inside">The level at which action must be taken.</div></details>
+<details class="qa"><summary>What is in a risk register?</summary><div class="inside">Risks with owner, level, indicators, threshold, response and review date.</div></details>
+<details class="qa"><summary>Exception compared with exemption?</summary><div class="inside">An exception is a temporary permission to differ. An exemption frees something from the rule.</div></details>
+<details class="qa"><summary>Who is the risk owner?</summary><div class="inside">The person with authority and budget to decide about the risk.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

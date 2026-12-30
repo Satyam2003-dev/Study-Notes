@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>22. Device placement and network appliances | CompTIA Security+ SY0-701</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 3: Security Architecture. Exam objective 3.2. Course lessons 11.1, 11.2</p>
+<h1>Device placement and network appliances</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Where a device stands decides what it can see and stop. How it fails decides whether you lose traffic or lose protection.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Choose inline or tap</li>
+<li>Decide between fail-open and fail-closed</li>
+<li>Give the purpose of each appliance</li>
+</ul>
+<h2>Zones and attack surface</h2>
+<p>A <b>security zone</b> is a part of the network with the same level of trust, such as internet, screened subnet, users, servers and management. Rules are written between zones. Fewer paths between them mean a smaller attack surface. <b>Connectivity</b> also counts: protect cables, provider lines and connections to other sites.</p>
+<h2>Device attributes</h2>
+<div class="table-wrap"><table><thead><tr><th>Choice</th><th>Meaning</th><th>Use</th></tr></thead>
+<tbody><tr><td>Active</td><td>Can change or stop traffic</td><td>Prevention</td></tr>
+<tr><td>Passive</td><td>Only watches</td><td>Detection</td></tr>
+<tr><td>Inline</td><td>Traffic passes through it</td><td>Needed to block</td></tr>
+<tr><td>Tap or monitor port</td><td>Gets a copy of traffic</td><td>No delay, cannot block</td></tr></tbody></table></div>
+<h2>Failure modes</h2>
+<div class="table-wrap"><table><thead><tr><th>Mode</th><th>On failure</th><th>Choose when</th></tr></thead>
+<tbody><tr><td>Fail-open</td><td>Traffic continues without inspection</td><td>Availability is more important</td></tr>
+<tr><td>Fail-closed</td><td>Traffic stops</td><td>Protection is more important</td></tr></tbody></table></div>
+<p>Write down the choice before the failure, together with the business.</p>
+<h2>Appliances</h2>
+<div class="table-wrap"><table><thead><tr><th>Device</th><th>Job</th></tr></thead>
+<tbody><tr><td>Jump server</td><td>One hardened, logged entry to protected systems</td></tr>
+<tr><td>Forward proxy</td><td>Speaks to the internet for users, filters and stores pages</td></tr>
+<tr><td>Reverse proxy</td><td>Stands in front of web servers, hides and protects them</td></tr>
+<tr><td>Intrusion detection system (IDS)</td><td>Alerts</td></tr>
+<tr><td>Intrusion prevention system (IPS)</td><td>Blocks, so it must be inline</td></tr>
+<tr><td>Load balancer</td><td>Shares work between servers and removes failed ones</td></tr>
+<tr><td>Sensor and collector</td><td>Gather data and send it to a central place</td></tr>
+<tr><td>Network access control (NAC)</td><td>Checks a device before it joins</td></tr></tbody></table></div>
+<p>Load balancers can be <b>active/active</b> (all work) or <b>active/passive</b> (one waits).</p>
+<h2>Port security with 802.1X</h2>
+<p><b>802.1X</b> asks for a login before a cable port or Wi-Fi gives access. <b>EAP</b> (Extensible Authentication Protocol) is the framework that carries the login method.</p>
+<div class="flow"><span>Supplicant: the device</span><span>Authenticator: the switch or access point</span><span>Authentication server: RADIUS</span></div>
+<p>Until the server says yes, the port passes only login messages.</p>
+<h2>How detection works</h2>
+<p><b>Signature</b> finds known patterns. <b>Anomaly</b> and <b>behavior</b> compare with normal. <b>Heuristic</b> uses rules and experience to judge something new. Signatures give fewer false alarms but miss new attacks.</p>
+<div class="callout trap"><strong>Common mistake</strong><p>An intrusion prevention system on a monitor port cannot block. If the question needs blocking, the device must be inline.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>D</b>etection = <b>d</b>oorbell. <b>P</b>revention = <b>p</b>orter who can close the door.</p></div>
+<h2>Worked example: placing five devices</h2>
+<p>A company has a web shop, 200 users and a database.</p>
+<div class="table-wrap"><table><thead><tr><th>Device</th><th>Place</th><th>Why</th></tr></thead>
+<tbody><tr><td>Firewall</td><td>Between internet, screened subnet and inside</td><td>It must see all traffic between zones</td></tr>
+<tr><td>Reverse proxy</td><td>In the screened subnet, before the web servers</td><td>Users never talk to the servers directly</td></tr>
+<tr><td>Prevention system</td><td>Inline behind the firewall, fail-closed for the shop</td><td>Card data is more important than one hour of sales</td></tr>
+<tr><td>Sensor on a tap</td><td>At the database segment</td><td>Sees strange questions without slowing the database</td></tr>
+<tr><td>Jump server</td><td>In the management zone</td><td>Only path for administrators, with recording</td></tr></tbody></table></div>
+<p>The company chose <b>fail-open</b> for the filter in front of the emergency phone system. A missed attack is bad there, but a dead phone is worse.</p>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>IDS</td><td>Intrusion detection system</td></tr>
+<tr><td>IPS</td><td>Intrusion prevention system</td></tr>
+<tr><td>NAC</td><td>Network access control</td></tr>
+<tr><td>RADIUS</td><td>Remote Authentication Dial-In User Service</td></tr>
+<tr><td>EAP</td><td>Extensible Authentication Protocol</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 3: Security Architecture. Exam objective 3.2. Course lessons 11.1, 11.2</p>
+<h1>Device placement and network appliances: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>A device must stop attacks in real time. How must it be connected?</p>
+<ol class="options"><li>To a tap</li><li>To the management port only</li><li>Inline</li><li>To a monitor port</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>C. Inline.</b> Only traffic that passes through the device can be blocked by it.</p></details></li>
+<li><p>A hospital wants patient monitors to keep working even if a security device breaks. Which mode is right?</p>
+<ol class="options"><li>Default deny</li><li>Active/passive</li><li>Fail-open</li><li>Fail-closed</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>C. Fail-open.</b> Traffic continues without inspection, because availability protects lives here.</p></details></li>
+<li><p>Which device gives administrators one controlled and logged way into a protected network?</p>
+<ol class="options"><li>Forward proxy</li><li>Collector</li><li>Jump server</li><li>Load balancer</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>C. Jump server.</b> It is hardened, watched and the only allowed source.</p></details></li>
+<li><p>In 802.1X, what is the role of the network switch?</p>
+<ol class="options"><li>Supplicant</li><li>Certificate authority</li><li>Authentication server</li><li>Authenticator</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>D. Authenticator.</b> It passes the login messages and opens the port after the server agrees.</p></details></li>
+<li><p>Users complain about slow pages after a new inline inspection device. The team wants to move it to a tap. What do they gain and lose?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>They gain speed, and a failure no longer affects traffic. They lose the ability to block, so the device only alerts. Tuning rules or using a stronger device may keep both.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 3: Security Architecture. Exam objective 3.2. Course lessons 11.1, 11.2</p>
+<h1>Device placement and network appliances: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Where a device stands decides what it can see and stop. How it fails decides whether you lose traffic or lose protection.</p></div>
+<div class="callout trap"><strong>Common mistake</strong><p>An intrusion prevention system on a monitor port cannot block. If the question needs blocking, the device must be inline.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>D</b>etection = <b>d</b>oorbell. <b>P</b>revention = <b>p</b>orter who can close the door.</p></div>
+<h2>Self-check</h2>
+<details class="qa"><summary>Inline compared with tap?</summary><div class="inside">Inline is in the path and can block. A tap gets a copy and can only watch.</div></details>
+<details class="qa"><summary>Fail-open compared with fail-closed?</summary><div class="inside">Fail-open lets traffic pass after a failure. Fail-closed stops it.</div></details>
+<details class="qa"><summary>Forward proxy compared with reverse proxy?</summary><div class="inside">A forward proxy acts for users. A reverse proxy acts for servers.</div></details>
+<details class="qa"><summary>What does a load balancer add to security?</summary><div class="inside">Availability, because it shares work and removes failed servers.</div></details>
+<details class="qa"><summary>What are the three roles in 802.1X?</summary><div class="inside">Supplicant, authenticator and authentication server.</div></details>
+<details class="qa"><summary>Signature compared with anomaly detection?</summary><div class="inside">Signatures find known attacks. Anomaly detection finds differences from normal, with more false alarms.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

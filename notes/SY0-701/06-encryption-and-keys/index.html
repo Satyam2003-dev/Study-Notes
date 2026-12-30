@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>6. Encryption and key exchange | CompTIA Security+ SY0-701</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 1: General Security Concepts. Exam objective 1.4. Course lessons 4.1, 4.2</p>
+<h1>Encryption and key exchange</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Symmetric encryption is fast but both sides need the same key. Asymmetric encryption solves the sharing problem but is slow. Real systems use both.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Say which key does what</li>
+<li>Choose the right level of encryption</li>
+<li>Match a key storage tool to a need</li>
+</ul>
+<h2>Two families</h2>
+<div class="table-wrap"><table><thead><tr><th>Point</th><th>Symmetric</th><th>Asymmetric</th></tr></thead>
+<tbody><tr><td>Keys</td><td>One shared secret key</td><td>A pair: public and private</td></tr>
+<tr><td>Speed</td><td>Fast, good for large data</td><td>Slow, good for small data</td></tr>
+<tr><td>Problem</td><td>How to share the key safely</td><td>Needs trust in the public key</td></tr>
+<tr><td>Examples</td><td>AES (Advanced Encryption Standard), ChaCha20</td><td>RSA, elliptic curve</td></tr>
+<tr><td>Number of keys for n people</td><td>n × (n − 1) ÷ 2</td><td>2 × n</td></tr></tbody></table></div>
+<p>For 10 people, symmetric encryption needs 45 keys, and asymmetric needs 20.</p>
+<h2>Which key do I use?</h2>
+<div class="table-wrap"><table><thead><tr><th>Goal</th><th>Use</th><th>Opened with</th></tr></thead>
+<tbody><tr><td>Send a secret to Bob</td><td>Bob's public key</td><td>Bob's private key</td></tr>
+<tr><td>Prove that Alice sent it</td><td>Alice's private key</td><td>Alice's public key</td></tr></tbody></table></div>
+<p>The private key is never sent to anyone.</p>
+<h2>Key exchange</h2>
+<ul>
+<li><b>Out-of-band</b>: send the key another way, for example by phone or courier.</li>
+<li><b>In-band</b>: send it over the network, protected by asymmetric encryption.</li>
+<li><b>Session key</b>: a symmetric key for one session, then thrown away.</li>
+<li><b>Diffie-Hellman</b>: both sides calculate the same secret without sending it. With new values each time (ephemeral) it gives <b>perfect forward secrecy</b> (PFS): a key stolen later cannot open old sessions.</li>
+</ul>
+<h2>Algorithms and key length</h2>
+<p>Good security comes from a well-studied public <b>algorithm</b> and a secret key, not from a secret algorithm. Longer keys take more guesses, but compare only within one family. AES with 256 bits is strong. RSA needs 2,048 bits or more because its mathematics is different. <b>DES</b> (Data Encryption Standard), <b>3DES</b> and <b>RC4</b> (Rivest Cipher 4) are old and should not be used.</p>
+<h2>Levels of encryption</h2>
+<div class="table-wrap"><table><thead><tr><th>Level</th><th>Protects</th><th>Example</th></tr></thead>
+<tbody><tr><td>Full disk</td><td>Everything on a lost device</td><td>BitLocker, FileVault</td></tr>
+<tr><td>Partition or volume</td><td>One part of a disk</td><td>A separate data volume</td></tr>
+<tr><td>File</td><td>Selected files or folders</td><td>EFS (Encrypting File System) on Windows</td></tr>
+<tr><td>Database</td><td>The whole database, often without changing the application</td><td>Transparent data encryption</td></tr>
+<tr><td>Record or column</td><td>Only the sensitive fields</td><td>Card number column</td></tr>
+<tr><td>Transport</td><td>Data moving on the network</td><td>HTTPS (Hypertext Transfer Protocol Secure), VPN (Virtual private network)</td></tr></tbody></table></div>
+<p>Full-disk encryption protects a computer that is switched off. After you log in, files are readable for you and for malware that runs as you.</p>
+<h2>Where keys live</h2>
+<div class="table-wrap"><table><thead><tr><th>Tool</th><th>What it is</th><th>Use</th></tr></thead>
+<tbody><tr><td>Trusted Platform Module (TPM)</td><td>A chip in one computer</td><td>Disk encryption keys, proof of a healthy boot</td></tr>
+<tr><td>Hardware security module (HSM)</td><td>A strong, tamper-resistant device for many keys</td><td>Web servers, certificate authorities, payment systems</td></tr>
+<tr><td>Key management system (KMS)</td><td>Central software for creating, rotating and logging keys</td><td>Many services and clouds</td></tr>
+<tr><td>Secure enclave</td><td>A separate, protected processor in a device</td><td>Phone passcode and fingerprint data</td></tr></tbody></table></div>
+<p><b>Key escrow</b> means that a trusted third party keeps a copy of a key. It helps when an employee leaves or a court orders access. It also creates another place that must be protected.</p>
+<div class="callout trap"><strong>Common mistake</strong><p>To send Bob a secret, use <b>Bob's public</b> key. Using your own private key gives proof of sender, not secrecy.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>TPM</b> = one machine. <b>HSM</b> = high volume, many keys. <b>Escrow</b> = a spare key with someone you trust.</p></div>
+<h2>Worked example: what happens when you open a bank website</h2>
+<div class="table-wrap"><table><thead><tr><th>Step</th><th>Type of cryptography</th><th>Why</th></tr></thead>
+<tbody><tr><td>The site sends its certificate</td><td>Asymmetric</td><td>Your browser can check the public key</td></tr>
+<tr><td>Both sides agree on a shared secret with ephemeral Diffie-Hellman</td><td>Asymmetric mathematics</td><td>No secret travels on the wire</td></tr>
+<tr><td>The site signs the exchange</td><td>Digital signature</td><td>Nobody can sit in the middle</td></tr>
+<tr><td>All pages are encrypted with AES</td><td>Symmetric</td><td>It is fast</td></tr>
+<tr><td>You close the session</td><td>Keys are deleted</td><td>Forward secrecy</td></tr></tbody></table></div>
+<p>This mix is called <b>hybrid</b> encryption. It uses each family for the job it does best.</p>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>AES</td><td>Advanced Encryption Standard</td></tr>
+<tr><td>DES</td><td>Data Encryption Standard</td></tr>
+<tr><td>HSM</td><td>Hardware security module</td></tr>
+<tr><td>HTTPS</td><td>Hypertext Transfer Protocol Secure</td></tr>
+<tr><td>RSA</td><td>Rivest-Shamir-Adleman</td></tr>
+<tr><td>TPM</td><td>Trusted Platform Module</td></tr>
+<tr><td>VPN</td><td>Virtual private network</td></tr>
+<tr><td>EFS</td><td>Encrypting File System</td></tr>
+<tr><td>KMS</td><td>Key management system</td></tr>
+<tr><td>PFS</td><td>Perfect forward secrecy</td></tr>
+<tr><td>RC4</td><td>Rivest Cipher 4</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 1: General Security Concepts. Exam objective 1.4. Course lessons 4.1, 4.2</p>
+<h1>Encryption and key exchange: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>Meera wants to send a file that only Ravi can open. Which key does she use?</p>
+<ol class="options"><li>Her private key</li><li>Ravi's public key</li><li>Her public key</li><li>Ravi's private key</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>B. Ravi's public key.</b> Only Ravi has the matching private key. Meera should never have Ravi's private key.</p></details></li>
+<li><p>A company must protect keys for hundreds of web servers in a tamper-resistant device. What does it need?</p>
+<ol class="options"><li>Secure cookie</li><li>TPM</li><li>Key escrow</li><li>HSM</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>D. HSM.</b> A hardware security module is made for many keys and high speed. A TPM belongs to one computer.</p></details></li>
+<li><p>Only the national ID column in a large customer table must be unreadable to database staff. Which level fits BEST?</p>
+<ol class="options"><li>Partition</li><li>Full disk</li><li>Record or column</li><li>Transport</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>C. Record or column.</b> It protects only that field and leaves the rest searchable. Disk encryption does not stop someone who can query the database.</p></details></li>
+<li><p>An attacker records encrypted traffic for a year and then steals the server's private key. Which feature keeps the old traffic safe?</p>
+<ol class="options"><li>Code signing</li><li>A longer password</li><li>Key escrow</li><li>Perfect forward secrecy</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>D. Perfect forward secrecy.</b> Each session used temporary keys that no longer exist, so the stolen key cannot open them.</p></details></li>
+<li><p>Why do we not encrypt a 50 GB backup directly with RSA?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>RSA is slow and works only on small blocks. Encrypt the backup with a random AES key, then encrypt that small key with RSA.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 1: General Security Concepts. Exam objective 1.4. Course lessons 4.1, 4.2</p>
+<h1>Encryption and key exchange: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Symmetric encryption is fast but both sides need the same key. Asymmetric encryption solves the sharing problem but is slow. Real systems use both.</p></div>
+<div class="callout trap"><strong>Common mistake</strong><p>To send Bob a secret, use <b>Bob's public</b> key. Using your own private key gives proof of sender, not secrecy.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>TPM</b> = one machine. <b>HSM</b> = high volume, many keys. <b>Escrow</b> = a spare key with someone you trust.</p></div>
+<h2>Self-check</h2>
+<details class="qa"><summary>How many keys do 20 people need with symmetric encryption, one for each pair?</summary><div class="inside">20 × 19 ÷ 2 = 190.</div></details>
+<details class="qa"><summary>Which key opens a message that was encrypted with Bob's public key?</summary><div class="inside">Bob's private key.</div></details>
+<details class="qa"><summary>What is a session key?</summary><div class="inside">A temporary symmetric key used for one session.</div></details>
+<details class="qa"><summary>What is key escrow?</summary><div class="inside">A trusted third party holds a copy of a key for recovery or legal needs.</div></details>
+<details class="qa"><summary>TPM compared with HSM?</summary><div class="inside">A TPM is a chip for one computer. An HSM is a strong device that protects many keys for an organization.</div></details>
+<details class="qa"><summary>What does perfect forward secrecy protect?</summary><div class="inside">Past sessions, even if the long-term private key is stolen later.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

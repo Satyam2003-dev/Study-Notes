@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>47. Policies, standards, procedures and guidelines | CompTIA Security+ SY0-701</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 5: Security Program Management and Oversight. Exam objective 5.1. Course lessons 23.2</p>
+<h1>Policies, standards, procedures and guidelines</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>A policy says what and why. A standard says how much, exactly. A procedure says step by step. A guideline only advises.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Sort a sentence into the right document</li>
+<li>List the policies on the exam</li>
+<li>Write a policy that lasts</li>
+</ul>
+<h2>Four levels</h2>
+<div class="table-wrap"><table><thead><tr><th>Document</th><th>Must I follow it?</th><th>Example</th></tr></thead>
+<tbody><tr><td>Policy</td><td>Yes</td><td>"Company laptops must protect data at rest"</td></tr>
+<tr><td>Standard</td><td>Yes</td><td>"AES (Advanced Encryption Standard) with 256-bit keys"</td></tr>
+<tr><td>Procedure</td><td>Yes</td><td>"1. Open settings. 2. Turn on encryption. 3. Save the key"</td></tr>
+<tr><td>Guideline</td><td>No, it is advice</td><td>"Prefer a passphrase of five words"</td></tr></tbody></table></div>
+<p>Policies change rarely. Standards and procedures change with technology. So do not write a product name into a policy.</p>
+<h2>Policies on the exam list</h2>
+<div class="table-wrap"><table><thead><tr><th>Policy</th><th>Content</th></tr></thead>
+<tbody><tr><td>Acceptable use (AUP)</td><td>What users may do with company systems. Signed before access</td></tr>
+<tr><td>Information security</td><td>General rules and roles</td></tr>
+<tr><td>Business continuity (BCP)</td><td>How work continues</td></tr>
+<tr><td>Disaster recovery (DRP)</td><td>How technology returns</td></tr>
+<tr><td>Incident response</td><td>Who does what in an attack</td></tr>
+<tr><td>Software development life cycle (SDLC)</td><td>Security in each step of development</td></tr>
+<tr><td>Change management</td><td>How changes are approved</td></tr></tbody></table></div>
+<h2>Standards on the exam list</h2>
+<p><b>Password</b> (length, reuse), <b>access control</b> (which model, how rights end), <b>physical security</b> (doors, badges) and <b>encryption</b> (algorithms, key length).</p>
+<h2>Procedures on the exam list</h2>
+<p><b>Change management</b>, <b>onboarding and offboarding</b>, and <b>playbooks</b> for incidents.</p>
+<h2>Development life cycle</h2>
+<div class="flow"><span>Plan</span><span>Requirements</span><span>Design</span><span>Code</span><span>Test</span><span>Deploy</span><span>Maintain</span></div>
+<p><b>Waterfall</b> goes one way through the phases. <b>Agile</b> works in short rounds. Security belongs in both, from the first step.</p>
+<h2>What makes a good policy</h2>
+<ul>
+<li>Approved by senior management.</li>
+<li>Short, clear and possible to follow.</li>
+<li>Has an owner, a date and consequences.</li>
+<li>Known to people, with training and a signature.</li>
+<li>Has a way to ask for an exception.</li>
+</ul>
+<div class="callout trap"><strong>Common mistake</strong><p>"Must" does not decide between policy and standard. Look at the detail. A general rule is a policy. An exact value is a standard.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>Policy</b> = why. <b>Standard</b> = what exactly. <b>Procedure</b> = how. <b>Guideline</b> = maybe.</p></div>
+<h2>Worked example: clean up one mixed document</h2>
+<p>A company has one "Password Policy" with this text: "Passwords protect our customers. They must have 14 characters. Use the tool KeyBox version 4. Click the green button, then New. We suggest a sentence from a trip."</p>
+<div class="table-wrap"><table><thead><tr><th>Sentence</th><th>Belongs to</th></tr></thead>
+<tbody><tr><td>Passwords protect our customers. Every account must have strong authentication</td><td>Policy</td></tr>
+<tr><td>14 characters, checked against leaked lists</td><td>Standard</td></tr>
+<tr><td>Click the green button, then New</td><td>Procedure</td></tr>
+<tr><td>We suggest a sentence from a trip</td><td>Guideline</td></tr>
+<tr><td>KeyBox version 4</td><td>Standard or procedure, never the policy</td></tr></tbody></table></div>
+<p><b>Benefit:</b> when KeyBox version 5 arrives, a technician changes the procedure. The board does not have to approve anything. Before the split, a new version needed a board meeting, so the document was four years old.</p>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>AES</td><td>Advanced Encryption Standard</td></tr>
+<tr><td>BCP</td><td>Business continuity plan</td></tr>
+<tr><td>DRP</td><td>Disaster recovery plan</td></tr>
+<tr><td>TLS</td><td>Transport Layer Security</td></tr>
+<tr><td>AUP</td><td>Acceptable use policy</td></tr>
+<tr><td>SDLC</td><td>Software development life cycle</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 5: Security Program Management and Oversight. Exam objective 5.1. Course lessons 23.2</p>
+<h1>Policies, standards, procedures and guidelines: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>"All remote access must use TLS 1.2 or later." What is this?</p>
+<ol class="options"><li>Policy</li><li>Procedure</li><li>Guideline</li><li>Standard</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>D. Standard.</b> It gives an exact, required value.</p></details></li>
+<li><p>Which document should a new employee sign before getting an account?</p>
+<ol class="options"><li>Playbook</li><li>Acceptable use policy</li><li>Disaster recovery plan</li><li>Encryption standard</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>B. Acceptable use policy.</b> It explains the rules for using company systems, and the signature shows that the person knows them.</p></details></li>
+<li><p>Which one is NOT mandatory?</p>
+<ol class="options"><li>Policy</li><li>Procedure</li><li>Standard</li><li>Guideline</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>D. Guideline.</b> It is a recommendation.</p></details></li>
+<li><p>A document lists the exact steps for closing the account of a person who leaves. What is it?</p>
+<ol class="options"><li>Access standard</li><li>Guideline</li><li>Offboarding procedure</li><li>Security policy</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>C. Offboarding procedure.</b> Numbered steps for a task are a procedure.</p></details></li>
+<li><p>Why should a policy not name a product?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>Products change often, and a policy needs approval by senior management. The policy states the goal. The product belongs in a standard or procedure, which can be changed quickly.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 5: Security Program Management and Oversight. Exam objective 5.1. Course lessons 23.2</p>
+<h1>Policies, standards, procedures and guidelines: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>A policy says what and why. A standard says how much, exactly. A procedure says step by step. A guideline only advises.</p></div>
+<div class="callout trap"><strong>Common mistake</strong><p>"Must" does not decide between policy and standard. Look at the detail. A general rule is a policy. An exact value is a standard.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>Policy</b> = why. <b>Standard</b> = what exactly. <b>Procedure</b> = how. <b>Guideline</b> = maybe.</p></div>
+<h2>Self-check</h2>
+<details class="qa"><summary>Policy compared with standard?</summary><div class="inside">A policy gives the general rule. A standard gives exact requirements.</div></details>
+<details class="qa"><summary>What is a procedure?</summary><div class="inside">Step-by-step instructions for a task.</div></details>
+<details class="qa"><summary>What is a guideline?</summary><div class="inside">Advice that is not mandatory.</div></details>
+<details class="qa"><summary>What does an acceptable use policy do?</summary><div class="inside">It tells users what they may and may not do with company systems.</div></details>
+<details class="qa"><summary>Business continuity compared with disaster recovery?</summary><div class="inside">Business continuity keeps work going. Disaster recovery brings technology back.</div></details>
+<details class="qa"><summary>Who should approve a policy?</summary><div class="inside">Senior management.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

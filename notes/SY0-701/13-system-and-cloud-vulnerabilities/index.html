@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>13. System, cloud and supply chain vulnerabilities | CompTIA Security+ SY0-701</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 2: Threats, Vulnerabilities, and Mitigations. Exam objective 2.3. Course lessons 6.2, 7.1, 7.2</p>
+<h1>System, cloud and supply chain vulnerabilities</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Weakness exists at every level, from the chip to the cloud setting. Ask which level is weak, because that decides who can fix it.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Sort a flaw by level</li>
+<li>Explain virtual machine escape and resource reuse</li>
+<li>React to a zero-day</li>
+</ul>
+<h2>By level</h2>
+<div class="table-wrap"><table><thead><tr><th>Level</th><th>Weakness</th><th>What helps</th></tr></thead>
+<tbody><tr><td>Operating system</td><td>Millions of lines of code, new flaws each month</td><td>Regular patching, fewer services</td></tr>
+<tr><td>Firmware</td><td>Rarely updated, often only by the maker</td><td>Inventory, updates, choose makers with support</td></tr>
+<tr><td>End-of-life hardware</td><td>No more fixes</td><td>Replace, or isolate</td></tr>
+<tr><td>Legacy system</td><td>Still needed, old design</td><td>Segmentation, compensating controls</td></tr>
+<tr><td>Virtualization</td><td>Machines share one host</td><td>Patch the hypervisor, separate sensitive machines</td></tr>
+<tr><td>Cloud</td><td>Open storage, weak access rules</td><td>Check settings all the time, use a second factor</td></tr>
+<tr><td>Cryptography</td><td>Old algorithms, weak keys</td><td>Remove DES (Data Encryption Standard), MD5 and early TLS (Transport Layer Security)</td></tr>
+<tr><td>Mobile device</td><td>Apps from outside the store, removed protections</td><td>Device management</td></tr></tbody></table></div>
+<p><b>End of life</b> usually means that sale and new features stop. <b>End of support</b> (end of service life) means that security patches stop. The second date is the dangerous one.</p>
+<h2>Virtualization</h2>
+<ul>
+<li><b>Virtual machine escape</b>: code breaks out of one virtual machine and reaches the host or its neighbors. It is rare and very serious.</li>
+<li><b>Resource reuse</b>: memory or disk space is given to a new machine while old data is still in it. The platform must clear it first.</li>
+</ul>
+<h2>Cloud</h2>
+<p>The most common cloud problem is not a clever attack. It is a setting: storage that is open to everyone, an admin account without a second factor, or a key in public code. The provider protects the building and hardware. The customer still protects the data and the settings.</p>
+<h2>Supply chain</h2>
+<div class="table-wrap"><table><thead><tr><th>Part</th><th>Example of the weakness</th></tr></thead>
+<tbody><tr><td>Service provider</td><td>A support company with access is attacked</td></tr>
+<tr><td>Hardware provider</td><td>False or changed network equipment</td></tr>
+<tr><td>Software provider</td><td>A trusted update contains a backdoor, or an open source package is taken over</td></tr></tbody></table></div>
+<p>Defenses: buy from trusted sources, check signatures, keep a list of software parts (<b>software bill of materials</b>, SBOM) and control supplier access.</p>
+<h2>Mobile</h2>
+<ul>
+<li><b>Jailbreaking</b> (Apple) or <b>rooting</b> (Android) removes the built-in protection.</li>
+<li><b>Side loading</b> installs apps from outside the official store.</li>
+</ul>
+<p>Device management can detect both and block company data.</p>
+<h2>Misconfiguration</h2>
+<p>Open permissions, default accounts, unencrypted protocols, unneeded services and forgotten test systems. These need no exploit at all. A baseline and automatic checks find them.</p>
+<h2>Zero-day</h2>
+<p>A <b>zero-day</b> is a flaw that attackers know before a fix exists. You cannot patch it, so you reduce exposure.</p>
+<div class="flow"><span>Find affected systems</span><span>Follow the vendor's workaround</span><span>Limit network access</span><span>Watch closely</span><span>Patch when it arrives</span></div>
+<p>The time from the first exploit until nearly all systems are patched is the <b>window of vulnerability</b>.</p>
+<div class="callout trap"><strong>Common mistake</strong><p>Moving to the cloud does not move responsibility for your settings. An open storage bucket is the customer's error in almost every exam question.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>Escape</b> = out of the box. <b>Reuse</b> = leftovers in the box.</p></div>
+<h2>Worked example: a zero-day on Monday morning</h2>
+<p>News: the file transfer product you use has a flaw, attacks are active, and there is no patch.</p>
+<div class="table-wrap"><table><thead><tr><th>Hour</th><th>Action</th><th>Reason</th></tr></thead>
+<tbody><tr><td>0 to 1</td><td>Look in the inventory: 3 servers, 1 open to the internet</td><td>You cannot protect what you do not know</td></tr>
+<tr><td>1 to 2</td><td>Take the internet server offline or allow only partner addresses</td><td>Attackers come from outside first</td></tr>
+<tr><td>2 to 4</td><td>Switch off the affected function, as the vendor advises</td><td>Workaround</td></tr>
+<tr><td>4 to 8</td><td>Search logs for the published signs</td><td>You may already be a victim</td></tr>
+<tr><td>Day 3</td><td>Patch arrives: test, install, scan again</td><td>Closes the window</td></tr></tbody></table></div>
+<p><b>Decision to explain to managers:</b> two days without file transfer costs less than a leak of partner data.</p>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>DES</td><td>Data Encryption Standard</td></tr>
+<tr><td>MD5</td><td>Message Digest 5</td></tr>
+<tr><td>TLS</td><td>Transport Layer Security</td></tr>
+<tr><td>SBOM</td><td>Software bill of materials</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 2: Threats, Vulnerabilities, and Mitigations. Exam objective 2.3. Course lessons 6.2, 7.1, 7.2</p>
+<h1>System, cloud and supply chain vulnerabilities: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>Malware in one virtual machine takes control of the hypervisor. What is this called?</p>
+<ol class="options"><li>Resource reuse</li><li>Side loading</li><li>Race condition</li><li>Virtual machine escape</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>D. Virtual machine escape.</b> The attack crosses the border between the guest and the host.</p></details></li>
+<li><p>Which cause is MOST common for data leaks from cloud storage?</p>
+<ol class="options"><li>Wrong access settings by the customer</li><li>Virtual machine escape</li><li>Broken encryption</li><li>Theft of the provider's disks</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>A. Wrong access settings by the customer.</b> Storage that is open to the public is a configuration error, and settings belong to the customer.</p></details></li>
+<li><p>A phone's built-in restrictions were removed so that any app can be installed. What happened?</p>
+<ol class="options"><li>Containerization</li><li>Firmware update</li><li>Jailbreaking</li><li>Cloning</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>C. Jailbreaking.</b> It removes the protection of the operating system. Side loading may follow, but it is only the installation of outside apps.</p></details></li>
+<li><p>A flaw is used in attacks, and the vendor has no patch. What is the BEST first step?</p>
+<ol class="options"><li>Run a phishing test</li><li>Wait for the patch</li><li>Find the affected systems and limit access to them</li><li>Reinstall the operating system</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>C. Find the affected systems and limit access to them.</b> Without a fix, lower exposure is the only quick protection.</p></details></li>
+<li><p>A company learns that a popular open source library has a serious flaw. How does a software bill of materials help?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>It lists the components inside each application. The company can see in minutes which products contain the library and in which version, and patch those first.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 2: Threats, Vulnerabilities, and Mitigations. Exam objective 2.3. Course lessons 6.2, 7.1, 7.2</p>
+<h1>System, cloud and supply chain vulnerabilities: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Weakness exists at every level, from the chip to the cloud setting. Ask which level is weak, because that decides who can fix it.</p></div>
+<div class="callout trap"><strong>Common mistake</strong><p>Moving to the cloud does not move responsibility for your settings. An open storage bucket is the customer's error in almost every exam question.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>Escape</b> = out of the box. <b>Reuse</b> = leftovers in the box.</p></div>
+<h2>Self-check</h2>
+<details class="qa"><summary>What is a zero-day vulnerability?</summary><div class="inside">A flaw that is known to attackers while no fix exists.</div></details>
+<details class="qa"><summary>What is resource reuse?</summary><div class="inside">Memory or storage is given to a new user while old data is still inside.</div></details>
+<details class="qa"><summary>End of life compared with end of support?</summary><div class="inside">End of life stops sales or new features. End of support stops patches.</div></details>
+<details class="qa"><summary>Who is normally responsible for an open cloud storage bucket?</summary><div class="inside">The customer, because access settings belong to the customer.</div></details>
+<details class="qa"><summary>What is side loading?</summary><div class="inside">Installing an app from outside the official store.</div></details>
+<details class="qa"><summary>What is a legacy system?</summary><div class="inside">An old system that is still needed and is hard to update or replace.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

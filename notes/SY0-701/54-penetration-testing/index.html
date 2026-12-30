@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>54. Penetration testing | CompTIA Security+ SY0-701</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 5: Security Program Management and Oversight. Exam objective 5.5. Course lessons 27.2, 27.3</p>
+<h1>Penetration testing</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>A penetration test uses real attack methods with written permission. The permission is the only difference between a tester and a criminal.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Compare known, partially known and unknown environments</li>
+<li>Separate passive from active reconnaissance</li>
+<li>Write rules of engagement</li>
+</ul>
+<h2>Types on the exam list</h2>
+<div class="table-wrap"><table><thead><tr><th>Type</th><th>What happens</th></tr></thead>
+<tbody><tr><td>Physical</td><td>Doors, badges, guards</td></tr>
+<tr><td>Offensive</td><td>The red team attacks</td></tr>
+<tr><td>Defensive</td><td>The blue team detects and stops</td></tr>
+<tr><td>Integrated</td><td>Both work together and learn. Often called purple</td></tr></tbody></table></div>
+<p>How much the tester knows is a second choice:</p>
+<div class="table-wrap"><table><thead><tr><th>Environment</th><th>The tester knows</th><th>Like</th></tr></thead>
+<tbody><tr><td>Known</td><td>Everything: plans, accounts, code</td><td>An insider, or the deepest check</td></tr>
+<tr><td>Partially known</td><td>Some facts</td><td>A partner or normal user</td></tr>
+<tr><td>Unknown</td><td>Nothing</td><td>An outsider</td></tr></tbody></table></div>
+<h2>Rules of engagement</h2>
+<p>Goal, systems in scope, systems <b>not</b> in scope, dates and hours, allowed methods, how far to go, emergency contacts, handling of data that is found, and written permission by the owner. Systems of a cloud or partner may need their permission or rules too.</p>
+<p><b>Proof of concept</b> shows that a flaw can be used and then stops. <b>Full exploitation</b> goes on to show the real damage.</p>
+<h2>Steps</h2>
+<div class="flow"><span>Planning</span><span>Reconnaissance</span><span>Discovery</span><span>Exploitation</span><span>Move and stay</span><span>Clean up</span><span>Report</span></div>
+<div class="table-wrap"><table><thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody><tr><td>Lateral movement</td><td>From one system to the next</td></tr>
+<tr><td>Pivot</td><td>Using one system as a bridge to a network that was not reachable</td></tr>
+<tr><td>Privilege escalation</td><td>Getting higher rights</td></tr>
+<tr><td>Persistence</td><td>Keeping access after a restart</td></tr></tbody></table></div>
+<h2>Reconnaissance</h2>
+<div class="table-wrap"><table><thead><tr><th>Passive</th><th>Active</th></tr></thead>
+<tbody><tr><td>No contact with the target</td><td>Sends traffic to the target</td></tr>
+<tr><td>Search engines, job adverts, social media, public DNS (Domain Name System) and company records</td><td>Port scan, version query, calling the help desk</td></tr>
+<tr><td>Hard to notice</td><td>Can be seen in logs</td></tr></tbody></table></div>
+<figure class="code"><figcaption><span>Only on systems that you own or may test</span></figcaption><pre><code>$ whois example.com
+$ nmap -sV 192.0.2.10</code></pre></figure>
+<p>The first command is passive, because it asks a public register. The second is active, because it contacts the machine.</p>
+<div class="callout trap"><strong>Common mistake</strong><p>Reading a company's job advert is passive. Sending one single packet to its server is active.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>P</b>assive = <b>p</b>ublic sources. <b>A</b>ctive = <b>a</b>nswers from the target.</p></div>
+<h2>Worked example: when the plan was too short</h2>
+<p>A bank orders a test with one sentence: "Please test our security next week".</p>
+<div class="table-wrap"><table><thead><tr><th>Missing</th><th>What happened</th><th>Rule for next time</th></tr></thead>
+<tbody><tr><td>Scope</td><td>The tester scanned a server that belongs to a partner. The partner called the police</td><td>List of addresses, partner's permission</td></tr>
+<tr><td>Time</td><td>A scan at 10:00 slowed the counters</td><td>Only 20:00 to 05:00</td></tr>
+<tr><td>Contact</td><td>At night nobody knew whether it was real</td><td>Two phone numbers and a code word</td></tr>
+<tr><td>Limits</td><td>The tester opened real customer records</td><td>Stop at proof, no customer data</td></tr>
+<tr><td>Clean up</td><td>A test account was found three months later</td><td>List of all changes, signed at the end</td></tr></tbody></table></div>
+<p>The report had good findings: a default password on a printer led to the file server in 40 minutes. But the trouble hid the message. <b>A good test begins with a good document.</b></p>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>DNS</td><td>Domain Name System</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 5: Security Program Management and Oversight. Exam objective 5.5. Course lessons 27.2, 27.3</p>
+<h1>Penetration testing: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>A tester gets network plans, accounts and source code. Which environment is this?</p>
+<ol class="options"><li>Unknown</li><li>Passive</li><li>Known</li><li>Partially known</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>C. Known.</b> The tester has full information. Older books call it white box.</p></details></li>
+<li><p>Which activity is passive reconnaissance?</p>
+<ol class="options"><li>Calling the reception</li><li>Port scan</li><li>Reading employees' public profiles</li><li>Password guessing</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>C. Reading employees' public profiles.</b> There is no contact with the company's systems or people.</p></details></li>
+<li><p>The attack team and the defense team work together and share what they see. Which type is it?</p>
+<ol class="options"><li>Integrated</li><li>Unknown</li><li>Regulatory</li><li>Physical</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>A. Integrated.</b> The aim is to learn from each step.</p></details></li>
+<li><p>From a hacked web server the tester reaches a database network that is closed to the outside. What is this?</p>
+<ol class="options"><li>Persistence</li><li>Footprinting</li><li>Attestation</li><li>Pivoting</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>D. Pivoting.</b> The first system is used as a bridge.</p></details></li>
+<li><p>What must be in your hands before you run a port scan against a company, and why?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>Written permission from someone who may give it, with scope, time and contacts. Without it the scan can be illegal, even with good intentions, and it may disturb systems.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 5: Security Program Management and Oversight. Exam objective 5.5. Course lessons 27.2, 27.3</p>
+<h1>Penetration testing: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>A penetration test uses real attack methods with written permission. The permission is the only difference between a tester and a criminal.</p></div>
+<div class="callout trap"><strong>Common mistake</strong><p>Reading a company's job advert is passive. Sending one single packet to its server is active.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>P</b>assive = <b>p</b>ublic sources. <b>A</b>ctive = <b>a</b>nswers from the target.</p></div>
+<h2>Self-check</h2>
+<details class="qa"><summary>What are the three environment types?</summary><div class="inside">Known, partially known and unknown.</div></details>
+<details class="qa"><summary>Passive compared with active reconnaissance?</summary><div class="inside">Passive uses public sources without contact. Active sends traffic or questions to the target.</div></details>
+<details class="qa"><summary>What are rules of engagement?</summary><div class="inside">Written limits for a test: scope, time, methods, contacts and permission.</div></details>
+<details class="qa"><summary>Offensive, defensive and integrated?</summary><div class="inside">Attack team, defense team, and both working together.</div></details>
+<details class="qa"><summary>What is persistence?</summary><div class="inside">Keeping access, even after a restart.</div></details>
+<details class="qa"><summary>Proof of concept compared with full exploitation?</summary><div class="inside">Proof of concept shows that the flaw works and stops. Full exploitation shows the complete damage.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

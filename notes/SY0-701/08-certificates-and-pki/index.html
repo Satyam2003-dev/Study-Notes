@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>8. Certificates and public key infrastructure | CompTIA Security+ SY0-701</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 1: General Security Concepts. Exam objective 1.4. Course lessons 4.4</p>
+<h1>Certificates and public key infrastructure</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>A certificate is a signed statement that says "this public key belongs to this name". You trust it because you trust the authority that signed it.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Follow a chain of trust</li>
+<li>Tell a certificate revocation list from OCSP</li>
+<li>Choose between wildcard, self-signed and third-party certificates</li>
+</ul>
+<h2>The problem that certificates solve</h2>
+<p>A public key can be shared with everyone, but how do you know whose key it is? An attacker could send their own key and say "I am your bank". A <b>certificate</b> connects a name to a public key, and a trusted <b>certificate authority</b> (CA) signs it. The common format is <b>X.509</b>.</p>
+<p><b>Public key infrastructure</b> (PKI) is everything around this: people, rules, hardware and software that create, share, store and cancel certificates.</p>
+<h2>Chain of trust</h2>
+<div class="flow"><span>Root authority signs</span><span>Intermediate authority signs</span><span>Website certificate</span></div>
+<p>Your browser and operating system already contain a list of root certificates. This is the <b>root of trust</b>. The root key is so important that it is kept offline. Intermediate authorities do the daily signing. If one of them is broken into, the root can cancel it.</p>
+<p>A <b>registration authority</b> (RA) checks identities and passes requests on. It does not sign certificates.</p>
+<h2>Getting a certificate</h2>
+<div class="flow"><span>Create a key pair</span><span>Put public key and name in a signing request</span><span>Authority checks ownership</span><span>Authority signs</span><span>Install the certificate</span></div>
+<figure class="code"><figcaption><span>Terminal</span></figcaption><pre><code>$ openssl req -new -newkey rsa:2048 -nodes -keyout site.key -out site.csr
+$ openssl req -in site.csr -noout -text</code></pre></figure>
+<p>The first command makes a private key and a <b>certificate signing request</b> (CSR). The second shows what the request contains: the name and the public key. The file <code>site.key</code> never leaves your server.</p>
+<h2>Kinds of certificate</h2>
+<div class="table-wrap"><table><thead><tr><th>Kind</th><th>Use</th><th>Watch out</th></tr></thead>
+<tbody><tr><td>Third-party</td><td>Public websites. Browsers trust it already</td><td>Costs work or money, needs renewal</td></tr>
+<tr><td>Self-signed</td><td>Tests, or devices inside a company</td><td>Outsiders see a warning</td></tr>
+<tr><td>Private authority</td><td>All internal services of a company</td><td>Install your own root on every device</td></tr>
+<tr><td>Wildcard</td><td><code>*.example.com</code> covers <code>shop.example.com</code></td><td>One stolen key affects all names</td></tr>
+<tr><td>Subject alternative name</td><td>Several different names in one certificate</td><td>Every name is visible</td></tr></tbody></table></div>
+<p>A wildcard covers one level only. <code>*.example.com</code> does not cover <code>a.b.example.com</code>.</p>
+<p>Checks before issue differ too. <b>Domain validation</b> proves control of the domain. <b>Extended validation</b> also checks the organization.</p>
+<h2>Cancelling a certificate</h2>
+<p>If a private key is stolen, the certificate must be <b>revoked</b> before its end date.</p>
+<div class="table-wrap"><table><thead><tr><th>Method</th><th>How it works</th><th>Weak point</th></tr></thead>
+<tbody><tr><td>Certificate revocation list (CRL)</td><td>The client downloads a list of cancelled serial numbers</td><td>Large and can be out of date</td></tr>
+<tr><td>Online Certificate Status Protocol (OCSP)</td><td>The client asks about one certificate</td><td>The authority learns who visits what</td></tr>
+<tr><td>OCSP stapling</td><td>The web server attaches a fresh signed answer</td><td>The server must support it</td></tr></tbody></table></div>
+<div class="callout trap"><strong>Common mistake</strong><p>A valid certificate and a padlock mean that the connection is encrypted and the name matches. They do not mean that the site is honest. Criminals get certificates for their own domains.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>CSR</b> asks. <b>CA</b> signs. <b>CRL</b> and <b>OCSP</b> cancel.</p></div>
+<h2>Worked example: reading browser warnings</h2>
+<div class="table-wrap"><table><thead><tr><th>Warning</th><th>Likely cause</th><th>Right action</th></tr></thead>
+<tbody><tr><td>Certificate has expired</td><td>Nobody renewed it</td><td>Site owner renews and automates it</td></tr>
+<tr><td>Name does not match</td><td>You opened <code>example.com</code>, the certificate is for <code>www.example.com</code></td><td>Owner adds the missing name</td></tr>
+<tr><td>Issuer is not trusted</td><td>Self-signed, or your device lacks the company root</td><td>Inside the company: install the root. On the internet: leave the site</td></tr>
+<tr><td>Certificate was revoked</td><td>The key may be stolen</td><td>Do not continue. The owner needs a new key and certificate</td></tr></tbody></table></div>
+<p>A company printer shows "issuer not trusted" for 300 employees. Telling them to click "continue" is the wrong answer, because it teaches them to ignore the same warning during an attack. The right answer is a certificate from the company's private authority.</p>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>CA</td><td>Certificate authority</td></tr>
+<tr><td>CRL</td><td>Certificate revocation list</td></tr>
+<tr><td>CSR</td><td>Certificate signing request</td></tr>
+<tr><td>OCSP</td><td>Online Certificate Status Protocol</td></tr>
+<tr><td>PKI</td><td>Public key infrastructure</td></tr>
+<tr><td>RA</td><td>Registration authority</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 1: General Security Concepts. Exam objective 1.4. Course lessons 4.4</p>
+<h1>Certificates and public key infrastructure: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>A web server's private key was copied by an attacker. What should be done FIRST with the certificate?</p>
+<ol class="options"><li>Turn it into a wildcard</li><li>Renew it with the same key</li><li>Revoke it</li><li>Wait until it expires</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>C. Revoke it.</b> Revoking tells clients not to trust it. The replacement must use a new key pair, because the old key is known.</p></details></li>
+<li><p>A company hosts <code>mail</code>, <code>shop</code> and <code>help</code> under example.com and wants one certificate. Which type fits BEST?</p>
+<ol class="options"><li>Root</li><li>Wildcard</li><li>Self-signed</li><li>Code signing</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>B. Wildcard.</b> <code>*.example.com</code> covers all three names at one level.</p></details></li>
+<li><p>What does an administrator send to the certificate authority?</p>
+<ol class="options"><li>The root certificate</li><li>A revocation list</li><li>The private key</li><li>A certificate signing request</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>D. A certificate signing request.</b> It contains the name and the public key. The private key stays on the server.</p></details></li>
+<li><p>Which method lets the web server deliver proof that its own certificate is still valid?</p>
+<ol class="options"><li>OCSP stapling</li><li>Key escrow</li><li>Domain validation</li><li>CRL</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>A. OCSP stapling.</b> The server attaches a recent signed answer, so the client does not contact the authority.</p></details></li>
+<li><p>Why is the root authority's key kept offline?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>Everything below depends on it. If it were stolen, every certificate in the chain would lose its value. Offline storage keeps it away from network attacks, and intermediates handle daily work.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 1: General Security Concepts. Exam objective 1.4. Course lessons 4.4</p>
+<h1>Certificates and public key infrastructure: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>A certificate is a signed statement that says "this public key belongs to this name". You trust it because you trust the authority that signed it.</p></div>
+<div class="callout trap"><strong>Common mistake</strong><p>A valid certificate and a padlock mean that the connection is encrypted and the name matches. They do not mean that the site is honest. Criminals get certificates for their own domains.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>CSR</b> asks. <b>CA</b> signs. <b>CRL</b> and <b>OCSP</b> cancel.</p></div>
+<h2>Self-check</h2>
+<details class="qa"><summary>What does a certificate connect?</summary><div class="inside">A name to a public key, confirmed by the signature of an authority.</div></details>
+<details class="qa"><summary>What is a root of trust?</summary><div class="inside">A source that is trusted by default, such as the root certificates in a browser or a hardware chip.</div></details>
+<details class="qa"><summary>CRL compared with OCSP?</summary><div class="inside">A CRL is a downloaded list of cancelled certificates. OCSP asks about one certificate in real time.</div></details>
+<details class="qa"><summary>What is the danger of a wildcard certificate?</summary><div class="inside">One stolen private key affects every subdomain that uses it.</div></details>
+<details class="qa"><summary>When is a self-signed certificate acceptable?</summary><div class="inside">For tests or internal systems where you install the trust yourself.</div></details>
+<details class="qa"><summary>What is in a certificate signing request?</summary><div class="inside">The public key and the identity details, but not the private key.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

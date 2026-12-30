@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>34. Ranking and fixing vulnerabilities | CompTIA Security+ SY0-701</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 4: Security Operations. Exam objective 4.3. Course lessons 16.2</p>
+<h1>Ranking and fixing vulnerabilities</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Do not fix by score alone. Ask how bad it is, whether it is attacked now, whether it can be reached, and what the system is worth. Then fix, scan again and report.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Tell a false positive from a false negative</li>
+<li>Rank findings with context</li>
+<li>Choose between patch, compensating control and exception</li>
+</ul>
+<h2>Confirm first</h2>
+<div class="table-wrap"><table><thead><tr><th>Result</th><th>Scanner says</th><th>Reality</th></tr></thead>
+<tbody><tr><td>True positive</td><td>Flaw</td><td>Flaw</td></tr>
+<tr><td>False positive</td><td>Flaw</td><td>No flaw</td></tr>
+<tr><td>True negative</td><td>No flaw</td><td>No flaw</td></tr>
+<tr><td>False negative</td><td>No flaw</td><td>Flaw. The most dangerous one</td></tr></tbody></table></div>
+<p>Before each scan, update the scanner's list of known flaws. This lowers false negatives.</p>
+<h2>Names and scores</h2>
+<ul>
+<li><b>CVE</b> (Common Vulnerabilities and Exposures): the public name of one flaw, such as CVE-2021-44228.</li>
+<li><b>CVSS</b> (Common Vulnerability Scoring System): a severity score from 0 to 10.</li>
+</ul>
+<div class="table-wrap"><table><thead><tr><th>Score</th><th>Level</th></tr></thead>
+<tbody><tr><td>0.1 to 3.9</td><td>Low</td></tr>
+<tr><td>4.0 to 6.9</td><td>Medium</td></tr>
+<tr><td>7.0 to 8.9</td><td>High</td></tr>
+<tr><td>9.0 to 10.0</td><td>Critical</td></tr></tbody></table></div>
+<h2>What changes the order</h2>
+<div class="table-wrap"><table><thead><tr><th>Factor</th><th>Question</th></tr></thead>
+<tbody><tr><td>Exposure factor</td><td>How much of the value would be lost?</td></tr>
+<tr><td>Environmental variables</td><td>Is it open to the internet or isolated?</td></tr>
+<tr><td>Industry and organizational impact</td><td>Would patients, money or production be hit?</td></tr>
+<tr><td>Risk tolerance</td><td>How long may this risk stay open?</td></tr>
+<tr><td>Active exploitation</td><td>Do attackers use it today?</td></tr></tbody></table></div>
+<h2>Ways to respond</h2>
+<div class="table-wrap"><table><thead><tr><th>Response</th><th>When</th></tr></thead>
+<tbody><tr><td>Patch</td><td>Normal choice</td></tr>
+<tr><td>Segment</td><td>Limits who can reach it</td></tr>
+<tr><td>Compensating control</td><td>Patch is not possible now</td></tr>
+<tr><td>Insurance</td><td>Covers part of the money, not the flaw</td></tr>
+<tr><td>Exception or exemption</td><td>Approved decision not to fix now, or not at all</td></tr></tbody></table></div>
+<p>An <b>exception</b> is usually for a time, with an end date. An <b>exemption</b> frees a system from the rule. Both need approval in writing.</p>
+<h2>Prove it and tell people</h2>
+<div class="flow"><span>Fix</span><span>Rescan</span><span>Audit</span><span>Verify by hand if needed</span><span>Report</span></div>
+<p>A report should show open flaws by age, repeated flaws and exceptions, not only a large number.</p>
+<div class="callout trap"><strong>Common mistake</strong><p>A CVSS of 9.8 on an isolated test machine may wait. A 7.5 on a public server that is attacked today goes first.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>CVE</b> = name. <b>CVSS</b> = number.</p></div>
+<h2>Worked example: four findings, one evening</h2>
+<div class="table-wrap"><table><thead><tr><th>Finding</th><th>CVSS</th><th>Reach</th><th>Attacked now?</th><th>Value</th><th>Order</th></tr></thead>
+<tbody><tr><td>A: test server without network</td><td>9.8</td><td>Isolated</td><td>No</td><td>Low</td><td>4</td></tr>
+<tr><td>B: public VPN (Virtual private network) gateway</td><td>8.1</td><td>Internet</td><td>Yes</td><td>High</td><td>1</td></tr>
+<tr><td>C: payroll database</td><td>7.2</td><td>Inside only</td><td>No</td><td>High</td><td>2</td></tr>
+<tr><td>D: 200 laptops, PDF reader</td><td>6.5</td><td>Through mail</td><td>Rarely</td><td>Medium</td><td>3</td></tr></tbody></table></div>
+<p><b>Why B is first:</b> open to everyone, already used by attackers, and it leads inside. <b>What if the VPN cannot be patched tonight?</b> Restrict it to known countries or turn off the affected function, watch it, and patch in tomorrow's window. <b>Last step:</b> scan B again. A patch that was "installed" but needs a restart does not protect.</p>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>CVE</td><td>Common Vulnerabilities and Exposures</td></tr>
+<tr><td>CVSS</td><td>Common Vulnerability Scoring System</td></tr>
+<tr><td>VPN</td><td>Virtual private network</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 4: Security Operations. Exam objective 4.3. Course lessons 16.2</p>
+<h1>Ranking and fixing vulnerabilities: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>A scanner reports a missing patch, but the administrator shows that it is installed. What is the finding?</p>
+<ol class="options"><li>Zero-day</li><li>False positive</li><li>True negative</li><li>False negative</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>B. False positive.</b> The tool reported a flaw that does not exist.</p></details></li>
+<li><p>Which result is the MOST dangerous?</p>
+<ol class="options"><li>True positive</li><li>False positive</li><li>True negative</li><li>False negative</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>D. False negative.</b> A real flaw stays unknown, so nobody protects it.</p></details></li>
+<li><p>A patch was installed on 300 servers. What should happen next?</p>
+<ol class="options"><li>Scan again</li><li>Close the ticket</li><li>Raise the CVSS</li><li>Buy insurance</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>A. Scan again.</b> Only a new scan shows that the flaw is gone everywhere.</p></details></li>
+<li><p>Which finding goes FIRST?</p>
+<ol class="options"><li>CVSS 5.0 on a printer</li><li>CVSS 9.1 on an isolated machine</li><li>CVSS 9.0 on a switched-off server</li><li>CVSS 8.0 on a public server with active attacks</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>D. CVSS 8.0 on a public server with active attacks.</b> Reach and active exploitation raise the real risk above the higher scores.</p></details></li>
+<li><p>Write a good exception for a server that cannot be patched for three months.</p>
+<details class="answer-box"><summary>Show a solution</summary><p>Name the server and the CVE, the reason, the risk, the compensating controls (own segment, monitoring), the owner who accepts it, and an end date. Review it before that date.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 4: Security Operations. Exam objective 4.3. Course lessons 16.2</p>
+<h1>Ranking and fixing vulnerabilities: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Do not fix by score alone. Ask how bad it is, whether it is attacked now, whether it can be reached, and what the system is worth. Then fix, scan again and report.</p></div>
+<div class="callout trap"><strong>Common mistake</strong><p>A CVSS of 9.8 on an isolated test machine may wait. A 7.5 on a public server that is attacked today goes first.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>CVE</b> = name. <b>CVSS</b> = number.</p></div>
+<h2>Self-check</h2>
+<details class="qa"><summary>CVE compared with CVSS?</summary><div class="inside">CVE identifies one flaw. CVSS gives its severity from 0 to 10.</div></details>
+<details class="qa"><summary>What is a false negative?</summary><div class="inside">A real flaw that the scan did not report.</div></details>
+<details class="qa"><summary>Which CVSS range is critical?</summary><div class="inside">9.0 to 10.0.</div></details>
+<details class="qa"><summary>What are environmental variables?</summary><div class="inside">Facts about your own surroundings, such as exposure to the internet, that change the priority.</div></details>
+<details class="qa"><summary>Why rescan after a fix?</summary><div class="inside">To verify that the flaw is really gone.</div></details>
+<details class="qa"><summary>What does cyber insurance do?</summary><div class="inside">It covers part of the financial loss. It does not remove the flaw.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

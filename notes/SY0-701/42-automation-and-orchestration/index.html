@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>42. Automation and orchestration | CompTIA Security+ SY0-701</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 4: Security Operations. Exam objective 4.7. Course lessons 20.1</p>
+<h1>Automation and orchestration</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Automation does one task without a person. Orchestration connects many tasks and tools. Both save time, and both repeat mistakes quickly.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Choose good tasks for automation</li>
+<li>Name benefits and risks</li>
+<li>Add guard rails</li>
+</ul>
+<h2>Two words</h2>
+<p><b>Automation</b>: a script disables an account when an employee leaves. <b>Orchestration</b>: the HR system reports the exit, the account is disabled, the badge is closed, the laptop return is ordered and a ticket is written. A <b>SOAR</b> (Security orchestration, automation and response) tool does this for security work with <b>playbooks</b>.</p>
+<h2>Use cases on the exam list</h2>
+<div class="table-wrap"><table><thead><tr><th>Use case</th><th>Example</th></tr></thead>
+<tbody><tr><td>User provisioning</td><td>New employee gets accounts by role</td></tr>
+<tr><td>Resource provisioning</td><td>A server is built with the right settings</td></tr>
+<tr><td>Guard rails</td><td>A public storage bucket is closed at once</td></tr>
+<tr><td>Security groups</td><td>Rules are set and checked by script</td></tr>
+<tr><td>Ticket creation</td><td>An alert opens a ticket with all facts</td></tr>
+<tr><td>Escalation</td><td>No answer in 15 minutes calls the next person</td></tr>
+<tr><td>Enabling and disabling services and access</td><td>Access ends when the contract ends</td></tr>
+<tr><td>Continuous integration and testing</td><td>Every code change is checked</td></tr>
+<tr><td>Integrations and APIs (Application programming interface)</td><td>Tools exchange data</td></tr></tbody></table></div>
+<h2>Benefits</h2>
+<p>Saved time, enforced baselines, standard setups, safe growth, happier staff (less boring work), fast reaction and more work with the same team (<b>workforce multiplier</b>).</p>
+<h2>Other considerations</h2>
+<div class="table-wrap"><table><thead><tr><th>Point</th><th>Meaning</th></tr></thead>
+<tbody><tr><td>Complexity</td><td>Many connected parts are hard to understand</td></tr>
+<tr><td>Cost</td><td>Tools and time before the benefit appears</td></tr>
+<tr><td>Single point of failure</td><td>If the tool stops, everything stops</td></tr>
+<tr><td>Technical debt</td><td>A quick solution that must be paid for later</td></tr>
+<tr><td>Ongoing supportability</td><td>Who repairs the script when the author leaves?</td></tr></tbody></table></div>
+<h2>A small script</h2>
+<figure class="code"><figcaption><span>find-stale-users.sh</span></figcaption><pre><code>#!/bin/bash
+lastlog -b 90 | awk 'NR&gt;1 {print $1}'</code></pre></figure>
+<p>It lists people who have not logged in for 90 days, or never. It changes nothing. A person reads it before any account is disabled. Begin with <b>read only</b>, then <b>suggest</b>, then <b>act</b>.</p>
+<p>Languages to know by name: <b>Python</b>, <b>Bash</b> and <b>PowerShell</b>.</p>
+<div class="callout trap"><strong>Common mistake</strong><p>Automation does not remove the need for people. For actions that can stop business, keep an approval step.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>A</b>utomation = <b>a</b> task. <b>O</b>rchestration = the whole <b>o</b>rchestra.</p></div>
+<h2>Worked example: phishing report by playbook</h2>
+<p>Before: an analyst needs 35 minutes for each reported mail, and 40 arrive each day.</p>
+<div class="table-wrap"><table><thead><tr><th>Step</th><th>Done by</th></tr></thead>
+<tbody><tr><td>Take links and attachments from the mail</td><td>Tool</td></tr>
+<tr><td>Compare with threat feeds, open in a sandbox</td><td>Tool</td></tr>
+<tr><td>Search for the same mail in other mailboxes</td><td>Tool</td></tr>
+<tr><td>Decide: harmful or not</td><td>Clear cases: tool. Unclear: person</td></tr>
+<tr><td>Remove the mail, block the domain</td><td>Tool, after approval if more than 50 mailboxes</td></tr>
+<tr><td>Answer the reporter</td><td>Tool</td></tr></tbody></table></div>
+<p>Now a person spends 4 minutes on 8 unclear mails: about half an hour a day in place of 23 hours. <b>The guard rail</b> is the limit of 50 mailboxes. One day the tool wrongly marked the salary mail as harmful. The approval step stopped it from deleting 3,000 messages.</p>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>API</td><td>Application programming interface</td></tr>
+<tr><td>HR</td><td>Human resources</td></tr>
+<tr><td>SOAR</td><td>Security orchestration, automation and response</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 4: Security Operations. Exam objective 4.7. Course lessons 20.1</p>
+<h1>Automation and orchestration: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>A tool receives an alert, asks three systems for facts, blocks an address and opens a ticket. What is this?</p>
+<ol class="options"><li>Orchestration</li><li>Federation</li><li>Scripting error</li><li>Automation of one task</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>A. Orchestration.</b> Several tools and steps are joined in one flow.</p></details></li>
+<li><p>A cloud storage bucket is made public, and one minute later a script closes it. What is the script?</p>
+<ol class="options"><li>A baseline</li><li>Technical debt</li><li>A honeypot</li><li>A guard rail</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>D. A guard rail.</b> It keeps settings inside safe limits automatically.</p></details></li>
+<li><p>The only person who understands a critical script leaves. Which consideration was ignored?</p>
+<ol class="options"><li>Reaction time</li><li>Scaling</li><li>Employee retention</li><li>Ongoing supportability</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>D. Ongoing supportability.</b> Scripts need documentation, version control and more than one person who knows them.</p></details></li>
+<li><p>Which task is the BEST first candidate for automation?</p>
+<ol class="options"><li>Frequent, simple steps with clear rules</li><li>Accepting risk</li><li>Talks with the press</li><li>Rare and difficult decisions</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>A. Frequent, simple steps with clear rules.</b> The benefit is high and errors are easy to see.</p></details></li>
+<li><p>A script that disables unused accounts turned off the backup account, and backups stopped. Name three improvements.</p>
+<details class="answer-box"><summary>Show a solution</summary><p>Exclude service accounts by a maintained list, start with a report and approval before action, and alert when backups fail. Test in a small group first and keep an easy way to undo it.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 4: Security Operations. Exam objective 4.7. Course lessons 20.1</p>
+<h1>Automation and orchestration: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Automation does one task without a person. Orchestration connects many tasks and tools. Both save time, and both repeat mistakes quickly.</p></div>
+<div class="callout trap"><strong>Common mistake</strong><p>Automation does not remove the need for people. For actions that can stop business, keep an approval step.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>A</b>utomation = <b>a</b> task. <b>O</b>rchestration = the whole <b>o</b>rchestra.</p></div>
+<h2>Self-check</h2>
+<details class="qa"><summary>Automation compared with orchestration?</summary><div class="inside">Automation does one task. Orchestration connects tasks and tools into a flow.</div></details>
+<details class="qa"><summary>What is a SOAR platform?</summary><div class="inside">A tool that connects security systems and runs response playbooks.</div></details>
+<details class="qa"><summary>What is a guard rail?</summary><div class="inside">An automatic limit that prevents or corrects unsafe settings.</div></details>
+<details class="qa"><summary>What is technical debt?</summary><div class="inside">Later work caused by a quick solution today.</div></details>
+<details class="qa"><summary>What does workforce multiplier mean?</summary><div class="inside">The same team can do more work.</div></details>
+<details class="qa"><summary>Why can automation be a single point of failure?</summary><div class="inside">Many processes depend on it, so its failure stops them all.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

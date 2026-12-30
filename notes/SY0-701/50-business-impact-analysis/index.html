@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>50. Business impact analysis | CompTIA Security+ SY0-701</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 5: Security Program Management and Oversight. Exam objective 5.2. Course lessons 24.4</p>
+<h1>Business impact analysis</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Find out which work cannot wait. RTO is about time without service. RPO is about lost data. The business sets both, and technology must meet them.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Tell RTO from RPO</li>
+<li>Calculate MTTR and MTBF</li>
+<li>Turn an impact into a requirement</li>
+</ul>
+<h2>What the analysis asks</h2>
+<p>A business impact analysis (BIA) asks:</p>
+<ul>
+<li>Which processes are essential?</li>
+<li>What do they need: people, systems, suppliers, rooms?</li>
+<li>What happens after one hour, one day, one week without them?</li>
+<li>Are there special times, such as the end of the month?</li>
+</ul>
+<h2>Four numbers</h2>
+<div class="table-wrap"><table><thead><tr><th>Term</th><th>Question</th><th>Looks</th></tr></thead>
+<tbody><tr><td>RTO: recovery time objective</td><td>How long until it must work again?</td><td>Forward from the failure</td></tr>
+<tr><td>RPO: recovery point objective</td><td>How much data, in time, may be lost?</td><td>Back from the failure</td></tr>
+<tr><td>MTTR: mean time to repair</td><td>How long does a repair take on average?</td><td>At past repairs</td></tr>
+<tr><td>MTBF: mean time between failures</td><td>How long does it run between failures?</td><td>At reliability</td></tr></tbody></table></div>
+<p>The course adds <b>maximum tolerable downtime</b> (MTD): the longest time the business can survive without the process. The RTO must be shorter.</p>
+<div class="flow"><span>Last backup</span><span>RPO: data lost</span><span>Failure</span><span>RTO: time to restore</span><span>Service works</span></div>
+<h2>Formulas</h2>
+<div class="table-wrap"><table><thead><tr><th>Value</th><th>Formula</th></tr></thead>
+<tbody><tr><td>MTTR</td><td>Total repair time ÷ number of repairs</td></tr>
+<tr><td>MTBF</td><td>Total running time ÷ number of failures</td></tr>
+<tr><td>Availability</td><td>MTBF ÷ (MTBF + MTTR)</td></tr></tbody></table></div>
+<h2>From numbers to design</h2>
+<div class="table-wrap"><table><thead><tr><th>Need</th><th>Typical solution</th></tr></thead>
+<tbody><tr><td>RPO of 24 hours</td><td>Nightly backup</td></tr>
+<tr><td>RPO of 15 minutes</td><td>Copy of the transaction log every 15 minutes</td></tr>
+<tr><td>RPO near zero</td><td>Synchronous replication</td></tr>
+<tr><td>RTO of days</td><td>Cold site</td></tr>
+<tr><td>RTO of hours</td><td>Warm site, tested restore</td></tr>
+<tr><td>RTO of minutes</td><td>Hot site, automatic fail over</td></tr></tbody></table></div>
+<p>Shorter numbers cost more. The best point is where cost of downtime and cost of recovery meet.</p>
+<div class="callout trap"><strong>Common mistake</strong><p>Backup frequency is about <b>RPO</b>. Fast hardware and a hot site are about <b>RTO</b>.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p>R<b>P</b>O = <b>P</b>ast data. R<b>T</b>O = <b>T</b>ime to return.</p></div>
+<h2>Worked example: the ticket shop</h2>
+<p>A cinema chain sells 600 tickets an hour in the evening, 10 in the morning.</p>
+<div class="table-wrap"><table><thead><tr><th>Question</th><th>Answer</th></tr></thead>
+<tbody><tr><td>Loss per hour in the evening</td><td>600 × 8 = 4,800, plus angry visitors</td></tr>
+<tr><td>Longest time without sales</td><td>2 hours. After that people go elsewhere</td></tr>
+<tr><td>RTO chosen</td><td>1 hour</td></tr>
+<tr><td>Lost orders that can be accepted</td><td>5 minutes, because paid seats must be known</td></tr>
+<tr><td>RPO chosen</td><td>5 minutes</td></tr>
+<tr><td>Present state</td><td>Nightly backup, last restore took 6 hours</td></tr></tbody></table></div>
+<p><b>Gap:</b> data loss could be 24 hours against 5 minutes, and recovery takes 6 hours against 1. The plan: replicate the order database, keep a warm second server and test the switch on a Tuesday morning, when only 10 people buy.</p>
+<p>In the last year the system failed 4 times with 2, 1, 3 and 2 hours of repair. MTTR = 8 ÷ 4 = <b>2 hours</b>. This also misses the RTO, so faster repair alone was not enough.</p>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>BIA</td><td>Business impact analysis</td></tr>
+<tr><td>MTBF</td><td>Mean time between failures</td></tr>
+<tr><td>MTD</td><td>Maximum tolerable downtime</td></tr>
+<tr><td>MTTR</td><td>Mean time to repair</td></tr>
+<tr><td>RPO</td><td>Recovery point objective</td></tr>
+<tr><td>RTO</td><td>Recovery time objective</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 5: Security Program Management and Oversight. Exam objective 5.2. Course lessons 24.4</p>
+<h1>Business impact analysis: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>A company can lose at most 30 minutes of data. What is this value?</p>
+<ol class="options"><li>MTBF</li><li>RTO</li><li>MTTR</li><li>RPO</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>D. RPO.</b> It is data loss measured in time.</p></details></li>
+<li><p>A system had 3 failures in 900 hours of running. What is the MTBF?</p>
+<ol class="options"><li>2,700 hours</li><li>900 hours</li><li>300 hours</li><li>3 hours</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>C. 300 hours.</b> 900 ÷ 3 = 300 hours.</p></details></li>
+<li><p>Backups run each night at 01:00. The server fails at 17:00. How much data can be lost?</p>
+<ol class="options"><li>1 hour</li><li>8 hours</li><li>24 hours</li><li>16 hours</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>D. 16 hours.</b> From 01:00 to 17:00 is 16 hours. The worst case is almost 24 hours, just before the next backup.</p></details></li>
+<li><p>Who should decide how long the order system may be down?</p>
+<ol class="options"><li>The backup software maker</li><li>The business owner of the process</li><li>The network technician</li><li>The external tester</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>B. The business owner of the process.</b> The business knows the damage. Technology then finds a way to meet the value.</p></details></li>
+<li><p>The RTO is 4 hours, but a restore test took 9 hours. Name two honest options.</p>
+<details class="answer-box"><summary>Show a solution</summary><p>Improve the solution, for example with a warm server, faster storage or automatic setup. Or the business accepts a longer RTO in writing. Leaving 4 hours on paper is not honest, because everyone plans with a false number.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 5: Security Program Management and Oversight. Exam objective 5.2. Course lessons 24.4</p>
+<h1>Business impact analysis: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Find out which work cannot wait. RTO is about time without service. RPO is about lost data. The business sets both, and technology must meet them.</p></div>
+<div class="callout trap"><strong>Common mistake</strong><p>Backup frequency is about <b>RPO</b>. Fast hardware and a hot site are about <b>RTO</b>.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p>R<b>P</b>O = <b>P</b>ast data. R<b>T</b>O = <b>T</b>ime to return.</p></div>
+<h2>Self-check</h2>
+<details class="qa"><summary>RTO compared with RPO?</summary><div class="inside">RTO is the time until service returns. RPO is the acceptable data loss in time.</div></details>
+<details class="qa"><summary>How is MTTR calculated?</summary><div class="inside">Total repair time divided by the number of repairs.</div></details>
+<details class="qa"><summary>How is MTBF calculated?</summary><div class="inside">Total running time divided by the number of failures.</div></details>
+<details class="qa"><summary>What does a business impact analysis find?</summary><div class="inside">Essential processes, what they need, and the effect of an outage over time.</div></details>
+<details class="qa"><summary>Which value decides backup frequency?</summary><div class="inside">RPO.</div></details>
+<details class="qa"><summary>Why must RTO be shorter than maximum tolerable downtime?</summary><div class="inside">The service must be back before the damage becomes unacceptable.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

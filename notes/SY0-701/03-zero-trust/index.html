@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>3. Zero Trust | CompTIA Security+ SY0-701</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 1: General Security Concepts. Exam objective 1.2. Course lessons 2.2</p>
+<h1>Zero Trust</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Being inside the network earns nothing. Each request is checked by a decision point in the control plane and enforced in the data plane.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Explain why the inside network is not trusted</li>
+<li>Place each component in the right plane</li>
+<li>Follow one request from the user to the resource</li>
+</ul>
+<h2>The old idea and the new one</h2>
+<p>The old design was a castle. The wall was strong and everybody inside was trusted. One stolen laptop was enough to walk from room to room. <b>Zero Trust</b> removes that inside trust. Every person, device and process must prove itself for each resource, again and again.</p>
+<div class="table-wrap"><table><thead><tr><th>Assumption</th><th>What it means in practice</th></tr></thead>
+<tbody><tr><td>The network is already hostile</td><td>Encrypt and check internal traffic too</td></tr>
+<tr><td>Devices may not belong to you</td><td>Check device health, not only ownership</td></tr>
+<tr><td>Trust ends quickly</td><td>Access is given for one session, not for ever</td></tr>
+<tr><td>Location proves nothing</td><td>An office address is only one signal</td></tr></tbody></table></div>
+<h2>Two planes</h2>
+<p>A plane is a way to separate two jobs. It is not a separate cable.</p>
+<div class="table-wrap"><table><thead><tr><th>Plane</th><th>Job</th><th>Contains</th></tr></thead>
+<tbody><tr><td>Control plane</td><td>Decides</td><td>Policy Engine, Policy Administrator, adaptive identity, threat scope reduction, policy-driven access control</td></tr>
+<tr><td>Data plane</td><td>Carries the real traffic</td><td>Subject and system, Policy Enforcement Point, implicit trust zones</td></tr></tbody></table></div>
+<h2>The components</h2>
+<ul>
+<li><b>Policy Engine</b> (PE): decides to grant, deny or end access. It looks at policy, identity, device and threat data.</li>
+<li><b>Policy Administrator</b> (PA): carries the decision out. It creates the token or credential and tells the enforcement point to open or close the path.</li>
+<li><b>Policy Decision Point</b> (PDP): the engine and the administrator together.</li>
+<li><b>Policy Enforcement Point</b> (PEP): the gate in the data plane. All traffic passes it. It allows, watches and ends the connection, but does not decide.</li>
+</ul>
+<div class="flow"><span>Subject asks</span><span>Enforcement point stops it</span><span>Engine decides</span><span>Administrator issues a token</span><span>Enforcement point opens the path</span><span>Resource</span></div>
+<h2>Control plane ideas on the exam list</h2>
+<ul>
+<li><b>Adaptive identity</b>: ask for more proof when the risk is higher, for example a new country, an unknown device or a contractor account.</li>
+<li><b>Threat scope reduction</b>: fewer entry points and small access areas, so one break-in reaches little.</li>
+<li><b>Policy-driven access control</b>: many facts about the request are combined with a written rule to reach a decision.</li>
+<li><b>Security zones</b>: more than source and destination address. Traffic from an untrusted zone to a trusted zone can be denied by rule.</li>
+</ul>
+<p>An <b>implicit trust zone</b> is an area where traffic is trusted only because of where it is. Zero Trust tries to make such areas as small as possible, ideally only the space directly behind the enforcement point.</p>
+<div class="callout trap"><strong>Common mistake</strong><p>The enforcement point does not make the decision. If the question says "decides", the answer is the Policy Engine. If it says "allows, monitors and terminates the connection", it is the Policy Enforcement Point.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>E</b>ngine = brain. <b>A</b>dministrator = messenger. <b>E</b>nforcement point = door.</p></div>
+<h2>Worked example: a contractor and the heating system</h2>
+<p>A contractor services smart lights and heating in 12 buildings. The old way was a VPN (Virtual private network) account with access to the whole network.</p>
+<div class="table-wrap"><table><thead><tr><th>Moment</th><th>What happens</th><th>Component</th></tr></thead>
+<tbody><tr><td>09:00 The contractor opens the heating console</td><td>The request is stopped at the gate</td><td>Policy Enforcement Point</td></tr>
+<tr><td>Identity, device patch level and time are checked</td><td>All fit the rule for contractors</td><td>Policy Engine</td></tr>
+<tr><td>A token for one hour and one console is created</td><td>The gate is told to open</td><td>Policy Administrator</td></tr>
+<tr><td>09:40 The same account asks for the file server</td><td>No rule allows it, so it is denied</td><td>Engine decides, enforcement point blocks</td></tr>
+<tr><td>09:45 The laptop's malware protection is switched off</td><td>Risk has changed, so the session ends</td><td>Continuous check</td></tr></tbody></table></div>
+<p><b>Result:</b> a stolen contractor password now reaches one console for a short time, and only from a healthy device.</p>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>VPN</td><td>Virtual private network</td></tr>
+<tr><td>PA</td><td>Policy Administrator</td></tr>
+<tr><td>PDP</td><td>Policy Decision Point</td></tr>
+<tr><td>PE</td><td>Policy Engine</td></tr>
+<tr><td>PEP</td><td>Policy Enforcement Point</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 1: General Security Concepts. Exam objective 1.2. Course lessons 2.2</p>
+<h1>Zero Trust: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>In a Zero Trust design, which component makes the final choice to grant access?</p>
+<ol class="options"><li>Policy Administrator</li><li>Data plane</li><li>Policy Engine</li><li>Policy Enforcement Point</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>C. Policy Engine.</b> The engine evaluates policy and signals and decides. The administrator communicates that decision, and the enforcement point carries it out on the traffic.</p></details></li>
+<li><p>A user signs in from a new country at night, and the system asks for an extra factor. Which idea is this?</p>
+<ol class="options"><li>Accounting</li><li>Fail-open</li><li>Adaptive identity</li><li>Implicit trust</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>C. Adaptive identity.</b> The proof that is needed changes with the risk of the request.</p></details></li>
+<li><p>Where is the Policy Enforcement Point found?</p>
+<ol class="options"><li>In the log server</li><li>In the certificate authority</li><li>In the data plane</li><li>In the control plane</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>C. In the data plane.</b> It sits in the path of the real traffic. The decision parts are in the control plane.</p></details></li>
+<li><p>Which change BEST shows threat scope reduction?</p>
+<ol class="options"><li>A longer password for everyone</li><li>Keeping logs for a year</li><li>A second internet provider</li><li>Giving a support tool access to one application instead of the whole network</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>D. Giving a support tool access to one application instead of the whole network.</b> It limits what can be reached if the account is stolen.</p></details></li>
+<li><p>A manager says "we have a VPN, so we already have Zero Trust". What is missing?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>A VPN checks the user once and then usually opens a large part of the network. Zero Trust checks identity, device and context for each resource, gives only that access, and keeps checking during the session.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 1: General Security Concepts. Exam objective 1.2. Course lessons 2.2</p>
+<h1>Zero Trust: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Being inside the network earns nothing. Each request is checked by a decision point in the control plane and enforced in the data plane.</p></div>
+<div class="callout trap"><strong>Common mistake</strong><p>The enforcement point does not make the decision. If the question says "decides", the answer is the Policy Engine. If it says "allows, monitors and terminates the connection", it is the Policy Enforcement Point.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>E</b>ngine = brain. <b>A</b>dministrator = messenger. <b>E</b>nforcement point = door.</p></div>
+<h2>Self-check</h2>
+<details class="qa"><summary>What is an implicit trust zone?</summary><div class="inside">An area where traffic is trusted only because of its location.</div></details>
+<details class="qa"><summary>What two parts form the Policy Decision Point?</summary><div class="inside">The Policy Engine and the Policy Administrator.</div></details>
+<details class="qa"><summary>What does the Policy Administrator do?</summary><div class="inside">It creates the token or credential and tells the enforcement point to open or close the path.</div></details>
+<details class="qa"><summary>Which plane decides and which plane carries traffic?</summary><div class="inside">The control plane decides. The data plane carries traffic.</div></details>
+<details class="qa"><summary>What is adaptive identity?</summary><div class="inside">Changing how much proof is needed according to the risk of the request.</div></details>
+<details class="qa"><summary>What is the goal of threat scope reduction?</summary><div class="inside">Fewer entry points and a smaller area that one break-in can reach.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

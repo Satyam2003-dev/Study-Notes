@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>41. Multifactor authentication and passwords | CompTIA Security+ SY0-701</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 4: Security Operations. Exam objective 4.6. Course lessons 19.3, 19.4</p>
+<h1>Multifactor authentication and passwords</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Two factors must be of different kinds. The strongest methods do not send a secret that can be stolen or typed into a false page.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Count factors correctly</li>
+<li>Compare tokens, keys and biometrics</li>
+<li>Apply modern password advice</li>
+</ul>
+<h2>Factors</h2>
+<div class="table-wrap"><table><thead><tr><th>Factor</th><th>Examples</th></tr></thead>
+<tbody><tr><td>Something you know</td><td>Password, PIN, security question</td></tr>
+<tr><td>Something you have</td><td>Phone app, smart card, security key</td></tr>
+<tr><td>Something you are</td><td>Fingerprint, face, iris</td></tr>
+<tr><td>Somewhere you are</td><td>Network address, GPS (Global Positioning System)</td></tr></tbody></table></div>
+<p>Multifactor authentication (MFA) needs two or more <b>different</b> factors. A password and a PIN are <b>one</b> factor, because both are known. A card and a PIN are <b>two</b>.</p>
+<h2>Methods</h2>
+<div class="table-wrap"><table><thead><tr><th>Method</th><th>Note</th></tr></thead>
+<tbody><tr><td>Code by text message</td><td>Better than nothing. The phone number can be taken over</td></tr>
+<tr><td>Authenticator app (soft token)</td><td>Time-based one-time password (TOTP): new code about every 30 seconds</td></tr>
+<tr><td>Hardware token (hard token)</td><td>Small device with a code</td></tr>
+<tr><td>Push message</td><td>Easy, but people may approve by habit. Number matching helps</td></tr>
+<tr><td>Security key (FIDO2)</td><td>Checks the real site. Strong against phishing</td></tr>
+<tr><td>Smart card</td><td>Certificate and PIN</td></tr></tbody></table></div>
+<p>Soft and hard tokens can still be tricked: a user can type the code into a false page. A security key answers only the correct domain.</p>
+<h2>Biometrics</h2>
+<div class="table-wrap"><table><thead><tr><th>Rate</th><th>Meaning</th><th>Effect</th></tr></thead>
+<tbody><tr><td>False acceptance rate (FAR)</td><td>A wrong person is let in</td><td>Security problem</td></tr>
+<tr><td>False rejection rate (FRR)</td><td>The right person is refused</td><td>Annoying</td></tr>
+<tr><td>Crossover error rate (CER)</td><td>The point where both are equal</td><td>Lower is better, used to compare systems</td></tr></tbody></table></div>
+<p>A more sensitive setting lowers false acceptance and raises false rejection. A fingerprint cannot be changed after a theft, so store a template in protected hardware.</p>
+<h2>Passwords</h2>
+<div class="table-wrap"><table><thead><tr><th>Concept</th><th>Good practice</th></tr></thead>
+<tbody><tr><td>Length</td><td>Most important. A long phrase is best</td></tr>
+<tr><td>Complexity</td><td>Helps, but forced rules lead to <code>Summer2026!</code></td></tr>
+<tr><td>Reuse</td><td>Never use the same one twice</td></tr>
+<tr><td>Expiration and age</td><td>Old rule: change every 60 or 90 days. Newer NIST (National Institute of Standards and Technology) advice: change when there is a sign of theft</td></tr>
+<tr><td>Password manager</td><td>Creates and stores different long passwords</td></tr>
+<tr><td>Passwordless</td><td>Passkey, key or biometrics in place of a password</td></tr></tbody></table></div>
+<p><b>Minimum age</b> stops a user from changing the password ten times in a row to get back to the old one.</p>
+<div class="callout trap"><strong>Common mistake</strong><p>Two different passwords are not multifactor. The exam often hides this in a story.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>FAR</b> = <b>a</b>ttacker accepted. <b>FRR</b> = <b>r</b>ight person rejected.</p></div>
+<h2>Worked example: how strong is each login?</h2>
+<div class="table-wrap"><table><thead><tr><th>Login</th><th>Factors</th><th>Stolen password?</th><th>False website?</th></tr></thead>
+<tbody><tr><td>Password + security question</td><td>1</td><td>Weak</td><td>Weak</td></tr>
+<tr><td>Password + text message code</td><td>2</td><td>Good</td><td>Weak, the code can be passed on</td></tr>
+<tr><td>Password + app code</td><td>2</td><td>Good</td><td>Weak, for the same reason</td></tr>
+<tr><td>Password + push with number</td><td>2</td><td>Good</td><td>Medium</td></tr>
+<tr><td>Passkey with fingerprint</td><td>2</td><td>No password exists</td><td>Strong</td></tr></tbody></table></div>
+<p>A bank with 5,000 users cannot give everybody keys tomorrow. A good plan: keys for administrators and the payment team this month, app with number matching for all others, and no text messages after one year. <b>Start where the damage would be largest.</b></p>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>CER</td><td>Crossover error rate</td></tr>
+<tr><td>FAR</td><td>False acceptance rate</td></tr>
+<tr><td>FIDO2</td><td>Fast Identity Online 2</td></tr>
+<tr><td>FRR</td><td>False rejection rate</td></tr>
+<tr><td>MFA</td><td>Multifactor authentication</td></tr>
+<tr><td>NIST</td><td>National Institute of Standards and Technology</td></tr>
+<tr><td>PIN</td><td>Personal identification number</td></tr>
+<tr><td>GPS</td><td>Global Positioning System</td></tr>
+<tr><td>TOTP</td><td>Time-based one-time password</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 4: Security Operations. Exam objective 4.6. Course lessons 19.3, 19.4</p>
+<h1>Multifactor authentication and passwords: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>Which is real multifactor authentication?</p>
+<ol class="options"><li>Two security questions</li><li>Password and PIN</li><li>Fingerprint and iris</li><li>Smart card and PIN</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>D. Smart card and PIN.</b> A card is something you have, and a PIN is something you know. The others use one kind twice.</p></details></li>
+<li><p>Which method protects BEST against a false login page?</p>
+<ol class="options"><li>Text message code</li><li>FIDO2 security key</li><li>Long password</li><li>Authenticator app</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>B. FIDO2 security key.</b> The key checks the domain, so it does not answer a false site.</p></details></li>
+<li><p>A door scanner must never let a stranger in, even if staff must sometimes try twice. Which rate should be very low?</p>
+<ol class="options"><li>Crossover</li><li>False acceptance</li><li>False rejection</li><li>Exposure</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>B. False acceptance.</b> It counts strangers who are accepted.</p></details></li>
+<li><p>Which advice is MOST in line with current NIST guidance?</p>
+<ol class="options"><li>Use long passwords and change them when there is a sign of theft</li><li>Require six characters with a symbol</li><li>Write security questions</li><li>Change passwords every 30 days</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>A. Use long passwords and change them when there is a sign of theft.</b> Length and checks against leaked lists help more than frequent forced changes.</p></details></li>
+<li><p>A user gets 40 push requests at night and presses "approve" to make them stop. What is this, and which two changes help?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>It is push fatigue: the attacker already has the password. Use number matching and limit the number of requests. A security key is stronger. Also teach users to report it and change the password.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 4: Security Operations. Exam objective 4.6. Course lessons 19.3, 19.4</p>
+<h1>Multifactor authentication and passwords: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Two factors must be of different kinds. The strongest methods do not send a secret that can be stolen or typed into a false page.</p></div>
+<div class="callout trap"><strong>Common mistake</strong><p>Two different passwords are not multifactor. The exam often hides this in a story.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>FAR</b> = <b>a</b>ttacker accepted. <b>FRR</b> = <b>r</b>ight person rejected.</p></div>
+<h2>Self-check</h2>
+<details class="qa"><summary>Name the four factors.</summary><div class="inside">Something you know, something you have, something you are, and somewhere you are.</div></details>
+<details class="qa"><summary>Hard token compared with soft token?</summary><div class="inside">A hard token is a separate device. A soft token is an app.</div></details>
+<details class="qa"><summary>What is the crossover error rate?</summary><div class="inside">The point where false acceptance and false rejection are equal. Lower is better.</div></details>
+<details class="qa"><summary>Why is a password manager useful?</summary><div class="inside">It makes a different long password for each site.</div></details>
+<details class="qa"><summary>What is passwordless login?</summary><div class="inside">Login with a key, passkey or biometrics and no password.</div></details>
+<details class="qa"><summary>What does a minimum password age prevent?</summary><div class="inside">Quick changes that bring back the old password.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

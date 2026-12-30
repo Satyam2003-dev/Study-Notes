@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>33. Finding vulnerabilities | CompTIA Security+ SY0-701</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 4: Security Operations. Exam objective 4.3. Course lessons 16.1</p>
+<h1>Finding vulnerabilities</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Use several sources: scanners find known flaws, testers prove real ones, and outside people report what you missed.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>List the ways to identify vulnerabilities</li>
+<li>Compare scan types</li>
+<li>Run a safe disclosure program</li>
+</ul>
+<h2>Sources</h2>
+<div class="table-wrap"><table><thead><tr><th>Method</th><th>What it gives</th></tr></thead>
+<tbody><tr><td>Vulnerability scan</td><td>Known flaws and missing patches, automatic and regular</td></tr>
+<tr><td>Static analysis</td><td>Mistakes in source code</td></tr>
+<tr><td>Dynamic analysis</td><td>Mistakes in the running application</td></tr>
+<tr><td>Package monitoring</td><td>Flaws in libraries that your programs use</td></tr>
+<tr><td>Threat feeds</td><td>News about flaws and attackers</td></tr>
+<tr><td>Penetration test</td><td>Proof that a flaw can be used</td></tr>
+<tr><td>Responsible disclosure program</td><td>Reports from outside researchers</td></tr>
+<tr><td>System and process audit</td><td>Weak processes, not only weak software</td></tr></tbody></table></div>
+<p><b>Threat feeds</b> come from open sources (OSINT), from proprietary (paid) providers, from information-sharing organizations, and from the <b>dark web</b>, where stolen logins and access are sold.</p>
+<h2>Kinds of scan</h2>
+<div class="table-wrap"><table><thead><tr><th>Choice</th><th>Effect</th></tr></thead>
+<tbody><tr><td>With login (credentialed)</td><td>Sees installed versions and settings. More complete, fewer false alarms</td></tr>
+<tr><td>Without login</td><td>Sees what an outsider sees</td></tr>
+<tr><td>Internal</td><td>From inside the network</td></tr>
+<tr><td>External</td><td>From the internet</td></tr>
+<tr><td>Agent-based</td><td>Works also for laptops at home</td></tr>
+<tr><td>Active or passive</td><td>Sends questions, or only listens</td></tr></tbody></table></div>
+<p>A scan finds and lists. It does not break in. A penetration test uses the flaw.</p>
+<h2>Disclosure</h2>
+<p><b>Responsible disclosure</b>: the finder tells the company first, gives it time to fix, and publishes later. A <b>bug bounty</b> pays for reports. The company publishes rules: what may be tested, what is forbidden and how to report.</p>
+<div class="callout trap"><strong>Common mistake</strong><p>"Which method proves that the flaw can be exploited?" is a penetration test. "Which method checks 5,000 machines every week?" is a vulnerability scan.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p>A scan <b>knocks</b> and writes down which doors look weak. A penetration test <b>opens</b> one.</p></div>
+<h2>Worked example: same server, two scans</h2>
+<div class="table-wrap"><table><thead><tr><th></th><th>Without login</th><th>With login</th></tr></thead>
+<tbody><tr><td>Open ports</td><td>443, 22</td><td>443, 22</td></tr>
+<tr><td>Findings</td><td>3</td><td>47</td></tr>
+<tr><td>Example</td><td>Web server version looks old</td><td>31 missing patches, weak password rule, old library</td></tr>
+<tr><td>False positives</td><td>1: the version text was old, but the patch was installed</td><td>0 of these</td></tr></tbody></table></div>
+<p>Which one is right? Both. The first answers "what can an outsider see tonight?" The second answers "what must we repair?" A company that runs only the first believes it has 3 problems. <b>Rule:</b> scan inside with login each week, and scan from outside after every change to the border.</p>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>OSINT</td><td>Open source intelligence</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 4: Security Operations. Exam objective 4.3. Course lessons 16.1</p>
+<h1>Finding vulnerabilities: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>Which scan gives the MOST complete list of missing patches?</p>
+<ol class="options"><li>Port scan</li><li>Internal with login</li><li>External without login</li><li>Passive listening</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>B. Internal with login.</b> It can read installed versions directly from the system.</p></details></li>
+<li><p>A researcher finds a flaw, tells the company privately and waits 90 days before publishing. What is this?</p>
+<ol class="options"><li>Dark web sale</li><li>Threat feed</li><li>Full disclosure</li><li>Responsible disclosure</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>D. Responsible disclosure.</b> The company gets time to protect its users.</p></details></li>
+<li><p>A company must know at once when a library in its product has a new flaw. What does it need?</p>
+<ol class="options"><li>A site survey</li><li>Package monitoring</li><li>A tabletop exercise</li><li>Fuzzing</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>B. Package monitoring.</b> It compares the components used with lists of known flaws.</p></details></li>
+<li><p>What is the MAIN difference between a vulnerability scan and a penetration test?</p>
+<ol class="options"><li>A penetration test tries to use the flaw</li><li>A scan needs no network</li><li>A penetration test is automatic</li><li>A scan is always illegal</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>A. A penetration test tries to use the flaw.</b> A scan lists possible flaws. A tester proves what an attacker could really do.</p></details></li>
+<li><p>What should the public page of a disclosure program contain?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>The systems that may be tested, forbidden actions such as denial of service or reading customer data, how to report safely, how fast the company answers, whether it pays, and a promise not to take legal action if the rules are followed.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 4: Security Operations. Exam objective 4.3. Course lessons 16.1</p>
+<h1>Finding vulnerabilities: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Use several sources: scanners find known flaws, testers prove real ones, and outside people report what you missed.</p></div>
+<div class="callout trap"><strong>Common mistake</strong><p>"Which method proves that the flaw can be exploited?" is a penetration test. "Which method checks 5,000 machines every week?" is a vulnerability scan.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p>A scan <b>knocks</b> and writes down which doors look weak. A penetration test <b>opens</b> one.</p></div>
+<h2>Self-check</h2>
+<details class="qa"><summary>What is a credentialed scan?</summary><div class="inside">A scan that logs in to the system and sees versions and settings.</div></details>
+<details class="qa"><summary>What is a bug bounty?</summary><div class="inside">A reward for people who report flaws under published rules.</div></details>
+<details class="qa"><summary>What is a threat feed?</summary><div class="inside">A regular stream of information about flaws, attackers and indicators.</div></details>
+<details class="qa"><summary>What can the dark web tell a defender?</summary><div class="inside">Whether its logins, data or access are being sold.</div></details>
+<details class="qa"><summary>Static compared with dynamic analysis?</summary><div class="inside">Static reads code. Dynamic tests the running application.</div></details>
+<details class="qa"><summary>What does a process audit find?</summary><div class="inside">Weaknesses in how work is done, such as patches that nobody approves.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

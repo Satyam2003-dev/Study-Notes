@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>35. Monitoring and alerting | CompTIA Security+ SY0-701</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 4: Security Operations. Exam objective 4.4. Course lessons 17.1, 17.2</p>
+<h1>Monitoring and alerting</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Bring logs to one place, connect them, alert only on what needs action, and keep them long enough. Too many alerts are as bad as none.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Follow an event from log to response</li>
+<li>Tune an alert</li>
+<li>Match a tool to its job</li>
+</ul>
+<h2>What to watch</h2>
+<div class="table-wrap"><table><thead><tr><th>Resource</th><th>Examples</th></tr></thead>
+<tbody><tr><td>Systems</td><td>Logins, services, versions</td></tr>
+<tr><td>Applications</td><td>Availability, errors, data transfer</td></tr>
+<tr><td>Infrastructure</td><td>VPN (Virtual private network) use, firewall reports, strange connections</td></tr></tbody></table></div>
+<h2>Activities</h2>
+<div class="flow"><span>Aggregate</span><span>Normalize</span><span>Correlate</span><span>Alert</span><span>Respond</span><span>Report</span><span>Archive</span></div>
+<ul>
+<li><b>Log aggregation</b>: collect from all sources. Many devices send with <b>syslog</b>.</li>
+<li><b>Correlation</b>: connect events that belong together. This needs the same time on all devices, so use <b>NTP</b> (Network Time Protocol).</li>
+<li><b>Scanning</b>: look regularly at versions and settings.</li>
+<li><b>Reporting</b>: show status and trends to people who decide.</li>
+<li><b>Archiving</b>: attacks are often found after months, and laws may demand storage.</li>
+</ul>
+<h2>Response</h2>
+<p><b>Quarantine</b> separates a file or device. <b>Validation</b> checks whether the alert was true. <b>Alert tuning</b> changes the rule so that real problems stand out. Too many false alarms cause <b>alert fatigue</b>, and people stop looking.</p>
+<h2>Tools on the exam list</h2>
+<div class="table-wrap"><table><thead><tr><th>Tool</th><th>Job</th></tr></thead>
+<tbody><tr><td>SCAP (Security Content Automation Protocol)</td><td>A common language for security checks, so that tools understand each other</td></tr>
+<tr><td>Benchmarks</td><td>Recommended settings, for example from CIS</td></tr>
+<tr><td>Agent</td><td>Program on the device. Detailed and constant</td></tr>
+<tr><td>Agentless</td><td>Checks from outside when needed. No installation</td></tr>
+<tr><td>SIEM (Security information and event management)</td><td>Collects, correlates, alerts and reports</td></tr>
+<tr><td>Antivirus</td><td>Finds known and suspicious files</td></tr>
+<tr><td>Data loss prevention</td><td>Finds sensitive data on the move</td></tr>
+<tr><td>SNMP (Simple Network Management Protocol) traps</td><td>A device reports a problem by itself, on UDP (User Datagram Protocol) 162</td></tr>
+<tr><td>NetFlow</td><td>Who talked to whom, when and how much, but not the content</td></tr>
+<tr><td>Vulnerability scanner</td><td>Finds known weaknesses</td></tr></tbody></table></div>
+<p>With <b>SNMP polling</b>, the manager asks (UDP 161). With a <b>trap</b>, the device tells. Use SNMP version 3, which has login and encryption.</p>
+<p>SCAP parts: <b>CVE</b> (Common Vulnerabilities and Exposures) names flaws, <b>CVSS</b> (Common Vulnerability Scoring System) scores them, <b>CPE</b> (Common Platform Enumeration) names products, and <b>OVAL</b> (Open Vulnerability and Assessment Language) describes checks.</p>
+<div class="callout trap"><strong>Common mistake</strong><p>NetFlow shows amounts and addresses. If you need the content, you need a packet capture.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>Poll</b> = manager asks. <b>Trap</b> = device shouts.</p></div>
+<h2>Worked example: 900 alerts a day</h2>
+<p>A new rule says: "Alert on 3 failed logins". It gives 900 alerts a day, and nobody reads them.</p>
+<div class="table-wrap"><table><thead><tr><th>Step</th><th>Change</th><th>Alerts per day</th></tr></thead>
+<tbody><tr><td>Start</td><td>3 failures by one user</td><td>900</td></tr>
+<tr><td>Look at the data</td><td>95% are typing errors followed by a success</td><td></td></tr>
+<tr><td>Tune</td><td>15 failures in 5 minutes by one user</td><td>12</td></tr>
+<tr><td>Add</td><td>1 or 2 failures on 50 or more accounts from one source</td><td>1 to 2</td></tr>
+<tr><td>Raise priority</td><td>Any of these followed by a success</td><td>0 to 1</td></tr></tbody></table></div>
+<p>The rule now finds brute force, spraying and, most important, a <b>success after failures</b>. Fewer alerts and better protection. The danger in tuning is the opposite error: if you set the limit at 500 failures, you will be calm and blind. Test the rule with an imitated attack.</p>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>CIS</td><td>Center for Internet Security</td></tr>
+<tr><td>CVE</td><td>Common Vulnerabilities and Exposures</td></tr>
+<tr><td>CVSS</td><td>Common Vulnerability Scoring System</td></tr>
+<tr><td>NTP</td><td>Network Time Protocol</td></tr>
+<tr><td>SCAP</td><td>Security Content Automation Protocol</td></tr>
+<tr><td>SIEM</td><td>Security information and event management</td></tr>
+<tr><td>SNMP</td><td>Simple Network Management Protocol</td></tr>
+<tr><td>UDP</td><td>User Datagram Protocol</td></tr>
+<tr><td>VPN</td><td>Virtual private network</td></tr>
+<tr><td>CPE</td><td>Common Platform Enumeration</td></tr>
+<tr><td>OVAL</td><td>Open Vulnerability and Assessment Language</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 4: Security Operations. Exam objective 4.4. Course lessons 17.1, 17.2</p>
+<h1>Monitoring and alerting: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>Which tool collects logs from many systems and connects related events?</p>
+<ol class="options"><li>SNMP</li><li>SCAP</li><li>Antivirus</li><li>SIEM</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>D. SIEM.</b> Correlation across sources is its main purpose.</p></details></li>
+<li><p>A switch sends a message by itself when its temperature is too high. What is this?</p>
+<ol class="options"><li>Syslog archive</li><li>NetFlow</li><li>Poll</li><li>SNMP trap</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>D. SNMP trap.</b> The device reports without being asked.</p></details></li>
+<li><p>Which source shows that one server sent 40 GB to an unknown address, without showing the content?</p>
+<ol class="options"><li>NetFlow</li><li>Packet capture</li><li>Benchmark</li><li>Antivirus log</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>A. NetFlow.</b> It records addresses, ports, time and amount.</p></details></li>
+<li><p>Analysts ignore alerts because most are false. What should be done?</p>
+<ol class="options"><li>Buy a second SIEM</li><li>Turn off alerts</li><li>Delete the logs</li><li>Tune the rules</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>D. Tune the rules.</b> Better rules reduce noise and keep real alerts visible.</p></details></li>
+<li><p>Two servers show the same attack at 10:00 and 10:07, but it was one moment. What is wrong and why does it matter?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>Their clocks differ. Correlation and evidence depend on correct order. Point all devices to the same trusted NTP source and note the difference in the investigation.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 4: Security Operations. Exam objective 4.4. Course lessons 17.1, 17.2</p>
+<h1>Monitoring and alerting: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Bring logs to one place, connect them, alert only on what needs action, and keep them long enough. Too many alerts are as bad as none.</p></div>
+<div class="callout trap"><strong>Common mistake</strong><p>NetFlow shows amounts and addresses. If you need the content, you need a packet capture.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>Poll</b> = manager asks. <b>Trap</b> = device shouts.</p></div>
+<h2>Self-check</h2>
+<details class="qa"><summary>What is log aggregation?</summary><div class="inside">Collecting logs from many sources in one place.</div></details>
+<details class="qa"><summary>SNMP poll compared with trap?</summary><div class="inside">In a poll the manager asks. A trap is sent by the device itself.</div></details>
+<details class="qa"><summary>What does SCAP do?</summary><div class="inside">It gives tools a common language for flaws, settings and checks.</div></details>
+<details class="qa"><summary>What is alert fatigue?</summary><div class="inside">People ignore alerts because there are too many false ones.</div></details>
+<details class="qa"><summary>Why archive logs?</summary><div class="inside">Attacks are often found late, and laws may require storage.</div></details>
+<details class="qa"><summary>Agent compared with agentless?</summary><div class="inside">An agent is installed and works all the time. Agentless checks from outside when needed.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

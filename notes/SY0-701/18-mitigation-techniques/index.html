@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>18. Mitigation techniques | CompTIA Security+ SY0-701</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 2: Threats, Vulnerabilities, and Mitigations. Exam objective 2.5. Course lessons 9.1, 9.2</p>
+<h1>Mitigation techniques</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Mitigation makes an attack less likely or smaller. Remove what is not needed, limit what remains, and separate it so that one failure stays one failure.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Match each technique to the attack it limits</li>
+<li>Plan the hardening of a server</li>
+<li>Explain segmentation and isolation</li>
+</ul>
+<h2>The techniques</h2>
+<div class="table-wrap"><table><thead><tr><th>Technique</th><th>What it does</th><th>Limits</th></tr></thead>
+<tbody><tr><td>Segmentation</td><td>Divides the network into parts with rules between them</td><td>Movement from one system to the next</td></tr>
+<tr><td>Access control lists (ACL) and permissions</td><td>Say who may reach or change something</td><td>Unauthorized access</td></tr>
+<tr><td>Application allow list</td><td>Only approved programs run</td><td>Unknown malware</td></tr>
+<tr><td>Isolation</td><td>Cuts a device off completely</td><td>Spread of an active infection</td></tr>
+<tr><td>Patching</td><td>Removes known flaws</td><td>Exploits</td></tr>
+<tr><td>Encryption</td><td>Makes stolen data useless</td><td>Loss of confidentiality</td></tr>
+<tr><td>Monitoring</td><td>Shows what happens</td><td>Time that an attacker stays unseen</td></tr>
+<tr><td>Least privilege</td><td>Gives only the needed rights</td><td>Damage from one account</td></tr>
+<tr><td>Configuration enforcement</td><td>Checks and restores the approved settings</td><td>Slow drift from the baseline</td></tr>
+<tr><td>Decommissioning</td><td>Removes old systems correctly</td><td>Forgotten entry points</td></tr></tbody></table></div>
+<h2>Hardening a system</h2>
+<div class="flow"><span>Change default passwords</span><span>Remove unneeded software</span><span>Close ports and protocols</span><span>Patch</span><span>Turn on host firewall</span><span>Endpoint protection</span><span>Encrypt</span><span>Log</span></div>
+<ul>
+<li>A <b>host-based firewall</b> controls traffic per program on one device.</li>
+<li>A <b>host-based intrusion prevention system</b> (HIPS) blocks known attack behavior on that device.</li>
+<li><b>Endpoint protection</b> finds malware and strange behavior.</li>
+</ul>
+<h2>Segmentation in more detail</h2>
+<div class="table-wrap"><table><thead><tr><th>Method</th><th>Separation</th></tr></thead>
+<tbody><tr><td>Physical</td><td>Different switches and cables</td></tr>
+<tr><td>VLAN (Virtual local area network)</td><td>One switch, logically separate networks</td></tr>
+<tr><td>Screened subnet (older name: DMZ)</td><td>A zone for public servers between the internet and the inside</td></tr>
+<tr><td>Micro-segmentation</td><td>Rules for each workload</td></tr>
+<tr><td>Air gap</td><td>No network connection at all</td></tr></tbody></table></div>
+<p>An air gap is strong but not perfect. A USB drive can cross it.</p>
+<h2>Design principles from the course</h2>
+<ul>
+<li><b>Default deny</b>: what is not allowed is refused.</li>
+<li><b>Fail secure</b>: an error must not open access.</li>
+<li><b>Simplicity</b>: fewer parts, fewer mistakes.</li>
+<li><b>Separation of duties</b>: no one person controls the whole task.</li>
+<li><b>Open design</b>: do not depend on the design being secret.</li>
+<li><b>Psychological acceptability</b>: if a control is too annoying, people go around it.</li>
+</ul>
+<div class="callout trap"><strong>Common mistake</strong><p>Segmentation is planned and permanent. Isolation is a reaction: you take one infected device off the network. A question about an active infection wants isolation.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>R</b>emove, <b>R</b>estrict, <b>R</b>epair, <b>R</b>ecord.</p></div>
+<h2>Worked example: one infected laptop, two companies</h2>
+<p>A salesperson opens a bad attachment.</p>
+<div class="table-wrap"><table><thead><tr><th></th><th>Company A</th><th>Company B</th></tr></thead>
+<tbody><tr><td>Rights of the user</td><td>Local administrator</td><td>Standard user</td></tr>
+<tr><td>Programs</td><td>Anything runs</td><td>Allow list</td></tr>
+<tr><td>Network</td><td>One flat network</td><td>Sales, servers and finance are separate</td></tr>
+<tr><td>Patches</td><td>Three months late</td><td>Within 14 days</td></tr>
+<tr><td>Result</td><td>210 machines encrypted, 9 days down</td><td>The program is blocked, one laptop rebuilt</td></tr></tbody></table></div>
+<p>Company B did not have better luck. Each control removed one step of the attack. Even if the allow list had failed, segmentation would have kept the infection in the sales network. This is why the exam likes the answer with <b>several simple controls</b> more than one expensive product.</p>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>DMZ</td><td>Demilitarized zone, also called a screened subnet</td></tr>
+<tr><td>DNS</td><td>Domain Name System</td></tr>
+<tr><td>USB</td><td>Universal Serial Bus</td></tr>
+<tr><td>VLAN</td><td>Virtual local area network</td></tr>
+<tr><td>ACL</td><td>Access control list</td></tr>
+<tr><td>HIPS</td><td>Host-based intrusion prevention system</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 2: Threats, Vulnerabilities, and Mitigations. Exam objective 2.5. Course lessons 9.1, 9.2</p>
+<h1>Mitigation techniques: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>Ransomware is active on one workstation. What should be done FIRST?</p>
+<ol class="options"><li>Patch all servers</li><li>Isolate the workstation</li><li>Run awareness training</li><li>Write a new policy</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>B. Isolate the workstation.</b> It stops the spread at once. The other actions help later.</p></details></li>
+<li><p>Which control BEST stops an unknown program from running, even if no antivirus knows it?</p>
+<ol class="options"><li>Segmentation</li><li>Application allow list</li><li>Log aggregation</li><li>Full-disk encryption</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>B. Application allow list.</b> Everything that is not approved is refused, so no signature is needed.</p></details></li>
+<li><p>A server's settings slowly change as people make small edits. Which technique returns it to the approved state?</p>
+<ol class="options"><li>Encryption</li><li>Isolation</li><li>Configuration enforcement</li><li>Decommissioning</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>C. Configuration enforcement.</b> It compares the system with the baseline and corrects the differences.</p></details></li>
+<li><p>Why should cash registers be on a different network segment from guest Wi-Fi?</p>
+<ol class="options"><li>To save addresses</li><li>To make the Wi-Fi faster</li><li>To avoid patching</li><li>To keep an attacker on one from reaching the other</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>D. To keep an attacker on one from reaching the other.</b> Rules between the segments stop movement from the guest side to payment systems.</p></details></li>
+<li><p>An old file server is being removed. List four things to do besides switching it off.</p>
+<details class="answer-box"><summary>Show a solution</summary><p>Move needed data and check it, wipe or destroy the disks, remove its accounts, DNS names, firewall rules and certificates, and update the inventory and diagrams.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 2: Threats, Vulnerabilities, and Mitigations. Exam objective 2.5. Course lessons 9.1, 9.2</p>
+<h1>Mitigation techniques: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Mitigation makes an attack less likely or smaller. Remove what is not needed, limit what remains, and separate it so that one failure stays one failure.</p></div>
+<div class="callout trap"><strong>Common mistake</strong><p>Segmentation is planned and permanent. Isolation is a reaction: you take one infected device off the network. A question about an active infection wants isolation.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>R</b>emove, <b>R</b>estrict, <b>R</b>epair, <b>R</b>ecord.</p></div>
+<h2>Self-check</h2>
+<details class="qa"><summary>Segmentation compared with isolation?</summary><div class="inside">Segmentation permanently divides the network. Isolation cuts off a device, usually during an incident.</div></details>
+<details class="qa"><summary>What does least privilege limit?</summary><div class="inside">The damage that one stolen or misused account can do.</div></details>
+<details class="qa"><summary>What is configuration enforcement?</summary><div class="inside">Regular checks that compare systems with the baseline and correct differences.</div></details>
+<details class="qa"><summary>Name three hardening steps.</summary><div class="inside">Change default passwords, remove unneeded software, and close unused ports. Patching and a host firewall also count.</div></details>
+<details class="qa"><summary>What is an air gap?</summary><div class="inside">A system or network with no connection to other networks.</div></details>
+<details class="qa"><summary>What does default deny mean?</summary><div class="inside">Everything that is not explicitly allowed is refused.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>16. Password and cryptographic attacks | CompTIA Security+ SY0-701</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 2: Threats, Vulnerabilities, and Mitigations. Exam objective 2.4. Course lessons 8.3, 8.7</p>
+<h1>Password and cryptographic attacks</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Look at the pattern: many passwords on one account, or one password on many accounts. For cryptography, ask whether the attacker weakens the method or looks for equal hashes.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Tell brute force from spraying</li>
+<li>Explain downgrade, collision and birthday</li>
+<li>Choose defenses that do not lock out real users</li>
+</ul>
+<h2>Password attacks</h2>
+<div class="table-wrap"><table><thead><tr><th>Attack</th><th>Pattern</th><th>Why it works</th></tr></thead>
+<tbody><tr><td>Brute force, online</td><td>Many passwords on one account</td><td>No limit on attempts</td></tr>
+<tr><td>Brute force, offline</td><td>Guessing against stolen hashes</td><td>No lockout, very fast</td></tr>
+<tr><td>Dictionary</td><td>A list of common words</td><td>People choose words</td></tr>
+<tr><td>Spraying</td><td>One common password on many accounts</td><td>Stays under the lockout limit</td></tr>
+<tr><td>Credential stuffing</td><td>Leaked name and password pairs on other sites</td><td>People reuse passwords</td></tr>
+<tr><td>Pass the hash</td><td>The stolen hash itself is used to log in</td><td>Some old protocols accept it</td></tr></tbody></table></div>
+<p>The exam list names <b>spraying</b> and <b>brute force</b>. The others help you read a scenario.</p>
+<h2>Defenses</h2>
+<div class="table-wrap"><table><thead><tr><th>Defense</th><th>Good against</th><th>Limit</th></tr></thead>
+<tbody><tr><td>Account lockout</td><td>Online brute force</td><td>Does little against spraying, and can be abused to lock people out</td></tr>
+<tr><td>Second factor</td><td>Nearly all of them</td><td>Push fatigue and code theft remain</td></tr>
+<tr><td>Salt and slow hashes</td><td>Offline guessing</td><td>Must be in place before the theft</td></tr>
+<tr><td>Block known leaked passwords</td><td>Stuffing, dictionary</td><td>Needs an updated list</td></tr>
+<tr><td>Alerts across accounts</td><td>Spraying</td><td>Needs central logs</td></tr></tbody></table></div>
+<h2>Cryptographic attacks</h2>
+<div class="table-wrap"><table><thead><tr><th>Attack</th><th>Idea</th><th>Defense</th></tr></thead>
+<tbody><tr><td>Downgrade</td><td>Force both sides to use an old, weak method</td><td>Turn old versions off</td></tr>
+<tr><td>Collision</td><td>Find two inputs with the same hash</td><td>Use SHA-256 or newer</td></tr>
+<tr><td>Birthday</td><td>Uses probability to find any matching pair faster than expected</td><td>Longer hashes</td></tr></tbody></table></div>
+<p><b>Birthday idea:</b> in a group of 23 people, the chance that two share a birthday is just over 50 percent. You do not look for one certain day, only for any pair. For a hash with n bits, a collision needs about 2 to the power of n/2 tries, not 2 to the power of n.</p>
+<p><b>SSL (Secure Sockets Layer) stripping</b> is a well-known downgrade. The attacker sits in the middle and keeps the victim on HTTP (Hypertext Transfer Protocol). HSTS (HTTP Strict Transport Security) tells the browser to use only HTTPS (Hypertext Transfer Protocol Secure).</p>
+<p><b>Side-channel</b> attacks do not break the mathematics. They measure time, power or sound.</p>
+<div class="callout trap"><strong>Common mistake</strong><p>Spraying leaves only one or two failed logins on each account. If you search one account at a time, you will not see it.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>S</b>praying = <b>s</b>ame password, <b>s</b>everal accounts. <b>B</b>rute force = <b>b</b>attering one door.</p></div>
+<h2>Worked example: two login reports</h2>
+<div class="table-wrap"><table><thead><tr><th>Report A</th><th>Report B</th></tr></thead>
+<tbody><tr><td>6,000 failures on <code>admin</code> in 10 minutes</td><td>2 failures on each of 900 accounts in 1 hour</td></tr>
+<tr><td>One source address</td><td>40 source addresses</td></tr>
+<tr><td>No success</td><td>3 successes</td></tr></tbody></table></div>
+<p><b>Report A</b> is brute force. Lockout or a delay stops it. <b>Report B</b> is spraying, and it is more serious because it worked three times.</p>
+<div class="flow"><span>End the three sessions</span><span>Reset the three passwords</span><span>Check what they opened</span><span>Require a second factor</span><span>Alert on many accounts with few failures</span></div>
+<p>If you raise only the lockout limit, report B looks the same the next day.</p>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>HSTS</td><td>HTTP Strict Transport Security</td></tr>
+<tr><td>HTTP</td><td>Hypertext Transfer Protocol</td></tr>
+<tr><td>HTTPS</td><td>Hypertext Transfer Protocol Secure</td></tr>
+<tr><td>MD5</td><td>Message Digest 5</td></tr>
+<tr><td>SHA</td><td>Secure Hash Algorithm</td></tr>
+<tr><td>SSL</td><td>Secure Sockets Layer</td></tr>
+<tr><td>TLS</td><td>Transport Layer Security</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 2: Threats, Vulnerabilities, and Mitigations. Exam objective 2.4. Course lessons 8.3, 8.7</p>
+<h1>Password and cryptographic attacks: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>A log shows one failed login with <code>Summer2026!</code> on each of 700 accounts. What is it?</p>
+<ol class="options"><li>Credential replay</li><li>Password spraying</li><li>Brute force</li><li>Birthday attack</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>B. Password spraying.</b> One common password is tried on many accounts to avoid lockout.</p></details></li>
+<li><p>An attacker makes a browser and server agree on an old version of TLS and then breaks it. What is it?</p>
+<ol class="options"><li>Downgrade</li><li>Collision</li><li>Spraying</li><li>Steganography</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>A. Downgrade.</b> The weakness is used only because the old version is still allowed.</p></details></li>
+<li><p>Two different contracts are created with the same MD5 value, so a signature for one fits the other. Which attack is this?</p>
+<ol class="options"><li>Downgrade</li><li>Replay</li><li>Collision</li><li>Brute force</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>C. Collision.</b> The hash is no longer unique for its input. The birthday idea explains why finding such a pair is easier than it seems.</p></details></li>
+<li><p>Which control helps MOST after a database of password hashes is stolen?</p>
+<ol class="options"><li>A longer session time</li><li>Salted, slow hashing that was already in use</li><li>Account lockout</li><li>A firewall rule</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>B. Salted, slow hashing that was already in use.</b> The guessing happens on the attacker's own computer, where lockout has no effect.</p></details></li>
+<li><p>Why can a strict lockout of three attempts be a problem?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>An attacker can lock out many employees on purpose, which is a denial of service. Better are growing delays, a second factor, and alerts that look across accounts.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 2: Threats, Vulnerabilities, and Mitigations. Exam objective 2.4. Course lessons 8.3, 8.7</p>
+<h1>Password and cryptographic attacks: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Look at the pattern: many passwords on one account, or one password on many accounts. For cryptography, ask whether the attacker weakens the method or looks for equal hashes.</p></div>
+<div class="callout trap"><strong>Common mistake</strong><p>Spraying leaves only one or two failed logins on each account. If you search one account at a time, you will not see it.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>S</b>praying = <b>s</b>ame password, <b>s</b>everal accounts. <b>B</b>rute force = <b>b</b>attering one door.</p></div>
+<h2>Self-check</h2>
+<details class="qa"><summary>Online compared with offline brute force?</summary><div class="inside">Online tries the real login and can be limited. Offline guesses against stolen hashes without limits.</div></details>
+<details class="qa"><summary>What is credential stuffing?</summary><div class="inside">Trying leaked name and password pairs on other sites.</div></details>
+<details class="qa"><summary>What is a birthday attack?</summary><div class="inside">Using probability to find any two inputs with the same hash.</div></details>
+<details class="qa"><summary>What does HSTS prevent?</summary><div class="inside">A downgrade from HTTPS to HTTP.</div></details>
+<details class="qa"><summary>What stops a downgrade attack in general?</summary><div class="inside">Turning off old protocols and weak ciphers.</div></details>
+<details class="qa"><summary>Why does lockout not stop spraying?</summary><div class="inside">Each account gets only one or two attempts, below the limit.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

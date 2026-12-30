@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>44. Digital forensics and evidence | CompTIA Security+ SY0-701</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 4: Security Operations. Exam objective 4.8. Course lessons 21.3, 21.4, 21.5</p>
+<h1>Digital forensics and evidence</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Evidence is useful only if you can show that it was not changed. Collect what disappears first, work on a copy, and write down every hand it passes through.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Order evidence by volatility</li>
+<li>Keep a chain of custody</li>
+<li>Explain legal hold and e-discovery</li>
+</ul>
+<h2>Steps</h2>
+<div class="flow"><span>Legal hold</span><span>Acquisition</span><span>Preservation</span><span>Analysis</span><span>Reporting</span></div>
+<p>E-discovery is the wider process of finding, collecting and giving electronic information for a legal case.</p>
+<div class="table-wrap"><table><thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody><tr><td>Legal hold</td><td>An order to keep data that may be needed. Normal deletion stops</td></tr>
+<tr><td>Acquisition</td><td>Collecting data from disks, memory, phones, cloud</td></tr>
+<tr><td>Preservation</td><td>Keeping it unchanged, with hashes and safe storage</td></tr>
+<tr><td>Chain of custody</td><td>A record of who had the evidence, when and why</td></tr>
+<tr><td>Reporting</td><td>Facts, method and conclusion, understandable for others</td></tr></tbody></table></div>
+<h2>Order of volatility</h2>
+<div class="flow"><span>Processor registers and cache</span><span>Memory and network connections</span><span>Temporary files</span><span>Disk</span><span>Remote logs</span><span>Backups and archives</span></div>
+<p>What disappears first is collected first. Turning off the computer deletes the memory.</p>
+<h2>Disk copy</h2>
+<ul>
+<li>A <b>write blocker</b> lets you read a disk without changing it.</li>
+<li>A <b>bit-by-bit image</b> copies everything, including deleted files and <b>slack space</b> (the unused end of a storage block).</li>
+<li>The <b>hash</b> of the original and of the copy must be equal.</li>
+<li>Work on the copy. Keep the original locked.</li>
+</ul>
+<figure class="code"><figcaption><span>Terminal</span></figcaption><pre><code>$ sha256sum original.dd copy.dd
+9f2c...a41b  original.dd
+9f2c...a41b  copy.dd</code></pre></figure>
+<p>Equal values show that the copy is exact. Write them in the report.</p>
+<h2>After a breach</h2>
+<p>Laws set a time for telling authorities. Under GDPR (General Data Protection Regulation) it is 72 hours after becoming aware, when there is a risk to people. The legal team decides the content. Security provides facts. Standards such as <b>STIX</b> (Structured Threat Information Expression) describe threat information, and <b>TAXII</b> (Trusted Automated Exchange of Intelligence Information) transports it between organizations.</p>
+<div class="callout trap"><strong>Common mistake</strong><p>If the machine is running, do not pull the plug first. Capture memory, unless waiting causes more damage.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>Hot data first.</b> Memory melts, disks stay, tapes sleep.</p></div>
+<h2>Worked example: a gap of three hours</h2>
+<p>An employee is accused of copying designs. This is the custody form for the laptop:</p>
+<div class="table-wrap"><table><thead><tr><th>Time</th><th>From</th><th>To</th><th>Reason</th></tr></thead>
+<tbody><tr><td>Mon 09:00</td><td>Employee's desk</td><td>R. Shah, security</td><td>Taken as evidence, seal 114</td></tr>
+<tr><td>Mon 09:40</td><td>R. Shah</td><td>Evidence safe</td><td>Storage</td></tr>
+<tr><td>Tue 10:00</td><td>Safe</td><td>L. Roy, analyst</td><td>Imaging, seal 114 whole</td></tr>
+<tr><td>Tue 13:00</td><td>L. Roy</td><td></td><td></td></tr>
+<tr><td>Tue 16:00</td><td></td><td>Evidence safe</td><td>Storage, seal 121</td></tr></tbody></table></div>
+<p>From 13:00 to 16:00 nobody is named. The other side's lawyer says: "Files could have been added in this time". <b>What saves the case?</b> The hash. L. Roy wrote the value at 11:30, before the gap, and the image still has it. The analysis was done on that image. The gap is an error, but the evidence can still be defended. Without the hash it might be worthless.</p>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>GDPR</td><td>General Data Protection Regulation</td></tr>
+<tr><td>STIX</td><td>Structured Threat Information Expression</td></tr>
+<tr><td>TAXII</td><td>Trusted Automated Exchange of Intelligence Information</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 4: Security Operations. Exam objective 4.8. Course lessons 21.3, 21.4, 21.5</p>
+<h1>Digital forensics and evidence: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>A running server is suspected of an attack. What should be collected FIRST?</p>
+<ol class="options"><li>Printed manuals</li><li>Backup tapes</li><li>Memory</li><li>The disk</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>C. Memory.</b> It is lost when the power goes off, so it comes before the disk.</p></details></li>
+<li><p>Which record shows who handled evidence and when?</p>
+<ol class="options"><li>Risk register</li><li>Chain of custody</li><li>Change ticket</li><li>Playbook</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>B. Chain of custody.</b> It helps to show that nobody changed the evidence.</p></details></li>
+<li><p>What does a write blocker do?</p>
+<ol class="options"><li>Deletes old files</li><li>Encrypts the copy</li><li>Prevents changes to the original disk while it is read</li><li>Speeds up copying</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>C. Prevents changes to the original disk while it is read.</b> Even connecting a disk normally can change time stamps.</p></details></li>
+<li><p>How do you show that a disk image is exact?</p>
+<ol class="options"><li>Compare the hashes of original and image</li><li>Compare the size only</li><li>Compare file names</li><li>Ask the user</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>A. Compare the hashes of original and image.</b> The smallest difference would give another hash.</p></details></li>
+<li><p>Lawyers expect a case about a project. Which order do they give to the mail administrator, and what must be changed?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>A legal hold. Automatic deletion must stop for the mailboxes and backups of the named people, and the data must be protected from change. The administrator writes down when the hold began.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 4: Security Operations. Exam objective 4.8. Course lessons 21.3, 21.4, 21.5</p>
+<h1>Digital forensics and evidence: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Evidence is useful only if you can show that it was not changed. Collect what disappears first, work on a copy, and write down every hand it passes through.</p></div>
+<div class="callout trap"><strong>Common mistake</strong><p>If the machine is running, do not pull the plug first. Capture memory, unless waiting causes more damage.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>Hot data first.</b> Memory melts, disks stay, tapes sleep.</p></div>
+<h2>Self-check</h2>
+<details class="qa"><summary>What is the order of volatility?</summary><div class="inside">Collect the data that disappears first: registers and cache, memory, temporary files, disk, remote logs, archives.</div></details>
+<details class="qa"><summary>What is slack space?</summary><div class="inside">The unused end of a storage block, where old data may remain.</div></details>
+<details class="qa"><summary>What is a legal hold?</summary><div class="inside">An order to keep data that may be needed as evidence.</div></details>
+<details class="qa"><summary>Why analyze a copy and not the original?</summary><div class="inside">So that the original stays unchanged and can be checked again.</div></details>
+<details class="qa"><summary>What does e-discovery mean?</summary><div class="inside">Finding, collecting and providing electronic information for a legal case.</div></details>
+<details class="qa"><summary>What is the GDPR time limit for telling the authority about a breach?</summary><div class="inside">72 hours after becoming aware, if there is a risk to people.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

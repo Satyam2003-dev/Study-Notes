@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>48. Risk identification and analysis | CompTIA Security+ SY0-701</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 5: Security Program Management and Oversight. Exam objective 5.2. Course lessons 24.1, 24.2</p>
+<h1>Risk identification and analysis</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Risk is likelihood combined with impact. Words and colors are quick. Money needs data, but it lets you compare a control with the loss.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Calculate SLE, ARO and ALE</li>
+<li>Choose qualitative or quantitative analysis</li>
+<li>Name four times to assess risk</li>
+</ul>
+<h2>The process</h2>
+<div class="flow"><span>Identify</span><span>Assess</span><span>Analyze</span><span>Evaluate against appetite</span><span>Respond</span><span>Monitor and report</span></div>
+<p><b>Inherent risk</b> exists before controls. <b>Residual risk</b> remains after them. It is never zero.</p>
+<h2>When to assess</h2>
+<div class="table-wrap"><table><thead><tr><th>Kind</th><th>When</th></tr></thead>
+<tbody><tr><td>Ad hoc</td><td>When something suddenly needs an answer</td></tr>
+<tr><td>One-time</td><td>For a project or purchase</td></tr>
+<tr><td>Recurring</td><td>By calendar, such as yearly</td></tr>
+<tr><td>Continuous</td><td>All the time, with tools and alerts</td></tr></tbody></table></div>
+<h2>Qualitative</h2>
+<p>Experts give levels such as low, medium and high. The result is a <b>heat map</b>.</p>
+<div class="table-wrap"><table><thead><tr><th></th><th>Low impact</th><th>Medium impact</th><th>High impact</th></tr></thead>
+<tbody><tr><td>High likelihood</td><td>Medium</td><td>High</td><td>High</td></tr>
+<tr><td>Medium likelihood</td><td>Low</td><td>Medium</td><td>High</td></tr>
+<tr><td>Low likelihood</td><td>Low</td><td>Low</td><td>Medium</td></tr></tbody></table></div>
+<p>Quick and understandable, but it depends on opinions.</p>
+<h2>Quantitative</h2>
+<div class="table-wrap"><table><thead><tr><th>Value</th><th>Meaning</th><th>Formula</th></tr></thead>
+<tbody><tr><td>AV</td><td>Asset value</td><td>Given</td></tr>
+<tr><td>EF</td><td>Exposure factor: part of the value lost in one event</td><td>Given in percent</td></tr>
+<tr><td>SLE</td><td>Single loss expectancy: loss in one event</td><td>AV × EF</td></tr>
+<tr><td>ARO</td><td>Annualized rate of occurrence: events per year</td><td>Once in 4 years = 0.25</td></tr>
+<tr><td>ALE</td><td>Annualized loss expectancy: loss per year</td><td>SLE × ARO</td></tr></tbody></table></div>
+<p><b>Value of a control</b> = ALE before − ALE after − yearly cost of the control. A positive number means that it pays.</p>
+<p><b>Likelihood</b> is a word such as "rare". <b>Probability</b> is a number such as 5 percent.</p>
+<div class="callout trap"><strong>Common mistake</strong><p>Do not forget to turn "once every five years" into 0.2. Many wrong options use 5.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>S</b>ingle = one <b>s</b>torm. <b>A</b>nnual = averaged over the <b>a</b>ges.</p></div>
+<h2>Worked example: is the fire system worth it?</h2>
+<p>A server room is worth 800,000. A fire would destroy 60 percent. It is expected once in 20 years. A new system costs 9,000 a year and lowers the damage to 10 percent.</p>
+<div class="table-wrap"><table><thead><tr><th>Step</th><th>Before</th><th>After</th></tr></thead>
+<tbody><tr><td>SLE = AV × EF</td><td>800,000 × 0.60 = 480,000</td><td>800,000 × 0.10 = 80,000</td></tr>
+<tr><td>ARO</td><td>1 ÷ 20 = 0.05</td><td>0.05</td></tr>
+<tr><td>ALE = SLE × ARO</td><td>24,000</td><td>4,000</td></tr></tbody></table></div>
+<p>Value of the control: 24,000 − 4,000 − 9,000 = <b>11,000 a year</b>. It pays.</p>
+<p>If the system cost 25,000 a year, the result would be −5,000. Would the answer be "no"? By money alone, yes. But fire also endangers <b>people</b>, and the law may demand a system. The number supports the decision. It does not make it.</p>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>ALE</td><td>Annualized loss expectancy</td></tr>
+<tr><td>ARO</td><td>Annualized rate of occurrence</td></tr>
+<tr><td>AV</td><td>Asset value</td></tr>
+<tr><td>EF</td><td>Exposure factor</td></tr>
+<tr><td>SLE</td><td>Single loss expectancy</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 5: Security Program Management and Oversight. Exam objective 5.2. Course lessons 24.1, 24.2</p>
+<h1>Risk identification and analysis: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>An asset is worth 50,000, and one event destroys 40 percent. It happens twice a year. What is the ALE?</p>
+<ol class="options"><li>100,000</li><li>10,000</li><li>40,000</li><li>20,000</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>C. 40,000.</b> SLE = 50,000 × 0.4 = 20,000. ALE = 20,000 × 2 = 40,000.</p></details></li>
+<li><p>A flood is expected once in ten years. What is the ARO?</p>
+<ol class="options"><li>0.01</li><li>10</li><li>0.1</li><li>1</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>C. 0.1.</b> One event divided by ten years is 0.1.</p></details></li>
+<li><p>A team has no data about costs and needs a quick order of 30 risks. Which method fits?</p>
+<ol class="options"><li>Qualitative</li><li>Penetration test</li><li>Business impact analysis only</li><li>Quantitative</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>A. Qualitative.</b> Levels such as low and high can be given by experts in one meeting.</p></details></li>
+<li><p>Which risk remains after controls are in place?</p>
+<ol class="options"><li>Residual</li><li>Ad hoc</li><li>Inherent</li><li>Cascading</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>A. Residual.</b> No control removes all risk.</p></details></li>
+<li><p>Laptops: value 1,500 each, total loss when stolen, 12 thefts a year. A tracking service costs 6,000 a year and brings back half of them. Does it pay?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>SLE = 1,500 and ALE before = 18,000. With half recovered, ALE is 9,000. Value = 18,000 − 9,000 − 6,000 = 3,000 a year, so it pays. The value of the data on the laptops would come on top.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 5: Security Program Management and Oversight. Exam objective 5.2. Course lessons 24.1, 24.2</p>
+<h1>Risk identification and analysis: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Risk is likelihood combined with impact. Words and colors are quick. Money needs data, but it lets you compare a control with the loss.</p></div>
+<div class="callout trap"><strong>Common mistake</strong><p>Do not forget to turn "once every five years" into 0.2. Many wrong options use 5.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>S</b>ingle = one <b>s</b>torm. <b>A</b>nnual = averaged over the <b>a</b>ges.</p></div>
+<h2>Self-check</h2>
+<details class="qa"><summary>What is the formula for SLE?</summary><div class="inside">Asset value × exposure factor.</div></details>
+<details class="qa"><summary>What is the formula for ALE?</summary><div class="inside">SLE × ARO.</div></details>
+<details class="qa"><summary>Qualitative compared with quantitative?</summary><div class="inside">Qualitative uses levels and opinion. Quantitative uses numbers and money.</div></details>
+<details class="qa"><summary>Inherent compared with residual risk?</summary><div class="inside">Inherent is before controls. Residual is after them.</div></details>
+<details class="qa"><summary>Which four kinds of risk assessment are on the exam list?</summary><div class="inside">Ad hoc, recurring, one-time and continuous.</div></details>
+<details class="qa"><summary>Probability compared with likelihood?</summary><div class="inside">Probability is a number. Likelihood is often described in words.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>30. Mobile devices | CompTIA Security+ SY0-701</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 4: Security Operations. Exam objective 4.1. Course lessons 14.4, 14.5</p>
+<h1>Mobile devices</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Decide who owns the device and how much it may be used privately. That choice sets how far the company may control it.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Compare BYOD, COPE and CYOD</li>
+<li>List what device management enforces</li>
+<li>Judge the risk of each connection type</li>
+</ul>
+<h2>Who owns it?</h2>
+<div class="table-wrap"><table><thead><tr><th>Model</th><th>Owner</th><th>Choice</th><th>Private use</th></tr></thead>
+<tbody><tr><td>BYOD: bring your own device</td><td>Employee</td><td>Employee</td><td>Yes</td></tr>
+<tr><td>CYOD: choose your own device</td><td>Usually company</td><td>From a list</td><td>Usually yes</td></tr>
+<tr><td>COPE: corporate-owned, personally enabled</td><td>Company</td><td>Company</td><td>Yes</td></tr>
+<tr><td>COBO: company-owned, business only</td><td>Company</td><td>Company</td><td>No</td></tr></tbody></table></div>
+<p>BYOD is cheap, but privacy and many device types make it difficult. COPE gives more control.</p>
+<h2>Mobile device management</h2>
+<p>Mobile device management (MDM) software enforces rules on phones and tablets:</p>
+<div class="table-wrap"><table><thead><tr><th>Function</th><th>Why</th></tr></thead>
+<tbody><tr><td>Screen lock and PIN</td><td>A lost phone stays closed</td></tr>
+<tr><td>Encryption</td><td>Data at rest is protected</td></tr>
+<tr><td>Remote wipe</td><td>Delete everything, or only the work part</td></tr>
+<tr><td>Work container</td><td>Separates company and private data</td></tr>
+<tr><td>Application control</td><td>Only approved apps, or a block list</td></tr>
+<tr><td>Update control</td><td>Old systems are refused</td></tr>
+<tr><td>Jailbreak detection</td><td>Blocks devices without protection</td></tr>
+<tr><td>Geofencing</td><td>Rules by place, such as no camera in the laboratory</td></tr></tbody></table></div>
+<p><b>Unified endpoint management</b> (UEM) does the same for laptops, phones and other devices together.</p>
+<h2>Connections</h2>
+<div class="table-wrap"><table><thead><tr><th>Connection</th><th>Risk</th><th>Protection</th></tr></thead>
+<tbody><tr><td>Cellular</td><td>Position tracking, false base stations</td><td>Encryption in the app, updates</td></tr>
+<tr><td>Wi-Fi</td><td>On-path attack, false networks</td><td>VPN (Virtual private network), no automatic joining</td></tr>
+<tr><td>Bluetooth</td><td><b>Bluesnarfing</b> steals data, <b>bluejacking</b> sends messages</td><td>Turn off discovery, accept only known pairing</td></tr>
+<tr><td>NFC (Near-field communication)</td><td>Reading at close distance</td><td>Confirm payments</td></tr>
+<tr><td>USB</td><td>Data theft at a public charger</td><td>Charge only, own adapter</td></tr></tbody></table></div>
+<p>A phone that shares its mobile connection can open a second way out of the company network and pass the firewall.</p>
+<div class="callout trap"><strong>Common mistake</strong><p>For BYOD, a full wipe also deletes private photos. The better answer is a selective wipe of the work container.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>B</b>ring = mine. <b>C</b>hoose = from a list. C<b>OPE</b> = company owns, I may use it privately.</p></div>
+<h2>Worked example: the lost phone</h2>
+<p>On Saturday an employee loses a private phone with work email (BYOD).</p>
+<div class="table-wrap"><table><thead><tr><th>Time</th><th>Action</th><th>Reason</th></tr></thead>
+<tbody><tr><td>10:00</td><td>Employee reports it by phone. No blame</td><td>Early reports save data</td></tr>
+<tr><td>10:05</td><td>Work container is wiped, sessions are ended</td><td>Only company data is removed</td></tr>
+<tr><td>10:10</td><td>Password changed, phone removed as second factor</td><td>A thief could receive codes</td></tr>
+<tr><td>10:20</td><td>Log is checked for logins since the loss</td><td>Was it used?</td></tr>
+<tr><td>Monday</td><td>New phone is registered</td><td>Work continues</td></tr></tbody></table></div>
+<p>The employee signed a BYOD agreement that allows the company to remove <b>work data</b>. Without that signature and without a container, the company would have only two bad choices: do nothing, or delete the family photos.</p>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>BYOD</td><td>Bring your own device</td></tr>
+<tr><td>COPE</td><td>Corporate-owned, personally enabled</td></tr>
+<tr><td>CYOD</td><td>Choose your own device</td></tr>
+<tr><td>MDM</td><td>Mobile device management</td></tr>
+<tr><td>NFC</td><td>Near-field communication</td></tr>
+<tr><td>PIN</td><td>Personal identification number</td></tr>
+<tr><td>UEM</td><td>Unified endpoint management</td></tr>
+<tr><td>USB</td><td>Universal Serial Bus</td></tr>
+<tr><td>VPN</td><td>Virtual private network</td></tr>
+<tr><td>COBO</td><td>Company-owned, business only</td></tr>
+<tr><td>VDI</td><td>Virtual desktop infrastructure</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 4: Security Operations. Exam objective 4.1. Course lessons 14.4, 14.5</p>
+<h1>Mobile devices: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>A company buys phones and allows private use. Which model is this?</p>
+<ol class="options"><li>BYOD</li><li>VDI</li><li>COBO</li><li>COPE</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>D. COPE.</b> The company owns the device and private use is allowed.</p></details></li>
+<li><p>Which function removes only company data from a private phone?</p>
+<ol class="options"><li>Geofencing</li><li>Selective wipe of the work container</li><li>Jailbreaking</li><li>Full wipe</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>B. Selective wipe of the work container.</b> Private data stays, which is important for BYOD.</p></details></li>
+<li><p>Employees may not take photos in a research area, but the camera may work elsewhere. What is used?</p>
+<ol class="options"><li>Screen lock</li><li>Tokenization</li><li>Side loading</li><li>Geofencing</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>D. Geofencing.</b> The rule depends on the location of the device.</p></details></li>
+<li><p>Someone reads contacts from a phone over Bluetooth without permission. What is this?</p>
+<ol class="options"><li>Bluesnarfing</li><li>Smishing</li><li>Jamming</li><li>Bluejacking</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>A. Bluesnarfing.</b> Data is stolen. Bluejacking only sends unwanted messages.</p></details></li>
+<li><p>Give two reasons why a company may prefer COPE to BYOD.</p>
+<details class="answer-box"><summary>Show a solution</summary><p>The company can choose a few models with long support, and it may enforce settings and a full wipe because it owns the device. Private use is still possible, so employees accept it.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 4: Security Operations. Exam objective 4.1. Course lessons 14.4, 14.5</p>
+<h1>Mobile devices: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Decide who owns the device and how much it may be used privately. That choice sets how far the company may control it.</p></div>
+<div class="callout trap"><strong>Common mistake</strong><p>For BYOD, a full wipe also deletes private photos. The better answer is a selective wipe of the work container.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>B</b>ring = mine. <b>C</b>hoose = from a list. C<b>OPE</b> = company owns, I may use it privately.</p></div>
+<h2>Self-check</h2>
+<details class="qa"><summary>BYOD compared with CYOD?</summary><div class="inside">BYOD is the employee's own device. With CYOD the employee picks from an approved list.</div></details>
+<details class="qa"><summary>What does mobile device management do?</summary><div class="inside">It enforces settings, controls apps, checks devices and can wipe them.</div></details>
+<details class="qa"><summary>What is a work container?</summary><div class="inside">A protected area that separates company data from private data.</div></details>
+<details class="qa"><summary>Bluesnarfing compared with bluejacking?</summary><div class="inside">Bluesnarfing steals data. Bluejacking sends unwanted messages.</div></details>
+<details class="qa"><summary>Why is tethering a risk?</summary><div class="inside">It opens a path around the company firewall.</div></details>
+<details class="qa"><summary>What is remote wipe for?</summary><div class="inside">To delete data from a lost or stolen device.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

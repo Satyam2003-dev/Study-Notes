@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>45. Data sources for investigations | CompTIA Security+ SY0-701</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 4: Security Operations. Exam objective 4.9. Course lessons 22.1</p>
+<h1>Data sources for investigations</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Each source answers a different question. Start with the question, choose the log that can answer it, and confirm with a second source.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Choose a log for a question</li>
+<li>Use metadata and packet captures</li>
+<li>Build a time line</li>
+</ul>
+<h2>Logs</h2>
+<div class="table-wrap"><table><thead><tr><th>Log</th><th>Answers</th></tr></thead>
+<tbody><tr><td>Firewall</td><td>Which address talked to which, on what port, allowed or denied?</td></tr>
+<tr><td>Application</td><td>What did a user do inside the program?</td></tr>
+<tr><td>Endpoint</td><td>Which program started, and by which parent?</td></tr>
+<tr><td>Operating system security log</td><td>Who logged in, who failed, who got more rights?</td></tr>
+<tr><td>IPS (Intrusion prevention system) and IDS (Intrusion detection system)</td><td>Which known attack pattern was seen?</td></tr>
+<tr><td>Network</td><td>Routing, switch, VPN (Virtual private network) and flow records</td></tr>
+<tr><td>Metadata</td><td>Data about data: sender path, time, device, location</td></tr></tbody></table></div>
+<p>Useful Windows event numbers: <b>4624</b> successful login, <b>4625</b> failed login. On Linux, look at <code>/var/log/auth.log</code> or <code>/var/log/secure</code>.</p>
+<h2>Other sources</h2>
+<div class="table-wrap"><table><thead><tr><th>Source</th><th>Use</th></tr></thead>
+<tbody><tr><td>Vulnerability scan</td><td>Was the system weak at that time?</td></tr>
+<tr><td>Automated report</td><td>Regular summary, good for trends</td></tr>
+<tr><td>Dashboard</td><td>Quick view of now, little detail</td></tr>
+<tr><td>Packet capture</td><td>Full content of the traffic, if not encrypted</td></tr></tbody></table></div>
+<p>Metadata examples: the header of a mail shows the servers it passed. A photo can hold place and time. A document can show its author.</p>
+<h2>Packet capture</h2>
+<figure class="code"><figcaption><span>Terminal</span></figcaption><pre><code>$ tcpdump -i eth0 -w case17.pcap host 203.0.113.50</code></pre></figure>
+<p>This writes all traffic with one address to a file, which can be opened in Wireshark. Captures become large quickly and contain private data. Take only what you need and have permission for.</p>
+<div class="callout trap"><strong>Common mistake</strong><p>A dashboard shows that something is wrong. It rarely proves what happened. For proof you need the detailed logs.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>Who?</b> System log. <b>Where to?</b> Firewall. <b>What inside?</b> Packet capture. <b>With what program?</b> Endpoint.</p></div>
+<h2>Worked example: did data leave the company?</h2>
+<p>Question from the manager: "Was the customer list stolen last night?"</p>
+<div class="table-wrap"><table><thead><tr><th>Question</th><th>Source</th><th>Answer</th></tr></thead>
+<tbody><tr><td>Who opened the file?</td><td>File server log</td><td>Account <code>m.das</code>, 23:12</td></tr>
+<tr><td>Was it really this person?</td><td>Login log</td><td>Login at 23:05 from an unknown address, first failed four times</td></tr>
+<tr><td>Which program?</td><td>Endpoint log</td><td><code>rclone</code>, started by a script</td></tr>
+<tr><td>Did it leave?</td><td>Firewall and flow</td><td>1.8 GB to a storage service at 23:20</td></tr>
+<tr><td>Was it the customer list?</td><td>Packet capture</td><td>Encrypted, content cannot be seen</td></tr>
+<tr><td>Then how sure are we?</td><td>Size and time</td><td>The list folder is 1.8 GB and was read minutes before</td></tr></tbody></table></div>
+<p><b>A careful answer:</b> "Very likely yes. The account was probably stolen. The size and time fit, but the content was encrypted, so we cannot see it directly." Good reports separate <b>facts</b> from <b>conclusions</b>. Next step: legal team, because a time limit for notification may have begun.</p>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>DNS</td><td>Domain Name System</td></tr>
+<tr><td>IDS</td><td>Intrusion detection system</td></tr>
+<tr><td>IPS</td><td>Intrusion prevention system</td></tr>
+<tr><td>NTP</td><td>Network Time Protocol</td></tr>
+<tr><td>VPN</td><td>Virtual private network</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 4: Security Operations. Exam objective 4.9. Course lessons 22.1</p>
+<h1>Data sources for investigations: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>Which source shows that a program was started by a Word document?</p>
+<ol class="options"><li>Vulnerability scan</li><li>Dashboard</li><li>Endpoint log</li><li>Firewall log</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>C. Endpoint log.</b> It records processes and their parents on the device.</p></details></li>
+<li><p>An analyst must read the exact content of an unencrypted transfer. What is needed?</p>
+<ol class="options"><li>Automated report</li><li>NetFlow</li><li>Packet capture</li><li>Firewall log</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>C. Packet capture.</b> Only the full packets contain the content.</p></details></li>
+<li><p>Which log is BEST for finding many failed logins on a Windows server?</p>
+<ol class="options"><li>Web server log</li><li>DNS log</li><li>Router log</li><li>Security log</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>D. Security log.</b> Failed logins appear there with event number 4625.</p></details></li>
+<li><p>Which information in a mail helps to find its real origin?</p>
+<ol class="options"><li>The signature picture</li><li>The greeting</li><li>The header metadata</li><li>The attachment name</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>C. The header metadata.</b> It shows the servers that passed the message on. The visible sender can be faked.</p></details></li>
+<li><p>The firewall log says 14:05 and the server log 14:09 for the same connection. What do you do?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>Check the clock of both devices and write down the difference. Use one corrected time in the time line and keep the original values. Later, connect both to the same NTP source.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 4: Security Operations. Exam objective 4.9. Course lessons 22.1</p>
+<h1>Data sources for investigations: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Each source answers a different question. Start with the question, choose the log that can answer it, and confirm with a second source.</p></div>
+<div class="callout trap"><strong>Common mistake</strong><p>A dashboard shows that something is wrong. It rarely proves what happened. For proof you need the detailed logs.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>Who?</b> System log. <b>Where to?</b> Firewall. <b>What inside?</b> Packet capture. <b>With what program?</b> Endpoint.</p></div>
+<h2>Self-check</h2>
+<details class="qa"><summary>What does a firewall log show?</summary><div class="inside">Addresses, ports, time, and whether traffic was allowed or denied.</div></details>
+<details class="qa"><summary>What is metadata?</summary><div class="inside">Data about data, such as time, author, place or the path of a mail.</div></details>
+<details class="qa"><summary>What is the limit of a packet capture?</summary><div class="inside">It is large, and encrypted content cannot be read.</div></details>
+<details class="qa"><summary>What are Windows events 4624 and 4625?</summary><div class="inside">A successful login and a failed login.</div></details>
+<details class="qa"><summary>What is a dashboard good for?</summary><div class="inside">A quick view of the present state.</div></details>
+<details class="qa"><summary>Why use two sources?</summary><div class="inside">One log can be wrong, changed or incomplete. Agreement makes the conclusion stronger.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

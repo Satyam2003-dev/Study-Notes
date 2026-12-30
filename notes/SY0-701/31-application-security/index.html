@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>31. Application security | CompTIA Security+ SY0-701</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 4: Security Operations. Exam objective 4.1. Course lessons 14.6, 14.7</p>
+<h1>Application security</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Check the input, protect the session, test the code before release and prove where it came from. Then watch it in production.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Explain secure cookies and code signing</li>
+<li>Compare static and dynamic analysis</li>
+<li>Move code safely from development to production</li>
+</ul>
+<h2>Four techniques on the exam list</h2>
+<div class="table-wrap"><table><thead><tr><th>Technique</th><th>What it does</th></tr></thead>
+<tbody><tr><td>Input validation</td><td>Accepts only the expected form, length and type. Checked on the server</td></tr>
+<tr><td>Secure cookies</td><td>The <code>Secure</code> attribute sends the cookie only over HTTPS (Hypertext Transfer Protocol Secure)</td></tr>
+<tr><td>Static code analysis</td><td>Reads the source code for mistakes without running it</td></tr>
+<tr><td>Code signing</td><td>A digital signature shows the publisher and that the file was not changed</td></tr></tbody></table></div>
+<p>Two more cookie attributes help: <code>HttpOnly</code> hides the cookie from scripts, and <code>SameSite</code> limits sending from other sites. Do not store secrets in a cookie.</p>
+<h2>Testing methods</h2>
+<div class="table-wrap"><table><thead><tr><th>Method</th><th>Runs the program?</th><th>Finds</th><th>Misses</th></tr></thead>
+<tbody><tr><td>Static analysis</td><td>No</td><td>Injection patterns, unsafe functions</td><td>Problems of configuration and runtime</td></tr>
+<tr><td>Dynamic analysis</td><td>Yes</td><td>Behavior from outside</td><td>Code that is never reached</td></tr>
+<tr><td>Fuzzing</td><td>Yes, with random input</td><td>Crashes, missing checks</td><td>Logic errors</td></tr>
+<tr><td>Dependency check</td><td>No</td><td>Known flaws in libraries</td><td>Unknown flaws</td></tr></tbody></table></div>
+<p>Static tools give false positives. A person must decide.</p>
+<h2>Sandboxing</h2>
+<p>A <b>sandbox</b> limits a program to its own area. It cannot reach other data or processes. Browsers and phone apps use it. A sandbox is also a safe place to open a suspicious file.</p>
+<h2>Environments</h2>
+<div class="flow"><span>Development</span><span>Test</span><span>Staging</span><span>Production</span></div>
+<p><b>Staging</b> should look like production, but without real customer data. Code moves by an approved process. Developers should not change production directly, which is separation of duties.</p>
+<p><b>DevSecOps</b> puts security checks into each step. <b>Continuous integration</b> (CI) merges and tests small changes many times a day.</p>
+<h2>Monitoring</h2>
+<p>Applications should log logins, errors, refused actions and strange input. Do not log passwords or card numbers. Error messages for users should be short. Details belong in the log.</p>
+<div class="callout trap"><strong>Common mistake</strong><p>Code signing does not prove that the code has no flaws or no malware. It proves the publisher and that nothing changed after signing.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>S</b>tatic = <b>s</b>ource. <b>D</b>ynamic = <b>d</b>oing.</p></div>
+<h2>Worked example: one bug, four chances to catch it</h2>
+<p>A developer writes a search that puts input directly into a database query.</p>
+<div class="table-wrap"><table><thead><tr><th>Stage</th><th>Check</th><th>Result</th><th>Cost</th></tr></thead>
+<tbody><tr><td>Writing</td><td>Static analysis in the editor</td><td>Warns in a second</td><td>5 minutes</td></tr>
+<tr><td>Merge</td><td>Review by a colleague</td><td>Would be noticed</td><td>1 hour</td></tr>
+<tr><td>Staging</td><td>Dynamic scan</td><td>Finds the injection</td><td>1 day</td></tr>
+<tr><td>Production</td><td>An attacker finds it</td><td>Leak of 40,000 customers</td><td>Months</td></tr></tbody></table></div>
+<p>The same fix, a parameterized query, is needed each time. Only the price changes. This is the idea of <b>shift left</b>: test as early as possible. The later checks still matter, because each method sees something different.</p>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>HTTPS</td><td>Hypertext Transfer Protocol Secure</td></tr>
+<tr><td>CI</td><td>Continuous integration</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 4: Security Operations. Exam objective 4.1. Course lessons 14.6, 14.7</p>
+<h1>Application security: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>Which test examines source code without running it?</p>
+<ol class="options"><li>Penetration test</li><li>Dynamic analysis</li><li>Fuzzing</li><li>Static analysis</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>D. Static analysis.</b> It reads the code and looks for known bad patterns.</p></details></li>
+<li><p>What does the Secure attribute of a cookie do?</p>
+<ol class="options"><li>Deletes it after one hour</li><li>Hides it from scripts</li><li>Encrypts the disk</li><li>Sends the cookie only over HTTPS</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>D. Sends the cookie only over HTTPS.</b> The cookie is never sent over an unencrypted connection. Hiding from scripts is done by another attribute.</p></details></li>
+<li><p>Users must be sure that an installer comes from the company and was not changed. What is used?</p>
+<ol class="options"><li>Code signing</li><li>Hash on the same page</li><li>Input validation</li><li>Sandboxing</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>A. Code signing.</b> The signature connects the file to the publisher's certificate.</p></details></li>
+<li><p>A tool sends large amounts of random data to a program to see if it crashes. What is it?</p>
+<ol class="options"><li>Code review</li><li>Static analysis</li><li>Fuzzing</li><li>Code signing</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>C. Fuzzing.</b> Unexpected input shows missing checks.</p></details></li>
+<li><p>An error page shows the full database query and the server version. Why is this a problem, and what is better?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>It tells an attacker how the query is built and which flaws to try. Show a short message with a reference number and write the details only to the log.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 4: Security Operations. Exam objective 4.1. Course lessons 14.6, 14.7</p>
+<h1>Application security: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Check the input, protect the session, test the code before release and prove where it came from. Then watch it in production.</p></div>
+<div class="callout trap"><strong>Common mistake</strong><p>Code signing does not prove that the code has no flaws or no malware. It proves the publisher and that nothing changed after signing.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>S</b>tatic = <b>s</b>ource. <b>D</b>ynamic = <b>d</b>oing.</p></div>
+<h2>Self-check</h2>
+<details class="qa"><summary>Where must input validation happen?</summary><div class="inside">On the server. A check in the browser can be bypassed.</div></details>
+<details class="qa"><summary>Static compared with dynamic analysis?</summary><div class="inside">Static reads code without running it. Dynamic tests the running program.</div></details>
+<details class="qa"><summary>What does code signing prove?</summary><div class="inside">The publisher and that the file was not changed.</div></details>
+<details class="qa"><summary>What is a sandbox?</summary><div class="inside">A limited environment that keeps a program away from other data and processes.</div></details>
+<details class="qa"><summary>What is fuzzing?</summary><div class="inside">Testing with random or invalid input.</div></details>
+<details class="qa"><summary>What is staging?</summary><div class="inside">An environment like production for the last test before release.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
