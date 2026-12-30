@@ -1,7 +1,0 @@
-/* Styles for this topic only: the "Try it" cells. */
-#cells{display:grid;grid-template-columns:repeat(auto-fit,minmax(44px,1fr));gap:6px;margin:16px 0}
-#cells button{padding:0;background:light-dark(#dcecf2,#24485a);color:var(--ink);border:3px solid transparent}
-#cells button.out{opacity:.35}
-#cells button.target{border-color:var(--ink)}
-#cells button.mid{background:var(--yellow);color:#24121e;opacity:1}
-#say{min-height:1.6em;font-weight:600}
