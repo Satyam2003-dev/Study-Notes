@@ -1,0 +1,73 @@
+/* The look shared by every page. A topic's own style.css loads after this and can override any of it. */
+:root{color-scheme:light dark;
+  --paper:light-dark(#fff,#1d1219);--ink:light-dark(#24121e,#f6eaf1);--soft:light-dark(#6b5464,#c3aab9);
+  --line:light-dark(#e3d6de,#46303f);--wall:light-dark(#54213f,#2f1124);--wood:light-dark(#dc9a57,#a86c35);
+  --edge:light-dark(#a9672d,#6f431b);--yellow:#ffd23f;--link:light-dark(#8a1f5c,#ff9fd0);--topic:#54213f}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 "Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.12;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px);margin:0}
+h2{font-size:26px;margin:0 0 16px}
+img,svg{max-width:100%;height:auto}
+a{color:var(--link)}
+code{font:.92em ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+pre{overflow-x:auto;padding:16px;border:1px solid var(--line);border-radius:6px;line-height:1.5}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+.band{padding:clamp(24px,4vw,48px) max(5vw,16px)}
+[hidden]{display:none!important}
+button{font:inherit;font-weight:600;min-height:44px;padding:8px 18px;border:0;border-radius:6px;background:var(--yellow);color:#24121e;cursor:pointer}
+button:disabled{opacity:.5;cursor:default}
+
+/* Home */
+.home{background:var(--wall);color:#fff}
+.top{display:flex;flex-wrap:wrap;gap:20px 48px;align-items:end;justify-content:space-between}
+.find{flex:0 1 380px}
+.find label{display:block;margin-bottom:6px}
+.find input{width:100%;font:inherit;min-height:48px;padding:8px 14px;border:0;border-radius:6px;background:#fff;color:#24121e}
+#problems{background:var(--yellow);color:#24121e;padding-block:12px}
+#problems p{margin:4px 0}
+.shelf{padding-block:16px 32px}
+.row{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(170px,42%),1fr));gap:28px clamp(14px,3vw,36px);margin-inline:-14px;padding-inline:14px;overflow-x:clip}
+.book{color:#fff;text-decoration:none;display:block}
+/* Each book draws the shelf from itself to the right edge, so every wrapped line gets a full shelf. */
+.cover{--topic:#8a1f5c;position:relative;display:flex;flex-direction:column;justify-content:space-between;aspect-ratio:3/4;overflow:hidden;
+  background:var(--topic);border-radius:3px 7px 0 0;padding:16px 14px 0 24px;transition:transform .15s}
+.cover::before{content:"";position:absolute;inset:0 auto 0 0;width:11px;background:#0004;z-index:1}
+.cover strong{font-size:21px;line-height:1.15;overflow-wrap:break-word}
+.cover img{display:block;width:calc(100% + 38px);max-width:none;margin:12px -14px 0 -24px;max-height:62%;object-fit:cover}
+.book:hover .cover{transform:translateY(-6px)}
+.label{display:block;position:relative;padding-top:26px;font-size:15px;line-height:1.4}
+.label::before{content:"";position:absolute;top:0;left:-14px;width:100vw;height:13px;background:var(--wood);border-bottom:5px solid var(--edge)}
+.home footer{background:var(--paper);color:var(--ink);margin-top:24px}
+.home footer ol{margin:0;padding-left:1.3em;max-width:70ch}
+.home footer li{margin:6px 0}
+
+/* Topic and note pages */
+.head{background:var(--topic);color:#fff}
+.head a{color:#fff}
+.head h1{margin-top:20px}
+.head p{max-width:62ch;font-size:19px;margin:12px 0 20px}
+.done{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center}
+nav.jump{display:flex;gap:4px 24px;overflow-x:auto;padding-block:8px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--paper);z-index:2}
+nav.jump a{flex:none;padding:8px 0;font-weight:600;text-decoration:none}
+section[id]{scroll-margin-top:60px}
+.topic section{padding-block:clamp(24px,3vw,36px);max-width:1240px}
+.topic section+section{padding-top:0}
+.points{max-width:70ch;padding-left:1.2em;margin:0}
+.points li{margin:8px 0}
+ul.list{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
+ul.list a{display:flex;flex-wrap:wrap;gap:2px 20px;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);text-decoration:none}
+ul.list span{color:var(--soft)}
+#images .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:20px}
+figure{margin:0}
+figure img{display:block;width:100%;background:#fff;border:1px solid var(--line);border-radius:6px}
+figcaption{color:var(--soft);font-size:15px;margin-top:6px}
+details{border-top:1px solid var(--line);padding:4px 0}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:600;padding:10px 0}
+details p{margin:0 0 12px;max-width:70ch}
+article.band{max-width:calc(72ch + 10vw)}
+article h2{margin-top:36px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{nav.jump,.done,.head a{display:none}.head{background:none;color:#000}}
