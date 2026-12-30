@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>16. The risk management process | Certified Information Systems Auditor (CISA)</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 2: Governance and Management of IT, topic 16. Course lessons 2.13, 2.14, 2.15, 2.16, 2.20</p>
+<h1>The risk management process</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Risk management finds what could stop the business, decides what to do about it and keeps watching. Management owns the risk. Audit checks the process.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Use the risk terms correctly</li>
+<li>Put the process steps in order</li>
+<li>Describe what the auditor may and may not do in risk management</li>
+</ul>
+<h2>The words</h2>
+<div class="table-wrap"><table><thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody><tr><td>Asset</td><td>Anything of value: data, people, systems, reputation</td></tr>
+<tr><td>Threat</td><td>Something that can cause harm: a thief, a flood, a mistake</td></tr>
+<tr><td>Vulnerability</td><td>A weakness that a threat can use</td></tr>
+<tr><td>Risk</td><td>The chance of a threat using a vulnerability, combined with the damage</td></tr>
+<tr><td>Inherent risk</td><td>Risk before controls</td></tr>
+<tr><td>Residual risk</td><td>Risk left after controls</td></tr>
+<tr><td>Control risk</td><td>The chance that a control fails to prevent or find a problem</td></tr>
+<tr><td>Risk appetite</td><td>How much risk the board is willing to take for its goals</td></tr>
+<tr><td>Risk tolerance</td><td>Acceptable deviation around that appetite</td></tr>
+<tr><td>Risk capacity</td><td>The most the organization could survive</td></tr></tbody></table></div>
+<p>Residual risk must be within appetite. If it is not, do more, or have the right level of management accept it formally.</p>
+<h2>The steps</h2>
+<div class="flow"><span>Set the context</span><span>Identify</span><span>Analyze</span><span>Evaluate</span><span>Treat</span><span>Monitor and communicate</span></div>
+<ul>
+<li><b>Identify assets first</b>. You cannot protect what you do not know. Then threats, vulnerabilities, existing controls and consequences.</li>
+<li>Sources for identification: interviews, workshops, incident history, scans, audits, threat reports, checklists.</li>
+<li>Write each risk as "<b>cause, event, effect</b>": because laptops are not encrypted, a theft could expose customer data and lead to a fine.</li>
+<li>Each risk needs a <b>risk owner</b>: a manager with the authority and budget to act. This may or may not be the data owner.</li>
+</ul>
+<h2>The risk register</h2>
+<p>The register is the central record: number, description, asset, owner, likelihood, impact, rating, existing controls, treatment, due date, status, residual risk. An old register with no dates is a list, not a process.</p>
+<h2>Frameworks</h2>
+<div class="table-wrap"><table><thead><tr><th>Framework</th><th>Use</th></tr></thead>
+<tbody><tr><td>ISO 31000</td><td>Any kind of risk, any organization</td></tr>
+<tr><td>ISO/IEC 27005</td><td>Information security risk, supports ISO 27001</td></tr>
+<tr><td>NIST (National Institute of Standards and Technology) SP 800-37</td><td>Seven steps: Prepare, Categorize, Select, Implement, Assess, Authorize, Monitor</td></tr>
+<tr><td>NIST SP 800-30</td><td>How to do a risk assessment</td></tr>
+<tr><td>COSO ERM (Enterprise risk management)</td><td>Enterprise risk linked to strategy and performance</td></tr>
+<tr><td>ISACA Risk IT</td><td>IT risk in business terms, works with COBIT</td></tr></tbody></table></div>
+<h2>The auditor's place</h2>
+<div class="table-wrap"><table><thead><tr><th>Fine for audit</th><th>Fine with safeguards</th><th>Not for audit</th></tr></thead>
+<tbody><tr><td>Give assurance on the process</td><td>Run a risk workshop</td><td>Set the risk appetite</td></tr>
+<tr><td>Check that ratings are reasonable</td><td>Advise on methods</td><td>Decide the treatment</td></tr>
+<tr><td>Review reports of key risks</td><td>Coordinate reporting</td><td>Own or accept risks for management</td></tr></tbody></table></div>
+<h2>What to test</h2>
+<div class="table-wrap"><table><thead><tr><th>Check</th><th>Red flag</th></tr></thead>
+<tbody><tr><td>Method is defined and used in the same way everywhere</td><td>Each team has its own scale</td></tr>
+<tr><td>Assets are complete</td><td>Cloud services are missing</td></tr>
+<tr><td>Owners are real people with authority</td><td>"IT" is the owner of everything</td></tr>
+<tr><td>New projects trigger an assessment</td><td>Assessments only once a year</td></tr>
+<tr><td>Actions are finished</td><td>Same open action for three years</td></tr></tbody></table></div>
+<div class="callout trap"><strong>Common mistake</strong><p>Risk can be reduced, never removed. "Eliminate all risk" is always wrong.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p>Threat <b>attacks</b>, vulnerability <b>allows</b>, impact <b>hurts</b>. Risk needs all three.</p></div>
+<h2>Worked example: one line of a risk register</h2>
+<div class="table-wrap"><table><thead><tr><th>Field</th><th>Entry</th></tr></thead>
+<tbody><tr><td>Asset</td><td>Online shop, 40% of sales</td></tr>
+<tr><td>Threat</td><td>Attack that floods the site with traffic</td></tr>
+<tr><td>Vulnerability</td><td>One internet line, no filtering service</td></tr>
+<tr><td>Likelihood / impact</td><td>4 of 5 / 4 of 5 = 16, high</td></tr>
+<tr><td>Existing control</td><td>Firewall, which helps little here</td></tr>
+<tr><td>Treatment</td><td>Mitigate: buy a filtering service</td></tr>
+<tr><td>Residual risk</td><td>2 × 4 = 8, medium</td></tr>
+<tr><td>Owner</td><td>Head of online sales</td></tr>
+<tr><td>Due / review</td><td>30 April / every quarter</td></tr></tbody></table></div>
+<p>Note three things. The <b>owner</b> is the head of sales, because that person loses the revenue and can decide on money. IT carries out the control but does not own the risk. The impact stays at 4 after treatment, since the control makes the attack less likely to succeed but a success would hurt just as much. And 8 must be compared with the risk appetite. If the board accepts up to 9, treatment can stop here.</p>
+<p>An auditor would test the line: is the service really active, has it been tested, and was the review done each quarter?</p>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>COBIT</td><td>Control Objectives for Information and Related Technologies</td></tr>
+<tr><td>COSO</td><td>Committee of Sponsoring Organizations of the Treadway Commission</td></tr>
+<tr><td>ERM</td><td>Enterprise risk management</td></tr>
+<tr><td>IEC</td><td>International Electrotechnical Commission</td></tr>
+<tr><td>IS</td><td>Information systems</td></tr>
+<tr><td>ISACA</td><td>Formerly the Information Systems Audit and Control Association. Today only the short name is used</td></tr>
+<tr><td>ISO</td><td>International Organization for Standardization</td></tr>
+<tr><td>IT</td><td>Information technology</td></tr>
+<tr><td>NIST</td><td>National Institute of Standards and Technology</td></tr>
+<tr><td>SP</td><td>Special Publication</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 2: Governance and Management of IT, topic 16. Course lessons 2.13, 2.14, 2.15, 2.16, 2.20</p>
+<h1>The risk management process: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>What is the FIRST step in a risk assessment?</p>
+<ol class="options"><li>Calculate the yearly loss</li><li>Buy insurance</li><li>Identify and value the assets</li><li>Select controls</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>C. Identify and value the assets.</b> Threats and impact have meaning only in relation to something of value.</p></details></li>
+<li><p>Who should accept a residual risk in the payroll process?</p>
+<ol class="options"><li>The business manager who owns the process, within their authority</li><li>The IS auditor</li><li>The security analyst</li><li>The software vendor</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>A. The business manager who owns the process, within their authority.</b> The owner is accountable for the outcome and holds the budget.</p></details></li>
+<li><p>Which term describes the possibility that a weakness is used and causes damage?</p>
+<ol class="options"><li>Risk</li><li>Vulnerability</li><li>Exposure factor</li><li>Threat</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>A. Risk.</b> Risk joins the two: a threat uses a vulnerability and causes harm. A threat or a vulnerability alone is not yet a risk.</p></details></li>
+<li><p>Risk identification was done three years ago and nothing was updated. What is the GREATEST concern?</p>
+<ol class="options"><li>Decisions are based on risks that may no longer be the real ones</li><li>The document has an old layout</li><li>The software license has ended</li><li>The auditor must repeat it</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>A. Decisions are based on risks that may no longer be the real ones.</b> Threats, systems and business change all the time. Risk management must be a continuous process.</p></details></li>
+<li><p>The head of audit is asked to set the company's risk appetite because "you know risk best". What is the reply?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>Decline. Setting appetite is a board decision. Audit can explain methods and later check that the process works, but cannot decide and then judge its own decision.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 2: Governance and Management of IT, topic 16. Course lessons 2.13, 2.14, 2.15, 2.16, 2.20</p>
+<h1>The risk management process: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Risk management finds what could stop the business, decides what to do about it and keeps watching. Management owns the risk. Audit checks the process.</p></div>
+<div class="callout trap"><strong>Common mistake</strong><p>Risk can be reduced, never removed. "Eliminate all risk" is always wrong.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p>Threat <b>attacks</b>, vulnerability <b>allows</b>, impact <b>hurts</b>. Risk needs all three.</p></div>
+<h2>Self-check</h2>
+<details class="qa"><summary>Inherent and residual risk?</summary><div class="inside">Inherent is before controls, residual is after controls.</div></details>
+<details class="qa"><summary>Who sets risk appetite?</summary><div class="inside">The board or senior management.</div></details>
+<details class="qa"><summary>What is a risk register?</summary><div class="inside">The central record of risks, owners, ratings, treatments and status.</div></details>
+<details class="qa"><summary>Which ISO standard is about information security risk?</summary><div class="inside">ISO/IEC 27005.</div></details>
+<details class="qa"><summary>What makes a good risk owner?</summary><div class="inside">Accountability, authority and budget to act.</div></details>
+<details class="qa"><summary>Can internal audit manage risk for management?</summary><div class="inside">No. It gives assurance and advice only.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

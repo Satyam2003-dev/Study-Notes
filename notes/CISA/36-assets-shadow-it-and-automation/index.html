@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>36. Assets, shadow IT and automation | Certified Information Systems Auditor (CISA)</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 4: Operations and Business Resilience, topic 36. Course lessons 4.3, 4.4, 4.5</p>
+<h1>Assets, shadow IT and automation</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>You cannot protect, patch, license or audit what you do not know you have. That includes spreadsheets and software robots.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Follow an asset through its life</li>
+<li>Audit user-built tools and shadow IT</li>
+<li>Check controls over jobs and robots</li>
+</ul>
+<h2>Asset management</h2>
+<div class="flow"><span>Plan</span><span>Buy</span><span>Register and label</span><span>Assign</span><span>Maintain</span><span>Move or return</span><span>Dispose safely</span></div>
+<p>The inventory is the <b>first</b> thing many audits need. It lists identity, type, location, owner, custodian, value, classification, software, support date and status. Include cloud services, data and paper.</p>
+<div class="table-wrap"><table><thead><tr><th>Role</th><th>Duty</th></tr></thead>
+<tbody><tr><td>Owner</td><td>Accountable for value, classification and access</td></tr>
+<tr><td>Custodian</td><td>Daily care: backup, patches, access setup</td></tr>
+<tr><td>User</td><td>Uses it by the rules</td></tr></tbody></table></div>
+<p><b>Two-way test</b>: from the list to the floor (does it exist?), and from the floor to the list (is it recorded?). Also check devices of people who left, and proof of disposal.</p>
+<h2>End-user computing and shadow IT</h2>
+<p><b>End-user computing</b> (EUC): users build their own tools, such as spreadsheets and small databases. It is allowed but needs rules. <b>Shadow IT</b>: technology used without approval of the IT department.</p>
+<p>Reasons are usually human: IT is slow, or the official tool is bad. Forbidding it without a better service pushes it deeper into the dark.</p>
+<div class="table-wrap"><table><thead><tr><th>Risk</th><th>Control</th></tr></thead>
+<tbody><tr><td>Formula errors in important reports</td><td>Review, locked cells, test, version number</td></tr>
+<tr><td>No backup</td><td>Store in a managed place</td></tr>
+<tr><td>Data leak</td><td>Approved services, data loss prevention</td></tr>
+<tr><td>One person knows it</td><td>Documentation</td></tr>
+<tr><td>No access control</td><td>Folder rights</td></tr></tbody></table></div>
+<p>How to find shadow IT: network and proxy logs, cloud access security broker, expense claims, login records of outside services, interviews. For the audit: ask for a <b>list of critical spreadsheets</b>, ranked by risk, each with an owner.</p>
+<h2>Job scheduling</h2>
+<p>A scheduler starts jobs in the right order without people. Check:</p>
+<ul>
+<li>Who can add, change or stop jobs, and is it approved?</li>
+<li>Do failed jobs raise an alert, and are they rerun correctly?</li>
+<li>Are dependencies right, so that billing waits for the import?</li>
+<li>Are high-privilege job accounts protected?</li>
+<li>Are manual overrides logged and reviewed?</li>
+</ul>
+<h2>Robotic process automation</h2>
+<p>Software robots copy what a person does on screens. They work fast, so a wrong rule makes a thousand mistakes in a minute.</p>
+<div class="table-wrap"><table><thead><tr><th>Risk</th><th>Control</th></tr></thead>
+<tbody><tr><td>Robot has too many rights</td><td>Own account, least privilege, no shared login</td></tr>
+<tr><td>Password in the script</td><td>Vault</td></tr>
+<tr><td>Screen changes, robot fails</td><td>Monitoring, test after each change</td></tr>
+<tr><td>Robot does two duties</td><td>Segregation of duties applies to robots too</td></tr>
+<tr><td>Nobody owns it</td><td>Business owner, register of robots</td></tr>
+<tr><td>No trace</td><td>Log of all actions</td></tr></tbody></table></div>
+<div class="callout trap"><strong>Common mistake</strong><p>The auditor's first response to shadow IT is not "delete it". Assess the risk and the need, then bring it under control or replace it.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p>List <b>to</b> floor: <b>exists</b>. Floor <b>to</b> list: <b>complete</b>.</p></div>
+<h2>Worked example: testing an inventory</h2>
+<div class="table-wrap"><table><thead><tr><th>Direction</th><th>Test</th><th>Result</th></tr></thead>
+<tbody><tr><td>From list to floor</td><td>25 devices from the inventory, look for each</td><td>22 found, 3 missing</td></tr>
+<tr><td>From floor to list</td><td>25 devices seen in the rooms, look them up</td><td>23 listed, 2 not</td></tr></tbody></table></div>
+<p>The three missing ones: one laptop is with an employee at home (fine, after a photo of the label), one was scrapped with no record, one is <b>lost</b> and nobody reported it. That one contained customer data and had no encryption proof.</p>
+<p>The two unlisted ones: a private Wi-Fi router under a desk and a small server that marketing had bought. The server runs a newsletter tool with 30,000 addresses and has never been patched or backed up. This is shadow IT, found without any special tool, just by walking.</p>
+<p><b>Do not only punish it.</b> Ask why marketing did it. The answer was that the official request takes five months. A recommendation "forbid private servers" would fail again. Better: register it, bring it under support, and give departments a fast way for small needs.</p>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>EUC</td><td>End-user computing</td></tr>
+<tr><td>IT</td><td>Information technology</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 4: Operations and Business Resilience, topic 36. Course lessons 4.3, 4.4, 4.5</p>
+<h1>Assets, shadow IT and automation: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>The auditor picks 20 laptops in the office and looks for them in the inventory. What is tested?</p>
+<ol class="options"><li>Ownership of data</li><li>Valuation</li><li>Completeness</li><li>Existence</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>C. Completeness.</b> It shows whether real assets are recorded.</p></details></li>
+<li><p>What is the GREATEST concern about a robot that enters and approves invoices?</p>
+<ol class="options"><li>Speed</li><li>Lack of segregation of duties</li><li>Screen design</li><li>License price</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>B. Lack of segregation of duties.</b> One account controls both steps, just as with a person.</p></details></li>
+<li><p>What is the BEST first step to find unknown cloud services used by staff?</p>
+<ol class="options"><li>Analyze web gateway logs and expense claims</li><li>Wait for an incident</li><li>Ask everyone by email</li><li>Block the internet</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>A. Analyze web gateway logs and expense claims.</b> Traffic and payments show real use. Surveys miss those who fear trouble or forget.</p></details></li>
+<li><p>A nightly job was successful, but it processed yesterday's file again. Which control was missing?</p>
+<ol class="options"><li>A faster server</li><li>A check of file date and control totals before processing</li><li>A longer password</li><li>A bigger tape</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>B. A check of file date and control totals before processing.</b> The job itself had no error, so its status was green. Only a check of the content finds the old file.</p></details></li>
+<li><p>Finance calculates the yearly bonus in one spreadsheet kept on a laptop. What do you check?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>Owner, access, backup, version history, who checked the formulas, comparison of input with source data and recalculation of a sample. Suggest a managed place or a supported system.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 4: Operations and Business Resilience, topic 36. Course lessons 4.3, 4.4, 4.5</p>
+<h1>Assets, shadow IT and automation: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>You cannot protect, patch, license or audit what you do not know you have. That includes spreadsheets and software robots.</p></div>
+<div class="callout trap"><strong>Common mistake</strong><p>The auditor's first response to shadow IT is not "delete it". Assess the risk and the need, then bring it under control or replace it.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p>List <b>to</b> floor: <b>exists</b>. Floor <b>to</b> list: <b>complete</b>.</p></div>
+<h2>Self-check</h2>
+<details class="qa"><summary>First step in protecting assets?</summary><div class="inside">A complete inventory with owners.</div></details>
+<details class="qa"><summary>Owner compared with custodian?</summary><div class="inside">The owner decides and is accountable. The custodian carries out daily care.</div></details>
+<details class="qa"><summary>What is shadow IT?</summary><div class="inside">Technology used without the approval or knowledge of IT.</div></details>
+<details class="qa"><summary>Name three ways to discover shadow IT.</summary><div class="inside">Network logs, expense claims, cloud access broker.</div></details>
+<details class="qa"><summary>How should a robot log in?</summary><div class="inside">With its own least-privilege account and credentials from a vault.</div></details>
+<details class="qa"><summary>What should happen when a scheduled job fails?</summary><div class="inside">Alert, record, controlled rerun and check of the result.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

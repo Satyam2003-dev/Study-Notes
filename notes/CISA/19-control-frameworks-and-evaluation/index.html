@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>19. Control frameworks and evaluation | Certified Information Systems Auditor (CISA)</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 2: Governance and Management of IT, topic 19. Course lessons 2.25, 2.26</p>
+<h1>Control frameworks and evaluation</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>A framework gives you a complete checklist of what good control looks like. Then two tests follow: is it designed right, and did it work all year?</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Name the five parts of COSO</li>
+<li>Say how COSO and COBIT fit together</li>
+<li>Evaluate design and operation of a control</li>
+</ul>
+<h2>COSO internal control</h2>
+<div class="table-wrap"><table><thead><tr><th>Component</th><th>Question</th></tr></thead>
+<tbody><tr><td>Control environment</td><td>Do leaders set the tone: ethics, structure, accountability?</td></tr>
+<tr><td>Risk assessment</td><td>Do we know what could stop our goals?</td></tr>
+<tr><td>Control activities</td><td>Which actions reduce the risk?</td></tr>
+<tr><td>Information and communication</td><td>Do the right people get the right facts?</td></tr>
+<tr><td>Monitoring activities</td><td>Do we check that it still works?</td></tr></tbody></table></div>
+<p>The 2013 version has 17 principles under these five. The goals are operations, reporting and compliance. The control environment comes first: with a bad tone at the top, the other parts are decoration.</p>
+<h2>COBIT 2019</h2>
+<p>COBIT is ISACA's framework for governance and management of enterprise IT. It separates governance from management and has 40 objectives in five domains.</p>
+<div class="table-wrap"><table><thead><tr><th>Domain</th><th>Side</th><th>About</th></tr></thead>
+<tbody><tr><td>EDM</td><td>Governance</td><td>Evaluate, Direct and Monitor</td></tr>
+<tr><td>APO</td><td>Management</td><td>Align, Plan and Organize</td></tr>
+<tr><td>BAI</td><td>Management</td><td>Build, Acquire and Implement</td></tr>
+<tr><td>DSS</td><td>Management</td><td>Deliver, Service and Support</td></tr>
+<tr><td>MEA</td><td>Management</td><td>Monitor, Evaluate and Assess</td></tr></tbody></table></div>
+<p>COSO covers the whole enterprise. COBIT gives the IT detail. Many companies use both. Banks also follow the Basel rules, which address operational risk.</p>
+<h2>The three lines</h2>
+<div class="table-wrap"><table><thead><tr><th>Line</th><th>Who</th><th>Duty</th></tr></thead>
+<tbody><tr><td>First</td><td>Operations and process owners</td><td>Own and manage risk</td></tr>
+<tr><td>Second</td><td>Risk, compliance, security functions</td><td>Set the method, advise, monitor</td></tr>
+<tr><td>Third</td><td>Internal audit</td><td>Independent assurance</td></tr></tbody></table></div>
+<h2>Evaluate a control</h2>
+<div class="table-wrap"><table><thead><tr><th>Step</th><th>Question</th><th>How</th></tr></thead>
+<tbody><tr><td>1. Design</td><td>If done as written, does it meet the objective?</td><td>Read, ask, walk through one case</td></tr>
+<tr><td>2. Implementation</td><td>Does it exist?</td><td>See one real case</td></tr>
+<tr><td>3. Operation</td><td>Did it work through the whole period?</td><td>Sample, reperform</td></tr></tbody></table></div>
+<p>Look at who performs it, how often, how exactly, with which information, and what happens to exceptions. A review that never finds anything may be a signature without a review. Ask for an example of a problem it caught.</p>
+<h2>How many to test</h2>
+<p>Sample size grows with how often the control runs, how important it is and how much human judgment it needs. Typical practice, not a rule: a yearly control, test the one; monthly, two to five; daily, about 25; many times a day, 25 to 60. Always use your own audit method.</p>
+<h2>Rating what you find</h2>
+<ul>
+<li><b>Deficiency</b>: a control is missing or fails.</li>
+<li><b>Significant deficiency</b>: important enough to tell the audit committee.</li>
+<li><b>Material weakness</b>: a reasonable chance that a material error in financial reporting is not caught.</li>
+</ul>
+<div class="callout trap"><strong>Common mistake</strong><p>Operating effectiveness cannot be shown on one date. A walkthrough proves design and existence, not that the control worked all year.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p>COSO: <b>C-R-A-I-M</b>. <b>C</b>ontrol environment, <b>R</b>isk assessment, control <b>A</b>ctivities, <b>I</b>nformation, <b>M</b>onitoring.</p></div>
+<h2>Worked example: from test result to rating</h2>
+<p>Four controls protect the payroll. You tested each.</p>
+<div class="table-wrap"><table><thead><tr><th>Control</th><th>Result</th><th>Taken alone</th></tr></thead>
+<tbody><tr><td>Access to payroll is approved</td><td>5 of 25 without approval</td><td>Failed</td></tr>
+<tr><td>Quarterly access review</td><td>All four done, wrong users removed</td><td>Works</td></tr>
+<tr><td>Changes to pay need two persons</td><td>25 of 25 correct</td><td>Works</td></tr>
+<tr><td>Monthly comparison with bank total</td><td>3 of 12 missing</td><td>Weak</td></tr></tbody></table></div>
+<p>How serious is the first failure? Ask what the other controls would catch. The review removes wrong users, but up to three months late. In that time a wrong user could <b>see</b> salaries, yet could not <b>change</b> pay alone, because two persons are needed. So the risk is a breach of confidentiality, not theft.</p>
+<p><b>Rating:</b> medium, not high. Without the two-person control the same failure would be high. This is what "evaluate controls together" means. Write the reasoning into the workpaper, because the auditee will ask why it is not low, and the audit manager why it is not high.</p>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>APO</td><td>Align, Plan and Organize</td></tr>
+<tr><td>BAI</td><td>Build, Acquire and Implement</td></tr>
+<tr><td>COBIT</td><td>Control Objectives for Information and Related Technologies</td></tr>
+<tr><td>COSO</td><td>Committee of Sponsoring Organizations of the Treadway Commission</td></tr>
+<tr><td>DSS</td><td>Data Security Standard (in PCI DSS), or Deliver, Service and Support (in COBIT)</td></tr>
+<tr><td>EDM</td><td>Evaluate, Direct and Monitor</td></tr>
+<tr><td>ISACA</td><td>Formerly the Information Systems Audit and Control Association. Today only the short name is used</td></tr>
+<tr><td>IT</td><td>Information technology</td></tr>
+<tr><td>MEA</td><td>Monitor, Evaluate and Assess</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 2: Governance and Management of IT, topic 19. Course lessons 2.25, 2.26</p>
+<h1>Control frameworks and evaluation: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>Which part of COSO is the foundation of the others?</p>
+<ol class="options"><li>Information and communication</li><li>Control activities</li><li>Monitoring</li><li>Control environment</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>D. Control environment.</b> Values, structure and accountability shape how the rest works.</p></details></li>
+<li><p>The auditor sees one completed access review with signature. What has been shown?</p>
+<ol class="options"><li>Nothing</li><li>That the control exists</li><li>Operating effectiveness for the year</li><li>That all users are correct</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>B. That the control exists.</b> One example shows existence. Several reviews over the period, with follow-up of removals, are needed for operation.</p></details></li>
+<li><p>A key control failed, but a compensating control works well. How does this change the finding?</p>
+<ol class="options"><li>The rating must be higher</li><li>The finding stays, but its rating can be lower</li><li>There is no finding</li><li>The compensating control must be removed</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>B. The finding stays, but its rating can be lower.</b> The failure is a fact, but the remaining risk is smaller. The auditor needs evidence that the second control really works.</p></details></li>
+<li><p>In the three lines model, which activity belongs to the second line?</p>
+<ol class="options"><li>Running the daily backup</li><li>Setting risk rules and watching how they are followed</li><li>Independent assurance for the board</li><li>Entering invoices</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>B. Setting risk rules and watching how they are followed.</b> Risk and compliance functions support and watch. Operations are the first line and internal audit is the third.</p></details></li>
+<li><p>Twelve monthly firewall reviews were all signed on the same day in December. What does this suggest?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>The control did not operate during the year. The documents were created afterward. Report an operating failure and look at the integrity of other evidence from the same team.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 2: Governance and Management of IT, topic 19. Course lessons 2.25, 2.26</p>
+<h1>Control frameworks and evaluation: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>A framework gives you a complete checklist of what good control looks like. Then two tests follow: is it designed right, and did it work all year?</p></div>
+<div class="callout trap"><strong>Common mistake</strong><p>Operating effectiveness cannot be shown on one date. A walkthrough proves design and existence, not that the control worked all year.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p>COSO: <b>C-R-A-I-M</b>. <b>C</b>ontrol environment, <b>R</b>isk assessment, control <b>A</b>ctivities, <b>I</b>nformation, <b>M</b>onitoring.</p></div>
+<h2>Self-check</h2>
+<details class="qa"><summary>Name the five COSO components.</summary><div class="inside">Control environment, risk assessment, control activities, information and communication, monitoring.</div></details>
+<details class="qa"><summary>Which COBIT domain is governance?</summary><div class="inside">EDM: Evaluate, Direct and Monitor.</div></details>
+<details class="qa"><summary>How do COSO and COBIT fit together?</summary><div class="inside">COSO is enterprise-wide internal control. COBIT gives detail for IT.</div></details>
+<details class="qa"><summary>What does a walkthrough prove?</summary><div class="inside">Design and existence.</div></details>
+<details class="qa"><summary>What is a material weakness?</summary><div class="inside">A reasonable possibility that a material misstatement is not prevented or found in time.</div></details>
+<details class="qa"><summary>Who is in the second line?</summary><div class="inside">Risk management, compliance and similar oversight functions.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

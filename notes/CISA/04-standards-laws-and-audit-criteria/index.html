@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>4. Standards, laws and audit criteria | Certified Information Systems Auditor (CISA)</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 1: Information Systems Auditing Process, topic 4. Course lessons 1.11, 1.12, 1.13</p>
+<h1>Standards, laws and audit criteria</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>You cannot call something wrong until you can name what it is measured against. Criteria come from laws, contracts, standards and the organization's own policies.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Separate standards, guidelines and tools in ITAF</li>
+<li>Tell a law from an industry standard</li>
+<li>Choose suitable criteria for an audit</li>
+</ul>
+<h2>ITAF: how ISACA tells auditors to work</h2>
+<div class="table-wrap"><table><thead><tr><th>Layer</th><th>Status</th><th>Example</th></tr></thead>
+<tbody><tr><td>Standards</td><td>Mandatory</td><td>Standard 1001 requires an audit charter</td></tr>
+<tr><td>Guidelines</td><td>Help you apply the standards. If you depart from them, be ready to explain</td><td>Guideline 2001 explains what a charter contains</td></tr>
+<tr><td>Tools and techniques</td><td>Optional help</td><td>Audit programs, white papers</td></tr></tbody></table></div>
+<p>The standards have three groups. <b>General</b> (1000 series) covers the charter, independence, due care and competence. <b>Performance</b> (1200 series) covers planning, evidence, materiality and supervision. <b>Reporting</b> (1400 series) covers the report and follow-up.</p>
+<h2>Laws and rules that shape an audit</h2>
+<div class="table-wrap"><table><thead><tr><th>Source</th><th>Kind</th><th>Who and what</th></tr></thead>
+<tbody><tr><td>SOX (2002)</td><td>US law</td><td>Listed companies: internal control over financial reporting. Management must assess it</td></tr>
+<tr><td>GDPR (2018)</td><td>EU law</td><td>Personal data of people in the EU: lawful basis, rights, breach notice in 72 hours</td></tr>
+<tr><td>HIPAA (Health Insurance Portability and Accountability Act)</td><td>US law</td><td>Protected health information</td></tr>
+<tr><td>FISMA (Federal Information Security Modernization Act)</td><td>US law</td><td>Security of US federal systems, updated in 2014</td></tr>
+<tr><td>GLBA (Gramm-Leach-Bliley Act)</td><td>US law</td><td>Customer data in financial firms</td></tr>
+<tr><td>PCI DSS (Payment Card Industry Data Security Standard)</td><td>Contract standard, not a law</td><td>Anyone who stores, processes or sends card data</td></tr></tbody></table></div>
+<p>A legal duty is always in scope when it applies. A good practice is a choice. Start by asking which laws and contracts apply, then what management has done to meet them, then test it. For the meaning of a law, ask the legal department.</p>
+<h2>Standards and frameworks used as criteria</h2>
+<div class="table-wrap"><table><thead><tr><th>Name</th><th>Use</th></tr></thead>
+<tbody><tr><td>ISO/IEC 27001</td><td>Requirements for an information security management system. Can be certified. The 2022 edition lists 93 controls in four groups: organizational, people, physical, technological</td></tr>
+<tr><td>ISO/IEC 27002</td><td>Guidance for those controls. Not certifiable</td></tr>
+<tr><td>ISO 31000</td><td>Risk management principles for any organization. Not certifiable</td></tr>
+<tr><td>ISO/IEC 20000</td><td>IT service management. Can be certified</td></tr>
+<tr><td>ISO 9001</td><td>Quality management. Can be certified</td></tr>
+<tr><td>ISO 22301</td><td>Business continuity management. Can be certified</td></tr>
+<tr><td>NIST (National Institute of Standards and Technology) SP 800-53</td><td>Large catalog of security and privacy controls</td></tr>
+<tr><td>NIST CSF (Cybersecurity Framework) 2.0</td><td>Six functions: Govern, Identify, Protect, Detect, Respond, Recover</td></tr>
+<tr><td>COBIT 2019</td><td>Governance and management of enterprise IT</td></tr>
+<tr><td>COSO</td><td>Internal control for the whole enterprise</td></tr></tbody></table></div>
+<h2>What makes criteria good</h2>
+<p>Good criteria are relevant, complete, reliable, neutral and understandable. The auditee should know them. When the company's own policy is stricter than the standard, measure against the policy. When the policy is weaker than the law, the law wins, and the weak policy is itself a finding.</p>
+<div class="callout trap"><strong>Common mistake</strong><p>ISO 27001 is the one you can be certified against. ISO 27002 is only guidance.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>1</b>000 general, <b>12</b>00 doing the work, <b>14</b>00 telling the result.</p></div>
+<h2>Worked example: which rule wins?</h2>
+<p>You audit how long an online shop keeps card and customer data. Four sources say different things.</p>
+<div class="table-wrap"><table><thead><tr><th>Source</th><th>Says</th><th>Binding?</th></tr></thead>
+<tbody><tr><td>Privacy law</td><td>Keep personal data no longer than needed</td><td>Yes, by law</td></tr>
+<tr><td>PCI DSS</td><td>Never store the card security code after authorization</td><td>Yes, by contract</td></tr>
+<tr><td>Company policy</td><td>Keep all order data for 10 years</td><td>Yes, inside the company</td></tr>
+<tr><td>A vendor's blog</td><td>Keep everything, storage is cheap</td><td>No</td></tr></tbody></table></div>
+<p>The shop keeps the security codes and all data for 10 years, exactly as its policy says. A beginner writes "complies with policy, no finding". That is wrong. The <b>policy itself</b> conflicts with a contract and probably with the law. The finding is about the policy, and the recommendation is to correct it, delete the codes and set a retention period per kind of data with the legal department.</p>
+<p>This is the normal order of strength: law and contract first, then policy, then standards the company chose, then good practice.</p>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>COBIT</td><td>Control Objectives for Information and Related Technologies</td></tr>
+<tr><td>COSO</td><td>Committee of Sponsoring Organizations of the Treadway Commission</td></tr>
+<tr><td>CSF</td><td>Cybersecurity Framework</td></tr>
+<tr><td>DSS</td><td>Data Security Standard (in PCI DSS), or Deliver, Service and Support (in COBIT)</td></tr>
+<tr><td>FISMA</td><td>Federal Information Security Modernization Act</td></tr>
+<tr><td>GDPR</td><td>General Data Protection Regulation</td></tr>
+<tr><td>GLBA</td><td>Gramm-Leach-Bliley Act</td></tr>
+<tr><td>HIPAA</td><td>Health Insurance Portability and Accountability Act</td></tr>
+<tr><td>IEC</td><td>International Electrotechnical Commission</td></tr>
+<tr><td>IS</td><td>Information systems</td></tr>
+<tr><td>ISACA</td><td>Formerly the Information Systems Audit and Control Association. Today only the short name is used</td></tr>
+<tr><td>ISO</td><td>International Organization for Standardization</td></tr>
+<tr><td>IT</td><td>Information technology</td></tr>
+<tr><td>ITAF</td><td>IT Audit Framework</td></tr>
+<tr><td>NIST</td><td>National Institute of Standards and Technology</td></tr>
+<tr><td>PCI DSS</td><td>Payment Card Industry Data Security Standard</td></tr>
+<tr><td>PCI</td><td>Payment Card Industry</td></tr>
+<tr><td>SOX</td><td>Sarbanes-Oxley Act</td></tr>
+<tr><td>SP</td><td>Special Publication</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 1: Information Systems Auditing Process, topic 4. Course lessons 1.11, 1.12, 1.13</p>
+<h1>Standards, laws and audit criteria: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>A company keeps its access logs for 90 days, as its policy says. A law that applies to it requires one year. What should the auditor report?</p>
+<ol class="options"><li>A finding that the policy does not meet the legal requirement</li><li>Nothing, because the policy is followed</li><li>A recommendation to change the law</li><li>A finding that the logs are too large</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>A. A finding that the policy does not meet the legal requirement.</b> The practice matches the policy, but the policy is inadequate. The law is the higher criterion.</p></details></li>
+<li><p>An auditor departs from an ISACA guideline because it does not fit. What is required?</p>
+<ol class="options"><li>Approval from ISACA</li><li>Nothing</li><li>Being able to justify the departure and still meeting the standard</li><li>Stopping the audit</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>C. Being able to justify the departure and still meeting the standard.</b> Guidelines leave room for judgment. Standards do not.</p></details></li>
+<li><p>An auditor finds no company policy on mobile devices. Which criteria should be used?</p>
+<ol class="options"><li>None, so the area cannot be audited</li><li>The auditor's personal opinion</li><li>Recognized standards and good practice, agreed with management beforehand</li><li>The policy of a competitor</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>C. Recognized standards and good practice, agreed with management beforehand.</b> When internal criteria are missing, use recognized external ones and discuss them early. The missing policy can be a finding of its own.</p></details></li>
+<li><p>Who decides whether the organization has broken a law?</p>
+<ol class="options"><li>The IS auditor</li><li>Legal counsel or the courts</li><li>The audit software supplier</li><li>The system administrator</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>B. Legal counsel or the courts.</b> The auditor reports facts that suggest a violation and recommends legal advice. A legal conclusion is outside the auditor's competence.</p></details></li>
+<li><p>A shop's manager says "PCI DSS is not a law, so we can ignore it". How do you answer?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>It is a contract duty through the bank and the card brands. Breaking it can bring penalties, higher fees or loss of the right to take cards.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 1: Information Systems Auditing Process, topic 4. Course lessons 1.11, 1.12, 1.13</p>
+<h1>Standards, laws and audit criteria: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>You cannot call something wrong until you can name what it is measured against. Criteria come from laws, contracts, standards and the organization's own policies.</p></div>
+<div class="callout trap"><strong>Common mistake</strong><p>ISO 27001 is the one you can be certified against. ISO 27002 is only guidance.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>1</b>000 general, <b>12</b>00 doing the work, <b>14</b>00 telling the result.</p></div>
+<h2>Self-check</h2>
+<details class="qa"><summary>Which ITAF layer is mandatory?</summary><div class="inside">Standards.</div></details>
+<details class="qa"><summary>What are the three groups of ITAF standards?</summary><div class="inside">General, performance and reporting.</div></details>
+<details class="qa"><summary>Is ISO 27002 certifiable?</summary><div class="inside">No. ISO 27001 is.</div></details>
+<details class="qa"><summary>How many controls are in Annex A of ISO 27001:2022?</summary><div class="inside">93, in four groups.</div></details>
+<details class="qa"><summary>Name the six functions of NIST CSF 2.0.</summary><div class="inside">Govern, Identify, Protect, Detect, Respond, Recover.</div></details>
+<details class="qa"><summary>What is the FIRST step for legal compliance in an audit?</summary><div class="inside">Identify which laws, regulations and contracts apply.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

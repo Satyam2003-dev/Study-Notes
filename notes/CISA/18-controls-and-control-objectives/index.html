@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>18. Controls and control objectives | Certified Information Systems Auditor (CISA)</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 2: Governance and Management of IT, topic 18. Course lessons 2.21, 2.22, 2.23, 2.24</p>
+<h1>Controls and control objectives</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>A control objective is the result you want. A control is how you get it. Judge a control by the objective it meets, not by how modern it looks.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Classify a control by nature and by timing</li>
+<li>Test whether a compensating control is good enough</li>
+<li>Explain defense in depth to an auditee</li>
+</ul>
+<h2>From objective to control</h2>
+<div class="table-wrap"><table><thead><tr><th>Step</th><th>Example</th></tr></thead>
+<tbody><tr><td>Risk</td><td>A clerk could create and pay a false supplier</td></tr>
+<tr><td>Control objective</td><td>Only genuine, approved suppliers are paid</td></tr>
+<tr><td>Control</td><td>A second person verifies each new supplier by calling a known number</td></tr>
+<tr><td>Test</td><td>Select 25 new suppliers and look for proof of the call</td></tr></tbody></table></div>
+<h2>By nature</h2>
+<ul>
+<li><b>Administrative (managerial)</b>: policies, training, background checks, reviews.</li>
+<li><b>Technical (logical)</b>: access rules, encryption, input checks.</li>
+<li><b>Physical</b>: locks, guards, fire doors.</li>
+</ul>
+<h2>By timing and purpose</h2>
+<div class="table-wrap"><table><thead><tr><th>Type</th><th>Purpose</th><th>Examples</th></tr></thead>
+<tbody><tr><td>Preventive</td><td>Stop it before it happens</td><td>Segregation of duties, login, input check, encryption</td></tr>
+<tr><td>Detective</td><td>Find and report it</td><td>Log review, reconciliation, hash totals, intrusion detection</td></tr>
+<tr><td>Corrective</td><td>Limit damage and repair</td><td>Restore from backup, incident response, patch</td></tr>
+<tr><td>Deterrent</td><td>Discourage</td><td>Warning banner, visible camera</td></tr>
+<tr><td>Compensating</td><td>Cover for a missing or weak control</td><td>Daily review by a manager in a small team</td></tr>
+<tr><td>Directive</td><td>Tell people what to do</td><td>Policy, sign</td></tr></tbody></table></div>
+<p>Prevention is usually cheaper than repair. But no prevention is perfect, so detection must exist as well.</p>
+<h2>General and application controls</h2>
+<p><b>General controls</b> support all systems: access management, change management, operations, backup, physical security. <b>Application controls</b> live in one program: field checks, limits, reports. If general controls are weak, do not trust application controls, because someone could change the program or the data behind it.</p>
+<p><b>Manual</b> controls depend on people. <b>Automated</b> controls work the same way each time, so testing one case of each kind can be enough, as long as change control is good.</p>
+<h2>Compensating controls</h2>
+<p>A compensating control is acceptable when it:</p>
+<ul>
+<li>meets the <b>same objective</b>,</li>
+<li>reduces the risk to an acceptable level,</li>
+<li>is in place now, documented and approved,</li>
+<li>is checked again when the situation changes.</li>
+</ul>
+<p><b>Overlapping</b> controls are different: two strong controls cover the same risk.</p>
+<h2>Defense in depth</h2>
+<p>Use several different layers, so that one failure does not end in a breach. Layers should not share a weakness. Three products that depend on the same administrator account are one layer.</p>
+<div class="flow"><span>Policy</span><span>Building</span><span>Network</span><span>Computer</span><span>Application</span><span>Data</span></div>
+<h2>Choosing and introducing controls</h2>
+<div class="flow"><span>Assess risk</span><span>List options</span><span>Compare cost and benefit</span><span>Approve</span><span>Pilot and deploy</span><span>Measure</span></div>
+<p>Consider law, cost, effect on users, compatibility and who will operate it. The <b>evidence</b> of a good choice is a link from each control to a risk. A control that has no risk is waste. A risk with no control is a gap.</p>
+<div class="callout trap"><strong>Common mistake</strong><p>Do not report a missing control before you look for compensating controls. And do not accept a compensating control that only exists on paper.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>P</b>revent <b>b</b>efore, <b>D</b>etect <b>d</b>uring, <b>C</b>orrect <b>a</b>fter.</p></div>
+<h2>Worked example: controls for one risk</h2>
+<p>Risk: a clerk pays a false supplier.</p>
+<div class="table-wrap"><table><thead><tr><th>Control</th><th>Timing</th><th>Nature</th></tr></thead>
+<tbody><tr><td>Only purchasing can create suppliers, only finance can pay</td><td>Preventive</td><td>Administrative, enforced by the system</td></tr>
+<tr><td>Call the supplier on a known number before changing bank details</td><td>Preventive</td><td>Manual</td></tr>
+<tr><td>Warning sign: "payments are checked every day"</td><td>Deterrent</td><td>Administrative</td></tr>
+<tr><td>Daily report of new suppliers paid within 48 hours</td><td>Detective</td><td>Automatic report, manual review</td></tr>
+<tr><td>Ask the bank to recall the payment</td><td>Corrective</td><td>Manual</td></tr>
+<tr><td>Finance manager reads all bank changes, because the team is too small to split duties</td><td>Compensating</td><td>Manual</td></tr></tbody></table></div>
+<p>Now apply the exam's way of thinking. If the question asks for the <b>best</b> control, prefer the one that prevents over the one that detects, and the automatic over the manual, *if both address the same risk*. If the question says that a control is <b>impossible</b> (a team too small to split), look for the compensating one. And if the question asks what shows that a loss happened, it wants the detective one.</p>
+
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 2: Governance and Management of IT, topic 18. Course lessons 2.21, 2.22, 2.23, 2.24</p>
+<h1>Controls and control objectives: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>A reconciliation between the bank statement and the ledger is which type of control?</p>
+<ol class="options"><li>Directive</li><li>Deterrent</li><li>Detective</li><li>Preventive</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>C. Detective.</b> It finds errors after they happened.</p></details></li>
+<li><p>In a three-person office one employee must enter and approve payments. What is the BEST compensating control?</p>
+<ol class="options"><li>Antivirus</li><li>A written job description</li><li>A password policy</li><li>Independent review of all payments by the owner each day</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>D. Independent review of all payments by the owner each day.</b> It meets the same objective: unauthorized payments are found quickly by someone else.</p></details></li>
+<li><p>Which is a preventive control?</p>
+<ol class="options"><li>Restoring data from backup</li><li>Review of yesterday's log</li><li>A smoke detector</li><li>A system that refuses a payment without a second approval</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>D. A system that refuses a payment without a second approval.</b> It stops the event before it happens. The log review and the smoke detector detect, and the restore corrects.</p></details></li>
+<li><p>An automatic control was tested once and works. Why may a sample of one be enough?</p>
+<ol class="options"><li>Computers never fail</li><li>Auditors have no time</li><li>The supplier guarantees it</li><li>It acts the same way each time as long as the program and its settings are not changed</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>D. It acts the same way each time as long as the program and its settings are not changed.</b> This holds only when change management and access to the program are under control. That is why general controls are tested first.</p></details></li>
+<li><p>An application blocks payments over a limit, but all developers can change production code. Can you rely on the limit?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>No. The general control over changes is weak, so the application control could be altered without notice. Report the change control weakness and test the payments directly.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 2: Governance and Management of IT, topic 18. Course lessons 2.21, 2.22, 2.23, 2.24</p>
+<h1>Controls and control objectives: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>A control objective is the result you want. A control is how you get it. Judge a control by the objective it meets, not by how modern it looks.</p></div>
+<div class="callout trap"><strong>Common mistake</strong><p>Do not report a missing control before you look for compensating controls. And do not accept a compensating control that only exists on paper.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>P</b>revent <b>b</b>efore, <b>D</b>etect <b>d</b>uring, <b>C</b>orrect <b>a</b>fter.</p></div>
+<h2>Self-check</h2>
+<details class="qa"><summary>What is a control objective?</summary><div class="inside">The desired result of a control, stated in terms of the risk to be reduced.</div></details>
+<details class="qa"><summary>Is encryption preventive or detective?</summary><div class="inside">Preventive. A hash check is detective.</div></details>
+<details class="qa"><summary>Why test general controls first?</summary><div class="inside">Because application controls depend on them.</div></details>
+<details class="qa"><summary>When is a compensating control acceptable?</summary><div class="inside">When it meets the same objective and reduces the risk to an acceptable level.</div></details>
+<details class="qa"><summary>What is an overlapping control?</summary><div class="inside">Two or more strong controls that cover the same risk.</div></details>
+<details class="qa"><summary>What justifies a control?</summary><div class="inside">A specific risk, with a benefit greater than the cost.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

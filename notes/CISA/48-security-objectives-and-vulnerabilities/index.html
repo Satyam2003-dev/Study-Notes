@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>48. Security objectives, terms and vulnerabilities | Certified Information Systems Auditor (CISA)</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 5: Protection of Information Assets, topic 48. Course lessons 5.1, 5.2, 5.3, 5.4</p>
+<h1>Security objectives, terms and vulnerabilities</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Every security finding should name the goal it hurts: confidentiality, integrity or availability. A weakness matters as much as the asset behind it.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Match a control to a security goal</li>
+<li>Use threat, vulnerability, exploit and risk correctly</li>
+<li>Audit vulnerability management</li>
+</ul>
+<h2>The three goals</h2>
+<div class="table-wrap"><table><thead><tr><th>Goal</th><th>Means</th><th>Harmed by</th><th>Controls</th></tr></thead>
+<tbody><tr><td>Confidentiality</td><td>Only authorized people can read</td><td>Leak, spying</td><td>Encryption, access rights, classification</td></tr>
+<tr><td>Integrity</td><td>Correct, complete, not changed secretly</td><td>Fraud, error, malware</td><td>Hashes, input checks, segregation of duties, change control</td></tr>
+<tr><td>Availability</td><td>Usable when needed</td><td>Attack, failure, disaster</td><td>Redundancy, backup, capacity</td></tr></tbody></table></div>
+<p>The goals compete. A hospital may choose fast access in an emergency and check later in the log (<b>break glass</b> access). Two more goals are often added: <b>authenticity</b> (it is really from that source) and <b>non-repudiation</b> (the sender cannot deny it).</p>
+<h2>Words</h2>
+<div class="table-wrap"><table><thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody><tr><td>Threat</td><td>Possible cause of harm</td></tr>
+<tr><td>Threat actor</td><td>The person or group behind it</td></tr>
+<tr><td>Vulnerability</td><td>Weakness</td></tr>
+<tr><td>Exploit</td><td>The method or code that uses the weakness</td></tr>
+<tr><td>Exposure</td><td>Being open to it</td></tr>
+<tr><td>Attack surface</td><td>All points where an attacker could try</td></tr>
+<tr><td>Attack vector</td><td>The path used</td></tr>
+<tr><td>Zero-day</td><td>A weakness attacked before the maker has a fix</td></tr>
+<tr><td>Countermeasure</td><td>A control against it</td></tr></tbody></table></div>
+<p>Log4Shell (2021) was attacked as a zero-day. Heartbleed (2014) shows how a small error in a common library touches everybody. WannaCry (2017) used a hole for which a patch <b>already existed</b>. That was a failure of patch management, not a zero-day.</p>
+<h2>Names and scores</h2>
+<div class="table-wrap"><table><thead><tr><th>Name</th><th>What</th></tr></thead>
+<tbody><tr><td>CVE (Common Vulnerabilities and Exposures)</td><td>A number for one known vulnerability</td></tr>
+<tr><td>CWE (Common Weakness Enumeration)</td><td>A type of weakness, such as missing input check</td></tr>
+<tr><td>CVSS</td><td>Severity from 0 to 10</td></tr></tbody></table></div>
+<p>CVSS version 3: low 0.1 to 3.9, medium 4.0 to 6.9, high 7.0 to 8.9, critical 9.0 to 10. A score is <b>severity, not risk</b>. A 9.8 on an isolated test machine can wait. A 7.0 on the payment server that attackers use now cannot.</p>
+<h2>Audit of vulnerability management</h2>
+<div class="flow"><span>Know the assets</span><span>Scan with login</span><span>Rank</span><span>Fix or accept</span><span>Scan again</span><span>Report the trend</span></div>
+<div class="table-wrap"><table><thead><tr><th>Check</th><th>Red flag</th></tr></thead>
+<tbody><tr><td>Scope</td><td>Cloud, network devices or remote laptops missing</td></tr>
+<tr><td>Scans use an account</td><td>Only a view from outside</td></tr>
+<tr><td>Time limits</td><td>Critical flaws open for 90 days</td></tr>
+<tr><td>False alarms</td><td>Closed without proof</td></tr>
+<tr><td>Exceptions</td><td>No end date</td></tr>
+<tr><td>Cause</td><td>Same flaw returns with each new server</td></tr></tbody></table></div>
+<div class="callout trap"><strong>Common mistake</strong><p>A vulnerability without a threat, or a threat without a vulnerability, gives little risk. You need both, and an asset of value.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>CVE</b> is the <b>name</b>. <b>CVSS</b> is the <b>number</b>.</p></div>
+<h2>Worked example: which flaw first?</h2>
+<div class="table-wrap"><table><thead><tr><th>Flaw</th><th>Base score (CVSS)</th><th>Where</th><th>Used by attackers now?</th></tr></thead>
+<tbody><tr><td>A</td><td>9.8</td><td>Test server without connection</td><td>No</td></tr>
+<tr><td>B</td><td>7.5</td><td>Public web shop</td><td><b>Yes</b></td></tr>
+<tr><td>C</td><td>8.8</td><td>Internal payroll</td><td>No</td></tr>
+<tr><td>D</td><td>5.3</td><td>Meeting room display</td><td>No</td></tr></tbody></table></div>
+<p>Sorted only by score, the order would be A, C, B, D. But A cannot be reached and holds no data. B is open to the world, carries 40% of sales and is being used in attacks today.</p>
+<p><b>Better order: B, C, A, D.</b> The score describes how bad a flaw *can* be in general. Your environment decides how bad it *is* for you: can it be reached, how valuable is the system, is it being used, do other controls help?</p>
+<p>Now write the policy so that it can be tested: "Internet-facing and actively used: 3 days. High on important systems: 14 days. Others: 60 days. Exceptions signed by the owner with an end date." Then measure the time from detection to repair for every flaw of the last quarter, not only for the ones IT shows you.</p>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>CVE</td><td>Common Vulnerabilities and Exposures</td></tr>
+<tr><td>CVSS</td><td>Common Vulnerability Scoring System</td></tr>
+<tr><td>CWE</td><td>Common Weakness Enumeration</td></tr>
+<tr><td>IT</td><td>Information technology</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 5: Protection of Information Assets, topic 48. Course lessons 5.1, 5.2, 5.3, 5.4</p>
+<h1>Security objectives, terms and vulnerabilities: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>Salaries were changed by an unauthorized person. Which goal was harmed MOST?</p>
+<ol class="options"><li>Integrity</li><li>Availability</li><li>Confidentiality</li><li>Non-repudiation</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>A. Integrity.</b> The data is no longer correct.</p></details></li>
+<li><p>What should decide the order of repair?</p>
+<ol class="options"><li>Age of the system</li><li>Risk: severity, use by attackers, exposure and value of the asset</li><li>Order of discovery</li><li>CVSS score only</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>B. Risk: severity, use by attackers, exposure and value of the asset.</b> The score is only one part.</p></details></li>
+<li><p>Which goal is attacked when a website is flooded until it stops?</p>
+<ol class="options"><li>Availability</li><li>Confidentiality</li><li>Integrity</li><li>Authenticity</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>A. Availability.</b> Nothing is read or changed, but users cannot work. Redundancy and filtering are typical controls.</p></details></li>
+<li><p>A supplier has no patch yet for a flaw that is already used in attacks. What is the BEST step?</p>
+<ol class="options"><li>Wait for the patch</li><li>Use other protection, such as blocking access or switching off the function</li><li>Delete the logs</li><li>Report the supplier to the police</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>B. Use other protection, such as blocking access or switching off the function.</b> This is a zero-day situation. Compensating controls reduce the risk until a patch exists.</p></details></li>
+<li><p>A scan shows zero critical flaws. The scope was 60 of 400 servers. What do you write?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>The result covers 15% of the servers, so no conclusion about the rest is possible. The finding is incomplete coverage, probably caused by a poor inventory.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 5: Protection of Information Assets, topic 48. Course lessons 5.1, 5.2, 5.3, 5.4</p>
+<h1>Security objectives, terms and vulnerabilities: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Every security finding should name the goal it hurts: confidentiality, integrity or availability. A weakness matters as much as the asset behind it.</p></div>
+<div class="callout trap"><strong>Common mistake</strong><p>A vulnerability without a threat, or a threat without a vulnerability, gives little risk. You need both, and an asset of value.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>CVE</b> is the <b>name</b>. <b>CVSS</b> is the <b>number</b>.</p></div>
+<h2>Self-check</h2>
+<details class="qa"><summary>What do C, I and A stand for?</summary><div class="inside">Confidentiality, integrity and availability.</div></details>
+<details class="qa"><summary>What is an exploit?</summary><div class="inside">Code or a method that uses a vulnerability.</div></details>
+<details class="qa"><summary>What is a zero-day?</summary><div class="inside">A flaw attacked before a fix exists.</div></details>
+<details class="qa"><summary>Which CVSS scores are critical in version 3?</summary><div class="inside">9.0 to 10.</div></details>
+<details class="qa"><summary>Was WannaCry a zero-day?</summary><div class="inside">No. A patch was available about two months earlier.</div></details>
+<details class="qa"><summary>How do you confirm that a flaw was repaired?</summary><div class="inside">Scan again.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

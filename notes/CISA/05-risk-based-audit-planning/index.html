@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>5. Risk-based audit planning | Certified Information Systems Auditor (CISA)</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 1: Information Systems Auditing Process, topic 5. Course lessons 1.14, 1.17, 1.19</p>
+<h1>Risk-based audit planning</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Audit time is limited, so spend it where failure would hurt most. Understand the business first, then its risks, then decide what to audit.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Put the planning steps in order</li>
+<li>Explain inherent, control and detection risk</li>
+<li>Build a yearly plan from the audit universe</li>
+</ul>
+<h2>The levels of planning</h2>
+<div class="table-wrap"><table><thead><tr><th>Level</th><th>Covers</th><th>Example</th></tr></thead>
+<tbody><tr><td>Audit universe</td><td>Everything that could be audited</td><td>All systems, processes, sites, suppliers</td></tr>
+<tr><td>Long-term plan</td><td>Several years, tied to strategy</td><td>Audit new connected machines after rollout</td></tr>
+<tr><td>Annual plan</td><td>This year's audits, chosen by risk</td><td>Payroll, disaster recovery, cloud access</td></tr>
+<tr><td>Engagement plan</td><td>One audit</td><td>Objective, scope, steps, people, dates</td></tr></tbody></table></div>
+<p>The audit committee approves the annual plan. Review it at least once a year and whenever risk changes, for example after a merger or a major new system.</p>
+<h2>Steps for one engagement</h2>
+<div class="flow"><span>Understand the business</span><span>Assess risk</span><span>Set objective and scope</span><span>Choose approach and resources</span><span>Write the audit program</span><span>Agree logistics</span></div>
+<ul>
+<li><b>Understand the business</b>: mission, processes, technology, laws, earlier reports. Take a tour and interview key people.</li>
+<li><b>Assess risk</b>: what could go wrong, how likely, how bad, which controls exist.</li>
+<li><b>Objective</b>: what the audit must prove. <b>Scope</b>: which systems, sites and period.</li>
+<li><b>Audit program</b>: the step-by-step instructions that meet the objective.</li>
+<li><b>Feasibility</b>: check that data, people, time and access exist. If they do not, tell audit management before you begin.</li>
+</ul>
+<h2>Audit risk</h2>
+<p>Audit risk is the chance that the report says "fine" when a material problem exists.</p>
+<div class="table-wrap"><table><thead><tr><th>Part</th><th>Meaning</th><th>Who can change it</th></tr></thead>
+<tbody><tr><td>Inherent risk</td><td>How error-prone the area is before any control</td><td>Nobody in the audit. It comes from the nature of the activity</td></tr>
+<tr><td>Control risk</td><td>The chance that controls miss or do not correct a problem</td><td>Management, by improving controls</td></tr>
+<tr><td>Detection risk</td><td>The chance that the auditor's own tests miss it</td><td>The auditor, with better or more tests</td></tr></tbody></table></div>
+<p>A common way to write it is <code>Audit risk = Inherent × Control × Detection</code>. If inherent and control risk are high, the auditor must push detection risk down: more substantive tests, larger samples, stronger evidence, more experienced staff.</p>
+<h2>Materiality</h2>
+<p>Something is material if knowing it would change the decision of a reasonable reader. Materiality is a judgment, about money or about effect. Several small errors can be material <b>together</b>: one shared password, one unlocked screen and one disabled antivirus show a culture problem.</p>
+<div class="callout trap"><strong>Common mistake</strong><p>The first step in planning is to understand the business. "Develop the audit program" and "select the sample" come much later.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>I</b>nherent is <b>i</b>n the business, <b>C</b>ontrol is the <b>c</b>ompany's, <b>D</b>etection belongs to the au<b>d</b>itor.</p></div>
+<h2>Worked example: three audits, time for one</h2>
+<p>The team has 40 days left this year. Each candidate gets a score from 1 to 5 for impact and for likelihood.</p>
+<div class="table-wrap"><table><thead><tr><th>Area</th><th>Impact</th><th>Likelihood</th><th>Score</th><th>Last audit</th></tr></thead>
+<tbody><tr><td>Payment system, new supplier</td><td>5</td><td>4</td><td>20</td><td>Never</td></tr>
+<tr><td>Canteen card system</td><td>1</td><td>4</td><td>4</td><td>4 years ago</td></tr>
+<tr><td>Backup process</td><td>5</td><td>2</td><td>10</td><td>Last year, good result</td></tr></tbody></table></div>
+<p><b>Choice:</b> the payment system. The canteen was not audited for a long time, but time alone is not risk. Backups matter, yet recent evidence lowers the likelihood.</p>
+<p>Now plan it. Inherent risk is high because money moves. The supplier's controls are unknown, so assume control risk is high. Detection risk must therefore be low: plan large samples, recalculation of payments and direct confirmation from the bank, and give the work to experienced staff. Finally write down why the other two were left out. The audit committee must see which risks are <b>not</b> covered this year.</p>
+
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 1: Information Systems Auditing Process, topic 5. Course lessons 1.14, 1.17, 1.19</p>
+<h1>Risk-based audit planning: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>You are planning the first audit of an online lender. What should you do FIRST?</p>
+<ol class="options"><li>Gain an understanding of the business and its processes</li><li>Select a sample of loans</li><li>Book the closing meeting</li><li>Write test steps</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>A. Gain an understanding of the business and its processes.</b> Risks, scope and tests all depend on knowing how the business works.</p></details></li>
+<li><p>Control tests show that approvals are often skipped. How should the auditor respond?</p>
+<ol class="options"><li>Increase substantive testing</li><li>Accept the result</li><li>Lower inherent risk</li><li>Reduce testing</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>A. Increase substantive testing.</b> Control risk is high, so detection risk must come down through more substantive testing. The auditor cannot change inherent risk.</p></details></li>
+<li><p>The audit team does not have enough staff to finish the approved annual plan. What is the BEST action?</p>
+<ol class="options"><li>Finish what is possible and mention it next year</li><li>Drop the audits that managers dislike</li><li>Reduce the testing in every audit equally</li><li>Tell the audit committee which risks will stay uncovered and ask for a decision</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>D. Tell the audit committee which risks will stay uncovered and ask for a decision.</b> Resources and coverage are a governance decision. Cutting every audit would weaken all conclusions without anyone knowing.</p></details></li>
+<li><p>Which is an example of inherent risk?</p>
+<ol class="options"><li>The auditor chose a sample that was too small</li><li>The firewall was set up wrongly</li><li>A cash business handles many small payments by hand</li><li>A supervisor forgot to review a log</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>C. A cash business handles many small payments by hand.</b> The nature of the activity makes errors likely before any control exists. The forgotten review and the wrong firewall are control risk, and the small sample is detection risk.</p></details></li>
+<li><p>Halfway through the year the company buys a competitor. The approved plan does not include it. What should the head of audit do?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>Reassess risk and propose a changed plan to the audit committee. A risk-based plan is a living document.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 1: Information Systems Auditing Process, topic 5. Course lessons 1.14, 1.17, 1.19</p>
+<h1>Risk-based audit planning: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Audit time is limited, so spend it where failure would hurt most. Understand the business first, then its risks, then decide what to audit.</p></div>
+<div class="callout trap"><strong>Common mistake</strong><p>The first step in planning is to understand the business. "Develop the audit program" and "select the sample" come much later.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>I</b>nherent is <b>i</b>n the business, <b>C</b>ontrol is the <b>c</b>ompany's, <b>D</b>etection belongs to the au<b>d</b>itor.</p></div>
+<h2>Self-check</h2>
+<details class="qa"><summary>What is the audit universe?</summary><div class="inside">The complete list of everything that could be audited.</div></details>
+<details class="qa"><summary>Which part of audit risk can the auditor control?</summary><div class="inside">Detection risk.</div></details>
+<details class="qa"><summary>What is an audit program?</summary><div class="inside">The step-by-step procedures that meet the audit objective.</div></details>
+<details class="qa"><summary>What is materiality?</summary><div class="inside">Whether an error or weakness is significant enough to change a reasonable reader's decision.</div></details>
+<details class="qa"><summary>What happens to detection risk when control risk is high?</summary><div class="inside">The auditor must lower it with more or stronger testing.</div></details>
+<details class="qa"><summary>What is the main advantage of risk-based planning?</summary><div class="inside">Audit resources go to the areas of highest risk.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

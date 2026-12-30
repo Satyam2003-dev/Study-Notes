@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>52. Segmentation, firewalls and the DMZ | Certified Information Systems Auditor (CISA)</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 5: Protection of Information Assets, topic 52. Course lessons 5.15, 5.16, 5.17</p>
+<h1>Segmentation, firewalls and the DMZ</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Divide the network so that one lost computer does not mean a lost company. Then allow only traffic that somebody can explain.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Compare firewall types</li>
+<li>Audit a rule set</li>
+<li>Explain DMZ, bastion host and honeypot</li>
+</ul>
+<h2>Segmentation</h2>
+<div class="table-wrap"><table><thead><tr><th>Way</th><th>How</th></tr></thead>
+<tbody><tr><td>VLAN (Virtual local area network)</td><td>Logical groups on switches. Needs filtering between them</td></tr>
+<tr><td>Subnet with access list</td><td>Rules at the router</td></tr>
+<tr><td>Firewall between zones</td><td>Strongest classic way</td></tr>
+<tr><td>Micro-segmentation</td><td>Rules for each machine or group. No traffic without a contract</td></tr>
+<tr><td>Air gap</td><td>No connection</td></tr></tbody></table></div>
+<p>It limits <b>lateral movement</b>, reduces the scope of PCI DSS (Payment Card Industry Data Security Standard) and helps performance. <b>Test it</b>: from the guest Wi-Fi, try to reach the payment system. A drawing is not proof.</p>
+<p><b>Zero Trust</b> goes further: no place is trusted, and each request is checked by user, device and context.</p>
+<h2>Firewall types</h2>
+<div class="table-wrap"><table><thead><tr><th>Type</th><th>Looks at</th><th>Limit</th></tr></thead>
+<tbody><tr><td>Packet filter</td><td>Address and port of each packet</td><td>No memory, easy to fool</td></tr>
+<tr><td>Stateful</td><td>Knows open connections</td><td>Does not read content</td></tr>
+<tr><td>Circuit-level</td><td>Session setup</td><td>Does not read content</td></tr>
+<tr><td>Application proxy</td><td>Full content, talks for the client</td><td>Slower</td></tr>
+<tr><td>Next generation (NGFW)</td><td>Application, user, content, intrusion prevention</td><td>Needs tuning and decryption</td></tr>
+<tr><td>Web application firewall (WAF)</td><td>HTTP (Hypertext Transfer Protocol) to web applications</td><td>Protects only them</td></tr></tbody></table></div>
+<h2>Auditing the rules</h2>
+<div class="table-wrap"><table><thead><tr><th>Check</th><th>Red flag</th></tr></thead>
+<tbody><tr><td>Last rule denies everything else</td><td>Missing</td></tr>
+<tr><td>Each rule has owner, reason, date</td><td>"Test, temporary, 2021"</td></tr>
+<tr><td>No "any to any"</td><td>Found near the top</td></tr>
+<tr><td>Order</td><td>A wide rule hides a narrow one</td></tr>
+<tr><td>Unused rules</td><td>No hits in a year</td></tr>
+<tr><td>Outgoing traffic is filtered</td><td>All allowed</td></tr>
+<tr><td>Changes have tickets</td><td>Rule without a ticket</td></tr>
+<tr><td>Admin access</td><td>From any network, one shared login</td></tr>
+<tr><td>Logs</td><td>Off, or never read</td></tr>
+<tr><td>Software</td><td>No updates</td></tr>
+<tr><td>Settings are backed up, spare device</td><td>None</td></tr></tbody></table></div>
+<p><b>Most common error</b>: wrong configuration, not a weak product. Get the rules <b>directly from the device</b>, not from a document.</p>
+<h2>Border design</h2>
+<div class="flow"><span>Internet</span><span>Outer firewall</span><span>DMZ with public servers</span><span>Inner firewall</span><span>Internal network</span></div>
+<p>A <b>DMZ</b> (screened subnet) holds what the public must reach: web, mail gateway, DNS (Domain Name System). Its servers may not open connections to the inside, except for named needs. The database stays inside.</p>
+<div class="table-wrap"><table><thead><tr><th>Element</th><th>Purpose</th></tr></thead>
+<tbody><tr><td>Bastion host (jump server)</td><td>One hardened point for administrators. Multi-factor, recorded</td></tr>
+<tr><td>Dual-homed host</td><td>Has two network cards, one on each side, and does not pass traffic directly</td></tr>
+<tr><td>Honeypot</td><td>A trap with no real use, so <b>every</b> contact is suspicious</td></tr>
+<tr><td>Honeynet</td><td>A network of traps</td></tr></tbody></table></div>
+<p>A honeypot must be isolated, or it becomes a base for attack. Ask the legal department about recording. <b>Enticement</b> (leaving a trap) is normally legal, <b>entrapment</b> (persuading someone to commit a crime) is not.</p>
+<div class="callout trap"><strong>Common mistake</strong><p>A firewall cannot stop traffic that does not pass through it: a phone as a hotspot, a USB stick, an insider.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p>Rules: <b>O</b>wner, <b>R</b>eason, <b>D</b>ate. No <b>ORD</b>, no rule.</p></div>
+<h2>Worked example: review five rules</h2>
+<p>Rules are read from top to bottom. The first match counts.</p>
+<div class="table-wrap"><table><thead><tr><th>No.</th><th>From</th><th>To</th><th>Port</th><th>Action</th></tr></thead>
+<tbody><tr><td>1</td><td>Any</td><td>Web server (DMZ)</td><td>443</td><td>Allow</td></tr>
+<tr><td>2</td><td>Supplier network</td><td><b>Any</b></td><td><b>Any</b></td><td>Allow</td></tr>
+<tr><td>3</td><td>Web server</td><td>Database</td><td>3306</td><td>Allow</td></tr>
+<tr><td>4</td><td>Supplier network</td><td>Payroll</td><td>Any</td><td>Deny</td></tr>
+<tr><td>5</td><td>Any</td><td>Any</td><td>Any</td><td>Deny</td></tr></tbody></table></div>
+<ul>
+<li><b>Rule 2</b> is far too wide. The supplier needs one machine on one port.</li>
+<li><b>Rule 4</b> never works. Rule 2 already allowed the traffic, so the block for payroll exists only on paper. A reviewer who reads each rule alone will miss this.</li>
+<li><b>Rule 3</b> is good: only the web server reaches the database, on one port.</li>
+<li><b>Rule 5</b> is the correct end: everything not allowed is denied.</li>
+</ul>
+<p>Then go beyond the text. Who asked for rule 2 and when does it end? The comment says "temporary, test", dated three years ago. So the finding is not only a wrong rule. The missing control is a regular review with an owner and an end date for each rule.</p>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>DMZ</td><td>Demilitarized zone, also called a screened subnet</td></tr>
+<tr><td>DNS</td><td>Domain Name System</td></tr>
+<tr><td>DSS</td><td>Data Security Standard (in PCI DSS), or Deliver, Service and Support (in COBIT)</td></tr>
+<tr><td>HTTP</td><td>Hypertext Transfer Protocol</td></tr>
+<tr><td>NGFW</td><td>Next-generation firewall</td></tr>
+<tr><td>PCI DSS</td><td>Payment Card Industry Data Security Standard</td></tr>
+<tr><td>PCI</td><td>Payment Card Industry</td></tr>
+<tr><td>SQL</td><td>Structured Query Language</td></tr>
+<tr><td>USB</td><td>Universal Serial Bus</td></tr>
+<tr><td>VLAN</td><td>Virtual local area network</td></tr>
+<tr><td>WAF</td><td>Web application firewall</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 5: Protection of Information Assets, topic 52. Course lessons 5.15, 5.16, 5.17</p>
+<h1>Segmentation, firewalls and the DMZ: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>What is the GREATEST concern in a firewall review?</p>
+<ol class="options"><li>The device is two years old</li><li>Rules are not in alphabetical order</li><li>Logs are stored elsewhere</li><li>A rule allows any source to any destination</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>D. A rule allows any source to any destination.</b> It cancels the protection of the rest.</p></details></li>
+<li><p>Where should a public web server be placed?</p>
+<ol class="options"><li>Administrator network</li><li>On the database server</li><li>DMZ</li><li>Internal network</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>C. DMZ.</b> If it is taken over, the inner firewall still protects the inside.</p></details></li>
+<li><p>Which firewall remembers open connections and checks whether a packet belongs to one?</p>
+<ol class="options"><li>A proxy for printers</li><li>A switch</li><li>Simple packet filter</li><li>Stateful inspection firewall</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>D. Stateful inspection firewall.</b> A simple filter judges each packet alone. The stateful one knows whether an answer was really asked for.</p></details></li>
+<li><p>What is the MAIN benefit of dividing a network into segments?</p>
+<ol class="options"><li>An attacker who gets into one part cannot easily reach the others</li><li>Fewer passwords</li><li>Faster printers</li><li>Shorter cables</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>A. An attacker who gets into one part cannot easily reach the others.</b> It limits movement and damage. It also reduces the number of systems in the scope of rules such as PCI DSS.</p></details></li>
+<li><p>The diagram shows guest Wi-Fi as separate. How do you prove it?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>With permission, connect as a guest and try to reach inside addresses. Compare with switch and firewall settings taken from the devices.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 5: Protection of Information Assets, topic 52. Course lessons 5.15, 5.16, 5.17</p>
+<h1>Segmentation, firewalls and the DMZ: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Divide the network so that one lost computer does not mean a lost company. Then allow only traffic that somebody can explain.</p></div>
+<div class="callout trap"><strong>Common mistake</strong><p>A firewall cannot stop traffic that does not pass through it: a phone as a hotspot, a USB stick, an insider.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p>Rules: <b>O</b>wner, <b>R</b>eason, <b>D</b>ate. No <b>ORD</b>, no rule.</p></div>
+<h2>Self-check</h2>
+<details class="qa"><summary>What should be the last firewall rule?</summary><div class="inside">Deny all, with a log.</div></details>
+<details class="qa"><summary>Stateful compared with packet filter?</summary><div class="inside">Stateful remembers connections. A packet filter looks at each packet alone.</div></details>
+<details class="qa"><summary>What does a WAF protect?</summary><div class="inside">Web applications, against attacks such as SQL injection.</div></details>
+<details class="qa"><summary>What is a bastion host?</summary><div class="inside">A hardened, exposed system used as a controlled entry.</div></details>
+<details class="qa"><summary>Why is each contact with a honeypot suspicious?</summary><div class="inside">It has no real business use.</div></details>
+<details class="qa"><summary>What does segmentation limit?</summary><div class="inside">Lateral movement of an attacker.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

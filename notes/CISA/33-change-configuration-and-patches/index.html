@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>33. Changes, configuration, versions and patches | Certified Information Systems Auditor (CISA)</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 3: Acquisition, Development and Implementation, topic 33. Course lessons 3.23, 3.24, 3.25, 3.26</p>
+<h1>Changes, configuration, versions and patches</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Production changes only when someone asked, someone else approved, it was tested, and you can prove all three.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Follow a change from request to closure</li>
+<li>Test for unauthorized changes in the right direction</li>
+<li>Audit patch management</li>
+</ul>
+<h2>The change process</h2>
+<div class="flow"><span>Request</span><span>Assess impact and risk</span><span>Approve</span><span>Build and test</span><span>Schedule</span><span>Implement by someone else</span><span>Verify</span><span>Close</span></div>
+<div class="table-wrap"><table><thead><tr><th>Type</th><th>Approval</th></tr></thead>
+<tbody><tr><td>Standard</td><td>Low risk, repeated, approved in advance</td></tr>
+<tr><td>Normal</td><td>Assessed and approved by the change advisory board or its delegate</td></tr>
+<tr><td>Major</td><td>Also by senior management</td></tr>
+<tr><td>Emergency</td><td>Fast approval by a named person, full records and review afterward</td></tr></tbody></table></div>
+<p>The <b>change advisory board</b> (CAB) has people from IT, security and business. It advises on risk, timing and conflicts between changes.</p>
+<h2>Testing the right way round</h2>
+<div class="table-wrap"><table><thead><tr><th>Test</th><th>Start from</th><th>Finds</th></tr></thead>
+<tbody><tr><td>Are approved changes done properly?</td><td>Change tickets</td><td>Weak approval or testing</td></tr>
+<tr><td>Are there <b>unauthorized</b> changes?</td><td>The <b>production system</b>: program dates, logs, file comparison</td><td>Changes without a ticket</td></tr></tbody></table></div>
+<p>To find unauthorized changes, always start from the system. A list of tickets can never show a change that has no ticket.</p>
+<h2>Emergency changes</h2>
+<p>They are allowed. The control is what surrounds them: an emergency account that is kept locked and monitored, a log of what was done, and review soon afterward. Many "emergencies" are a sign of poor planning.</p>
+<h2>Configuration management</h2>
+<p>A <b>configuration item</b> is anything you control: server, software, document. The <b>configuration management database</b> (CMDB) records items, versions and <b>relationships</b>. A <b>baseline</b> is an approved state. <b>Drift</b> is the difference that grows over time.</p>
+<p>Audit test: take items from the CMDB and find them in reality, then take real items and look for them in the CMDB. The first shows existence, the second completeness.</p>
+<h2>Version control</h2>
+<ul>
+<li>Every change has an author, time and reason. History cannot be rewritten.</li>
+<li>Protected main branch, review by a second person, no shared accounts.</li>
+<li>No passwords or keys in the code.</li>
+<li>The program in production can be traced to one version of the source.</li>
+<li>The library itself is backed up. For outside developers, check source code escrow.</li>
+</ul>
+<h2>Patches and vulnerabilities</h2>
+<div class="flow"><span>Inventory</span><span>Scan</span><span>Rank by risk</span><span>Test</span><span>Deploy</span><span>Verify by a new scan</span></div>
+<div class="table-wrap"><table><thead><tr><th>Check</th><th>Red flag</th></tr></thead>
+<tbody><tr><td>Coverage</td><td>Scanner sees 800 of 1,000 devices</td></tr>
+<tr><td>Time limits by severity</td><td>One time limit for all, or none</td></tr>
+<tr><td>Ranking</td><td>Only by score, not by exposure and importance</td></tr>
+<tr><td>Test and way back</td><td>Straight to production</td></tr>
+<tr><td>Exceptions</td><td>No approval and no end date</td></tr>
+<tr><td>Proof</td><td>Report from the tool, but no new scan</td></tr></tbody></table></div>
+<p>CVSS (Common Vulnerability Scoring System) gives a severity from 0 to 10. Real risk also depends on whether attackers use the flaw today and how important the system is.</p>
+<div class="callout trap"><strong>Common mistake</strong><p>Who should move code to production? Not the developer who wrote it. In a small team, an independent review of the change log compensates.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p>From <b>ticket</b> to system: was it done right? From <b>system</b> to ticket: was it allowed?</p></div>
+<h2>Worked example: tracing changes in both directions</h2>
+<p>Period: one quarter. You take two lists.</p>
+<div class="table-wrap"><table><thead><tr><th>List</th><th>From</th><th>Number</th></tr></thead>
+<tbody><tr><td>Changes that really happened</td><td>File dates and deployment log on production</td><td>118</td></tr>
+<tr><td>Changes that were approved</td><td>Ticket tool</td><td>121</td></tr></tbody></table></div>
+<p><b>From production to tickets:</b> 118 changes, 112 have a ticket, 6 do not. This finds *unauthorized* changes.</p>
+<p><b>From tickets to production:</b> 121 tickets, 112 went live, 9 did not. Seven are planned for later, two were marked "done" but never installed. One of those two was a security patch.</p>
+<p>The two directions answer different questions, and the exam likes to test exactly this. To find changes nobody approved, start from <b>production</b>. If you start from the tickets, all of them have a ticket, of course, and the result looks perfect.</p>
+<p>The six without ticket: four were emergency repairs written down nowhere, two were made by a developer with production access. The recommendation has two parts: later approval within one or two days for emergencies, and no production access for developers.</p>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>CAB</td><td>Change advisory board</td></tr>
+<tr><td>CMDB</td><td>Configuration management database</td></tr>
+<tr><td>CVSS</td><td>Common Vulnerability Scoring System</td></tr>
+<tr><td>IT</td><td>Information technology</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 3: Acquisition, Development and Implementation, topic 33. Course lessons 3.23, 3.24, 3.25, 3.26</p>
+<h1>Changes, configuration, versions and patches: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>What is the BEST way to find unauthorized program changes?</p>
+<ol class="options"><li>Read the policy</li><li>Compare production programs with the approved source and match differences to tickets</li><li>Review approved tickets</li><li>Interview developers</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>B. Compare production programs with the approved source and match differences to tickets.</b> The test starts from what is really in production.</p></details></li>
+<li><p>A critical patch crashed a server last year, so the team now waits six months for all patches. What is the BEST recommendation?</p>
+<ol class="options"><li>Patch everything at once</li><li>Accept</li><li>Stop patching</li><li>Risk-based time limits with testing and rollback</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>D. Risk-based time limits with testing and rollback.</b> Testing deals with the crash risk without leaving critical flaws open for months.</p></details></li>
+<li><p>What should happen after an emergency change?</p>
+<ol class="options"><li>The auditor signs it</li><li>It is documented, tested and approved afterwards within a short time</li><li>The change is always removed</li><li>Nothing, the problem is solved</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>B. It is documented, tested and approved afterwards within a short time.</b> Emergencies may shorten the way, but not skip the control. Without later review, "emergency" becomes the normal way.</p></details></li>
+<li><p>Which control BEST prevents two programmers from overwriting each other's work?</p>
+<ol class="options"><li>A stronger password</li><li>Version control with check-in and merge</li><li>A larger disk</li><li>A daily backup</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>B. Version control with check-in and merge.</b> The system keeps every version and shows conflicts. A backup would only bring back what was already overwritten.</p></details></li>
+<li><p>An administrator repaired production at 2 a.m. with no ticket. The repair was good. Is there a finding?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>Not for acting fast. There is one if no emergency record, log and later review exist. Ask for the emergency procedure and see whether it was followed.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 3: Acquisition, Development and Implementation, topic 33. Course lessons 3.23, 3.24, 3.25, 3.26</p>
+<h1>Changes, configuration, versions and patches: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Production changes only when someone asked, someone else approved, it was tested, and you can prove all three.</p></div>
+<div class="callout trap"><strong>Common mistake</strong><p>Who should move code to production? Not the developer who wrote it. In a small team, an independent review of the change log compensates.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p>From <b>ticket</b> to system: was it done right? From <b>system</b> to ticket: was it allowed?</p></div>
+<h2>Self-check</h2>
+<details class="qa"><summary>What does the CAB do?</summary><div class="inside">It assesses and advises on changes, their risk and their timing.</div></details>
+<details class="qa"><summary>What is configuration drift?</summary><div class="inside">The gap between the approved baseline and the actual state.</div></details>
+<details class="qa"><summary>How do you test the CMDB for completeness?</summary><div class="inside">Start from real devices and look for them in the database.</div></details>
+<details class="qa"><summary>When is an emergency change documented?</summary><div class="inside">As soon as possible after it, with review and approval.</div></details>
+<details class="qa"><summary>First step in patch management?</summary><div class="inside">A complete asset inventory.</div></details>
+<details class="qa"><summary>How do you prove a flaw is closed?</summary><div class="inside">Scan again.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

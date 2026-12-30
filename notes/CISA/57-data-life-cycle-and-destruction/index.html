@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>57. Data life cycle and destruction | Certified Information Systems Auditor (CISA)</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 5: Protection of Information Assets, topic 57. Course lessons 5.25, 5.27</p>
+<h1>Data life cycle and destruction</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Data needs protection from its first day to its last. Deleting a file removes the label, not the content.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Name a control for each stage</li>
+<li>Choose a destruction method for the medium</li>
+<li>Audit disposal records</li>
+</ul>
+<h2>Life cycle</h2>
+<div class="flow"><span>Create</span><span>Store</span><span>Use</span><span>Share</span><span>Archive</span><span>Destroy</span></div>
+<div class="table-wrap"><table><thead><tr><th>Stage</th><th>Control</th></tr></thead>
+<tbody><tr><td>Create or collect</td><td>Purpose, owner, label, as little as possible</td></tr>
+<tr><td>Store (at rest)</td><td>Encryption, access, backup</td></tr>
+<tr><td>Use</td><td>Least privilege, masking, screen lock</td></tr>
+<tr><td>Share (in transit)</td><td>TLS (Transport Layer Security) 1.2 or 1.3, agreements, recipient check</td></tr>
+<tr><td>Archive</td><td>Readable format, index, retention time</td></tr>
+<tr><td>Destroy</td><td>Method for the medium, proof</td></tr></tbody></table></div>
+<h2>Retention</h2>
+<p>The <b>retention schedule</b> says for each kind of data how long, why, and what happens then. Law gives minimum times. Privacy law also demands an end. Keeping everything forever is a risk: more to steal, more to search in a lawsuit. A <b>legal hold</b> stops destruction, even when the time is over. Archives must stay readable: keep old keys and programs.</p>
+<h2>Remanence</h2>
+<p><b>Data remanence</b> is what remains after deletion. "Delete" and "quick format" remove only the pointers.</p>
+<div class="table-wrap"><table><thead><tr><th>NIST (National Institute of Standards and Technology) SP 800-88 level</th><th>Meaning</th><th>Example</th></tr></thead>
+<tbody><tr><td>Clear</td><td>Safe from simple tools</td><td>Overwrite, factory reset</td></tr>
+<tr><td>Purge</td><td>Safe from laboratory methods</td><td>Degaussing, secure erase, cryptographic erase</td></tr>
+<tr><td>Destroy</td><td>Medium unusable</td><td>Shred, melt, burn</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>Medium</th><th>Good method</th></tr></thead>
+<tbody><tr><td>Magnetic disk or tape</td><td>Overwrite, degauss, shred</td></tr>
+<tr><td>SSD, USB stick</td><td>Cryptographic erase or maker's secure erase, or destroy. <b>Degaussing does not work</b></td></tr>
+<tr><td>Paper</td><td>Cross-cut shredder</td></tr>
+<tr><td>CD, DVD</td><td>Shred</td></tr>
+<tr><td>Cloud</td><td>Delete the keys, contract with proof of deletion</td></tr></tbody></table></div>
+<p>Degaussing makes a disk useless. <b>Cryptographic erase</b> destroys the key of encrypted data. It works only if all data was encrypted from the start and no copy of the key exists.</p>
+<h2>Audit</h2>
+<div class="table-wrap"><table><thead><tr><th>Check</th><th>Evidence</th></tr></thead>
+<tbody><tr><td>Procedure for each medium</td><td>Approved standard</td></tr>
+<tr><td>Every device has a record</td><td>Serial number, method, date, person, witness</td></tr>
+<tr><td>Outside company</td><td>Contract, certificate of destruction, visit, unbroken custody</td></tr>
+<tr><td>Test</td><td>Try to recover data from a sample of "erased" disks</td></tr>
+<tr><td>Forgotten items</td><td>Printers and copiers with disks, phones, leased and repaired devices</td></tr>
+<tr><td>Retention</td><td>Data older than its time still there?</td></tr>
+<tr><td>Copies</td><td>Backups, test data, spreadsheets</td></tr></tbody></table></div>
+<p>Reconcile the inventory: devices marked "disposed" against certificates by serial number.</p>
+<p>Under the GDPR (General Data Protection Regulation), Article 17 gives people a right to erasure, and Article 32 asks for suitable security.</p>
+<div class="callout trap"><strong>Common mistake</strong><p>Formatting is never a safe method. For the <b>most</b> sensitive data, choose physical destruction.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>C</b>lear, <b>P</b>urge, <b>D</b>estroy: from <b>c</b>asual to <b>p</b>rofessional to <b>d</b>ead.</p></div>
+<h2>Worked example: retiring 60 devices</h2>
+<div class="table-wrap"><table><thead><tr><th>Device</th><th>Next step</th><th>Method</th><th>Proof</th></tr></thead>
+<tbody><tr><td>30 PCs with magnetic disks, sold</td><td>Reuse outside</td><td>Overwrite all sectors, check a sample</td><td>Log with serial numbers</td></tr>
+<tr><td>20 laptops with SSD, sold</td><td>Reuse outside</td><td>Built-in secure erase or deletion of the encryption key</td><td>Log, sample tested</td></tr>
+<tr><td>5 broken disks</td><td>Waste</td><td>Shred, since software cannot reach them</td><td>Certificate and witness</td></tr>
+<tr><td>4 leased copiers</td><td>Return</td><td>Erase or remove the disk before return</td><td>Protocol from the supplier</td></tr>
+<tr><td>1 backup tape, 9 years old</td><td>Law says 10 years</td><td><b>Do not destroy yet</b></td><td>Entry in the list, date set</td></tr></tbody></table></div>
+<p>Count at the end: 60 devices from the inventory, 60 lines of proof. In this audit only 58 lines existed. The two missing laptops were in a cupboard, with full disks. No clever method helps if a device never reaches the process.</p>
+<p>Two traps sit in this table. A magnet does nothing to an SSD, because it stores no magnetic data. And a legal hold beats every deletion rule: if a court case is open, even data whose time is over must stay.</p>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>GDPR</td><td>General Data Protection Regulation</td></tr>
+<tr><td>NIST</td><td>National Institute of Standards and Technology</td></tr>
+<tr><td>SP</td><td>Special Publication</td></tr>
+<tr><td>SSD</td><td>Solid-state drive</td></tr>
+<tr><td>TLS</td><td>Transport Layer Security</td></tr>
+<tr><td>USB</td><td>Universal Serial Bus</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 5: Protection of Information Assets, topic 57. Course lessons 5.25, 5.27</p>
+<h1>Data life cycle and destruction: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>Which method does NOT work on an SSD?</p>
+<ol class="options"><li>Maker's secure erase</li><li>Degaussing</li><li>Shredding</li><li>Cryptographic erase</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>B. Degaussing.</b> An SSD stores data electrically, not magnetically.</p></details></li>
+<li><p>What is the BEST evidence that 50 disks were destroyed?</p>
+<ol class="options"><li>Policy</li><li>Certificate with serial numbers that match the inventory</li><li>Invoice</li><li>Email from the supplier</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>B. Certificate with serial numbers that match the inventory.</b> Each disk can be followed to its end.</p></details></li>
+<li><p>What is cryptographic erasure?</p>
+<ol class="options"><li>Printing the key</li><li>Changing the file name</li><li>Destroying the key, so that the encrypted data can no longer be read</li><li>Encrypting the data twice</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>C. Destroying the key, so that the encrypted data can no longer be read.</b> It is quick and works for cloud and SSD. It is only safe if everything was encrypted from the start and no copy of the key exists.</p></details></li>
+<li><p>Data is kept forever "to be safe". What is the BEST argument against it?</p>
+<ol class="options"><li>Users forget it</li><li>Storage is too slow</li><li>Backup tapes are heavy</li><li>More data means more damage in a breach, more cost and possible violation of privacy law</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>D. More data means more damage in a breach, more cost and possible violation of privacy law.</b> Data you no longer hold cannot be stolen. Keep what law and business need, then destroy it with proof.</p></details></li>
+<li><p>A leased copier goes back tomorrow. What is the risk?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>Its disk may hold images of everything copied or printed. Erase or keep the disk, record it, and add this step to the return procedure.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 5: Protection of Information Assets, topic 57. Course lessons 5.25, 5.27</p>
+<h1>Data life cycle and destruction: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Data needs protection from its first day to its last. Deleting a file removes the label, not the content.</p></div>
+<div class="callout trap"><strong>Common mistake</strong><p>Formatting is never a safe method. For the <b>most</b> sensitive data, choose physical destruction.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>C</b>lear, <b>P</b>urge, <b>D</b>estroy: from <b>c</b>asual to <b>p</b>rofessional to <b>d</b>ead.</p></div>
+<h2>Self-check</h2>
+<details class="qa"><summary>What is data remanence?</summary><div class="inside">Data that remains on a medium after deletion.</div></details>
+<details class="qa"><summary>Three levels of NIST SP 800-88?</summary><div class="inside">Clear, purge, destroy.</div></details>
+<details class="qa"><summary>What does a legal hold do?</summary><div class="inside">It stops planned destruction.</div></details>
+<details class="qa"><summary>What is cryptographic erase?</summary><div class="inside">Destroying the key so that encrypted data cannot be read.</div></details>
+<details class="qa"><summary>Why not keep data forever?</summary><div class="inside">Higher cost, larger leaks, and conflict with privacy law.</div></details>
+<details class="qa"><summary>Which common device has a forgotten disk?</summary><div class="inside">A copier or multifunction printer.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

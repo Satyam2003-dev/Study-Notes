@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>60. TLS, mutual TLS and secure channels | Certified Information Systems Auditor (CISA)</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 5: Protection of Information Assets, topic 60. Course lessons 5.37, 5.38</p>
+<h1>TLS, mutual TLS and secure channels</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>TLS (Transport Layer Security) does three jobs at once: it proves the server, agrees on a key and protects the data. Old versions and unchecked certificates undo all three.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Describe the TLS handshake</li>
+<li>Decide when mutual TLS is needed</li>
+<li>Audit encrypted connections</li>
+</ul>
+<h2>Versions</h2>
+<div class="table-wrap"><table><thead><tr><th>Version</th><th>Status</th></tr></thead>
+<tbody><tr><td>SSL (Secure Sockets Layer) 2, SSL 3</td><td>Broken. Off</td></tr>
+<tr><td>TLS 1.0, 1.1</td><td>Retired. Off</td></tr>
+<tr><td>TLS 1.2</td><td>Accepted with good settings</td></tr>
+<tr><td>TLS 1.3</td><td>Best: faster, old algorithms removed</td></tr></tbody></table></div>
+<p>People still say "SSL certificate". The protocol today is TLS.</p>
+<h2>Handshake</h2>
+<div class="flow"><span>Client: versions and ciphers</span><span>Server: choice and certificate</span><span>Client checks the certificate</span><span>Both agree on a session key</span><span>Encrypted data</span></div>
+<p>The client checks: is the name right, is it in date, is the issuer trusted, was it revoked? If a program skips this check, an attacker in the middle is accepted.</p>
+<h2>One-way and mutual</h2>
+<div class="table-wrap"><table><thead><tr><th></th><th>TLS</th><th>Mutual TLS (mTLS)</th></tr></thead>
+<tbody><tr><td>Proves</td><td>The server</td><td>Server <b>and</b> client</td></tr>
+<tr><td>Client needs</td><td>Nothing</td><td>Its own certificate</td></tr>
+<tr><td>Use</td><td>Websites</td><td>Services with each other, partners, devices</td></tr>
+<tr><td>Burden</td><td>Low</td><td>Issue, renew and revoke client certificates</td></tr></tbody></table></div>
+<h2>Limits</h2>
+<p>TLS protects the <b>way</b>, not the ends. Data is open on the server and in the browser. If it ends at a load balancer, the way behind it may be unprotected. TLS also hides attacks from your own tools. Some companies open and inspect it: that needs a policy, exceptions for health and bank sites, legal advice and strong protection of the inspection system.</p>
+<h2>Choosing the channel</h2>
+<div class="table-wrap"><table><thead><tr><th>Need</th><th>Use</th></tr></thead>
+<tbody><tr><td>Web, interface</td><td>HTTPS (Hypertext Transfer Protocol Secure) with TLS 1.2 or 1.3</td></tr>
+<tr><td>Two sites</td><td>IPsec (Internet Protocol Security) VPN (Virtual private network) in tunnel mode</td></tr>
+<tr><td>Remote worker</td><td>VPN or Zero Trust access, with multi-factor</td></tr>
+<tr><td>File transfer</td><td>SFTP (SSH File Transfer Protocol) or FTPS (File Transfer Protocol Secure)</td></tr>
+<tr><td>Administration</td><td>SSH (Secure Shell) with keys</td></tr>
+<tr><td>Mail between servers</td><td>TLS, better enforced (MTA-STS)</td></tr>
+<tr><td>Mail content</td><td>S/MIME or PGP (Pretty Good Privacy)</td></tr></tbody></table></div>
+<h2>What the auditor checks</h2>
+<div class="table-wrap"><table><thead><tr><th>Check</th><th>How</th></tr></thead>
+<tbody><tr><td>Versions and ciphers</td><td>Scan the servers, inside too</td></tr>
+<tr><td>Certificates</td><td>Dates, names, issuer</td></tr>
+<tr><td>HTTP (Hypertext Transfer Protocol) is redirected, HSTS (HTTP Strict Transport Security) on</td><td>Try it</td></tr>
+<tr><td>Mixed content</td><td>Browser tools</td></tr>
+<tr><td>Programs check certificates</td><td>Code review, test with a false certificate</td></tr>
+<tr><td>Clear text inside</td><td>Capture a sample with permission</td></tr>
+<tr><td>Exceptions</td><td>Old partner, approved, with an end date</td></tr></tbody></table></div>
+<div class="callout trap"><strong>Common mistake</strong><p>The padlock shows an encrypted link to <b>that</b> name. It does not prove that the company is honest. Phishing sites have padlocks too.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p>TLS: <b>T</b>rust the name, <b>L</b>ock the data, <b>S</b>ession key.</p></div>
+<h2>Worked example: choosing the right channel</h2>
+<div class="table-wrap"><table><thead><tr><th>Need</th><th>Choice</th><th>Why</th></tr></thead>
+<tbody><tr><td>Customers visit the shop</td><td>TLS 1.3, server certificate</td><td>Any browser can do it, only the shop must prove its identity</td></tr>
+<tr><td>Two services exchange payments</td><td>Mutual TLS</td><td>Both sides show a certificate</td></tr>
+<tr><td>Branch office to headquarters, all traffic</td><td>IPsec tunnel</td><td>Works below the applications, nothing has to be changed</td></tr>
+<tr><td>Employee at home needs three internal systems</td><td>VPN with multi-factor login, or access per application</td><td>Limits who and what</td></tr>
+<tr><td>Nightly file to the bank</td><td>SFTP or a TLS-protected interface</td><td>Old FTP (File Transfer Protocol) sends the password in clear text</td></tr></tbody></table></div>
+<p><b>How to read a scan of a web server:</b></p>
+<div class="table-wrap"><table><thead><tr><th>Result</th><th>Judgment</th></tr></thead>
+<tbody><tr><td>TLS 1.3 and 1.2 offered</td><td>Good</td></tr>
+<tr><td>TLS 1.0 offered</td><td>Finding, switch off</td></tr>
+<tr><td>Certificate ends in 9 days</td><td>Ask how renewal is watched</td></tr>
+<tr><td>Page also answers on port 80 without redirect</td><td>Finding, users can be tricked into the open version</td></tr></tbody></table></div>
+<p>One more thought: TLS ends at the load balancer in many companies, and behind it the traffic runs open. Ask where exactly the encryption stops. The line may be perfect and the last 20 meters unprotected.</p>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>DSS</td><td>Data Security Standard (in PCI DSS), or Deliver, Service and Support (in COBIT)</td></tr>
+<tr><td>FTP</td><td>File Transfer Protocol</td></tr>
+<tr><td>FTPS</td><td>File Transfer Protocol Secure</td></tr>
+<tr><td>HSTS</td><td>HTTP Strict Transport Security</td></tr>
+<tr><td>HTTP</td><td>Hypertext Transfer Protocol</td></tr>
+<tr><td>HTTPS</td><td>Hypertext Transfer Protocol Secure</td></tr>
+<tr><td>IPsec</td><td>Internet Protocol Security</td></tr>
+<tr><td>PCI DSS</td><td>Payment Card Industry Data Security Standard</td></tr>
+<tr><td>PCI</td><td>Payment Card Industry</td></tr>
+<tr><td>PGP</td><td>Pretty Good Privacy</td></tr>
+<tr><td>SFTP</td><td>SSH File Transfer Protocol</td></tr>
+<tr><td>SSH</td><td>Secure Shell</td></tr>
+<tr><td>SSL</td><td>Secure Sockets Layer</td></tr>
+<tr><td>TLS</td><td>Transport Layer Security</td></tr>
+<tr><td>VPN</td><td>Virtual private network</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 5: Protection of Information Assets, topic 60. Course lessons 5.37, 5.38</p>
+<h1>TLS, mutual TLS and secure channels: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>Two internal services must be sure of each other's identity. What is BEST?</p>
+<ol class="options"><li>Hidden address</li><li>TLS with the server certificate only</li><li>Shared password in the code</li><li>Mutual TLS</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>D. Mutual TLS.</b> Both sides show a certificate.</p></details></li>
+<li><p>A scan shows TLS 1.0 on a public server. What do you recommend?</p>
+<ol class="options"><li>Remove encryption</li><li>Buy a second server</li><li>Turn it off and allow 1.2 and 1.3, after a check of old clients</li><li>Leave it</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>C. Turn it off and allow 1.2 and 1.3, after a check of old clients.</b> Known weaknesses exist, and rules such as PCI DSS do not accept it.</p></details></li>
+<li><p>What does TLS NOT protect against?</p>
+<ol class="options"><li>Malware sent by the real server</li><li>A false server without a valid certificate</li><li>Changing data on the way</li><li>Reading traffic on a public Wi-Fi</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>A. Malware sent by the real server.</b> It protects the way, not the content. A harmful file arrives safely encrypted.</p></details></li>
+<li><p>Many outages come from expired certificates. What is the BEST control?</p>
+<ol class="options"><li>Longer passwords</li><li>An inventory of all certificates with automatic renewal and warning</li><li>Buying certificates for 10 years</li><li>Switching off the check</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>B. An inventory of all certificates with automatic renewal and warning.</b> The permitted lifetime of public certificates is getting shorter, so manual lists no longer work.</p></details></li>
+<li><p>The mobile app works although you put your own proxy with a false certificate in between. What does this prove?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>The app does not check certificates, so anyone on the same Wi-Fi could read and change the data. This is a serious finding. Fix the check first, then consider pinning.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 5: Protection of Information Assets, topic 60. Course lessons 5.37, 5.38</p>
+<h1>TLS, mutual TLS and secure channels: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>TLS (Transport Layer Security) does three jobs at once: it proves the server, agrees on a key and protects the data. Old versions and unchecked certificates undo all three.</p></div>
+<div class="callout trap"><strong>Common mistake</strong><p>The padlock shows an encrypted link to <b>that</b> name. It does not prove that the company is honest. Phishing sites have padlocks too.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p>TLS: <b>T</b>rust the name, <b>L</b>ock the data, <b>S</b>ession key.</p></div>
+<h2>Self-check</h2>
+<details class="qa"><summary>Which TLS versions are acceptable?</summary><div class="inside">1.2 and 1.3.</div></details>
+<details class="qa"><summary>What does mutual TLS add?</summary><div class="inside">Proof of the client by certificate.</div></details>
+<details class="qa"><summary>What does the client check in a certificate?</summary><div class="inside">Name, dates, issuer and revocation.</div></details>
+<details class="qa"><summary>Which IPsec mode connects two sites?</summary><div class="inside">Tunnel mode.</div></details>
+<details class="qa"><summary>Does TLS protect data on the server?</summary><div class="inside">No, only on the way.</div></details>
+<details class="qa"><summary>What does HSTS do?</summary><div class="inside">It tells the browser to use only HTTPS for the site.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

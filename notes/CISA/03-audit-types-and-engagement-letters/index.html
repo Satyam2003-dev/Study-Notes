@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>3. Audit types and engagement letters | Certified Information Systems Auditor (CISA)</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 1: Information Systems Auditing Process, topic 3. Course lessons 1.8, 1.9</p>
+<h1>Audit types and engagement letters</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>The purpose decides the audit type, and the type decides the evidence you need. Agree on purpose and scope in writing before anyone touches a system.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Match a need to the right type of audit</li>
+<li>List what an engagement letter must contain</li>
+<li>Use an outside expert without losing responsibility</li>
+</ul>
+<h2>Types of audit</h2>
+<div class="table-wrap"><table><thead><tr><th>Type</th><th>Question it answers</th><th>Example</th></tr></thead>
+<tbody><tr><td>Financial</td><td>Are the statements accurate and fair?</td><td>Yearly audit of the accounts</td></tr>
+<tr><td>Operational</td><td>Is the process effective and efficient?</td><td>Review of the help desk</td></tr>
+<tr><td>Compliance</td><td>Are the rules followed?</td><td>PCI DSS (Payment Card Industry Data Security Standard) assessment</td></tr>
+<tr><td>Integrated</td><td>Do financial, operational and IT controls work together?</td><td>Order-to-cash process with its application</td></tr>
+<tr><td>IS audit</td><td>Do systems protect assets and data and support goals?</td><td>Access control review</td></tr>
+<tr><td>Administrative</td><td>Is an administrative activity efficient?</td><td>Purchasing department review</td></tr>
+<tr><td>Specialized</td><td>Is a special area sound?</td><td>Audit of a service provider</td></tr>
+<tr><td>Forensic</td><td>What happened, and can it be proved in court?</td><td>Suspected payment fraud</td></tr>
+<tr><td>Certification and surveillance</td><td>Does it meet the standard, and does it still?</td><td>ISO 27001 audit, then regular check visits</td></tr></tbody></table></div>
+<p>A forensic audit is different from the rest. The evidence may go to court, so legal advice and the chain of custody matter from the first minute.</p>
+<h2>Audit, assessment, review</h2>
+<ul>
+<li><b>Audit or examination</b>: the highest level of assurance, with tests and a positive opinion.</li>
+<li><b>Review</b>: limited assurance, mainly questions and analysis.</li>
+<li><b>Agreed-upon procedures</b>: the auditor carries out named steps and reports facts, with no opinion.</li>
+<li><b>Self-assessment</b>: done by the people who run the process. Useful, not independent.</li>
+</ul>
+<h2>The engagement letter</h2>
+<p>For an outside auditor or tester the letter is the contract for one job. It protects both sides.</p>
+<div class="table-wrap"><table><thead><tr><th>Part</th><th>Why it matters</th></tr></thead>
+<tbody><tr><td>Objective and scope</td><td>Names systems, sites, addresses and the period. Anything else is out of bounds</td></tr>
+<tr><td>Standards and criteria</td><td>Says what the work is measured against</td></tr>
+<tr><td>Responsibilities and contacts</td><td>Says who gives access and who receives bad news</td></tr>
+<tr><td>Allowed methods and tools</td><td>Prevents an unplanned outage during testing</td></tr>
+<tr><td>Access and permissions</td><td>Temporary, limited, removed at the end</td></tr>
+<tr><td>Evidence and confidentiality</td><td>Says how data is stored, sent, kept and destroyed</td></tr>
+<tr><td>Reports and dates</td><td>Says who may read the report, and when</td></tr>
+<tr><td>Liability and changes</td><td>Says how scope can change, in writing</td></tr></tbody></table></div>
+<h2>Using the work of an expert</h2>
+<p>Sometimes the team lacks a skill, such as cryptography or industrial control. An expert may help. Before relying on that person, check:</p>
+<ul>
+<li>Competence: qualifications and experience.</li>
+<li>Independence: no tie to the auditee.</li>
+<li>Scope and method: does the work answer your question?</li>
+<li>Results: review the working papers, and test some items yourself if the risk is high.</li>
+<li>Legal limits: some regulators restrict outsourcing or sending data abroad.</li>
+</ul>
+<p>The audit report remains <b>your</b> responsibility. "The expert said so" is not a conclusion.</p>
+<div class="callout trap"><strong>Common mistake</strong><p>If the scope is limited during the audit, for example by refused access, do not quietly shrink the work. Raise it, and state the limitation in the report.</p></div>
+<div class="callout tip"><strong>Tip</strong><p>In questions about penetration testing, look for written authorization and agreed rules first. Without them, the test may be a crime.</p></div>
+<h2>Worked example: choosing the right engagement</h2>
+<p>A hospital's director makes four requests in one week.</p>
+<div class="table-wrap"><table><thead><tr><th>Request</th><th>Right engagement</th><th>Reason</th></tr></thead>
+<tbody><tr><td>"Does our patient system follow the health data law?"</td><td>Compliance audit</td><td>Criteria are fixed by law</td></tr>
+<tr><td>"Why does discharge take six hours?"</td><td>Operational audit</td><td>It is about efficiency of a process</td></tr>
+<tr><td>"Someone sold patient data. Find out who."</td><td>Forensic investigation</td><td>Evidence may go to court</td></tr>
+<tr><td>"Is the new clinic roughly in order? A short look is enough."</td><td>Review with limited assurance</td><td>Fewer procedures, weaker conclusion</td></tr></tbody></table></div>
+<p>For the first request an outside firm is hired. Its engagement letter should state the objective and scope, the criteria (the exact law), what each side does, access and confidentiality, the deliverable and dates, and the fee. If the director later asks "please also look at payroll", the letter is changed in writing first. Without that step, nobody can say later what was promised.</p>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>DSS</td><td>Data Security Standard (in PCI DSS), or Deliver, Service and Support (in COBIT)</td></tr>
+<tr><td>IS</td><td>Information systems</td></tr>
+<tr><td>ISO</td><td>International Organization for Standardization</td></tr>
+<tr><td>IT</td><td>Information technology</td></tr>
+<tr><td>PCI DSS</td><td>Payment Card Industry Data Security Standard</td></tr>
+<tr><td>PCI</td><td>Payment Card Industry</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 1: Information Systems Auditing Process, topic 3. Course lessons 1.8, 1.9</p>
+<h1>Audit types and engagement letters: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>An outside firm will test a bank's internet-facing systems. What is MOST important before it starts?</p>
+<ol class="options"><li>A list of known weaknesses</li><li>The firm's price</li><li>A copy of the last report</li><li>A signed agreement that defines scope, methods and authorization</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>D. A signed agreement that defines scope, methods and authorization.</b> Testing without written authorization and scope exposes both sides to legal and operational harm.</p></details></li>
+<li><p>You use a cryptography specialist and disagree with part of their result. Who decides what the audit report says?</p>
+<ol class="options"><li>The vendor of the product</li><li>The auditee</li><li>The IS auditor</li><li>The specialist</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>C. The IS auditor.</b> The auditor remains responsible for the opinion, so the auditor must resolve the difference, with more testing if needed.</p></details></li>
+<li><p>What is the MAIN difference between an audit charter and an engagement letter?</p>
+<ol class="options"><li>The charter is for external audits only</li><li>The charter contains the fee</li><li>The letter needs no agreement</li><li>The letter covers one specific assignment, the charter covers the whole audit function</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>D. The letter covers one specific assignment, the charter covers the whole audit function.</b> A charter gives lasting authority to the function. A letter fixes the terms of a single assignment.</p></details></li>
+<li><p>Reasonable assurance means that the auditor</p>
+<ol class="options"><li>only repeats what management said</li><li>guarantees that no error exists</li><li>gives a high but not absolute level of confidence</li><li>tested every transaction</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>C. gives a high but not absolute level of confidence.</b> Sampling, judgment and hidden fraud make absolute certainty impossible. Repeating management's words would give no assurance at all.</p></details></li>
+<li><p>A manager suspects an employee of changing supplier bank accounts and asks for "a quick operational audit". What should you suggest?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>A forensic engagement with legal advice. Evidence may be needed in court, so it must be collected without alteration and with a chain of custody. Tell only those who need to know.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 1: Information Systems Auditing Process, topic 3. Course lessons 1.8, 1.9</p>
+<h1>Audit types and engagement letters: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>The purpose decides the audit type, and the type decides the evidence you need. Agree on purpose and scope in writing before anyone touches a system.</p></div>
+<div class="callout trap"><strong>Common mistake</strong><p>If the scope is limited during the audit, for example by refused access, do not quietly shrink the work. Raise it, and state the limitation in the report.</p></div>
+<h2>Self-check</h2>
+<details class="qa"><summary>What does an integrated audit combine?</summary><div class="inside">Financial, operational and IS audit work on one process.</div></details>
+<details class="qa"><summary>What is special about a forensic audit?</summary><div class="inside">Its evidence must stand up in court.</div></details>
+<details class="qa"><summary>Do agreed-upon procedures give an opinion?</summary><div class="inside">No. They report facts from the named steps.</div></details>
+<details class="qa"><summary>What does the engagement letter define?</summary><div class="inside">Objectives, scope, responsibilities, methods, reporting and confidentiality for one assignment.</div></details>
+<details class="qa"><summary>What must you check about an expert?</summary><div class="inside">Competence, independence, and whether the work and method support your objective.</div></details>
+<details class="qa"><summary>What do you do when access is refused?</summary><div class="inside">Escalate it, and disclose the scope limitation in the report.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

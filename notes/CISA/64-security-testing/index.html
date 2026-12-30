@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>64. Security testing and assurance | Certified Information Systems Auditor (CISA)</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 5: Protection of Information Assets, topic 64. Course lessons 5.46</p>
+<h1>Security testing and assurance</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>A scan finds possible holes, a penetration test proves what an attacker can do with them. Both need permission first.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Compare scan, penetration test and red team</li>
+<li>List what must be agreed before a test</li>
+<li>Use test results in an audit</li>
+</ul>
+<p>The course touches on testing in several lessons but has none of its own for it. The ISACA outline lists it, so this topic was added.</p>
+<h2>Kinds</h2>
+<div class="table-wrap"><table><thead><tr><th></th><th>Vulnerability scan</th><th>Penetration test</th><th>Red team</th></tr></thead>
+<tbody><tr><td>Question</td><td>Which known weaknesses exist?</td><td>Can they be used, and how far?</td><td>Would we notice and stop a real attacker?</td></tr>
+<tr><td>Way</td><td>Automatic</td><td>People with tools</td><td>Hidden, with a goal</td></tr>
+<tr><td>Often</td><td>Weekly or monthly</td><td>Yearly and after big changes</td><td>Rare, for mature companies</td></tr>
+<tr><td>Result</td><td>Long list, false alarms</td><td>Proven paths</td><td>Lessons for defense</td></tr></tbody></table></div>
+<p><b>Blue team</b> defends. <b>Purple team</b> means both learn together. <b>Bug bounty</b>: outsiders are paid for reports.</p>
+<div class="table-wrap"><table><thead><tr><th>Knowledge given</th><th>Name</th></tr></thead>
+<tbody><tr><td>None</td><td>Black box</td></tr>
+<tr><td>Some, such as a normal login</td><td>Gray box</td></tr>
+<tr><td>All, with code</td><td>White box. Deepest coverage</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>Place</th><th>Shows</th></tr></thead>
+<tbody><tr><td>External</td><td>View from the internet</td></tr>
+<tr><td>Internal</td><td>What a bad employee or infected computer could do</td></tr></tbody></table></div>
+<h2>Before the test</h2>
+<p><b>Written permission</b> from someone with authority, also from the cloud or hosting provider if needed. Rules of engagement: targets, forbidden systems, times, methods, emergency contact, handling of data found, stop rule. Without this, testing is an attack in the eyes of the law.</p>
+<div class="flow"><span>Plan and permission</span><span>Reconnaissance</span><span>Scan</span><span>Exploit</span><span>Report</span><span>Repair</span><span>Retest</span></div>
+<h2>Code tests</h2>
+<div class="table-wrap"><table><thead><tr><th>Test</th><th>When</th><th>Sees</th></tr></thead>
+<tbody><tr><td>SAST (static)</td><td>While coding</td><td>Source code</td></tr>
+<tr><td>DAST (dynamic)</td><td>Running program</td><td>Behavior from outside</td></tr>
+<tr><td>SCA (composition)</td><td>In the build</td><td>Known holes in libraries</td></tr>
+<tr><td>Manual review</td><td>Critical parts</td><td>Logic errors that tools miss</td></tr></tbody></table></div>
+<h2>Using results</h2>
+<p>Check scope, date, method, skill and independence of the testers, serious findings, repair with dates, and proof by retest. A clean report with a small scope says little. Test reports are very sensitive: encrypt them, limit readers.</p>
+<h2>Assurance is a circle</h2>
+<div class="flow"><span>Risk assessment</span><span>Design controls</span><span>Operate</span><span>Monitor and test</span><span>Improve</span></div>
+<p>Incidents, audits and tests feed the next risk assessment. The auditor uses the work of others where it is reliable, and spends effort where risk is highest.</p>
+<div class="callout trap"><strong>Common mistake</strong><p>The most important thing <b>before</b> a penetration test is management's authorization, not the tool or the list of addresses.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>Scan</b> lists, <b>pen test</b> proves, <b>red team</b> surprises.</p></div>
+<h2>Worked example: rules before the first packet</h2>
+<p>A company orders a penetration test of its web shop.</p>
+<div class="table-wrap"><table><thead><tr><th>Point</th><th>Agreed text</th></tr></thead>
+<tbody><tr><td>Goal</td><td>Can an outsider reach customer data?</td></tr>
+<tr><td>In scope</td><td>shop.example and its interface</td></tr>
+<tr><td>Out of scope</td><td>Payment provider (belongs to somebody else), flooding attacks</td></tr>
+<tr><td>Knowledge</td><td>Gray box: two normal customer accounts</td></tr>
+<tr><td>Time</td><td>3 to 14 March, risky tests only 01:00 to 05:00</td></tr>
+<tr><td>Stop rule</td><td>At signs of damage: stop, call the contact at once</td></tr>
+<tr><td>Data</td><td>No copy of real customer data, one record as proof is enough</td></tr>
+<tr><td>Permission</td><td>Signed by the owner of the system, carried by the testers</td></tr></tbody></table></div>
+<p>On day 4 the testers can see the orders of other customers by changing a number in the address. They stop there, take one screenshot with hidden names and call the contact the same day. They do not wait for the report, because the hole is open to everyone.</p>
+<p>Afterwards come correction and a <b>retest</b> of exactly this hole, plus the question of cause: why did the code review miss it? Then search for the same mistake in the other addresses. One hole is an example, not the full list.</p>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>DAST</td><td>Dynamic application security testing</td></tr>
+<tr><td>ISACA</td><td>Formerly the Information Systems Audit and Control Association. Today only the short name is used</td></tr>
+<tr><td>SAST</td><td>Static application security testing</td></tr>
+<tr><td>SCA</td><td>Software composition analysis</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 5: Protection of Information Assets, topic 64. Course lessons 5.46</p>
+<h1>Security testing and assurance: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>What is the MAIN difference between a scan and a penetration test?</p>
+<ol class="options"><li>The scan is manual</li><li>Price</li><li>The test needs no permission</li><li>The test exploits weaknesses to show real effect</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>D. The test exploits weaknesses to show real effect.</b> A scan only reports possible weaknesses.</p></details></li>
+<li><p>A tester finds a hole that could stop the production system. What should happen?</p>
+<ol class="options"><li>Publish it</li><li>Follow the rules of engagement and contact the client at once</li><li>Exploit it to be sure</li><li>Leave it out</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>B. Follow the rules of engagement and contact the client at once.</b> The agreed rules protect operations.</p></details></li>
+<li><p>What must exist before a penetration test starts?</p>
+<ol class="options"><li>The final report</li><li>A full backup of the internet</li><li>A list of all passwords</li><li>Written permission from the system owner</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>D. Written permission from the system owner.</b> Without it, the same actions may be a crime. It also protects the testers and defines limits.</p></details></li>
+<li><p>A test without any knowledge of the target is called</p>
+<ol class="options"><li>Black box</li><li>Regression</li><li>Walkthrough</li><li>White box</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>A. Black box.</b> It shows the view of an outsider. White box testing covers more in the same time, since nothing must be guessed.</p></details></li>
+<li><p>The report shows 12 serious holes. A year later the new report shows 9 of the same. What is your finding?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>Repair does not work, although testing does. Look at ownership, time limits, budget and follow-up. Ask for a plan with dates, retests and reports to senior management.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 5: Protection of Information Assets, topic 64. Course lessons 5.46</p>
+<h1>Security testing and assurance: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>A scan finds possible holes, a penetration test proves what an attacker can do with them. Both need permission first.</p></div>
+<div class="callout trap"><strong>Common mistake</strong><p>The most important thing <b>before</b> a penetration test is management's authorization, not the tool or the list of addresses.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>Scan</b> lists, <b>pen test</b> proves, <b>red team</b> surprises.</p></div>
+<h2>Self-check</h2>
+<details class="qa"><summary>What must exist before any security test?</summary><div class="inside">Written authorization and agreed rules.</div></details>
+<details class="qa"><summary>Black box compared with white box?</summary><div class="inside">No knowledge given, compared with full knowledge.</div></details>
+<details class="qa"><summary>What does a red team test?</summary><div class="inside">Detection and response to a realistic attack.</div></details>
+<details class="qa"><summary>SAST compared with DAST?</summary><div class="inside">SAST reads code. DAST tests the running program.</div></details>
+<details class="qa"><summary>What proves a repair?</summary><div class="inside">A retest.</div></details>
+<details class="qa"><summary>Why is an internal test useful?</summary><div class="inside">It shows what an insider or an infected computer could reach.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

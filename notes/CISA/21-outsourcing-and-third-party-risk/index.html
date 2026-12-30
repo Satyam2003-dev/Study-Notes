@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>21. Outsourcing and third-party risk | Certified Information Systems Auditor (CISA)</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 2: Governance and Management of IT, topic 21. Course lessons 2.29, 2.30, 2.31</p>
+<h1>Outsourcing and third-party risk</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>You can outsource the work but not the responsibility. The contract, the right to audit and continuous checking are how you keep control.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>List the clauses a contract needs</li>
+<li>Choose the right SOC report</li>
+<li>Draw lessons from a supplier failure</li>
+</ul>
+<h2>Why and how</h2>
+<p>Companies outsource for skill, cost, scale and focus. Work can be on site, remote or mixed, in the same country or abroad. The risk moves with it: loss of control, dependence on one supplier, hidden cost, foreign law, weak security and loss of internal knowledge.</p>
+<div class="flow"><span>Business case and risk</span><span>Due diligence</span><span>Contract</span><span>Transition</span><span>Monitor</span><span>Exit</span></div>
+<h2>The contract</h2>
+<div class="table-wrap"><table><thead><tr><th>Clause</th><th>Purpose</th></tr></thead>
+<tbody><tr><td>Service levels with penalties</td><td>Defines good enough</td></tr>
+<tr><td>Right to audit, or independent reports</td><td>Lets you check</td></tr>
+<tr><td>Security and privacy duties</td><td>Meets your policy and law</td></tr>
+<tr><td>Data ownership, location and return</td><td>You get your data back, in a usable form</td></tr>
+<tr><td>Incident notice within a set time</td><td>Lets you meet your own legal deadlines</td></tr>
+<tr><td>Subcontractors</td><td>Approval, and the same duties</td></tr>
+<tr><td>Business continuity</td><td>Tested plans</td></tr>
+<tr><td>Intellectual property and source code escrow</td><td>You survive the supplier's failure</td></tr>
+<tr><td>Exit and termination</td><td>Help with moving, deletion of data</td></tr></tbody></table></div>
+<p><b>Escrow</b>: a neutral party holds the source code and releases it if the supplier fails. Check that the copy is complete, current and can be built.</p>
+<h2>SOC reports</h2>
+<div class="table-wrap"><table><thead><tr><th>Report</th><th>About</th><th>Reader</th></tr></thead>
+<tbody><tr><td>SOC 1</td><td>Controls that affect the customer's financial reporting</td><td>Customers and their auditors</td></tr>
+<tr><td>SOC 2 (System and Organization Controls 2)</td><td>Security, availability, processing integrity, confidentiality, privacy</td><td>Customers, under a confidentiality agreement</td></tr>
+<tr><td>SOC 3</td><td>Short public version of SOC 2</td><td>Anyone</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>Type</th><th>Shows</th></tr></thead>
+<tbody><tr><td>Type 1</td><td>Design of controls at <b>one date</b></td></tr>
+<tr><td>Type 2</td><td>Design <b>and operation</b> over a period, often 6 to 12 months</td></tr></tbody></table></div>
+<p>How to read one: check that the scope covers <b>your</b> service and location, the period covers your year, the auditor's opinion, the exceptions, the subcontractors left out, and the <b>complementary user entity controls</b>, which are things you must do yourself. A gap between the end of the report and today can be covered by a <b>bridge letter</b> from the supplier.</p>
+<h2>Keep watching</h2>
+<p>Rank suppliers by how critical they are. For the important ones: service reports, yearly review, financial health, incident history, access review of the supplier's staff. A company with one critical supplier needs a plan B.</p>
+<h2>Case: the CrowdStrike outage</h2>
+<p>On 19 July 2024 a faulty content update for a security product crashed about 8.5 million Windows computers worldwide. It was a mistake, not an attack. Airlines, banks and hospitals stopped.</p>
+<div class="table-wrap"><table><thead><tr><th>Lesson</th><th>Audit question</th></tr></thead>
+<tbody><tr><td>Trusted updates can fail</td><td>Are supplier updates tested or released in stages?</td></tr>
+<tr><td>Many machines failed at once</td><td>Is there a staged group of test machines?</td></tr>
+<tr><td>Repair needed hands on each computer</td><td>Are recovery steps and disk encryption keys available offline?</td></tr>
+<tr><td>Everyone used the same product</td><td>Is concentration on one supplier in the risk register?</td></tr>
+<tr><td>The business had to continue</td><td>Do manual work-arounds exist and were they practiced?</td></tr></tbody></table></div>
+<div class="callout trap"><strong>Common mistake</strong><p>SOC 2 Type 1 says the controls were <b>designed</b> well on a day. Only Type 2 shows that they <b>worked</b>.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p>SOC <b>1</b> is about the <b>ledger</b>. SOC <b>2</b> is about <b>trust</b>. SOC <b>3</b> is for <b>the public</b>.</p></div>
+<h2>Worked example: reading a SOC 2 report in ten minutes</h2>
+<p>Your company stores customer files with a cloud provider. The provider sends its SOC 2 report.</p>
+<div class="table-wrap"><table><thead><tr><th>Look at</th><th>In this report</th><th>Meaning</th></tr></thead>
+<tbody><tr><td>Type</td><td>Type 2</td><td>Operation was tested, good</td></tr>
+<tr><td>Period</td><td>January to June</td><td>July to December is uncovered. Ask for a bridge letter</td></tr>
+<tr><td>Scope</td><td>Data center Frankfurt</td><td>Your data is in Dublin. The report does not cover you</td></tr>
+<tr><td>Opinion</td><td>Qualified</td><td>The auditor had a reservation. Read why</td></tr>
+<tr><td>Exceptions</td><td>3 of 25 leavers kept access</td><td>Ask what was corrected</td></tr>
+<tr><td>Your duties</td><td>"Customers manage their own user accounts"</td><td>Check this inside your own company</td></tr>
+<tr><td>Subcontractors</td><td>Backup provider is excluded</td><td>Ask for that provider's report too</td></tr></tbody></table></div>
+<p>A manager who only checked "do we have a SOC 2 report? yes" would have missed that the report is about <b>another data center</b>. The report is the start of the review. The company can hand over the work, but not the accountability.</p>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>ISO</td><td>International Organization for Standardization</td></tr>
+<tr><td>SOC 2</td><td>System and Organization Controls 2</td></tr>
+<tr><td>SOC</td><td>System and Organization Controls (reports), or security operations center (team)</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 2: Governance and Management of IT, topic 21. Course lessons 2.29, 2.30, 2.31</p>
+<h1>Outsourcing and third-party risk: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>A payroll provider processes your salaries. Which report helps MOST with your financial audit?</p>
+<ol class="options"><li>SOC 1 Type 2</li><li>ISO 9001 certificate</li><li>SOC 3</li><li>SOC 2 Type 1</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>A. SOC 1 Type 2.</b> It covers controls relevant to financial reporting and shows that they operated over a period.</p></details></li>
+<li><p>The contract has no right-to-audit clause. What is the auditor's BEST next step?</p>
+<ol class="options"><li>Test the provider's network</li><li>Find out whether independent assurance reports are available and recommend adding the clause</li><li>Cancel the service</li><li>Ignore the provider</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>B. Find out whether independent assurance reports are available and recommend adding the clause.</b> Independent reports may give assurance now, and the clause should be negotiated at renewal. Testing without permission may be illegal.</p></details></li>
+<li><p>What should be clear BEFORE a contract with a critical provider ends?</p>
+<ol class="options"><li>The provider's new address</li><li>The names of all staff</li><li>The provider's profit</li><li>How data is returned and destroyed and how the service moves</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>D. How data is returned and destroyed and how the service moves.</b> An exit plan prevents dependence and loss of data. It must be agreed while both sides still want the contract.</p></details></li>
+<li><p>Which measure BEST protects a company if a small software supplier goes bankrupt?</p>
+<ol class="options"><li>Source code escrow</li><li>A longer guarantee</li><li>More licenses</li><li>A discount</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>A. Source code escrow.</b> A neutral party holds the code and releases it in agreed cases. A guarantee is worthless when the supplier no longer exists.</p></details></li>
+<li><p>A SOC 2 report says "customers must review their user accounts each quarter". Your company never does. What does this mean?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>That is a complementary user entity control. The provider's controls assume it. Without it, your use of the service is exposed even though the report is clean.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 2: Governance and Management of IT, topic 21. Course lessons 2.29, 2.30, 2.31</p>
+<h1>Outsourcing and third-party risk: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>You can outsource the work but not the responsibility. The contract, the right to audit and continuous checking are how you keep control.</p></div>
+<div class="callout trap"><strong>Common mistake</strong><p>SOC 2 Type 1 says the controls were <b>designed</b> well on a day. Only Type 2 shows that they <b>worked</b>.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p>SOC <b>1</b> is about the <b>ledger</b>. SOC <b>2</b> is about <b>trust</b>. SOC <b>3</b> is for <b>the public</b>.</p></div>
+<h2>Self-check</h2>
+<details class="qa"><summary>What can never be outsourced?</summary><div class="inside">Accountability.</div></details>
+<details class="qa"><summary>SOC 1 and SOC 2?</summary><div class="inside">SOC 1 covers financial reporting controls. SOC 2 covers security and the other trust services criteria.</div></details>
+<details class="qa"><summary>Type 1 and Type 2?</summary><div class="inside">Type 1 is design on one date. Type 2 is design and operation over a period.</div></details>
+<details class="qa"><summary>What is software escrow?</summary><div class="inside">Source code kept by a neutral party and released if the supplier fails.</div></details>
+<details class="qa"><summary>What are complementary user entity controls?</summary><div class="inside">Controls the customer must run for the provider's controls to be effective.</div></details>
+<details class="qa"><summary>Main cause of the July 2024 outage?</summary><div class="inside">A faulty update from a trusted supplier that was not tested enough or released in stages.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

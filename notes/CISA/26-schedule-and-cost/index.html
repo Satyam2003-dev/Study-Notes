@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>26. Schedule, cost and progress | Certified Information Systems Auditor (CISA)</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 3: Acquisition, Development and Implementation, topic 26. Course lessons 3.7, 3.8</p>
+<h1>Schedule, cost and progress</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Find the longest chain of tasks, protect it, and compare money spent with work really finished, not with time passed.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Find the critical path and slack</li>
+<li>Read the earned value numbers</li>
+<li>Choose a cost estimation method</li>
+</ul>
+<h2>Schedule tools</h2>
+<div class="table-wrap"><table><thead><tr><th>Tool</th><th>Shows</th><th>Best for</th></tr></thead>
+<tbody><tr><td>Gantt chart</td><td>Bars on a calendar</td><td>Clear overview, progress</td></tr>
+<tr><td>CPM (Critical path method)</td><td>The longest chain, with one time estimate for each task</td><td>Known kinds of work</td></tr>
+<tr><td>PERT (Program evaluation and review technique)</td><td>The same, with three estimates</td><td>Uncertain work</td></tr>
+<tr><td>Timeboxing</td><td>Fixed time, flexible scope</td><td>Quick delivery, prevents delay</td></tr></tbody></table></div>
+<p><b>Critical path</b>: the longest path and therefore the shortest possible project time. <b>Slack</b> (float): how long a task can slip without moving the end. Tasks on the critical path have <b>zero slack</b>.</p>
+<figure class="code"><figcaption><span>PERT estimate</span></figcaption><pre><code>Expected = (optimistic + 4 x most likely + pessimistic) / 6
+         = (4 + 4 x 6 + 14) / 6 = 7 days</code></pre></figure>
+<p>To finish earlier, add resources to tasks <b>on the critical path</b> (crashing), or run tasks in parallel (fast tracking, more risk). After each change, look for the critical path again, because it may have moved.</p>
+<h2>Earned value</h2>
+<div class="table-wrap"><table><thead><tr><th>Value</th><th>Meaning</th></tr></thead>
+<tbody><tr><td>PV (planned value)</td><td>Budget for work that should be done by now</td></tr>
+<tr><td>EV (earned value)</td><td>Budget for work that <b>is</b> done</td></tr>
+<tr><td>AC (actual cost)</td><td>Money really spent</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>Result</th><th>Formula</th><th>Good when</th></tr></thead>
+<tbody><tr><td>Cost variance</td><td>EV − AC</td><td>Above 0</td></tr>
+<tr><td>Schedule variance</td><td>EV − PV</td><td>Above 0</td></tr>
+<tr><td>Cost performance index</td><td>EV ÷ AC</td><td>Above 1</td></tr>
+<tr><td>Schedule performance index</td><td>EV ÷ PV</td><td>Above 1</td></tr></tbody></table></div>
+<p>Example: PV 100, EV 80, AC 110. Cost variance is −30 (over budget). Schedule variance is −20 (late). "We spent only what we planned" says nothing until you know what was finished.</p>
+<h2>Estimating cost</h2>
+<div class="table-wrap"><table><thead><tr><th>Method</th><th>How</th><th>Note</th></tr></thead>
+<tbody><tr><td>Analogous</td><td>Compare with a past project</td><td>Quick, rough</td></tr>
+<tr><td>Parametric</td><td>Unit cost × quantity, such as 50 features × 500</td><td>Good if the data is good</td></tr>
+<tr><td>Bottom-up</td><td>Add up every work package</td><td>Most accurate, slow</td></tr>
+<tr><td>COCOMO (Constructive Cost Model)</td><td>Formula from program size and difficulty</td><td>For software</td></tr></tbody></table></div>
+<h2>Estimating size</h2>
+<ul>
+<li><b>Lines of code (SLOC)</b>: simple. Depends on language and style, and cannot be known early.</li>
+<li><b>Function point analysis (FPA)</b>: counts what the user sees: inputs, outputs, inquiries, internal files, interfaces. Independent of language and usable early.</li>
+</ul>
+<h2>What the auditor checks</h2>
+<div class="table-wrap"><table><thead><tr><th>Check</th><th>Red flag</th></tr></thead>
+<tbody><tr><td>Assumptions are written</td><td>One figure and no basis</td></tr>
+<tr><td>Reserve for risk</td><td>None</td></tr>
+<tr><td>Progress is based on finished items</td><td>"90% complete" for two months</td></tr>
+<tr><td>Reports match reality</td><td>Green status, but tests not started</td></tr>
+<tr><td>Re-planning is approved</td><td>Quiet change of the baseline</td></tr></tbody></table></div>
+<div class="callout trap"><strong>Common mistake</strong><p>Adding people to a task with slack does not shorten the project.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p>Earned value: always start with <b>EV</b>. EV minus <b>AC</b> is <b>c</b>ost, EV minus <b>PV</b> is <b>p</b>rogress.</p></div>
+<h2>Worked example: critical path and earned value</h2>
+<div class="table-wrap"><table><thead><tr><th>Task</th><th>Days</th><th>Must wait for</th></tr></thead>
+<tbody><tr><td>A Design</td><td>4</td><td>–</td></tr>
+<tr><td>B Build</td><td>6</td><td>A</td></tr>
+<tr><td>C Order hardware</td><td>9</td><td>A</td></tr>
+<tr><td>D Install</td><td>2</td><td>C</td></tr>
+<tr><td>E Test</td><td>5</td><td>B, D</td></tr></tbody></table></div>
+<figure class="code"><figcaption><span></span></figcaption><pre><code>A-B-E   = 4 + 6 + 5     = 15 days
+A-C-D-E = 4 + 9 + 2 + 5 = 20 days   &lt;- critical path
+Slack of B = 20 - 15 = 5 days</code></pre></figure>
+<p>Two more programmers for B save nothing. Faster hardware delivery (C) saves days, until the other path becomes the longest one.</p>
+<p>On day 10 the plan value is 50,000, the finished work is worth 40,000 and 48,000 was spent.</p>
+<figure class="code"><figcaption><span></span></figcaption><pre><code>Cost performance (CPI)     = 40,000 / 48,000 = 0.83   over budget
+Schedule performance (SPI) = 40,000 / 50,000 = 0.80   late
+Forecast with a total budget of 100,000: 100,000 / 0.83 = about 120,000</code></pre></figure>
+<p>Both below 1 means bad news. Tell the steering committee now, when there are still choices.</p>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>AC</td><td>Actual cost</td></tr>
+<tr><td>COCOMO</td><td>Constructive Cost Model</td></tr>
+<tr><td>CPM</td><td>Critical path method</td></tr>
+<tr><td>EV</td><td>Earned value</td></tr>
+<tr><td>FPA</td><td>Function point analysis</td></tr>
+<tr><td>PERT</td><td>Program evaluation and review technique</td></tr>
+<tr><td>PV</td><td>Planned value</td></tr>
+<tr><td>SLOC</td><td>Source lines of code</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 3: Acquisition, Development and Implementation, topic 26. Course lessons 3.7, 3.8</p>
+<h1>Schedule, cost and progress: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>Which tasks should get extra resources to shorten a project?</p>
+<ol class="options"><li>The cheapest tasks</li><li>The last tasks</li><li>Tasks with the most slack</li><li>Tasks on the critical path</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>D. Tasks on the critical path.</b> Only these decide the end date.</p></details></li>
+<li><p>EV is 200, AC is 250 and PV is 180. What is the status?</p>
+<ol class="options"><li>Over budget and ahead of schedule</li><li>Over budget and late</li><li>Under budget and late</li><li>Under budget and ahead</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>A. Over budget and ahead of schedule.</b> EV − AC is −50, so it costs too much. EV − PV is +20, so it is ahead.</p></details></li>
+<li><p>A task with 3 days of slack is delayed by 2 days. What happens to the end date?</p>
+<ol class="options"><li>It moves by 1 day</li><li>It does not change</li><li>It moves by 2 days</li><li>It moves by 5 days</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>B. It does not change.</b> The delay is smaller than the slack. Only one day of slack is left, so watch it.</p></details></li>
+<li><p>Which technique uses optimistic, most likely and pessimistic estimates?</p>
+<ol class="options"><li>Kanban</li><li>PERT</li><li>Function point analysis</li><li>Gantt chart</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>B. PERT.</b> The expected time is (optimistic + 4 × most likely + pessimistic) ÷ 6. For 2, 4 and 12 days it gives 5 days.</p></details></li>
+<li><p>Paths are A-B-D (3+5+4 days) and A-C-D (3+7+4 days). Give the critical path and the slack of B.</p>
+<details class="answer-box"><summary>Show a solution</summary><p>A-C-D with 14 days is critical. A-B-D takes 12 days, so B has 2 days of slack.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 3: Acquisition, Development and Implementation, topic 26. Course lessons 3.7, 3.8</p>
+<h1>Schedule, cost and progress: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Find the longest chain of tasks, protect it, and compare money spent with work really finished, not with time passed.</p></div>
+<div class="callout trap"><strong>Common mistake</strong><p>Adding people to a task with slack does not shorten the project.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p>Earned value: always start with <b>EV</b>. EV minus <b>AC</b> is <b>c</b>ost, EV minus <b>PV</b> is <b>p</b>rogress.</p></div>
+<h2>Self-check</h2>
+<details class="qa"><summary>How much slack is on the critical path?</summary><div class="inside">Zero.</div></details>
+<details class="qa"><summary>PERT formula?</summary><div class="inside">(Optimistic + 4 × most likely + pessimistic) ÷ 6.</div></details>
+<details class="qa"><summary>What does a cost performance index of 0.8 mean?</summary><div class="inside">Over budget: each unit of money gave only 0.8 of planned work.</div></details>
+<details class="qa"><summary>Why is FPA better than lines of code at an early stage?</summary><div class="inside">It uses functions the user needs and does not depend on the language.</div></details>
+<details class="qa"><summary>Which estimate is most accurate?</summary><div class="inside">Bottom-up.</div></details>
+<details class="qa"><summary>What is timeboxing?</summary><div class="inside">A fixed period in which scope is adjusted to finish on time.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

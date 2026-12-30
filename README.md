@@ -25,6 +25,8 @@ My Notes/
       01-installing-linux/
     SY0-801/              one sheet, so its topics are directly inside
       01-security-goals-and-strategies/
+    CISA/                 one sheet, so its topics are directly inside
+      01-auditor-role-and-ethics/
     _template/            copy this to start something new
 ```
 

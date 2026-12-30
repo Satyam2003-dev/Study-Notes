@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>39. Digital forensics | Certified Information Systems Auditor (CISA)</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 4: Operations and Business Resilience, topic 39. Course lessons 4.13</p>
+<h1>Digital forensics</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Evidence that was changed or left alone cannot be trusted. Touch little, record everything and work on a copy.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Collect evidence in the right order</li>
+<li>Keep a chain of custody</li>
+<li>Know what a first responder must not do</li>
+</ul>
+<h2>The process</h2>
+<div class="flow"><span>Identify</span><span>Preserve</span><span>Analyze</span><span>Present</span></div>
+<p>Some models add collection and examination as separate steps. The purpose is always the same: facts that a court or a manager can rely on.</p>
+<h2>Order of volatility</h2>
+<p>Collect first what disappears first.</p>
+<div class="table-wrap"><table><thead><tr><th>Order</th><th>Source</th></tr></thead>
+<tbody><tr><td>1</td><td>Processor registers and cache</td></tr>
+<tr><td>2</td><td>Memory, network connections, running processes</td></tr>
+<tr><td>3</td><td>Temporary files, swap space</td></tr>
+<tr><td>4</td><td>Disk</td></tr>
+<tr><td>5</td><td>Remote logs</td></tr>
+<tr><td>6</td><td>Backups, archives, paper</td></tr></tbody></table></div>
+<p>Switching a computer off destroys the memory. It may hold passwords, malware that never touches the disk, and encryption keys.</p>
+<h2>First responder</h2>
+<div class="table-wrap"><table><thead><tr><th>Do</th><th>Do not</th></tr></thead>
+<tbody><tr><td>Protect the scene and note the time</td><td>Search through the files</td></tr>
+<tr><td>Photograph screens and cables</td><td>Shut down or restart without advice</td></tr>
+<tr><td>Note who was there</td><td>Run antivirus on the evidence</td></tr>
+<tr><td>Isolate the network if the attack continues</td><td>Copy files in the normal way</td></tr>
+<tr><td>Call the trained team</td><td>Discuss it widely</td></tr></tbody></table></div>
+<h2>Copy and prove</h2>
+<ul>
+<li>A <b>bit-by-bit image</b> copies everything, also deleted files and empty space. A normal copy does not.</li>
+<li>A <b>write blocker</b> stops any change to the original.</li>
+<li>A <b>hash</b> of the original and of the copy must match. Calculate it again later to prove that nothing changed.</li>
+<li>Keep the original sealed. Analyze the copy.</li>
+</ul>
+<h2>Chain of custody</h2>
+<p>A form that goes with each item: what it is, serial number, hash, who collected it, when, where, each handover with signature, and storage. One gap can make the evidence useless in court.</p>
+<h2>Legal points</h2>
+<p>Evidence must be relevant, authentic, complete, reliable and lawfully obtained. Check employee privacy and laws of other countries before you look at personal data. A <b>legal hold</b> stops normal deletion. In the cloud, the provider holds many logs, so the contract must give you access.</p>
+<h2>What the auditor checks</h2>
+<p>Procedure exists, people are trained, tools are approved, storage is locked, forms are complete, hashes match, and log retention is long enough for investigations.</p>
+<div class="callout trap"><strong>Common mistake</strong><p>Copying files with drag and drop changes dates and misses deleted data. The right answer is a forensic image.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>RAM</b> before <b>ROM</b>: the fast and forgetful comes first.</p></div>
+<h2>Worked example: a clean chain of custody</h2>
+<p>A laptop is suspected of being used to steal designs.</p>
+<div class="table-wrap"><table><thead><tr><th>Time</th><th>Who</th><th>Action</th></tr></thead>
+<tbody><tr><td>14:05</td><td>R. Shah</td><td>Photo of the desk and the screen. Laptop is on</td></tr>
+<tr><td>14:12</td><td>R. Shah</td><td>Memory saved to an external drive, hash noted</td></tr>
+<tr><td>14:40</td><td>R. Shah</td><td>Laptop sealed in bag 0417, signed</td></tr>
+<tr><td>15:10</td><td>R. Shah to L. Braun</td><td>Handed over, both sign. Seal intact</td></tr>
+<tr><td>16:00</td><td>L. Braun</td><td>Disk copied through a <b>write blocker</b></td></tr>
+<tr><td>18:30</td><td>L. Braun</td><td>Hash of disk and copy compared: equal</td></tr>
+<tr><td>18:45</td><td>L. Braun</td><td>Original in safe 3. Work continues only on the copy</td></tr></tbody></table></div>
+<p>Each line answers who, what, when and where. If the bag was left on a desk from 14:40 to 15:10 without a person, the other side's lawyer will ask who had access, and the best analysis may become worthless.</p>
+<p>The matching hash proves that the <b>copy</b> equals the original at 18:30. It does not prove that nobody touched the laptop at 14:30. For that you need the custody record. Both are needed, and they prove different things.</p>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>IT</td><td>Information technology</td></tr>
+<tr><td>RAM</td><td>Random-access memory</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 4: Operations and Business Resilience, topic 39. Course lessons 4.13</p>
+<h1>Digital forensics: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>A running server is suspected of an attack. Which evidence should be collected FIRST?</p>
+<ol class="options"><li>Backup tapes</li><li>Disk image</li><li>Contents of memory</li><li>Printed logs</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>C. Contents of memory.</b> It is the most volatile.</p></details></li>
+<li><p>What proves that a disk image equals the original?</p>
+<ol class="options"><li>The size</li><li>File names</li><li>Matching hash values</li><li>A signature on the box</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>C. Matching hash values.</b> A change of one bit gives a different hash.</p></details></li>
+<li><p>Why is a write blocker used?</p>
+<ol class="options"><li>To encrypt the copy</li><li>To make sure that nothing is changed on the original disk</li><li>To speed up copying</li><li>To delete viruses</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>B. To make sure that nothing is changed on the original disk.</b> Even connecting a disk can change dates. A changed original can be refused as evidence.</p></details></li>
+<li><p>What should the first person at the scene do with a suspicious computer that is switched on?</p>
+<ol class="options"><li>Leave it as it is, secure the place and call trained staff</li><li>Install an antivirus program</li><li>Restart it</li><li>Search the files for proof</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>A. Leave it as it is, secure the place and call trained staff.</b> Each action changes data, and a restart destroys the memory. Well-meant searching is the most common damage.</p></details></li>
+<li><p>An IT employee searched a suspect's laptop for an hour before calling anyone. What is the damage, and what is the lesson?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>Dates and files changed, and the evidence may be challenged. Write down exactly what was done, make an image now, and train first responders with a short instruction card.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 4: Operations and Business Resilience, topic 39. Course lessons 4.13</p>
+<h1>Digital forensics: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Evidence that was changed or left alone cannot be trusted. Touch little, record everything and work on a copy.</p></div>
+<div class="callout trap"><strong>Common mistake</strong><p>Copying files with drag and drop changes dates and misses deleted data. The right answer is a forensic image.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>RAM</b> before <b>ROM</b>: the fast and forgetful comes first.</p></div>
+<h2>Self-check</h2>
+<details class="qa"><summary>Name the four main steps of forensics.</summary><div class="inside">Identify, preserve, analyze, present.</div></details>
+<details class="qa"><summary>What is a write blocker?</summary><div class="inside">A device that prevents changes to the original medium.</div></details>
+<details class="qa"><summary>Why not power off at once?</summary><div class="inside">Memory contents would be lost.</div></details>
+<details class="qa"><summary>What does a forensic image contain that a file copy does not?</summary><div class="inside">Deleted files and unused space.</div></details>
+<details class="qa"><summary>What is a legal hold?</summary><div class="inside">An order to keep data that would normally be deleted.</div></details>
+<details class="qa"><summary>What breaks a chain of custody?</summary><div class="inside">Any period in which nobody can prove who held the evidence.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

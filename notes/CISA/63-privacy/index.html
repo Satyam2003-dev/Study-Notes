@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>63. Privacy | Certified Information Systems Auditor (CISA)</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 5: Protection of Information Assets, topic 63. Course lessons 5.45</p>
+<h1>Privacy</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Security protects data from the wrong people. Privacy also asks whether you should have the data at all, and what you may do with it.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Apply the privacy principles</li>
+<li>Separate controller and processor</li>
+<li>Audit a privacy program</li>
+</ul>
+<h2>Principles</h2>
+<div class="table-wrap"><table><thead><tr><th>Principle</th><th>In practice</th></tr></thead>
+<tbody><tr><td>Lawful, fair, open</td><td>A legal reason and a clear notice</td></tr>
+<tr><td>Purpose limit</td><td>Data for delivery is not used for advertising without a new reason</td></tr>
+<tr><td>Data minimization</td><td>Ask only for what you need</td></tr>
+<tr><td>Accuracy</td><td>People can correct it</td></tr>
+<tr><td>Storage limit</td><td>Delete when the purpose ends</td></tr>
+<tr><td>Integrity and confidentiality</td><td>Security</td></tr>
+<tr><td>Accountability</td><td>You can <b>prove</b> all of it</td></tr></tbody></table></div>
+<p><b>Consent</b> must be free, specific, informed, clear, and as easy to take back as to give. It is only one of several legal reasons. A contract, a legal duty and legitimate interest are others.</p>
+<h2>Roles</h2>
+<div class="table-wrap"><table><thead><tr><th>Role</th><th>Meaning</th></tr></thead>
+<tbody><tr><td>Data subject</td><td>The person</td></tr>
+<tr><td>Controller</td><td>Decides <b>why and how</b></td></tr>
+<tr><td>Processor</td><td>Works for the controller, by contract</td></tr>
+<tr><td>Data protection officer (DPO)</td><td>Advises and watches, independent</td></tr>
+<tr><td>Supervisory authority</td><td>The regulator</td></tr></tbody></table></div>
+<h2>Laws</h2>
+<div class="table-wrap"><table><thead><tr><th>Law</th><th>Points</th></tr></thead>
+<tbody><tr><td>GDPR (EU)</td><td>Notice of a breach to the authority within <b>72 hours</b> if there is a risk. Fines up to 20 million euros or 4% of world turnover</td></tr>
+<tr><td>CCPA (California Consumer Privacy Act) and CPRA (California)</td><td>Right to know, delete, correct, and stop sale or sharing</td></tr>
+<tr><td>HIPAA (USA)</td><td>Health data</td></tr>
+<tr><td>DPDP (Digital Personal Data Protection) Act 2023 (India)</td><td>Consent, duties of the data fiduciary, rights of the data principal. Rules were notified in November 2025 and take effect in stages</td></tr></tbody></table></div>
+<p>Rights in general: access, correction, deletion, objection, moving data to another provider. <b>Transfers abroad</b> need a legal basis. For the meaning of a law, ask counsel.</p>
+<h2>Tools of a privacy program</h2>
+<div class="flow"><span>Data inventory and map</span><span>Legal reason</span><span>Notice</span><span>Impact assessment</span><span>Controls</span><span>Requests and breaches</span><span>Review</span></div>
+<ul>
+<li><b>Privacy impact assessment</b> (PIA, or DPIA (Data protection impact assessment) in the GDPR): <b>before</b> a new system with high risk. What data, why, which risks for people, which measures.</li>
+<li><b>Privacy by design and by default</b>: the strictest setting is on at the start.</li>
+</ul>
+<div class="table-wrap"><table><thead><tr><th>Technique</th><th>Effect</th></tr></thead>
+<tbody><tr><td>Anonymization</td><td>Cannot be linked to a person again. No longer personal data, if done truly</td></tr>
+<tr><td>Pseudonymization</td><td>Name replaced by a code. With the key it can be linked. <b>Still personal data</b></td></tr>
+<tr><td>Masking</td><td>Shows only a part</td></tr>
+<tr><td>Tokenization</td><td>Replaces the value, the original lies in a vault</td></tr></tbody></table></div>
+<h2>What the auditor checks</h2>
+<div class="table-wrap"><table><thead><tr><th>Check</th><th>Red flag</th></tr></thead>
+<tbody><tr><td>Inventory covers all systems and partners</td><td>Marketing tools missing</td></tr>
+<tr><td>Notice matches reality</td><td>Notice says "we do not share"</td></tr>
+<tr><td>Consent has a record</td><td>No date, no text version</td></tr>
+<tr><td>Requests answered in time</td><td>No process</td></tr>
+<tr><td>Deletion really happens</td><td>Also in backups and at suppliers?</td></tr>
+<tr><td>Contracts with processors</td><td>None</td></tr>
+<tr><td>Breach process tested</td><td>Nobody knows the 72 hours</td></tr>
+<tr><td>Test systems</td><td>Real customers</td></tr></tbody></table></div>
+<p>Follow one person's data from form to deletion. It shows more than ten documents.</p>
+<div class="callout trap"><strong>Common mistake</strong><p>Data with codes in place of names is still personal data when someone can link it back.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>C</b>ontroller <b>c</b>hooses. <b>P</b>rocessor <b>p</b>erforms.</p></div>
+<h2>Worked example: a customer asks for their data</h2>
+<p>A customer writes: "Send me everything you have about me, then delete it."</p>
+<div class="table-wrap"><table><thead><tr><th>Step</th><th>What to do</th><th>Trap</th></tr></thead>
+<tbody><tr><td>1. Check identity</td><td>Ask in the customer account, not for a new copy of the passport</td><td>Giving data to a stranger is itself a breach</td></tr>
+<tr><td>2. Start the clock</td><td>Under the European regulation: one month</td><td>A lost email is no excuse</td></tr>
+<tr><td>3. Find the data</td><td>Shop, newsletter, support tickets, backups, service providers</td><td>Forgotten spreadsheets</td></tr>
+<tr><td>4. Send it</td><td>Readable, without data of other people</td><td>Hide names of others</td></tr>
+<tr><td>5. Delete</td><td>Newsletter and profile: yes</td><td>–</td></tr>
+<tr><td>6. Keep what law demands</td><td>Invoices stay for the tax period, blocked for other uses</td><td>"Delete everything" is not always allowed</td></tr>
+<tr><td>7. Write it down</td><td>Date, search, decision, answer</td><td>No proof, no compliance</td></tr></tbody></table></div>
+<p><b>Audit test:</b> take the last ten requests and measure days from arrival to answer. Then send a test request yourself, with permission. The most common weak point is step 3: companies do not know where the data is. A record of processing activities solves this, and it helps with breach reports and deletion as well.</p>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>CCPA</td><td>California Consumer Privacy Act</td></tr>
+<tr><td>CPRA</td><td>California Privacy Rights Act</td></tr>
+<tr><td>DPDP</td><td>Digital Personal Data Protection</td></tr>
+<tr><td>DPIA</td><td>Data protection impact assessment</td></tr>
+<tr><td>DPO</td><td>Data protection officer</td></tr>
+<tr><td>GDPR</td><td>General Data Protection Regulation</td></tr>
+<tr><td>HIPAA</td><td>Health Insurance Portability and Accountability Act</td></tr>
+<tr><td>PIA</td><td>Privacy impact assessment</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 5: Protection of Information Assets, topic 63. Course lessons 5.45</p>
+<h1>Privacy: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>When should a privacy impact assessment be done?</p>
+<ol class="options"><li>Once a year in January</li><li>After a complaint</li><li>Before the system is built or bought</li><li>After go-live</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>C. Before the system is built or bought.</b> Changes are cheap then, and people are protected from the start.</p></details></li>
+<li><p>What does the auditor check FIRST in a privacy audit?</p>
+<ol class="options"><li>Color of the notice</li><li>Which personal data exists, where, and which laws apply</li><li>Password length</li><li>Firewall</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>B. Which personal data exists, where, and which laws apply.</b> Without this map nothing else can be judged.</p></details></li>
+<li><p>Which is an example of data minimization?</p>
+<ol class="options"><li>Storing all data in a smaller font</li><li>Collecting everything for later</li><li>Asking for the birth date to check the age, then storing only "over 18"</li><li>Encrypting unnecessary data</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>C. Asking for the birth date to check the age, then storing only "over 18".</b> Only what the purpose needs is kept. Encryption protects unneeded data, but it should not be there at all.</p></details></li>
+<li><p>Names are replaced by numbers, and a separate list links them. What is this?</p>
+<ol class="options"><li>Anonymization</li><li>Classification</li><li>Deletion</li><li>Pseudonymization</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>D. Pseudonymization.</b> People can be identified again with the list, so it is still personal data. True anonymous data cannot be linked back by anyone.</p></details></li>
+<li><p>A shop collected email addresses for receipts and now sends advertising. The data is well encrypted. Is everything fine?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>No. Security is good, but the purpose changed without a legal reason or notice. The purpose limit is broken. Ask for consent or another valid basis, and offer an easy way out.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 5: Protection of Information Assets, topic 63. Course lessons 5.45</p>
+<h1>Privacy: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Security protects data from the wrong people. Privacy also asks whether you should have the data at all, and what you may do with it.</p></div>
+<div class="callout trap"><strong>Common mistake</strong><p>Data with codes in place of names is still personal data when someone can link it back.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>C</b>ontroller <b>c</b>hooses. <b>P</b>rocessor <b>p</b>erforms.</p></div>
+<h2>Self-check</h2>
+<details class="qa"><summary>Privacy compared with security?</summary><div class="inside">Privacy is about proper use of personal data. Security protects data from unauthorized access.</div></details>
+<details class="qa"><summary>Controller compared with processor?</summary><div class="inside">The controller decides purpose and means. The processor acts on instructions.</div></details>
+<details class="qa"><summary>Time limit for telling the authority under GDPR?</summary><div class="inside">72 hours after becoming aware.</div></details>
+<details class="qa"><summary>Is pseudonymized data personal data?</summary><div class="inside">Yes.</div></details>
+<details class="qa"><summary>What is data minimization?</summary><div class="inside">Collect only what the purpose needs.</div></details>
+<details class="qa"><summary>What is privacy by default?</summary><div class="inside">The most protective setting applies without any action by the user.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

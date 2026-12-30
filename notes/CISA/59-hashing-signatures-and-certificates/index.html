@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>59. Hashing, signatures and certificates | Certified Information Systems Auditor (CISA)</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 5: Protection of Information Assets, topic 59. Course lessons 5.32, 5.33, 5.34, 5.35, 5.36</p>
+<h1>Hashing, signatures and certificates</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>A hash shows change, a signature shows who, and a certificate says why you may believe the key.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Explain why passwords need salt</li>
+<li>Follow a signature from sender to receiver</li>
+<li>Audit certificates through their life</li>
+</ul>
+<h2>Hashing</h2>
+<p>A hash makes a short, fixed value from any data. It is one-way, and a tiny change gives a different value.</p>
+<div class="table-wrap"><table><thead><tr><th>Function</th><th>Status</th></tr></thead>
+<tbody><tr><td>MD5, SHA-1</td><td>Broken: collisions are possible. Not for signatures</td></tr>
+<tr><td>SHA-256, SHA-384, SHA-3</td><td>Good</td></tr></tbody></table></div>
+<p><b>Passwords</b>: a fast hash is a bad choice. Use a slow one: Argon2id, bcrypt, scrypt, PBKDF2. A <b>salt</b> is a random value for each password. It makes equal passwords look different and defeats <b>rainbow tables</b>. The salt is not secret. A <b>pepper</b> is a secret stored elsewhere. A hash with a shared key (<b>HMAC</b>) also proves who made it, between two parties that share the key.</p>
+<h2>Digital signature</h2>
+<div class="flow"><span>Hash the message</span><span>Encrypt the hash with the sender's private key</span><span>Send both</span><span>Receiver opens it with the public key</span><span>Compare hashes</span></div>
+<p>It gives <b>integrity, authenticity and non-repudiation</b>, but <b>not</b> secrecy. It fails if the private key was stolen or shared. Use: contracts, software updates, mail.</p>
+<h2>Certificates and PKI</h2>
+<p>A certificate (X.509) ties a public key to a name. A trusted authority signs it.</p>
+<div class="table-wrap"><table><thead><tr><th>Part</th><th>Job</th></tr></thead>
+<tbody><tr><td>CA, certificate authority</td><td>Signs and publishes. The root CA is kept offline</td></tr>
+<tr><td>RA, registration authority</td><td>Checks identity. Does <b>not</b> sign</td></tr>
+<tr><td>CSR (Certificate signing request)</td><td>Request with name and public key. The private key stays home</td></tr>
+<tr><td>CRL (Certificate revocation list)</td><td>List of revoked certificates</td></tr>
+<tr><td>OCSP (Online Certificate Status Protocol)</td><td>Asks about one certificate now. With <b>stapling</b> the server brings the answer itself</td></tr>
+<tr><td>CPS (Certification practice statement)</td><td>Document: how the CA works</td></tr></tbody></table></div>
+<div class="flow"><span>Create keys</span><span>CSR</span><span>Check</span><span>Issue</span><span>Install</span><span>Renew or revoke</span></div>
+<p>Reasons to revoke: stolen key, person left, wrong data. Public web certificates have ever shorter lives: at most 200 days for those issued since March 2026, with 47 days planned by 2029. So <b>automatic renewal</b> is needed.</p>
+<h2>Pinning</h2>
+<p><b>Certificate pinning</b>: an app accepts only one known certificate or key, even if another CA would vouch for a different one. Good for mobile banking. Risk: if the certificate changes and the app is not updated, <b>everyone is locked out</b>. Pin the public key, keep a <b>backup pin</b> and have a plan. Browsers gave up their version (HPKP) for this reason.</p>
+<h2>What the auditor checks</h2>
+<div class="table-wrap"><table><thead><tr><th>Check</th><th>Red flag</th></tr></thead>
+<tbody><tr><td>List of all certificates with owner and end date</td><td>Outage by an expired one</td></tr>
+<tr><td>Private keys</td><td>In mail or shared folder</td></tr>
+<tr><td>Self-signed in production</td><td>Users learn to click warnings away</td></tr>
+<tr><td>Wildcard certificates</td><td>One key on 30 servers</td></tr>
+<tr><td>CA protection</td><td>Root online, one administrator</td></tr>
+<tr><td>Revocation works</td><td>List is out of date</td></tr>
+<tr><td>Algorithms</td><td>SHA-1, RSA 1024</td></tr></tbody></table></div>
+<div class="callout trap"><strong>Common mistake</strong><p>The course's titles for three lessons do not match their content: "Hashing and Salting" (5.32) explains certificates, "Digital Certificates" (5.33) explains PKI, and "Public Key Infrastructure" (5.34) explains hashing.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>R</b>A <b>r</b>eviews, <b>C</b>A <b>c</b>ertifies.</p></div>
+<h2>Worked example: check a website's certificate</h2>
+<p>Your browser opens <code>https://bank.example</code>. It checks step by step:</p>
+<div class="table-wrap"><table><thead><tr><th>Check</th><th>Question</th><th>If not</th></tr></thead>
+<tbody><tr><td>Name</td><td>Is it issued for bank.example?</td><td>Warning: perhaps a false site</td></tr>
+<tr><td>Time</td><td>Is today inside the validity?</td><td>Expired</td></tr>
+<tr><td>Chain</td><td>Was it signed by an intermediate, and that one by a trusted root?</td><td>Unknown issuer</td></tr>
+<tr><td>Revocation</td><td>Was it withdrawn (OCSP or list)?</td><td>Stolen or replaced</td></tr>
+<tr><td>Possession</td><td>Can the server prove that it holds the private key?</td><td>Connection stops</td></tr></tbody></table></div>
+<p>All five say yes. What do you know now? You talk to the owner of the <b>name</b> bank.example, and nobody can read along. You do <b>not</b> know that the bank is honest. A thief can get a valid certificate for "bank-example-login.test" as well. The lock shows a protected line, not a good person at the other end.</p>
+<p>Now hashing. Change one letter in a contract and calculate SHA-256 again:</p>
+<figure class="code"><figcaption><span></span></figcaption><pre><code>"Pay 1000"  -&gt; 035f81b31800...   (64 characters)
+"Pay 9000"  -&gt; c7567b34b60b...   (64 characters, completely different)</code></pre></figure>
+<p>The values are shortened here. The point is that a tiny change gives a totally new value, so any change is noticed.</p>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>CA</td><td>Certificate authority</td></tr>
+<tr><td>CPS</td><td>Certification practice statement</td></tr>
+<tr><td>CRL</td><td>Certificate revocation list</td></tr>
+<tr><td>CSR</td><td>Certificate signing request</td></tr>
+<tr><td>HMAC</td><td>Hash-based message authentication code</td></tr>
+<tr><td>HPKP</td><td>HTTP Public Key Pinning</td></tr>
+<tr><td>MD5</td><td>Message Digest 5</td></tr>
+<tr><td>OCSP</td><td>Online Certificate Status Protocol</td></tr>
+<tr><td>PBKDF2</td><td>Password-Based Key Derivation Function 2</td></tr>
+<tr><td>PKI</td><td>Public key infrastructure</td></tr>
+<tr><td>RA</td><td>Registration authority</td></tr>
+<tr><td>RSA</td><td>Rivest-Shamir-Adleman</td></tr>
+<tr><td>SHA</td><td>Secure Hash Algorithm</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 5: Protection of Information Assets, topic 59. Course lessons 5.32, 5.33, 5.34, 5.35, 5.36</p>
+<h1>Hashing, signatures and certificates: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>What does a digital signature NOT provide?</p>
+<ol class="options"><li>Confidentiality</li><li>Integrity</li><li>Non-repudiation</li><li>Authenticity</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>A. Confidentiality.</b> The message itself can be read. Encrypt it too if it is secret.</p></details></li>
+<li><p>A certificate's private key was stolen. What comes FIRST?</p>
+<ol class="options"><li>Revoke the certificate and issue a new one with a new key</li><li>Wait until it ends</li><li>Rename the server</li><li>Change the password</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>A. Revoke the certificate and issue a new one with a new key.</b> Until then the thief can act as the server.</p></details></li>
+<li><p>Which goals does a digital signature support?</p>
+<ol class="options"><li>Only availability</li><li>Compression</li><li>Confidentiality and availability</li><li>Integrity, authenticity and non-repudiation</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>D. Integrity, authenticity and non-repudiation.</b> The content can still be read by everyone. If it must be secret, encrypt it as well.</p></details></li>
+<li><p>Why is a random salt added before a password is hashed?</p>
+<ol class="options"><li>To make login faster</li><li>So that equal passwords give different hashes and prepared tables are useless</li><li>To make the password readable</li><li>To shorten the hash</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>B. So that equal passwords give different hashes and prepared tables are useless.</b> The attacker must then attack every account alone. A slow algorithm made for passwords adds further protection.</p></details></li>
+<li><p>The stolen password table shows the same hash for 300 users. What does that tell you?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>No salt was used, and these users share the same password. Attackers can use ready-made tables. Move to salted slow hashes and force a change.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 5: Protection of Information Assets, topic 59. Course lessons 5.32, 5.33, 5.34, 5.35, 5.36</p>
+<h1>Hashing, signatures and certificates: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>A hash shows change, a signature shows who, and a certificate says why you may believe the key.</p></div>
+<div class="callout trap"><strong>Common mistake</strong><p>The course's titles for three lessons do not match their content: "Hashing and Salting" (5.32) explains certificates, "Digital Certificates" (5.33) explains PKI, and "Public Key Infrastructure" (5.34) explains hashing.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>R</b>A <b>r</b>eviews, <b>C</b>A <b>c</b>ertifies.</p></div>
+<h2>Self-check</h2>
+<details class="qa"><summary>Hashing compared with encryption?</summary><div class="inside">Hashing is one-way. Encryption can be reversed with a key.</div></details>
+<details class="qa"><summary>What does a salt prevent?</summary><div class="inside">Use of precomputed tables, and equal hashes for equal passwords.</div></details>
+<details class="qa"><summary>Does the RA sign certificates?</summary><div class="inside">No. It checks identity. The CA signs.</div></details>
+<details class="qa"><summary>CRL compared with OCSP?</summary><div class="inside">CRL is a list to download. OCSP asks about one certificate.</div></details>
+<details class="qa"><summary>Main operational risk of pinning?</summary><div class="inside">Users are locked out when the certificate changes.</div></details>
+<details class="qa"><summary>Three things a digital signature proves?</summary><div class="inside">Integrity, authenticity and non-repudiation.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

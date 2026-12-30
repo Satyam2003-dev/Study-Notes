@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>43. Layers 2 to 7 in detail | Certified Information Systems Auditor (CISA)</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 4: Operations and Business Resilience, topic 43. Course lessons 4.26, 4.27, 4.28</p>
+<h1>Layers 2 to 7 in detail</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Layer 2 trusts neighbors, layer 3 finds the way, layer 4 delivers, and layer 7 talks to people. Old protocols at each level have no protection.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Audit switches and virtual LANs</li>
+<li>Read private addresses and subnets</li>
+<li>Name safe and unsafe protocols with their ports</li>
+</ul>
+<h2>Layer 2</h2>
+<p>A <b>MAC address</b> has 48 bits, and the first half shows the maker. It can be faked, so it is weak as proof of identity. A <b>virtual LAN</b> (VLAN) splits one switch into separate networks.</p>
+<div class="table-wrap"><table><thead><tr><th>Attack</th><th>What happens</th><th>Control</th></tr></thead>
+<tbody><tr><td>ARP (Address Resolution Protocol) spoofing</td><td>Attacker claims to be the router</td><td>Dynamic ARP inspection</td></tr>
+<tr><td>MAC flooding</td><td>Switch table fills and it sends to everyone</td><td>Port security, limit per port</td></tr>
+<tr><td>VLAN hopping</td><td>Jump into another VLAN</td><td>Fixed access ports, unused native VLAN</td></tr>
+<tr><td>False DHCP (Dynamic Host Configuration Protocol) server</td><td>Wrong gateway</td><td>DHCP snooping</td></tr>
+<tr><td>Loop</td><td>Network stops</td><td>Spanning Tree Protocol, protected</td></tr>
+<tr><td>Unknown device</td><td>Joins</td><td>802.1X login</td></tr></tbody></table></div>
+<h2>Layer 3</h2>
+<div class="table-wrap"><table><thead><tr><th>Address range</th><th>Use</th></tr></thead>
+<tbody><tr><td>10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16</td><td>Private, not routed on the internet</td></tr>
+<tr><td>127.0.0.0/8</td><td>The machine itself</td></tr>
+<tr><td>169.254.0.0/16</td><td>Self-assigned: no DHCP server answered</td></tr>
+<tr><td>224.0.0.0/4</td><td>Multicast</td></tr></tbody></table></div>
+<p>IPv4 (Internet Protocol version 4) has 32 bits, IPv6 (Internet Protocol version 6) has 128. In <code>192.168.1.0/24</code> the first 24 bits are the network, so 254 devices fit. <b>NAT</b> (Network address translation) hides private addresses behind a public one. It is <b>not</b> a firewall. Many networks have IPv6 switched on without any rules for it: check.</p>
+<p>Routing protocols: <b>OSPF</b> (Open Shortest Path First) inside a company, <b>BGP</b> (Border Gateway Protocol) between providers. Controls: authentication between routers, limited administrators, no unused services, a saved and compared configuration.</p>
+<h2>Layer 4</h2>
+<div class="table-wrap"><table><thead><tr><th></th><th>TCP (Transmission Control Protocol)</th><th>UDP (User Datagram Protocol)</th></tr></thead>
+<tbody><tr><td>Connection</td><td>Yes, three steps: SYN, SYN-ACK, ACK</td><td>No</td></tr>
+<tr><td>Delivery</td><td>Checked and in order</td><td>Not checked</td></tr>
+<tr><td>Use</td><td>Web, mail, files</td><td>Voice, video, DNS (Domain Name System) lookups</td></tr></tbody></table></div>
+<h2>Protocols and ports</h2>
+<div class="table-wrap"><table><thead><tr><th>Unsafe</th><th>Port</th><th>Use instead</th><th>Port</th></tr></thead>
+<tbody><tr><td>Telnet</td><td>23</td><td>SSH (Secure Shell)</td><td>22</td></tr>
+<tr><td>FTP (File Transfer Protocol)</td><td>20, 21</td><td>SFTP (SSH File Transfer Protocol)</td><td>22</td></tr>
+<tr><td>HTTP (Hypertext Transfer Protocol)</td><td>80</td><td>HTTPS (Hypertext Transfer Protocol Secure)</td><td>443</td></tr>
+<tr><td>POP3 (Post Office Protocol version 3), IMAP (Internet Message Access Protocol)</td><td>110, 143</td><td>With TLS (Transport Layer Security)</td><td>995, 993</td></tr>
+<tr><td>SMTP (Simple Mail Transfer Protocol) without encryption</td><td>25</td><td>With TLS</td><td>587</td></tr>
+<tr><td>LDAP (Lightweight Directory Access Protocol)</td><td>389</td><td>LDAPS (Lightweight Directory Access Protocol Secure)</td><td>636</td></tr>
+<tr><td>SNMP (Simple Network Management Protocol) version 1 and 2</td><td>161</td><td>SNMP version 3</td><td>161</td></tr>
+<tr><td>DNS</td><td>53</td><td>DNSSEC (Domain Name System Security Extensions) proves the answer, DNS over TLS hides it</td><td>853</td></tr></tbody></table></div>
+<p>Also know RDP (Remote Desktop Protocol) 3389, SMB (Server Message Block) 445 and NTP (Network Time Protocol) 123. RDP and SMB should never be open to the internet.</p>
+<h2>What the auditor does</h2>
+<div class="flow"><span>Get the diagram</span><span>Compare with a scan</span><span>List open ports</span><span>Ask for the reason for each</span><span>Check rules between zones</span><span>Look for clear-text protocols</span></div>
+<div class="callout trap"><strong>Common mistake</strong><p>NAT hides addresses. It does not check content and is not a security control on its own.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p>TCP <b>t</b>alks and <b>c</b>hecks. UDP: <b>u</b> <b>d</b>on't <b>p</b>rove.</p></div>
+<h2>Worked example: reading a port scan</h2>
+<p>You receive a scan of one server that should offer only a website.</p>
+<figure class="code"><figcaption><span></span></figcaption><pre><code>22/tcp    open   ssh
+80/tcp    open   http
+443/tcp   open   https
+3306/tcp  open   mysql
+23/tcp    open   telnet</code></pre></figure>
+<div class="table-wrap"><table><thead><tr><th>Port</th><th>Judgment</th></tr></thead>
+<tbody><tr><td>443</td><td>Needed</td></tr>
+<tr><td>80</td><td>Acceptable if it only forwards to 443</td></tr>
+<tr><td>22</td><td>Needed for administration, but should be reachable only from the administration network</td></tr>
+<tr><td>3306</td><td>Database open to everyone. High risk, close it</td></tr>
+<tr><td>23</td><td>Telnet sends passwords in clear text. Remove it</td></tr></tbody></table></div>
+<p>Then ask *why* they are open. The build standard forbids Telnet, but this server was set up by hand before the standard existed. So one closed port solves little. The recommendation is to compare <b>all</b> servers with the standard and repeat the comparison every month.</p>
+<p>Note where the scan was made. From inside, port 3306 is open. From the internet, the firewall may block it. Always write the starting point of the scan into the workpaper, or the result can be read wrongly.</p>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>ACK</td><td>Acknowledgment</td></tr>
+<tr><td>ARP</td><td>Address Resolution Protocol</td></tr>
+<tr><td>BGP</td><td>Border Gateway Protocol</td></tr>
+<tr><td>DHCP</td><td>Dynamic Host Configuration Protocol</td></tr>
+<tr><td>DNS</td><td>Domain Name System</td></tr>
+<tr><td>DNSSEC</td><td>Domain Name System Security Extensions</td></tr>
+<tr><td>FTP</td><td>File Transfer Protocol</td></tr>
+<tr><td>HTTP</td><td>Hypertext Transfer Protocol</td></tr>
+<tr><td>HTTPS</td><td>Hypertext Transfer Protocol Secure</td></tr>
+<tr><td>IMAP</td><td>Internet Message Access Protocol</td></tr>
+<tr><td>IPv4</td><td>Internet Protocol version 4</td></tr>
+<tr><td>IPv6</td><td>Internet Protocol version 6</td></tr>
+<tr><td>LAN</td><td>Local area network</td></tr>
+<tr><td>LDAP</td><td>Lightweight Directory Access Protocol</td></tr>
+<tr><td>LDAPS</td><td>Lightweight Directory Access Protocol Secure</td></tr>
+<tr><td>MAC</td><td>Media Access Control address (networks), or mandatory access control (permissions)</td></tr>
+<tr><td>NAT</td><td>Network address translation</td></tr>
+<tr><td>NTP</td><td>Network Time Protocol</td></tr>
+<tr><td>OSPF</td><td>Open Shortest Path First</td></tr>
+<tr><td>POP3</td><td>Post Office Protocol version 3</td></tr>
+<tr><td>RDP</td><td>Remote Desktop Protocol</td></tr>
+<tr><td>SFTP</td><td>SSH File Transfer Protocol</td></tr>
+<tr><td>SMB</td><td>Server Message Block</td></tr>
+<tr><td>SMTP</td><td>Simple Mail Transfer Protocol</td></tr>
+<tr><td>SNMP</td><td>Simple Network Management Protocol</td></tr>
+<tr><td>SSH</td><td>Secure Shell</td></tr>
+<tr><td>SYN</td><td>Synchronize</td></tr>
+<tr><td>TCP</td><td>Transmission Control Protocol</td></tr>
+<tr><td>TLS</td><td>Transport Layer Security</td></tr>
+<tr><td>UDP</td><td>User Datagram Protocol</td></tr>
+<tr><td>VLAN</td><td>Virtual local area network</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 4: Operations and Business Resilience, topic 43. Course lessons 4.26, 4.27, 4.28</p>
+<h1>Layers 2 to 7 in detail: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>A scan shows Telnet open on core routers. What is the MAIN risk?</p>
+<ol class="options"><li>No sound</li><li>Slow speed</li><li>Too many users</li><li>Passwords travel in clear text</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>D. Passwords travel in clear text.</b> Anyone on the path can read them. Replace it with SSH.</p></details></li>
+<li><p>Which control stops an unknown laptop from joining the wired network?</p>
+<ol class="options"><li>DNSSEC</li><li>NAT</li><li>VLAN alone</li><li>802.1X</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>D. 802.1X.</b> The device or user must authenticate at the port.</p></details></li>
+<li><p>Which protocol is the secure replacement for Telnet?</p>
+<ol class="options"><li>HTTP</li><li>SNMP version 1</li><li>SSH</li><li>FTP</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>C. SSH.</b> It encrypts the login and the session. The other three send data without protection.</p></details></li>
+<li><p>Why is TCP used for file transfer and UDP often for voice?</p>
+<ol class="options"><li>UDP is encrypted</li><li>TCP has no ports</li><li>TCP confirms and repeats lost packets, UDP avoids the delay of doing so</li><li>UDP is more reliable</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>C. TCP confirms and repeats lost packets, UDP avoids the delay of doing so.</b> A file must be complete. In a call, a late packet is useless, so a tiny gap is better.</p></details></li>
+<li><p>A PC has the address 169.254.10.7 and no connection. What happened?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>It got no answer from a DHCP server and gave itself an address. Check cable, VLAN and the DHCP service.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 4: Operations and Business Resilience, topic 43. Course lessons 4.26, 4.27, 4.28</p>
+<h1>Layers 2 to 7 in detail: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Layer 2 trusts neighbors, layer 3 finds the way, layer 4 delivers, and layer 7 talks to people. Old protocols at each level have no protection.</p></div>
+<div class="callout trap"><strong>Common mistake</strong><p>NAT hides addresses. It does not check content and is not a security control on its own.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p>TCP <b>t</b>alks and <b>c</b>hecks. UDP: <b>u</b> <b>d</b>on't <b>p</b>rove.</p></div>
+<h2>Self-check</h2>
+<details class="qa"><summary>What does a VLAN do?</summary><div class="inside">It separates groups of devices logically on the same switches.</div></details>
+<details class="qa"><summary>Which attack makes a false link between an address and a MAC?</summary><div class="inside">ARP spoofing.</div></details>
+<details class="qa"><summary>Name the three private IPv4 ranges.</summary><div class="inside">10.0.0.0/8, 172.16.0.0/12 and 192.168.0.0/16.</div></details>
+<details class="qa"><summary>Three steps of a TCP connection?</summary><div class="inside">SYN, SYN-ACK, ACK.</div></details>
+<details class="qa"><summary>Port of HTTPS and of SSH?</summary><div class="inside">443 and 22.</div></details>
+<details class="qa"><summary>Which SNMP version encrypts?</summary><div class="inside">Version 3.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

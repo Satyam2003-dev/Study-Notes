@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>20. People and segregation of duties | Certified Information Systems Auditor (CISA)</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 2: Governance and Management of IT, topic 20. Course lessons 2.27, 2.28</p>
+<h1>People and segregation of duties</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>No one person should be able to start, approve, record and hide a transaction. When a small team makes that impossible, someone independent must look closely.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>List the controls from hiring to leaving</li>
+<li>Find conflicting duties in a table</li>
+<li>Recommend compensating controls for a small team</li>
+</ul>
+<h2>The employee life cycle</h2>
+<div class="table-wrap"><table><thead><tr><th>Phase</th><th>Controls</th></tr></thead>
+<tbody><tr><td>Before hiring</td><td>Background check in line with law and role, reference check, confirmation of qualifications</td></tr>
+<tr><td>Contract</td><td>Confidentiality agreement, acceptable use, conflict of interest</td></tr>
+<tr><td>Start</td><td>Training, access based on the job only</td></tr>
+<tr><td>During</td><td>Yearly evaluation, refresher training, access review when the job changes</td></tr>
+<tr><td>Leaving</td><td>Disable access at once, return equipment, exit interview, remind of confidentiality</td></tr></tbody></table></div>
+<p>If someone is <b>dismissed</b>, remove access before or during the conversation. A person who changes jobs inside the company often keeps old rights. This is <b>privilege creep</b>.</p>
+<h2>Controls that reveal fraud</h2>
+<ul>
+<li><b>Mandatory vacation</b>, usually one or two weeks in a row, with someone else doing the job. Hidden fraud often needs daily care.</li>
+<li><b>Job rotation</b>: another person sees the work, and there is a backup. Watch for collected access rights.</li>
+<li><b>Dual control</b>: two people must act together, such as opening a vault.</li>
+<li><b>Cross-training</b>: less dependence on one person. The risk is that one person knows all parts of a system.</li>
+</ul>
+<h2>Segregation of duties</h2>
+<p>Separate these four parts of a transaction:</p>
+<div class="flow"><span>Authorize</span><span>Hold the asset</span><span>Record</span><span>Reconcile and verify</span></div>
+<div class="table-wrap"><table><thead><tr><th>Role</th><th>Should not also be</th></tr></thead>
+<tbody><tr><td>Application developer</td><td>Production operator, or the one who moves code to production</td></tr>
+<tr><td>Database administrator</td><td>Data entry clerk or business user, or log reviewer of own actions</td></tr>
+<tr><td>Security administrator</td><td>Application developer or auditor</td></tr>
+<tr><td>System administrator</td><td>Reviewer of the system logs</td></tr>
+<tr><td>Payment entry</td><td>Payment approver</td></tr>
+<tr><td>Help desk</td><td>Anyone who can change data without a request</td></tr></tbody></table></div>
+<p>SoD prevents both error and fraud by one person. It does not stop <b>collusion</b>, when two people cooperate. Detective controls are needed for that.</p>
+<h2>Testing it</h2>
+<div class="flow"><span>Get the conflict matrix</span><span>Extract real access rights</span><span>Compare</span><span>Check exceptions</span><span>Test compensating controls</span></div>
+<p>Look at <b>actual</b> rights in the system, not at job titles. Include service accounts, emergency accounts and combined rights across two systems.</p>
+<h2>Compensating controls for small teams</h2>
+<p>Independent review of logs, reconciliation, transaction reports read by a manager, audit trails that the operator cannot change, exception reports and regular outside review.</p>
+<div class="callout trap"><strong>Common mistake</strong><p>The best answer for a small team is not "hire more people". It is a compensating control such as an independent review.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>CARR</b>: <b>C</b>ustody, <b>A</b>uthorization, <b>R</b>ecording, <b>R</b>econciliation. One person, one letter.</p></div>
+<h2>Worked example: building a conflict matrix</h2>
+<p>List the duties of purchasing and mark which must not meet in one person.</p>
+<div class="table-wrap"><table><thead><tr><th></th><th>Create supplier</th><th>Order</th><th>Receive goods</th><th>Pay</th></tr></thead>
+<tbody><tr><td>Create supplier</td><td>–</td><td>Conflict</td><td>Low risk</td><td><b>Conflict</b></td></tr>
+<tr><td>Order</td><td>Conflict</td><td>–</td><td><b>Conflict</b></td><td><b>Conflict</b></td></tr>
+<tr><td>Receive goods</td><td>Low risk</td><td>Conflict</td><td>–</td><td>Conflict</td></tr>
+<tr><td>Pay</td><td>Conflict</td><td>Conflict</td><td>Conflict</td><td>–</td></tr></tbody></table></div>
+<p>Then compare real rights with the matrix. The system lists 80 users: 6 can create suppliers and pay. Four are leavers' accounts or old roles and are simply removed. Two people need both at month end.</p>
+<p>For these two the company adds a compensating control: the controller reviews every supplier they created and every payment they made to it, monthly, with a signature.</p>
+<p>The auditor finally asks the most important question: did anyone <b>use</b> the conflict? A search shows no payment by the six to suppliers they had created. The weakness is real, a loss did not happen. Both facts go into the report.</p>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>IT</td><td>Information technology</td></tr>
+<tr><td>SoD</td><td>Segregation of duties</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 2: Governance and Management of IT, topic 20. Course lessons 2.27, 2.28</p>
+<h1>People and segregation of duties: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>Which combination is the GREATEST concern?</p>
+<ol class="options"><li>Security administrator and trainer</li><li>Help desk and asset clerk</li><li>Developer and tester</li><li>Developer with write access to production</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>D. Developer with write access to production.</b> This person could insert and run unauthorized code without anyone noticing.</p></details></li>
+<li><p>What is the MAIN reason for mandatory vacation?</p>
+<ol class="options"><li>To train new staff</li><li>To detect irregular activity while another person does the work</li><li>To lower cost</li><li>Health of staff</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>B. To detect irregular activity while another person does the work.</b> The other effects are real, but the control purpose is detection of fraud.</p></details></li>
+<li><p>Which duties should be separated FIRST in an IT department?</p>
+<ol class="options"><li>Backup and printing</li><li>Development and moving code to production</li><li>Network design and network documentation</li><li>Help desk and training</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>B. Development and moving code to production.</b> One person with both could put untested or harmful code live without anyone noticing.</p></details></li>
+<li><p>An employee is dismissed for misconduct. What is the BEST moment to remove access?</p>
+<ol class="options"><li>Before or while the employee is told</li><li>When the computer is reused</li><li>After the exit interview is filed</li><li>At the end of the month</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>A. Before or while the employee is told.</b> An angry person with access is a high risk. Access should end at the latest during the talk.</p></details></li>
+<li><p>An accountant moved to purchasing six months ago. Both sets of rights are active. What is the risk, and what is the fix?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>The person can create an order and pay it. Remove the old rights, review what was done with them since the move, and connect internal transfers to the access process.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 2: Governance and Management of IT, topic 20. Course lessons 2.27, 2.28</p>
+<h1>People and segregation of duties: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>No one person should be able to start, approve, record and hide a transaction. When a small team makes that impossible, someone independent must look closely.</p></div>
+<div class="callout trap"><strong>Common mistake</strong><p>The best answer for a small team is not "hire more people". It is a compensating control such as an independent review.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>CARR</b>: <b>C</b>ustody, <b>A</b>uthorization, <b>R</b>ecording, <b>R</b>econciliation. One person, one letter.</p></div>
+<h2>Self-check</h2>
+<details class="qa"><summary>Which four duties should be separated?</summary><div class="inside">Authorization, custody, recording and reconciliation.</div></details>
+<details class="qa"><summary>What is privilege creep?</summary><div class="inside">Old access rights that build up when a person changes roles.</div></details>
+<details class="qa"><summary>What does SoD not prevent?</summary><div class="inside">Collusion.</div></details>
+<details class="qa"><summary>What should happen first when an employee is dismissed?</summary><div class="inside">Logical and physical access is removed.</div></details>
+<details class="qa"><summary>Who should review administrator logs?</summary><div class="inside">Someone independent of the administrators.</div></details>
+<details class="qa"><summary>What do you compare in a SoD test?</summary><div class="inside">Actual system rights with a matrix of conflicting duties.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

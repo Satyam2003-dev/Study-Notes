@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>9. Audit software, analytics and continuous auditing | Certified Information Systems Auditor (CISA)</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 1: Information Systems Auditing Process, topic 9. Course lessons 1.22, 1.23</p>
+<h1>Audit software, analytics and continuous auditing</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Software lets the auditor test every record instead of a few. Continuous auditing runs those tests while the business is running.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Choose the right computer-assisted technique</li>
+<li>Compare the continuous audit techniques</li>
+<li>Protect data used in audit tools</li>
+</ul>
+<h2>Why use audit software</h2>
+<p>CAATs (Computer-assisted audit technique) read large files, test all records, repeat the test exactly and give independent evidence, because the auditor runs them directly on the data. They find duplicate payments, gaps in numbering, users with conflicting access and payments made on holidays.</p>
+<div class="table-wrap"><table><thead><tr><th>Technique</th><th>What it does</th></tr></thead>
+<tbody><tr><td>Generalized audit software (GAS)</td><td>Reads many file types, then sorts, joins, recalculates, samples, finds gaps and duplicates</td></tr>
+<tr><td>Utility software</td><td>Finds facts about system settings and files</td></tr>
+<tr><td>Test data</td><td>Sends prepared good and bad records through the program to see how it reacts</td></tr>
+<tr><td>Application tracing and mapping</td><td>Shows which program steps ran, and code that never runs</td></tr>
+<tr><td>Expert system</td><td>Gives guidance from stored knowledge</td></tr></tbody></table></div>
+<h2>Doing it safely</h2>
+<ul>
+<li>Ask for <b>read-only</b> access, or a copy of the data. Never let the tool change production.</li>
+<li>Prove that the file is complete: compare record counts and totals with the source.</li>
+<li>Protect the data with encryption, limited access and deletion at the end. Mask personal data if you do not need it.</li>
+<li>Agree on timing with the system owner, so the test does not slow the business.</li>
+<li>Document the query, version, parameters and result, so another person can repeat it.</li>
+<li>An exception is a question, not a finding. Learn the business reason before you conclude.</li>
+</ul>
+<h2>Analytics in steps</h2>
+<div class="flow"><span>Define the question</span><span>Get the data</span><span>Validate it</span><span>Run the test</span><span>Examine exceptions</span><span>Document</span></div>
+<h2>Continuous auditing and monitoring</h2>
+<div class="table-wrap"><table><thead><tr><th></th><th>Continuous auditing</th><th>Continuous monitoring</th></tr></thead>
+<tbody><tr><td>Owner</td><td>Auditor</td><td>Management</td></tr>
+<tr><td>Purpose</td><td>Assurance close to the event</td><td>Run and correct the process</td></tr></tbody></table></div>
+<p>If management already monitors well, audit can test that monitoring and rely on it. If audit builds the monitoring and management depends on it, independence is at risk.</p>
+<h2>Techniques built into systems</h2>
+<div class="table-wrap"><table><thead><tr><th>Technique</th><th>How it works</th><th>Use when</th></tr></thead>
+<tbody><tr><td>SCARF (Systems control audit review file) with EAM (Embedded audit module)</td><td>Audit code inside the application writes selected transactions to a review file</td><td>Normal processing must not be interrupted</td></tr>
+<tr><td>Snapshots</td><td>Takes pictures of a transaction as it moves through the system</td><td>An audit trail is needed</td></tr>
+<tr><td>Audit hooks</td><td>Raise a flag when a condition is met, before an error grows</td><td>Only selected cases matter. The simplest to set up</td></tr>
+<tr><td>Integrated test facility (ITF)</td><td>A dummy entity inside the live system processes test records</td><td>Test data is useful but separate tests are not</td></tr>
+<tr><td>Continuous and intermittent simulation (CIS)</td><td>A simulator repeats transactions that meet set criteria and compares results</td><td>Transactions that meet criteria must be checked</td></tr></tbody></table></div>
+<p><b>ITF warning</b>: dummy records must be kept apart and removed, or they mix with real figures. The course warns against live production data in testing. ITF is the exam's known exception: it runs in the live system, with fake entities.</p>
+<p><b>Parallel simulation</b> is separate: the auditor writes a program that copies the logic and feeds it real data, then compares the output.</p>
+<div class="callout trap"><strong>Common mistake</strong><p>Test data checks the <b>program's logic</b> with fake records. Generalized audit software checks <b>real records</b>.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>Hooks</b> catch early. <b>Snapshots</b> show the path. <b>SCARF</b> wraps around the whole system. <b>ITF</b> is a fake customer.</p></div>
+<h2>Worked example: finding duplicate payments</h2>
+<p><b>1. Get the data.</b> Ask for a read-only extract of all payments of the year. Record who took it, when and with which query.</p>
+<p><b>2. Check completeness.</b> The file has 48,210 rows and a total of 91,332,540. The ledger shows the same numbers. Only now start the tests.</p>
+<p><b>3. Test.</b> Same supplier, same amount and dates within 10 days:</p>
+<figure class="code"><figcaption><span></span></figcaption><pre><code>SELECT a.id, b.id, a.supplier, a.amount
+FROM payments a JOIN payments b
+  ON a.supplier = b.supplier AND a.amount = b.amount
+ AND a.id &lt; b.id AND ABS(DATEDIFF(a.paid, b.paid)) &lt;= 10;</code></pre></figure>
+<p><b>4. Look at the hits.</b> 37 pairs come back. 29 are normal, for example weekly rent. Five were paid twice by mistake. Three have the same invoice number written differently ("INV-104" and "INV104"), which got past the system's own check.</p>
+<p><b>5. Report the cause.</b> The amount can be claimed back, but the real recommendation is an input check that compares invoice numbers without dashes and spaces.</p>
+<p>A hit is a question, not a finding. Reporting all 37 pairs as errors would cost you your credibility.</p>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>CAAT</td><td>Computer-assisted audit technique</td></tr>
+<tr><td>CIS</td><td>Center for Internet Security (benchmarks), or continuous and intermittent simulation (audit technique)</td></tr>
+<tr><td>EAM</td><td>Embedded audit module</td></tr>
+<tr><td>GAS</td><td>Generalized audit software</td></tr>
+<tr><td>IT</td><td>Information technology</td></tr>
+<tr><td>ITF</td><td>Integrated test facility</td></tr>
+<tr><td>SCARF</td><td>Systems control audit review file</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 1: Information Systems Auditing Process, topic 9. Course lessons 1.22, 1.23</p>
+<h1>Audit software, analytics and continuous auditing: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>An auditor wants to find duplicate payments in five million records. What is BEST?</p>
+<ol class="options"><li>Observation</li><li>Generalized audit software</li><li>Attribute sampling</li><li>Integrated test facility</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>B. Generalized audit software.</b> The software can test all records for duplicates. A sample could miss them.</p></details></li>
+<li><p>Which technique lets the auditor act before an error or fraud gets out of hand, with low complexity?</p>
+<ol class="options"><li>Control self-assessment</li><li>Test data</li><li>Audit hooks</li><li>Parallel simulation</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>C. Audit hooks.</b> Hooks raise a flag when a chosen condition occurs.</p></details></li>
+<li><p>What is the BEST reason for the auditor to use generalized audit software on a copy of production data?</p>
+<ol class="options"><li>It keeps the original data unchanged and the auditor independent of the IT staff</li><li>It replaces the auditor's judgment</li><li>It corrects errors automatically</li><li>It is cheaper than a manual test</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>A. It keeps the original data unchanged and the auditor independent of the IT staff.</b> The auditor analyzes all records alone, without risk to the live system. Software never corrects data for the auditee or decides what a hit means.</p></details></li>
+<li><p>An auditor puts test transactions for an invented branch into the live system. What must be controlled MOST carefully?</p>
+<ol class="options"><li>The speed of the system</li><li>That the test data is kept apart and removed from real results</li><li>The color of the reports</li><li>The number of users</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>B. That the test data is kept apart and removed from real results.</b> This is an integrated test facility. Test entries mixed with real totals would falsify the accounts.</p></details></li>
+<li><p>You received a data file by email from the auditee and found 200 exceptions. What two things should you have done before the test?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>Agree on a secure transfer, and prove completeness by comparing record counts and control totals with the source system. Better still, extract the data yourself with read-only access.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 1: Information Systems Auditing Process, topic 9. Course lessons 1.22, 1.23</p>
+<h1>Audit software, analytics and continuous auditing: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Software lets the auditor test every record instead of a few. Continuous auditing runs those tests while the business is running.</p></div>
+<div class="callout trap"><strong>Common mistake</strong><p>Test data checks the <b>program's logic</b> with fake records. Generalized audit software checks <b>real records</b>.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>Hooks</b> catch early. <b>Snapshots</b> show the path. <b>SCARF</b> wraps around the whole system. <b>ITF</b> is a fake customer.</p></div>
+<h2>Self-check</h2>
+<details class="qa"><summary>What is the main advantage of CAATs?</summary><div class="inside">The auditor can test complete populations independently.</div></details>
+<details class="qa"><summary>What is the main risk of an integrated test facility?</summary><div class="inside">Test records can contaminate live data if they are not isolated and removed.</div></details>
+<details class="qa"><summary>Who owns continuous monitoring?</summary><div class="inside">Management.</div></details>
+<details class="qa"><summary>What does parallel simulation compare?</summary><div class="inside">The output of the auditor's program with the output of the real one, using the same data.</div></details>
+<details class="qa"><summary>What access should an audit tool have?</summary><div class="inside">Read-only.</div></details>
+<details class="qa"><summary>What is SCARF?</summary><div class="inside">Embedded audit software that records selected transactions in a file for review.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

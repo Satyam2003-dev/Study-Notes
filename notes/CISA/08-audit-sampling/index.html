@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>8. Audit sampling | Certified Information Systems Auditor (CISA)</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 1: Information Systems Auditing Process, topic 8. Course lessons 1.20</p>
+<h1>Audit sampling</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>A sample lets you judge a whole population from a part. Statistical sampling measures the risk of being wrong. Judgmental sampling does not.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Choose attribute or variable sampling</li>
+<li>Explain confidence, precision and expected error</li>
+<li>Say how each factor changes the sample size</li>
+</ul>
+<h2>Two approaches</h2>
+<div class="table-wrap"><table><thead><tr><th></th><th>Statistical</th><th>Non-statistical (judgmental)</th></tr></thead>
+<tbody><tr><td>Selection</td><td>By chance. Every item has a known chance</td><td>By the auditor's judgment</td></tr>
+<tr><td>Result</td><td>Can be projected to the population with a measured confidence</td><td>Describes only what was tested</td></tr>
+<tr><td>Good for</td><td>Large, similar populations</td><td>Small populations, or a hunt for known risky items</td></tr></tbody></table></div>
+<h2>Two purposes</h2>
+<div class="table-wrap"><table><thead><tr><th></th><th>Attribute sampling</th><th>Variable sampling</th></tr></thead>
+<tbody><tr><td>Used in</td><td>Compliance testing</td><td>Substantive testing</td></tr>
+<tr><td>Answers</td><td>How many? Rate of a yes or no property</td><td>How much? Amount or weight</td></tr>
+<tr><td>Example</td><td>3 of 60 changes lack approval, so 5%</td><td>Average error of 12 per invoice</td></tr></tbody></table></div>
+<p>Types of attribute sampling:</p>
+<ul>
+<li><b>Fixed sample size</b>: estimates the rate of an attribute.</li>
+<li><b>Stop-or-go</b>: start small and stop early when few errors are expected.</li>
+<li><b>Discovery</b>: used when almost no error is expected, as in fraud. Finding one is enough to act.</li>
+</ul>
+<p>Types of variable sampling: <b>mean per unit</b> (average of the sample times the population), <b>stratified</b> (split into groups such as large and small amounts first) and <b>difference estimation</b> (average difference between the recorded and the audited value).</p>
+<h2>Ways to pick items</h2>
+<ul>
+<li><b>Random</b>: chosen by a random number tool.</li>
+<li><b>Systematic (fixed interval)</b>: random start, then every nth item. Be careful if the data has a repeating pattern.</li>
+<li><b>Stratified</b>: groups first, then a sample from each. Gives large items more attention.</li>
+<li><b>Cluster</b>: choose whole groups, such as three branches.</li>
+<li><b>Haphazard or judgmental</b>: quick, not statistical.</li>
+</ul>
+<h2>Terms that decide the sample size</h2>
+<div class="table-wrap"><table><thead><tr><th>Term</th><th>Meaning</th><th>Effect on the sample size</th></tr></thead>
+<tbody><tr><td>Confidence level</td><td>How sure you want to be, such as 95%</td><td>Higher confidence, larger sample</td></tr>
+<tr><td>Precision</td><td>Acceptable range around the result</td><td>Tighter precision, larger sample</td></tr>
+<tr><td>Expected error rate</td><td>Errors you think exist</td><td>More expected errors, larger sample</td></tr>
+<tr><td>Tolerable error rate</td><td>Most errors you can accept</td><td>Lower tolerance, larger sample</td></tr>
+<tr><td>Standard deviation</td><td>Spread of the values (variable sampling)</td><td>More spread, larger sample</td></tr>
+<tr><td>Population size</td><td>Number of items</td><td>Little effect once the population is large</td></tr></tbody></table></div>
+<p>Strong internal control lets you use a <b>lower</b> confidence level, so a smaller sample.</p>
+<div class="callout trap"><strong>Common mistake</strong><p>One lesson in the course explains the confidence coefficient as sample divided by population, for example 10 of 100. ISACA uses it differently: it is the probability that the sample represents the population, such as 95%. Use this meaning in the exam.</p></div>
+<h2>Sampling risk</h2>
+<ul>
+<li><b>Risk of incorrect acceptance</b>: the sample looks fine, but the population has a material error. This one is dangerous.</li>
+<li><b>Risk of incorrect rejection</b>: the sample looks bad, but the population is fine. This one wastes work.</li>
+</ul>
+<p><b>Non-sampling risk</b> is a human mistake, such as misreading a document. A bigger sample does not reduce it. Training and supervision do.</p>
+<div class="flow"><span>Set the objective</span><span>Define the population</span><span>Choose the method</span><span>Calculate the size</span><span>Select</span><span>Test</span><span>Evaluate and project</span></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>A</b>ttribute is for <b>a</b>pprovals (yes or no). <b>V</b>ariable is for <b>v</b>alue (how much).</p></div>
+<h2>Worked example: from sample to conclusion</h2>
+<p>You test approvals for 2,000 purchase orders. You accept at most 5% missing approvals (<b>tolerable</b> rate) and expect about 1%. With 95% confidence, a common attribute sampling table asks for a sample of 93.</p>
+<div class="table-wrap"><table><thead><tr><th>Step</th><th>Case A</th><th>Case B</th></tr></thead>
+<tbody><tr><td>Missing approvals found</td><td>1 of 93</td><td>5 of 93</td></tr>
+<tr><td>Sample rate</td><td>about 1.1%</td><td>about 5.4%</td></tr>
+<tr><td>Conclusion</td><td>Control can be relied on</td><td>Control cannot be relied on</td></tr></tbody></table></div>
+<p>Why is 4% found in a sample not automatically "below 5%, so fine"? Because the true rate in all 2,000 orders may be higher than in the sample. The table adds this safety margin and gives an <b>upper limit</b>. You compare that upper limit with 5%, not the bare sample rate.</p>
+<p>Then look at the kind of error. Five random misses point to carelessness. Five misses by the same buyer with the same supplier point to possible fraud, and that needs a different answer than "train the staff".</p>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>ISACA</td><td>Formerly the Information Systems Audit and Control Association. Today only the short name is used</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 1: Information Systems Auditing Process, topic 8. Course lessons 1.20</p>
+<h1>Audit sampling: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>An auditor wants the percentage of user accounts without approval. Which method fits?</p>
+<ol class="options"><li>Attribute sampling</li><li>Difference estimation</li><li>Variable sampling</li><li>Mean per unit</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>A. Attribute sampling.</b> The question is about the rate of a yes or no property.</p></details></li>
+<li><p>Expected error is very low and the auditor is looking for fraud. Which method is BEST?</p>
+<ol class="options"><li>Stop-or-go</li><li>Stratified mean per unit</li><li>Discovery sampling</li><li>Cluster sampling</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>C. Discovery sampling.</b> Discovery sampling is made for cases where even one occurrence matters.</p></details></li>
+<li><p>A file has a few very large and thousands of small invoices. Which approach gives the best estimate of the total value with a small sample?</p>
+<ol class="options"><li>Picking the first 50</li><li>Discovery sampling</li><li>Haphazard selection</li><li>Stratified sampling</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>D. Stratified sampling.</b> Splitting the file into groups by size lowers the variation in each group, so fewer items are needed. The large items can even be checked completely.</p></details></li>
+<li><p>The auditor concludes from a sample that a control works, but in the whole population it does not. What is this?</p>
+<ol class="options"><li>Inherent risk</li><li>Precision</li><li>Tolerable error</li><li>Sampling risk</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>D. Sampling risk.</b> The sample did not represent the population. This direction is the dangerous one, because the auditor relies on a control that fails.</p></details></li>
+<li><p>You raise the confidence level from 90% to 95% and leave everything else. What happens to the sample size, and why?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>It grows. More certainty about the population needs more items.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 1: Information Systems Auditing Process, topic 8. Course lessons 1.20</p>
+<h1>Audit sampling: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>A sample lets you judge a whole population from a part. Statistical sampling measures the risk of being wrong. Judgmental sampling does not.</p></div>
+<div class="callout trap"><strong>Common mistake</strong><p>One lesson in the course explains the confidence coefficient as sample divided by population, for example 10 of 100. ISACA uses it differently: it is the probability that the sample represents the population, such as 95%. Use this meaning in the exam.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>A</b>ttribute is for <b>a</b>pprovals (yes or no). <b>V</b>ariable is for <b>v</b>alue (how much).</p></div>
+<h2>Self-check</h2>
+<details class="qa"><summary>Which sampling goes with compliance tests?</summary><div class="inside">Attribute sampling.</div></details>
+<details class="qa"><summary>Which sampling goes with substantive tests?</summary><div class="inside">Variable sampling.</div></details>
+<details class="qa"><summary>What is stop-or-go sampling for?</summary><div class="inside">To avoid excessive testing when few errors are expected.</div></details>
+<details class="qa"><summary>What is the confidence coefficient?</summary><div class="inside">The probability that the sample truly represents the population.</div></details>
+<details class="qa"><summary>Which sampling risk is worse for the auditor?</summary><div class="inside">Incorrect acceptance, because a material error goes unreported.</div></details>
+<details class="qa"><summary>How do strong controls change the sample?</summary><div class="inside">The confidence level can be lower, so the sample can be smaller.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

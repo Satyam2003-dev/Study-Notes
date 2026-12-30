@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>14. Enterprise architecture | Certified Information Systems Auditor (CISA)</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 2: Governance and Management of IT, topic 14. Course lessons 2.6</p>
+<h1>Enterprise architecture</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Enterprise architecture is the map from business goals down to servers. Without it, each purchase makes sense alone and the whole becomes a mess.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Describe the layers of an architecture</li>
+<li>Recognize the common frameworks</li>
+<li>Audit whether projects follow the architecture</li>
+</ul>
+<h2>What it is</h2>
+<p>Enterprise architecture (EA) describes the organization's processes, data, applications and technology in an organized way: how they are <b>now</b> (current state), how they <b>should be</b> (target state) and the <b>road map</b> between.</p>
+<div class="table-wrap"><table><thead><tr><th>Layer</th><th>Question</th><th>Example</th></tr></thead>
+<tbody><tr><td>Business</td><td>What do we do?</td><td>Sell insurance, pay claims</td></tr>
+<tr><td>Data</td><td>What information is needed?</td><td>Customer, policy, claim</td></tr>
+<tr><td>Application</td><td>Which software handles it?</td><td>Claims system, customer portal</td></tr>
+<tr><td>Technology</td><td>What does it run on?</td><td>Cloud platform, network, databases</td></tr></tbody></table></div>
+<p>Security is not a fifth box at the end. It runs through all layers.</p>
+<h2>Frameworks</h2>
+<div class="table-wrap"><table><thead><tr><th>Framework</th><th>Idea</th></tr></thead>
+<tbody><tr><td>TOGAF (The Open Group Architecture Framework)</td><td>A method in repeating phases, the Architecture Development Method</td></tr>
+<tr><td>Zachman</td><td>A grid: six questions (what, how, where, who, when, why) by viewpoints from executive to technician</td></tr>
+<tr><td>SABSA (Sherwood Applied Business Security Architecture)</td><td>Security architecture that starts from business needs</td></tr>
+<tr><td>UML (Unified Modeling Language)</td><td>Not a framework, but a standard set of diagrams</td></tr>
+<tr><td>Reference model</td><td>A shared vocabulary, such as those used by governments</td></tr></tbody></table></div>
+<h2>Technology-driven or business-driven</h2>
+<p>An architecture can start from technology choices ("which platforms do we support?") or from business processes ("what work must happen?"). For the exam, prefer the business as the starting point.</p>
+<h2>Why auditors care</h2>
+<ul>
+<li>It shows duplicate systems, unsupported products and single points of failure.</li>
+<li>It gives criteria: a project can be compared with the target state.</li>
+<li>It shows data flows, so you can find where controls belong.</li>
+<li>It helps judge the effect of a merger, a cloud move or a new law.</li>
+</ul>
+<div class="table-wrap"><table><thead><tr><th>Check</th><th>Evidence</th></tr></thead>
+<tbody><tr><td>Architecture is current and approved</td><td>Date, owner, approval</td></tr>
+<tr><td>Projects are compared with it</td><td>Architecture review records</td></tr>
+<tr><td>Exceptions are controlled</td><td>Approved exception with an end date</td></tr>
+<tr><td>Old technology is planned out</td><td>Life cycle list with end-of-support dates</td></tr>
+<tr><td>It covers cloud and suppliers</td><td>Diagrams with outside connections</td></tr></tbody></table></div>
+<div class="callout trap"><strong>Common mistake</strong><p>A project that does not fit the architecture is not stopped automatically. The question is whether the exception was evaluated and approved by the right people.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>B-D-A-T</b>: <b>B</b>usiness, <b>D</b>ata, <b>A</b>pplication, <b>T</b>echnology, in that order from the top.</p></div>
+<h2>Worked example: one change, four layers</h2>
+<p>A bank wants customers to open an account by phone in ten minutes.</p>
+<div class="table-wrap"><table><thead><tr><th>Layer</th><th>Today</th><th>Needed</th></tr></thead>
+<tbody><tr><td>Business</td><td>Clerk checks the passport in the branch</td><td>Identity check by video</td></tr>
+<tr><td>Data</td><td>Customer stored in three systems with three numbers</td><td>One customer record</td></tr>
+<tr><td>Application</td><td>Branch program without interface</td><td>Service that the phone app can call</td></tr>
+<tr><td>Technology</td><td>Servers sized for office hours</td><td>Capacity day and night</td></tr></tbody></table></div>
+<p>Without the picture, the project would have bought a phone app and found the three customer numbers in the last test. With it, the bank sees that the <b>data</b> layer is the real obstacle and starts there.</p>
+<p>The auditor uses the same table differently: for each layer, is there a current picture, a target and a plan with dates? And do real purchases follow it? Take the last ten purchases and check each against the target. If four of ten do not fit and none has an approved exception, the architecture exists only on paper.</p>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>EA</td><td>Enterprise architecture</td></tr>
+<tr><td>IT</td><td>Information technology</td></tr>
+<tr><td>SABSA</td><td>Sherwood Applied Business Security Architecture</td></tr>
+<tr><td>TOGAF</td><td>The Open Group Architecture Framework</td></tr>
+<tr><td>UML</td><td>Unified Modeling Language</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 2: Governance and Management of IT, topic 14. Course lessons 2.6</p>
+<h1>Enterprise architecture: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>What is the MAIN benefit of enterprise architecture to IT governance?</p>
+<ol class="options"><li>Faster networks</li><li>Fewer staff</li><li>Lower license cost</li><li>IT investments that fit business needs</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>D. IT investments that fit business needs.</b> It links investment to the business and shows how the parts fit.</p></details></li>
+<li><p>A new application uses a database product that the architecture does not allow. What should the auditor check FIRST?</p>
+<ol class="options"><li>Whether an exception was assessed and approved</li><li>The price</li><li>Whether the vendor is large</li><li>The backup time</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>A. Whether an exception was assessed and approved.</b> Exceptions can be legitimate when the risk and support cost are accepted by the right authority.</p></details></li>
+<li><p>What is a gap analysis in enterprise architecture?</p>
+<ol class="options"><li>A comparison of the current state with the target state</li><li>A search for security holes</li><li>A check of missing staff</li><li>A test of network cables</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>A. A comparison of the current state with the target state.</b> The gaps between "as is" and "to be" become the projects in the plan.</p></details></li>
+<li><p>A department wants an exception from the architecture for an urgent need. What is the BEST control?</p>
+<ol class="options"><li>Change the architecture for everyone</li><li>Always refuse</li><li>Approve it formally with a reason, an owner and an end date</li><li>Allow it without record</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>C. Approve it formally with a reason, an owner and an end date.</b> Exceptions are normal, but must be visible and temporary. Without an end date the exception becomes the standard.</p></details></li>
+<li><p>The company has four customer databases with different addresses. Which layer shows the problem and what is the effect?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>The data layer. Reports disagree, letters go to wrong places, and a privacy request is hard to answer. The target state should define one trusted source.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 2: Governance and Management of IT, topic 14. Course lessons 2.6</p>
+<h1>Enterprise architecture: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Enterprise architecture is the map from business goals down to servers. Without it, each purchase makes sense alone and the whole becomes a mess.</p></div>
+<div class="callout trap"><strong>Common mistake</strong><p>A project that does not fit the architecture is not stopped automatically. The question is whether the exception was evaluated and approved by the right people.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>B-D-A-T</b>: <b>B</b>usiness, <b>D</b>ata, <b>A</b>pplication, <b>T</b>echnology, in that order from the top.</p></div>
+<h2>Self-check</h2>
+<details class="qa"><summary>Name the four usual layers of EA.</summary><div class="inside">Business, data, application, technology.</div></details>
+<details class="qa"><summary>What are current state and target state?</summary><div class="inside">How things are today, and how they should be. The road map connects them.</div></details>
+<details class="qa"><summary>What is TOGAF's method called?</summary><div class="inside">The Architecture Development Method.</div></details>
+<details class="qa"><summary>Which framework is a grid of six questions?</summary><div class="inside">Zachman.</div></details>
+<details class="qa"><summary>Which framework is about security architecture?</summary><div class="inside">SABSA.</div></details>
+<details class="qa"><summary>Where should architecture start?</summary><div class="inside">From business goals and processes.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

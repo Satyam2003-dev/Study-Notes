@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>31. Release, data conversion and changeover | Certified Information Systems Auditor (CISA)</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 3: Acquisition, Development and Implementation, topic 31. Course lessons 3.18, 3.19, 3.20</p>
+<h1>Release, data conversion and changeover</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Go-live is a decision, not a date. Go only when it is tested, accepted, reversible and approved.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Tell certification from accreditation</li>
+<li>Compare the changeover methods</li>
+<li>Audit a data conversion</li>
+</ul>
+<h2>Certification and accreditation</h2>
+<div class="table-wrap"><table><thead><tr><th></th><th>Certification</th><th>Accreditation</th></tr></thead>
+<tbody><tr><td>Is</td><td>A technical check against requirements</td><td>Management's formal decision to accept the risk and operate</td></tr>
+<tr><td>By</td><td>Assessor or independent party</td><td>Senior official</td></tr>
+<tr><td>Result</td><td>Report of what meets and what does not</td><td>Permission, sometimes limited in time</td></tr></tbody></table></div>
+<p>Certification comes first, accreditation second. In ISO schemes the words differ a little: a company is <b>certified</b>, and the body that certifies is <b>accredited</b>. A SOC 2 (System and Organization Controls 2) report is an <b>attestation</b>, not a certification, although many people call it one.</p>
+<h2>Release types</h2>
+<div class="table-wrap"><table><thead><tr><th>Release</th><th>Content</th><th>Control</th></tr></thead>
+<tbody><tr><td>Major</td><td>New functions</td><td>Full testing and approval</td></tr>
+<tr><td>Minor</td><td>Small improvements</td><td>Standard testing</td></tr>
+<tr><td>Emergency (hotfix)</td><td>Urgent repair</td><td>Fast approval, documents and full tests <b>afterward</b></td></tr></tbody></table></div>
+<div class="flow"><span>Plan</span><span>Build</span><span>Test</span><span>Approve</span><span>Deploy</span><span>Verify</span><span>Review</span></div>
+<p>Also check release notes, version numbers, a freeze period in busy seasons, and that only approved items are in the package.</p>
+<h2>Changeover methods</h2>
+<div class="table-wrap"><table><thead><tr><th>Method</th><th>How</th><th>Risk</th><th>Cost</th></tr></thead>
+<tbody><tr><td>Parallel</td><td>Old and new run together, results compared</td><td>Lowest</td><td>Highest</td></tr>
+<tr><td>Phased</td><td>One module or site after another</td><td>Medium</td><td>Medium</td></tr>
+<tr><td>Pilot</td><td>One place first, then the rest</td><td>Medium</td><td>Medium</td></tr>
+<tr><td>Abrupt (big bang, direct)</td><td>Old stops, new starts</td><td><b>Highest</b></td><td>Lowest</td></tr></tbody></table></div>
+<p>Whatever the method, there must be a <b>way back</b> (rollback or fallback plan): steps, a point of decision, a person who decides, and a test.</p>
+<h2>Data conversion</h2>
+<div class="flow"><span>Clean the old data</span><span>Map the fields</span><span>Convert a test copy</span><span>Compare</span><span>Convert for real</span><span>Reconcile and sign</span></div>
+<ul>
+<li>Compare counts, totals and hash totals, and a sample of records field by field.</li>
+<li>Keep the old data and an audit trail of the change.</li>
+<li>Users confirm that the result is right.</li>
+<li>Protect the data on the way. Temporary files often have no protection.</li>
+</ul>
+<h2>Ready to go live?</h2>
+<div class="table-wrap"><table><thead><tr><th>Question</th><th>Evidence</th></tr></thead>
+<tbody><tr><td>Did users accept it?</td><td>Signed UAT (User acceptance testing)</td></tr>
+<tr><td>Are critical defects closed?</td><td>Defect list</td></tr>
+<tr><td>Is data converted correctly?</td><td>Reconciliation</td></tr>
+<tr><td>Are people trained, with manuals?</td><td>Attendance, help desk ready</td></tr>
+<tr><td>Is backup and recovery ready?</td><td>Restore test</td></tr>
+<tr><td>Can we go back?</td><td>Tested plan</td></tr>
+<tr><td>Who decided?</td><td>Approval by business and IT</td></tr></tbody></table></div>
+<p>After go-live, remove temporary and developer access.</p>
+<div class="callout trap"><strong>Common mistake</strong><p>"Which method gives the most safety?" Parallel. "Which has the greatest risk?" Abrupt.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>Certify</b> = <b>c</b>heck. <b>Accredit</b> = <b>a</b>ccept.</p></div>
+<h2>Worked example: moving 80,000 customers</h2>
+<p>A company changes its customer system over a weekend.</p>
+<div class="table-wrap"><table><thead><tr><th>When</th><th>Step</th><th>Proof</th></tr></thead>
+<tbody><tr><td>4 weeks before</td><td>Clean the old data, 1,900 duplicates removed by the owners</td><td>List signed by sales</td></tr>
+<tr><td>2 weeks before</td><td>Rehearsal with full data</td><td>312 records refused, causes corrected</td></tr>
+<tr><td>Friday 18:00</td><td>Lock the old system, final backup, restore tested</td><td>Log</td></tr>
+<tr><td>Saturday 04:00</td><td>Data loaded</td><td>Old 78,100, new 78,100</td></tr>
+<tr><td>Saturday 10:00</td><td>Compare totals and 60 single records</td><td>Open balances equal to the cent</td></tr>
+<tr><td>Sunday 12:00</td><td><b>Decision: go or back</b></td><td>Signed by the business owner</td></tr>
+<tr><td>Sunday 20:00</td><td>Last moment for the way back</td><td>Rollback takes 8 hours</td></tr></tbody></table></div>
+<p>Two details make this plan good. Counting records is not enough: 78,100 customers could have arrived with wrong balances, so amounts are compared as well. And the point of no return was calculated backwards from Monday morning, minus the time for the rollback.</p>
+<p>A common finding is a rollback plan that says only "restore the backup", with no time, no test and no person who decides.</p>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>ISO</td><td>International Organization for Standardization</td></tr>
+<tr><td>IT</td><td>Information technology</td></tr>
+<tr><td>SOC 2</td><td>System and Organization Controls 2</td></tr>
+<tr><td>SOC</td><td>System and Organization Controls (reports), or security operations center (team)</td></tr>
+<tr><td>UAT</td><td>User acceptance testing</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 3: Acquisition, Development and Implementation, topic 31. Course lessons 3.18, 3.19, 3.20</p>
+<h1>Release, data conversion and changeover: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>Which changeover gives the MOST assurance before the old system is switched off?</p>
+<ol class="options"><li>Phased</li><li>Abrupt</li><li>Pilot</li><li>Parallel</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>D. Parallel.</b> Both systems process the same data and results can be compared.</p></details></li>
+<li><p>What is the MOST important control in data conversion?</p>
+<ol class="options"><li>New hardware</li><li>Weekend work</li><li>Fast network</li><li>Reconciliation of old and new data by control totals and samples</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>D. Reconciliation of old and new data by control totals and samples.</b> It shows that the data is complete and accurate.</p></details></li>
+<li><p>What is the GREATEST risk of a direct cutover (big bang)?</p>
+<ol class="options"><li>Double work for the users</li><li>High cost of running two systems</li><li>Slow introduction</li><li>No old system to fall back on if the new one fails</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>D. No old system to fall back on if the new one fails.</b> The old system stops at once. Double work and double cost are the price of parallel operation.</p></details></li>
+<li><p>Who should authorize the move into production?</p>
+<ol class="options"><li>The auditor</li><li>The database administrator</li><li>The business owner, based on test results</li><li>The developer</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>C. The business owner, based on test results.</b> The owner carries the risk and confirms that the system is ready. An auditor who approves loses independence.</p></details></li>
+<li><p>The go-live is tomorrow. Two critical defects are open and the rollback plan is untested. The project manager says the date is fixed. What do you do?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>Tell the steering committee about the risk in writing and at once. The decision belongs to them. The auditor does not stop the release but makes sure that the decision is informed and recorded.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 3: Acquisition, Development and Implementation, topic 31. Course lessons 3.18, 3.19, 3.20</p>
+<h1>Release, data conversion and changeover: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Go-live is a decision, not a date. Go only when it is tested, accepted, reversible and approved.</p></div>
+<div class="callout trap"><strong>Common mistake</strong><p>"Which method gives the most safety?" Parallel. "Which has the greatest risk?" Abrupt.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>Certify</b> = <b>c</b>heck. <b>Accredit</b> = <b>a</b>ccept.</p></div>
+<h2>Self-check</h2>
+<details class="qa"><summary>Which comes first, certification or accreditation?</summary><div class="inside">Certification.</div></details>
+<details class="qa"><summary>Who grants accreditation?</summary><div class="inside">A senior management official who accepts the risk.</div></details>
+<details class="qa"><summary>Which changeover is cheapest and most risky?</summary><div class="inside">Abrupt.</div></details>
+<details class="qa"><summary>What is a rollback plan?</summary><div class="inside">Tested steps to return to the old state if the change fails.</div></details>
+<details class="qa"><summary>How do you prove complete conversion?</summary><div class="inside">Compare record counts and control totals of both systems.</div></details>
+<details class="qa"><summary>What must follow an emergency release?</summary><div class="inside">Documents, testing and formal approval after the event.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>61. Endpoint security | Certified Information Systems Auditor (CISA)</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 5: Protection of Information Assets, topic 61. Course lessons 5.39, 5.40</p>
+<h1>Endpoint security</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Most attacks start on a user's device. A strong standard build and full coverage beat ten tools on half of the machines.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Describe a secure baseline</li>
+<li>Compare endpoint tools</li>
+<li>Audit coverage and exceptions</li>
+</ul>
+<h2>Baseline</h2>
+<p>A <b>standard build</b> makes devices alike, so they are easier to patch and check.</p>
+<div class="table-wrap"><table><thead><tr><th>Setting</th><th>Why</th></tr></thead>
+<tbody><tr><td>Users are not administrators</td><td>Malware gets fewer rights</td></tr>
+<tr><td>Full disk encryption</td><td>Lost laptop</td></tr>
+<tr><td>Automatic updates</td><td>Known holes closed</td></tr>
+<tr><td>Screen lock</td><td>Unattended device</td></tr>
+<tr><td>Unused services, ports and programs off</td><td>Smaller surface</td></tr>
+<tr><td>Local firewall on</td><td>Protection in foreign networks</td></tr>
+<tr><td>Macros and scripts limited</td><td>Common way in</td></tr>
+<tr><td>Secure Boot</td><td>Protects the start</td></tr>
+<tr><td>USB control</td><td>Data out, malware in</td></tr></tbody></table></div>
+<p>Start from the CIS Benchmarks or the maker's guide, adjust, approve, and check for <b>drift</b>.</p>
+<h2>Tools</h2>
+<div class="table-wrap"><table><thead><tr><th>Tool</th><th>Does</th></tr></thead>
+<tbody><tr><td>Antivirus</td><td>Finds known malware by signature</td></tr>
+<tr><td>EPP, protection platform</td><td>Prevents: antivirus, firewall, device control, web filter</td></tr>
+<tr><td>EDR (Endpoint detection and response)</td><td>Records behavior, finds, investigates, isolates</td></tr>
+<tr><td>Sandbox</td><td>Runs a suspicious file in a closed room</td></tr>
+<tr><td>Application allow-list</td><td>Only approved programs run. Strong, needs care</td></tr>
+<tr><td>UBA (User behavior analytics) or UEBA (User and entity behavior analytics)</td><td>Notes unusual behavior of a user</td></tr>
+<tr><td>DLP (Data loss prevention)</td><td>Stops data from leaving</td></tr>
+<tr><td>DRM (Digital rights management)</td><td>Rights travel with the document</td></tr>
+<tr><td>MDM (Mobile device management), UEM (Unified endpoint management)</td><td>Manages phones and all devices</td></tr>
+<tr><td>Patch management</td><td>Updates and proof</td></tr>
+<tr><td>NAC (Network access control)</td><td>Lets only healthy devices in</td></tr></tbody></table></div>
+<p>More tools do not mean more security. Each needs an owner, updates, and somebody who reads the alerts.</p>
+<h2>Special cases</h2>
+<ul>
+<li><b>Servers</b>: same protection, but test the effect on performance.</li>
+<li><b>Virtual desktops</b>: patch the master image.</li>
+<li><b>Mobile</b>: no rooted devices, only approved stores.</li>
+<li><b>Remote workers</b>: devices must report without the office network.</li>
+<li><b>Old systems</b>: isolate.</li>
+</ul>
+<h2>What the auditor checks</h2>
+<div class="flow"><span>List from inventory</span><span>List from directory</span><span>List from the tool</span><span>Compare</span><span>Explain each gap</span></div>
+<div class="table-wrap"><table><thead><tr><th>Check</th><th>Red flag</th></tr></thead>
+<tbody><tr><td>Coverage</td><td>1,000 computers, 870 agents</td></tr>
+<tr><td>Agents alive</td><td>No contact for 30 days</td></tr>
+<tr><td>Tamper protection</td><td>Users can switch it off</td></tr>
+<tr><td>Exclusions</td><td>Whole drive C is excluded</td></tr>
+<tr><td>Alerts</td><td>High alerts open for days</td></tr>
+<tr><td>Local administrators</td><td>One password on all machines</td></tr>
+<tr><td>Encryption</td><td>No recovery keys stored</td></tr>
+<tr><td>Proof</td><td>Harmless test file raises an alert, someone answers</td></tr></tbody></table></div>
+<div class="callout trap"><strong>Common mistake</strong><p>"Antivirus is installed" is not enough. Ask: on <b>all</b> devices, <b>current</b>, <b>running</b> and <b>watched</b>?</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>CARE</b>: <b>C</b>overage, <b>A</b>live, <b>R</b>eacts, <b>E</b>xceptions approved.</p></div>
+<h2>Worked example: "all computers are protected"</h2>
+<p>The head of IT shows a dashboard: 1,000 of 1,000 computers green. You check with other lists.</p>
+<div class="table-wrap"><table><thead><tr><th>Source</th><th>Computers</th></tr></thead>
+<tbody><tr><td>Protection tool</td><td>1,000</td></tr>
+<tr><td>Inventory</td><td>1,130</td></tr>
+<tr><td>Directory, login in the last 30 days</td><td>1,085</td></tr>
+<tr><td>Network scan</td><td>1,150</td></tr></tbody></table></div>
+<p>The dashboard knows only computers that <b>have</b> the tool. The 85 active ones without it do not show as red, they do not show at all. The true coverage is 1,000 ÷ 1,085 = 92%.</p>
+<p>Look at the 85: 40 are new laptops where the setup failed, 30 belong to a company that was bought last year, 15 are Linux machines "which need no protection". Each group has a different cause and needs a different action.</p>
+<p>And the 1,000 green ones? Take 10 and look: is the tool running, how old are its rules, and can the user switch it off? On two machines the last contact was 50 days ago. "Green" meant "was once installed".</p>
+<p>The rule for your exam and your work: never take coverage from the tool that is being measured.</p>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>CIS</td><td>Center for Internet Security (benchmarks), or continuous and intermittent simulation (audit technique)</td></tr>
+<tr><td>DLP</td><td>Data loss prevention</td></tr>
+<tr><td>DRM</td><td>Digital rights management</td></tr>
+<tr><td>EDR</td><td>Endpoint detection and response</td></tr>
+<tr><td>EPP</td><td>Endpoint protection platform</td></tr>
+<tr><td>IT</td><td>Information technology</td></tr>
+<tr><td>MDM</td><td>Mobile device management</td></tr>
+<tr><td>NAC</td><td>Network access control</td></tr>
+<tr><td>UBA</td><td>User behavior analytics</td></tr>
+<tr><td>UEBA</td><td>User and entity behavior analytics</td></tr>
+<tr><td>UEM</td><td>Unified endpoint management</td></tr>
+<tr><td>USB</td><td>Universal Serial Bus</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 5: Protection of Information Assets, topic 61. Course lessons 5.39, 5.40</p>
+<h1>Endpoint security: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>What is the BEST test of endpoint coverage?</p>
+<ol class="options"><li>Look at one laptop</li><li>Ask the manager</li><li>Compare the tool's device list with the asset inventory and directory</li><li>Read the brochure</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>C. Compare the tool's device list with the asset inventory and directory.</b> Devices missing from the tool are the danger.</p></details></li>
+<li><p>Which control BEST stops unknown programs from running?</p>
+<ol class="options"><li>Application allow-list</li><li>Awareness poster</li><li>Signature antivirus</li><li>Disk encryption</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>A. Application allow-list.</b> Everything not approved is blocked.</p></details></li>
+<li><p>What is the MAIN advantage of endpoint detection and response over classic antivirus?</p>
+<ol class="options"><li>It is always free</li><li>It replaces backups</li><li>It needs no updates</li><li>It watches behavior and allows investigation and isolation</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>D. It watches behavior and allows investigation and isolation.</b> Classic antivirus mainly knows known files. Attacks without files or with new files need a view of behavior.</p></details></li>
+<li><p>Users work as local administrators on their laptops. What is the GREATEST risk?</p>
+<ol class="options"><li>Laptops become slower</li><li>More paper is used</li><li>They change the background picture</li><li>Malware runs with full rights and can switch off protection</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>D. Malware runs with full rights and can switch off protection.</b> Without these rights many attacks fail or stay small. For special cases, give rights for a limited time.</p></details></li>
+<li><p>Developers asked for an exclusion of their whole project drive from scanning. What do you do as auditor?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>Ask for the risk assessment, approval and end date. Suggest narrow exclusions by process or folder, and EDR monitoring for the rest.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 5: Protection of Information Assets, topic 61. Course lessons 5.39, 5.40</p>
+<h1>Endpoint security: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Most attacks start on a user's device. A strong standard build and full coverage beat ten tools on half of the machines.</p></div>
+<div class="callout trap"><strong>Common mistake</strong><p>"Antivirus is installed" is not enough. Ask: on <b>all</b> devices, <b>current</b>, <b>running</b> and <b>watched</b>?</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>CARE</b>: <b>C</b>overage, <b>A</b>live, <b>R</b>eacts, <b>E</b>xceptions approved.</p></div>
+<h2>Self-check</h2>
+<details class="qa"><summary>EPP compared with EDR?</summary><div class="inside">EPP mainly prevents. EDR detects, records and helps to respond.</div></details>
+<details class="qa"><summary>What is drift?</summary><div class="inside">Settings moving away from the approved baseline.</div></details>
+<details class="qa"><summary>Why remove local administrator rights?</summary><div class="inside">Malware and mistakes can do less harm.</div></details>
+<details class="qa"><summary>What does a sandbox do?</summary><div class="inside">It runs a suspicious file safely to watch its behavior.</div></details>
+<details class="qa"><summary>What does UEBA notice?</summary><div class="inside">Unusual behavior of users and devices.</div></details>
+<details class="qa"><summary>How do you test that alerts work?</summary><div class="inside">With a harmless test file and a check of the response.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

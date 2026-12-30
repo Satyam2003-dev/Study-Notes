@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>7. Audit evidence | Certified Information Systems Auditor (CISA)</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 1: Information Systems Auditing Process, topic 7. Course lessons 1.16, 1.28</p>
+<h1>Audit evidence</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Evidence must be enough and it must be good. Quantity never repairs poor quality.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Rank evidence by reliability</li>
+<li>Choose a collection technique</li>
+<li>Protect evidence so that it can be trusted later</li>
+</ul>
+<h2>Four qualities</h2>
+<div class="table-wrap"><table><thead><tr><th>Quality</th><th>Question</th></tr></thead>
+<tbody><tr><td>Sufficient</td><td>Is there enough to convince an informed person?</td></tr>
+<tr><td>Reliable (competent)</td><td>Can the source be trusted?</td></tr>
+<tr><td>Relevant</td><td>Does it support this objective?</td></tr>
+<tr><td>Useful</td><td>Does it help reach the conclusion?</td></tr></tbody></table></div>
+<p>Sufficiency is about quantity. Reliability and relevance are about quality. The weaker the control, the more and better evidence you need.</p>
+<h2>What makes evidence reliable</h2>
+<div class="table-wrap"><table><thead><tr><th>Stronger</th><th>Weaker</th></tr></thead>
+<tbody><tr><td>From an independent outside source</td><td>From the auditee</td></tr>
+<tr><td>Obtained directly by the auditor</td><td>Handed over by someone else</td></tr>
+<tr><td>Written or system-generated</td><td>Spoken</td></tr>
+<tr><td>Original</td><td>Copy</td></tr>
+<tr><td>Objective: a count, a setting</td><td>Subjective: an opinion</td></tr>
+<tr><td>From a well-controlled system</td><td>From a system with weak controls</td></tr>
+<tr><td>From a qualified person</td><td>From a person new to the job</td></tr></tbody></table></div>
+<p>Timing matters too. Some data exists only for a short time, such as an access log that is overwritten every 14 days. Plan the collection before it disappears.</p>
+<p>A <b>report from the system</b> is only as good as the query behind it. Before you use an auditee's list, check that it is complete and accurate: watch it being produced, look at the filter, and compare the total with another source.</p>
+<h2>Direct and indirect evidence</h2>
+<p><b>Direct</b> evidence proves the fact by itself: the signed approval, the setting on the screen. <b>Indirect</b> evidence needs reasoning: a badge record places someone in the building, and a login came from that floor. Indirect pieces can be strong together but need corroboration.</p>
+<h2>Techniques</h2>
+<ul>
+<li><b>Review documents</b>: policies, organization charts, contracts, logs, earlier reports.</li>
+<li><b>Interview</b>: plan questions, use open ones, take notes, confirm important points with the person. An interview explains, a test proves. It is not an interrogation.</li>
+<li><b>Observe</b>: watch the real work. It shows segregation of duties and actual practice better than a chart.</li>
+<li><b>Walkthrough, reperformance, confirmation</b> from a third party, and <b>analysis</b> of complete data sets.</li>
+</ul>
+<p>When an interview and a document disagree, do not pick the one you like. Get a third source.</p>
+<h2>Protecting evidence</h2>
+<p>Record who collected each item, when, from where, how and where it is kept. For possible legal cases keep an unbroken <b>chain of custody</b> and work on copies, never on the original. Limit access, encrypt it, share the minimum and keep it as long as policy, law or a legal hold requires.</p>
+<div class="callout trap"><strong>Common mistake</strong><p>The question "which is the BEST evidence?" usually wants the item that the auditor obtained directly from the system or from an independent party, not the manager's statement.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>SRRU</b>: <b>S</b>ufficient, <b>R</b>eliable, <b>R</b>elevant, <b>U</b>seful.</p></div>
+<h2>Worked example: five answers to one question</h2>
+<p>Question: do leavers lose their access within 24 hours?</p>
+<div class="table-wrap"><table><thead><tr><th>Evidence</th><th>Strength</th><th>Why</th></tr></thead>
+<tbody><tr><td>The manager says "always"</td><td>Weak</td><td>Spoken, from the person audited</td></tr>
+<tr><td>The procedure says 24 hours</td><td>Weak</td><td>Shows the intention, not the practice</td></tr>
+<tr><td>Screenshot sent by the administrator</td><td>Medium</td><td>Can be chosen or edited</td></tr>
+<tr><td>Ticket list from the help desk</td><td>Better</td><td>Written at the time, but still from inside</td></tr>
+<tr><td>You pull the account list yourself and compare it with the list of leavers from human resources</td><td>Strong</td><td>Direct, independent sources, repeatable</td></tr></tbody></table></div>
+<p>You run the comparison: 48 leavers, 45 accounts closed in time, 3 still open. One was used after the leaving date. Now the evidence is <b>sufficient</b> (all leavers, not a few), <b>reliable</b> (you took it from the source), <b>relevant</b> (it answers the question) and <b>useful</b> for a clear conclusion. Write down the query, the date and time and who gave you access, so that another auditor can repeat it and get the same result.</p>
+
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 1: Information Systems Auditing Process, topic 7. Course lessons 1.16, 1.28</p>
+<h1>Audit evidence: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>Which is the MOST reliable evidence that terminated users lose access?</p>
+<ol class="options"><li>A screenshot sent by the help desk</li><li>A comparison made by the auditor between the leaver list from human resources and active accounts</li><li>The written procedure</li><li>The administrator's statement</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>B. A comparison made by the auditor between the leaver list from human resources and active accounts.</b> The auditor performs the test, and it uses two separate sources. The procedure shows only what should happen.</p></details></li>
+<li><p>The auditee sends a spreadsheet of all changes this year. What should you do FIRST?</p>
+<ol class="options"><li>Count the emergency changes</li><li>Check that the list is complete and accurate</li><li>Pick a sample from it</li><li>Ask for approvals</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>B. Check that the list is complete and accurate.</b> A sample from an incomplete list proves nothing about the missing items.</p></details></li>
+<li><p>Which evidence about a bank balance is MOST reliable?</p>
+<ol class="options"><li>A letter sent by the bank straight to the auditor</li><li>A copy of the bank letter given by the accountant</li><li>A printout from the accounting system</li><li>The accountant's written statement</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>A. A letter sent by the bank straight to the auditor.</b> It comes from an independent party and did not pass through the auditee's hands. The copy could have been changed.</p></details></li>
+<li><p>Two pieces of evidence contradict each other. What should the auditor do?</p>
+<ol class="options"><li>Report both and let the reader choose</li><li>Do more work to find the reason before concluding</li><li>Leave both out</li><li>Use the one that supports the expected result</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>B. Do more work to find the reason before concluding.</b> A contradiction means the evidence is not yet sufficient. The auditor must resolve it, not pass the problem on.</p></details></li>
+<li><p>The manager says backups are tested every month. The log shows two tests this year. What now?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>Look for a third source, such as test reports or tickets. Ask the manager to explain the difference. Unless new evidence appears, conclude from the records, not the statement.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 1: Information Systems Auditing Process, topic 7. Course lessons 1.16, 1.28</p>
+<h1>Audit evidence: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Evidence must be enough and it must be good. Quantity never repairs poor quality.</p></div>
+<div class="callout trap"><strong>Common mistake</strong><p>The question "which is the BEST evidence?" usually wants the item that the auditor obtained directly from the system or from an independent party, not the manager's statement.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>SRRU</b>: <b>S</b>ufficient, <b>R</b>eliable, <b>R</b>elevant, <b>U</b>seful.</p></div>
+<h2>Self-check</h2>
+<details class="qa"><summary>Which two qualities describe the quality of evidence?</summary><div class="inside">Reliability and relevance.</div></details>
+<details class="qa"><summary>Is outside evidence better than inside evidence?</summary><div class="inside">Usually yes, because the auditee cannot influence it.</div></details>
+<details class="qa"><summary>What is the limit of observation?</summary><div class="inside">It shows only the moment watched, and people may change their behavior.</div></details>
+<details class="qa"><summary>What is a chain of custody?</summary><div class="inside">The unbroken record of who held the evidence, when, and what they did with it.</div></details>
+<details class="qa"><summary>What must you check before using a system report?</summary><div class="inside">That it is complete and accurate.</div></details>
+<details class="qa"><summary>Is an interview enough to support a finding?</summary><div class="inside">No. Corroborate it with another kind of evidence.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

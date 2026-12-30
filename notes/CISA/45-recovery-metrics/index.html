@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>45. Recovery metrics | Certified Information Systems Auditor (CISA)</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 4: Operations and Business Resilience, topic 45. Course lessons 4.31</p>
+<h1>Recovery metrics</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>RPO looks back: how much data may we lose? RTO looks forward: how long may we be down? Every backup and site decision comes from these two.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Read RPO, RTO and the other targets on a timeline</li>
+<li>Judge whether a backup plan meets a target</li>
+<li>Find contradictions between targets</li>
+</ul>
+<h2>The terms</h2>
+<div class="table-wrap"><table><thead><tr><th>Term</th><th>Question</th><th>Drives</th></tr></thead>
+<tbody><tr><td>RPO, recovery point objective</td><td>How much data may be lost, in time?</td><td>Frequency of backup or replication</td></tr>
+<tr><td>RTO, recovery time objective</td><td>How soon must the system be back at an acceptable level?</td><td>Site and method of recovery</td></tr>
+<tr><td>WRT, work recovery time</td><td>How long to check data and catch up afterward?</td><td>Staff, procedures</td></tr>
+<tr><td>MTD or MTO, maximum tolerable downtime or outage</td><td>How long can the business survive like this?</td><td>The absolute limit</td></tr>
+<tr><td>AIW, acceptable interruption window</td><td>How long can the service be stopped before goals are harmed?</td><td>Upper limit for RTO</td></tr>
+<tr><td>SDO, service delivery objective</td><td>Which level of service is needed while in alternate mode?</td><td>Capacity of the alternate site</td></tr></tbody></table></div>
+<figure class="code"><figcaption><span>How they fit together</span></figcaption><pre><code>last backup       incident        system back      work caught up
+    |----- RPO -----|------ RTO -----|----- WRT -----|
+                    |------------ must be &lt; MTD -----|</code></pre></figure>
+<p><b>RTO + WRT must not exceed MTD.</b> The actual result of a test is compared with the targets.</p>
+<h2>Worked example</h2>
+<p>Backups at 10:00 and 10:15. Failure at 10:20. RTO 35 minutes, AIW 60 minutes, MTO 12 hours.</p>
+<ul>
+<li>Data from 10:15 to 10:20 is lost: 5 minutes. With an RPO of 15 minutes the target is met.</li>
+<li>The service must be back by 10:55.</li>
+<li>The interruption window ends at 11:20, so there are 25 minutes in reserve.</li>
+<li>In alternate mode the business can go on until 22:20 at most.</li>
+</ul>
+<p>Here MTO is the time the business can work in <b>alternate mode</b>. Some books use it like MTD, for the whole downtime. Read how the question defines it.</p>
+<h2>From target to solution</h2>
+<div class="table-wrap"><table><thead><tr><th>RPO</th><th>Method</th></tr></thead>
+<tbody><tr><td>Near zero</td><td>Synchronous replication (mirroring)</td></tr>
+<tr><td>Minutes</td><td>Asynchronous replication, log shipping</td></tr>
+<tr><td>Hours</td><td>Snapshots, several backups a day</td></tr>
+<tr><td>24 hours</td><td>Nightly backup</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>RTO</th><th>Method</th></tr></thead>
+<tbody><tr><td>Near zero</td><td>Two active sites</td></tr>
+<tr><td>Hours</td><td>Hot site</td></tr>
+<tr><td>Days</td><td>Warm site</td></tr>
+<tr><td>Weeks</td><td>Cold site</td></tr></tbody></table></div>
+<p>Smaller numbers cost more. The <b>business</b> sets the targets with the BIA (Business impact analysis), and IT tells the price.</p>
+<h2>Fault tolerance</h2>
+<p><b>Fault-tolerant</b> systems continue without interruption. <b>High availability</b> allows a short break with automatic switch-over. Look for single points of failure in power, network, login and people.</p>
+<h2>What the auditor checks</h2>
+<div class="table-wrap"><table><thead><tr><th>Check</th><th>Example of a finding</th></tr></thead>
+<tbody><tr><td>Backup interval ≤ RPO</td><td>RPO 4 hours, backup once a day</td></tr>
+<tr><td>Tested recovery time ≤ RTO</td><td>RTO 8 hours, last test took 19</td></tr>
+<tr><td>Targets exist per system</td><td>One target for all</td></tr>
+<tr><td>Dependencies fit</td><td>Application RTO 2 hours, its login service 24 hours</td></tr>
+<tr><td>Approved by the business</td><td>Set by IT only</td></tr></tbody></table></div>
+<div class="callout trap"><strong>Common mistake</strong><p>A low RPO needs frequent copies. A low RTO needs a prepared place. They are independent: a system can have an RPO of zero and an RTO of three days.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p>R<b>P</b>O: the <b>p</b>ast. R<b>T</b>O: <b>t</b>ime <b>t</b>o return.</p></div>
+<h2>Second example: put it on a clock</h2>
+<p>Backups run every day at 02:00 and 14:00. At 13:00 the storage fails.</p>
+<figure class="code"><figcaption><span></span></figcaption><pre><code>02:00  last good backup
+13:00  failure                     -&gt; data of 11 hours is lost
+19:00  system runs again           -&gt; 6 hours to restore the system
+21:30  missing data re-entered and checked -&gt; 2.5 hours of work recovery</code></pre></figure>
+<div class="table-wrap"><table><thead><tr><th>Measure</th><th>Target</th><th>Real</th><th>Judgment</th></tr></thead>
+<tbody><tr><td>RPO</td><td>12 hours</td><td>11 hours</td><td>Met, but only just</td></tr>
+<tr><td>RTO</td><td>8 hours</td><td>6 hours</td><td>Met</td></tr>
+<tr><td>WRT</td><td>2 hours</td><td>2.5 hours</td><td>Missed</td></tr>
+<tr><td>MTD</td><td>10 hours</td><td>8.5 hours</td><td>Met</td></tr></tbody></table></div>
+<p>Read the table once more. All was "met" for the business, since 8.5 is below 10. But 11 hours of orders had to be typed in again from emails. If the failure had come at 13:59, almost 12 hours would be lost. So ask the owner: did you really agree to lose up to half a day? Often the target was set by IT, because it fitted the backup plan. The right order is the other way round.</p>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>AIW</td><td>Acceptable interruption window</td></tr>
+<tr><td>BIA</td><td>Business impact analysis</td></tr>
+<tr><td>IT</td><td>Information technology</td></tr>
+<tr><td>MTD</td><td>Maximum tolerable downtime</td></tr>
+<tr><td>MTO</td><td>Maximum tolerable outage</td></tr>
+<tr><td>MTTR</td><td>Mean time to repair</td></tr>
+<tr><td>RPO</td><td>Recovery point objective</td></tr>
+<tr><td>RTO</td><td>Recovery time objective</td></tr>
+<tr><td>SDO</td><td>Service delivery objective</td></tr>
+<tr><td>WRT</td><td>Work recovery time</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 4: Operations and Business Resilience, topic 45. Course lessons 4.31</p>
+<h1>Recovery metrics: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>A bank can lose no transactions at all. Which solution fits?</p>
+<ol class="options"><li>Weekly full copy</li><li>Nightly backup</li><li>Cold site</li><li>Synchronous replication</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>D. Synchronous replication.</b> Each transaction is written in both places before it is confirmed.</p></details></li>
+<li><p>The RPO is 4 hours. Backups run every 24 hours. What is the finding?</p>
+<ol class="options"><li>None</li><li>The site is too small</li><li>Up to 24 hours of data can be lost, which breaks the target</li><li>RTO is too long</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>C. Up to 24 hours of data can be lost, which breaks the target.</b> The backup interval must not be longer than the RPO.</p></details></li>
+<li><p>Which measure decides how often data must be backed up?</p>
+<ol class="options"><li>RPO</li><li>MTTR</li><li>WRT</li><li>RTO</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>A. RPO.</b> It says how much data, measured in time, may be lost. The backup interval must not be longer.</p></details></li>
+<li><p>Management wants the RTO to go from 24 hours to 1 hour. What follows?</p>
+<ol class="options"><li>Higher cost for the recovery solution</li><li>No change</li><li>Fewer backups are needed</li><li>Lower cost</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>A. Higher cost for the recovery solution.</b> Short targets need hot sites, clusters or replication. The impact analysis must show that the benefit is worth it.</p></details></li>
+<li><p>MTD is 24 hours, RTO 20 hours, WRT 8 hours. Is this acceptable?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>No. 20 + 8 = 28 hours, which is more than 24. Shorten the RTO or the catch-up work.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 4: Operations and Business Resilience, topic 45. Course lessons 4.31</p>
+<h1>Recovery metrics: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>RPO looks back: how much data may we lose? RTO looks forward: how long may we be down? Every backup and site decision comes from these two.</p></div>
+<div class="callout trap"><strong>Common mistake</strong><p>A low RPO needs frequent copies. A low RTO needs a prepared place. They are independent: a system can have an RPO of zero and an RTO of three days.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p>R<b>P</b>O: the <b>p</b>ast. R<b>T</b>O: <b>t</b>ime <b>t</b>o return.</p></div>
+<h2>Self-check</h2>
+<details class="qa"><summary>What does RPO measure?</summary><div class="inside">Acceptable data loss, expressed in time.</div></details>
+<details class="qa"><summary>What does RTO measure?</summary><div class="inside">The time within which a system must be back.</div></details>
+<details class="qa"><summary>How are RTO, WRT and MTD related?</summary><div class="inside">RTO + WRT must not exceed MTD.</div></details>
+<details class="qa"><summary>What is the SDO?</summary><div class="inside">The level of service needed during alternate operation.</div></details>
+<details class="qa"><summary>Which target decides how often to back up?</summary><div class="inside">RPO.</div></details>
+<details class="qa"><summary>Who sets recovery targets?</summary><div class="inside">The business, based on the BIA.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

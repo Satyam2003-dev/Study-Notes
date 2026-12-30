@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>42. Network basics and the layer models | Certified Information Systems Auditor (CISA)</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 4: Operations and Business Resilience, topic 42. Course lessons 4.23, 4.24, 4.25</p>
+<h1>Network basics and the layer models</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>The layer models tell you where a thing works. If you know the layer, you know which attack and which control belong there.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Name the seven layers and their devices</li>
+<li>Match OSI to TCP/IP</li>
+<li>Audit cabling and the physical layer</li>
+</ul>
+<h2>Kinds of networks</h2>
+<div class="table-wrap"><table><thead><tr><th>Type</th><th>Area</th></tr></thead>
+<tbody><tr><td>PAN (Personal area network)</td><td>Around one person, such as Bluetooth</td></tr>
+<tr><td>LAN (Local area network)</td><td>A building</td></tr>
+<tr><td>MAN (Metropolitan area network)</td><td>A city</td></tr>
+<tr><td>WAN (Wide area network)</td><td>Countries, over leased lines or the internet</td></tr>
+<tr><td>SAN (Storage area network)</td><td>Fast network for storage</td></tr></tbody></table></div>
+<p>Shapes: <b>bus</b> (one cable, one break stops all), <b>ring</b>, <b>star</b> (the center is the weak point, most common), <b>mesh</b> (many paths, reliable and expensive). Roles: <b>client-server</b> has central control, <b>peer-to-peer</b> has little.</p>
+<h2>The seven layers</h2>
+<div class="table-wrap"><table><thead><tr><th>No.</th><th>Layer</th><th>Does</th><th>Device or protocol</th><th>Attack</th><th>Control</th></tr></thead>
+<tbody><tr><td>7</td><td>Application</td><td>Service to programs</td><td>HTTP (Hypertext Transfer Protocol), DNS (Domain Name System), SMTP (Simple Mail Transfer Protocol)</td><td>Injection, phishing</td><td>Web application firewall</td></tr>
+<tr><td>6</td><td>Presentation</td><td>Format, encryption</td><td>Character sets, compression</td><td>Weak encryption</td><td>Current ciphers</td></tr>
+<tr><td>5</td><td>Session</td><td>Opens and closes talks</td><td>Sessions, remote calls</td><td>Session theft</td><td>Timeouts</td></tr>
+<tr><td>4</td><td>Transport</td><td>End-to-end delivery</td><td>TCP (Transmission Control Protocol), UDP (User Datagram Protocol)</td><td>SYN flood, port scan</td><td>Stateful firewall</td></tr>
+<tr><td>3</td><td>Network</td><td>Addresses and routes</td><td>Router, IP</td><td>False addresses</td><td>Filtering, IPsec (Internet Protocol Security)</td></tr>
+<tr><td>2</td><td>Data link</td><td>Local delivery</td><td>Switch, MAC address</td><td>ARP (Address Resolution Protocol) spoofing</td><td>Port security</td></tr>
+<tr><td>1</td><td>Physical</td><td>Bits on cable or air</td><td>Cable, hub, repeater</td><td>Wiretap, cut</td><td>Locked rooms</td></tr></tbody></table></div>
+<p>Each layer adds its own header: data, segment, packet, frame, bits. This is <b>encapsulation</b>.</p>
+<h2>TCP/IP</h2>
+<div class="table-wrap"><table><thead><tr><th>TCP/IP layer</th><th>OSI (Open Systems Interconnection) layers</th></tr></thead>
+<tbody><tr><td>Application</td><td>5, 6, 7</td></tr>
+<tr><td>Transport</td><td>4</td></tr>
+<tr><td>Internet</td><td>3</td></tr>
+<tr><td>Network access</td><td>1, 2</td></tr></tbody></table></div>
+<h2>Devices</h2>
+<div class="table-wrap"><table><thead><tr><th>Device</th><th>Layer</th><th>Note</th></tr></thead>
+<tbody><tr><td>Hub, repeater</td><td>1</td><td>Sends to everyone. Easy to listen in</td></tr>
+<tr><td>Switch, bridge</td><td>2</td><td>Sends to the right port</td></tr>
+<tr><td>Router</td><td>3</td><td>Connects networks</td></tr>
+<tr><td>Firewall</td><td>3 to 7</td><td>Filters</td></tr>
+<tr><td>Gateway</td><td>Up to 7</td><td>Translates between different systems</td></tr></tbody></table></div>
+<h2>Cables</h2>
+<div class="table-wrap"><table><thead><tr><th>Medium</th><th>Good</th><th>Risk</th></tr></thead>
+<tbody><tr><td>Twisted pair</td><td>Cheap, about 100 m</td><td>Interference, tapping</td></tr>
+<tr><td>Coaxial</td><td>Less interference</td><td>Old</td></tr>
+<tr><td>Fiber</td><td>Fast, long distance, no electrical interference, hardest to tap</td><td>Cost, skill</td></tr>
+<tr><td>Radio</td><td>No cable</td><td>Can be heard outside</td></tr></tbody></table></div>
+<p>Problems: <b>attenuation</b> (signal weakens), <b>crosstalk</b> (from the next cable), <b>interference</b> (from motors, lights).</p>
+<p>Speed is measured in <b>bits</b>, files in <b>bytes</b>: 1 Gbps ÷ 8 = 125 megabytes per second at most.</p>
+<h2>Audit of the physical layer</h2>
+<p>Current diagram, locked cable rooms, labels, unused wall ports switched off, two separate cable paths for critical links, no network plugs in public areas, distance limits kept.</p>
+<div class="callout trap"><strong>Common mistake</strong><p>A switch works at layer 2 and a router at layer 3. A "layer 3 switch" does both.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p>From 7 to 1: <b>A</b>ll <b>P</b>eople <b>S</b>eem <b>T</b>o <b>N</b>eed <b>D</b>ata <b>P</b>rocessing.</p></div>
+<h2>Worked example: find the layer of a fault</h2>
+<p>A user cannot open the time sheet page. Work from the bottom up.</p>
+<div class="table-wrap"><table><thead><tr><th>Layer</th><th>Test</th><th>Result</th></tr></thead>
+<tbody><tr><td>1 Physical</td><td>Is the light at the socket on?</td><td>Yes</td></tr>
+<tr><td>2 Data link</td><td>Does the switch see the card's address?</td><td>Yes</td></tr>
+<tr><td>3 Network</td><td><code>ping</code> to the server's address</td><td>Answer</td></tr>
+<tr><td>4 Transport</td><td>Is port 443 open? <code>nc -vz server 443</code></td><td><b>Refused</b></td></tr>
+<tr><td>7 Application</td><td>–</td><td>Not reached</td></tr></tbody></table></div>
+<p>The cable, the switch and the route are fine. The port is closed, so either the service is stopped or a firewall blocks it. In four short steps the search went from "the internet is broken" to one service.</p>
+<p>The auditor uses the layers for something else: to ask whether there is a control at each level.</p>
+<div class="table-wrap"><table><thead><tr><th>Layer</th><th>Typical control</th></tr></thead>
+<tbody><tr><td>1</td><td>Locked cabinets, unused sockets switched off</td></tr>
+<tr><td>2</td><td>Network access control (802.1X), VLANs (Virtual local area network)</td></tr>
+<tr><td>3</td><td>Routing filters, firewall</td></tr>
+<tr><td>4</td><td>Only needed ports open</td></tr>
+<tr><td>7</td><td>Login, input checks, web application firewall</td></tr></tbody></table></div>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>ARP</td><td>Address Resolution Protocol</td></tr>
+<tr><td>DNS</td><td>Domain Name System</td></tr>
+<tr><td>HTTP</td><td>Hypertext Transfer Protocol</td></tr>
+<tr><td>IP</td><td>Internet Protocol</td></tr>
+<tr><td>IPsec</td><td>Internet Protocol Security</td></tr>
+<tr><td>LAN</td><td>Local area network</td></tr>
+<tr><td>MAC</td><td>Media Access Control address (networks), or mandatory access control (permissions)</td></tr>
+<tr><td>MAN</td><td>Metropolitan area network</td></tr>
+<tr><td>OSI</td><td>Open Systems Interconnection</td></tr>
+<tr><td>PAN</td><td>Personal area network</td></tr>
+<tr><td>SAN</td><td>Storage area network</td></tr>
+<tr><td>SMTP</td><td>Simple Mail Transfer Protocol</td></tr>
+<tr><td>SYN</td><td>Synchronize</td></tr>
+<tr><td>TCP</td><td>Transmission Control Protocol</td></tr>
+<tr><td>UDP</td><td>User Datagram Protocol</td></tr>
+<tr><td>VLAN</td><td>Virtual local area network</td></tr>
+<tr><td>WAN</td><td>Wide area network</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 4: Operations and Business Resilience, topic 42. Course lessons 4.23, 4.24, 4.25</p>
+<h1>Network basics and the layer models: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>Which medium gives the BEST protection against tapping and interference?</p>
+<ol class="options"><li>Fiber</li><li>Radio</li><li>Twisted pair</li><li>Coaxial</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>A. Fiber.</b> It uses light, so it does not radiate electrical signals and tapping is difficult.</p></details></li>
+<li><p>A visitor plugs a laptop into a wall port in the lobby and gets a company address. Which controls failed?</p>
+<ol class="options"><li>Email filter</li><li>Only antivirus</li><li>Backup</li><li>Physical control of ports and network access control</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>D. Physical control of ports and network access control.</b> The port should be off, or the network should identify devices first.</p></details></li>
+<li><p>At which OSI layer does a normal router work?</p>
+<ol class="options"><li>Layer 3</li><li>Layer 2</li><li>Layer 7</li><li>Layer 1</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>A. Layer 3.</b> It uses IP addresses to choose the way. A simple switch works at layer 2 with hardware addresses.</p></details></li>
+<li><p>Which network shape has the HIGHEST tolerance for broken lines, at the highest cost?</p>
+<ol class="options"><li>Star</li><li>Bus</li><li>Ring</li><li>Full mesh</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>D. Full mesh.</b> Every point is connected with every other. In a star, the center is the weak point.</p></details></li>
+<li><p>Internet users can reach a site by address but not by name. Which layer and which service?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>Application layer, DNS. The network layer works, because addresses can be reached.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 4: Operations and Business Resilience, topic 42. Course lessons 4.23, 4.24, 4.25</p>
+<h1>Network basics and the layer models: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>The layer models tell you where a thing works. If you know the layer, you know which attack and which control belong there.</p></div>
+<div class="callout trap"><strong>Common mistake</strong><p>A switch works at layer 2 and a router at layer 3. A "layer 3 switch" does both.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p>From 7 to 1: <b>A</b>ll <b>P</b>eople <b>S</b>eem <b>T</b>o <b>N</b>eed <b>D</b>ata <b>P</b>rocessing.</p></div>
+<h2>Self-check</h2>
+<details class="qa"><summary>Which layer handles routing?</summary><div class="inside">Layer 3, network.</div></details>
+<details class="qa"><summary>Which layer do switches use?</summary><div class="inside">Layer 2, data link.</div></details>
+<details class="qa"><summary>Which OSI layers form the TCP/IP application layer?</summary><div class="inside">5, 6 and 7.</div></details>
+<details class="qa"><summary>What is encapsulation?</summary><div class="inside">Each layer adds its own header to the data.</div></details>
+<details class="qa"><summary>What is attenuation?</summary><div class="inside">Loss of signal strength over distance.</div></details>
+<details class="qa"><summary>How many megabytes per second is 1 Gbps at most?</summary><div class="inside">125.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

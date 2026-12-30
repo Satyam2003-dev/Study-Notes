@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>38. Incident management and response | Certified Information Systems Auditor (CISA)</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 4: Operations and Business Resilience, topic 38. Course lessons 4.11, 4.12</p>
+<h1>Incident management and response</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Preparation decides the outcome. During an incident: contain first, keep evidence, communicate by plan. Afterward, learn and change something.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Put the response phases in order</li>
+<li>Audit an incident response plan</li>
+<li>Choose the right first action</li>
+</ul>
+<h2>Words</h2>
+<p><b>Event</b>: something happened. <b>Incident</b>: an event that harms or threatens security or service. <b>Breach</b>: data reached someone who should not have it.</p>
+<h2>Phases</h2>
+<div class="flow"><span>Prepare</span><span>Detect and analyze</span><span>Contain</span><span>Eradicate</span><span>Recover</span><span>Learn lessons</span></div>
+<div class="table-wrap"><table><thead><tr><th>Phase</th><th>Work</th><th>Evidence for the auditor</th></tr></thead>
+<tbody><tr><td>Prepare</td><td>Plan, team, tools, training</td><td>Approved plan, contact list</td></tr>
+<tr><td>Detect and analyze</td><td>Confirm, classify, set priority</td><td>Tickets with time and severity</td></tr>
+<tr><td>Contain</td><td>Stop the spread: isolate, block, disable account</td><td>Decision log</td></tr>
+<tr><td>Eradicate</td><td>Remove cause: malware, hole, account</td><td>Record of what was removed</td></tr>
+<tr><td>Recover</td><td>Restore clean systems, watch closely</td><td>Test before return</td></tr>
+<tr><td>Learn</td><td>Why, how to prevent it</td><td>Report with actions and dates</td></tr></tbody></table></div>
+<p>Restoring before the cause is removed invites the attacker back. NIST (National Institute of Standards and Technology)'s newer guidance (SP 800-61 revision 3, 2025) ties these activities to the six functions of its Cybersecurity Framework. The phases above are still the common exam view.</p>
+<h2>Who</h2>
+<p>Response team, manager, technical experts, legal, human resources, communications, business owner. One person speaks to the press. The team needs <b>authority in advance</b> to take a system offline.</p>
+<h2>The plan</h2>
+<div class="table-wrap"><table><thead><tr><th>Part</th><th>Question</th></tr></thead>
+<tbody><tr><td>Approval by senior management</td><td>Does the team have power?</td></tr>
+<tr><td>Definition and severity levels</td><td>What is critical?</td></tr>
+<tr><td>Roles and contacts, available offline</td><td>Can we call at night, without email?</td></tr>
+<tr><td>Escalation</td><td>Who is told, how soon?</td></tr>
+<tr><td>Legal notice</td><td>Regulators, customers, deadlines such as 72 hours under GDPR (General Data Protection Regulation)</td></tr>
+<tr><td>Evidence handling</td><td>Who may touch what?</td></tr>
+<tr><td>Playbooks</td><td>Ransomware, lost laptop, data leak</td></tr></tbody></table></div>
+<h2>Testing the plan</h2>
+<div class="flow"><span>Document review</span><span>Tabletop talk</span><span>Simulation</span><span>Live technical exercise</span></div>
+<p>In a <b>blind</b> test the defenders know little about it, or the testers get little information. In a <b>double-blind</b> test the security team is not told either, so the real response is measured. Test at least once a year (PCI DSS (Payment Card Industry Data Security Standard) demands this) and after large changes.</p>
+<h2>Useful numbers</h2>
+<p>Time to detect, time to contain, time to recover, share of incidents reported by users, repeated incidents, open lessons.</p>
+<h2>What the auditor checks</h2>
+<p>Take a sample of incidents and follow each from first alert to closure: time, class, escalation, evidence, cause, approval of closure. Also take alerts from the monitoring tool and see whether they became tickets.</p>
+<div class="callout trap"><strong>Common mistake</strong><p>After an attack is <b>confirmed</b>, the first priority is usually <b>containment</b>. If you only suspect it, first <b>verify</b>. If life is in danger, people come first.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>P-D-C-E-R-L</b>: <b>P</b>lease <b>D</b>on't <b>C</b>ry, <b>E</b>verything <b>R</b>ecovers <b>L</b>ater.</p></div>
+<h2>Worked example: ransomware on Tuesday</h2>
+<div class="table-wrap"><table><thead><tr><th>Time</th><th>Event</th><th>Phase</th></tr></thead>
+<tbody><tr><td>09:10</td><td>User reports strange file names</td><td>Detection</td></tr>
+<tr><td>09:20</td><td>Analyst confirms ransomware on two computers, priority 1</td><td>Analysis</td></tr>
+<tr><td>09:25</td><td>Both are cut from the network but <b>not switched off</b>, to keep the memory</td><td>Containment</td></tr>
+<tr><td>09:40</td><td>Legal, communication and management are informed by the list in the plan</td><td>Communication</td></tr>
+<tr><td>13:00</td><td>Way in found: mail attachment and an old office program. Accounts are reset</td><td>Eradication</td></tr>
+<tr><td>Wed 10:00</td><td>Computers built new, files restored from a backup made before the attack</td><td>Recovery</td></tr>
+<tr><td>Next week</td><td>Meeting: why was the program old? Patch rule changed, owner named</td><td>Lessons learned</td></tr></tbody></table></div>
+<figure class="code"><figcaption><span></span></figcaption><pre><code>Time to detect  : attack 08:30, report 09:10 = 40 minutes
+Time to contain : report 09:10, isolation 09:25 = 15 minutes</code></pre></figure>
+<p>What if the team had restored first and looked for the cause later? The attacker would still have the stolen password and would be back the same evening. That is why eradication comes before recovery.</p>
+<p>Also start the legal clock. If personal data is affected, some laws set short limits. Under the European data protection regulation it is 72 hours after becoming aware of it.</p>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>DSS</td><td>Data Security Standard (in PCI DSS), or Deliver, Service and Support (in COBIT)</td></tr>
+<tr><td>GDPR</td><td>General Data Protection Regulation</td></tr>
+<tr><td>NIST</td><td>National Institute of Standards and Technology</td></tr>
+<tr><td>PCI DSS</td><td>Payment Card Industry Data Security Standard</td></tr>
+<tr><td>PCI</td><td>Payment Card Industry</td></tr>
+<tr><td>SP</td><td>Special Publication</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 4: Operations and Business Resilience, topic 38. Course lessons 4.11, 4.12</p>
+<h1>Incident management and response: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>A computer is confirmed as infected and is spreading malware. What comes FIRST?</p>
+<ol class="options"><li>Delete the logs</li><li>Isolate it from the network</li><li>Inform the press</li><li>Reinstall it</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>B. Isolate it from the network.</b> Containment stops further damage and keeps evidence.</p></details></li>
+<li><p>What is MOST important when auditing an incident response plan?</p>
+<ol class="options"><li>Evidence that it was tested and updated</li><li>The number of copies</li><li>The color of severity levels</li><li>Its length</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>A. Evidence that it was tested and updated.</b> An untested plan is a guess.</p></details></li>
+<li><p>What decides the priority of an incident?</p>
+<ol class="options"><li>The age of the device</li><li>Who reports it</li><li>The order of arrival</li><li>Impact and urgency</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>D. Impact and urgency.</b> A small problem of a director is still small. Impact and urgency use resources where they protect most.</p></details></li>
+<li><p>Which phase has the MOST influence on how well all the others work?</p>
+<ol class="options"><li>Recovery</li><li>Closing the ticket</li><li>Preparation</li><li>Eradication</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>C. Preparation.</b> Plans, contacts, tools and practice must exist before the incident. They cannot be invented during it.</p></details></li>
+<li><p>Lessons learned from three ransomware cases say the same thing. What is the finding?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>Corrective actions are not carried out. The learning phase does not work: actions have no owner, date or follow-up. Report it to management as a repeated weakness.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 4: Operations and Business Resilience, topic 38. Course lessons 4.11, 4.12</p>
+<h1>Incident management and response: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Preparation decides the outcome. During an incident: contain first, keep evidence, communicate by plan. Afterward, learn and change something.</p></div>
+<div class="callout trap"><strong>Common mistake</strong><p>After an attack is <b>confirmed</b>, the first priority is usually <b>containment</b>. If you only suspect it, first <b>verify</b>. If life is in danger, people come first.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>P-D-C-E-R-L</b>: <b>P</b>lease <b>D</b>on't <b>C</b>ry, <b>E</b>verything <b>R</b>ecovers <b>L</b>ater.</p></div>
+<h2>Self-check</h2>
+<details class="qa"><summary>Name the six phases.</summary><div class="inside">Preparation, detection and analysis, containment, eradication, recovery, lessons learned.</div></details>
+<details class="qa"><summary>Event compared with incident?</summary><div class="inside">An event is any occurrence. An incident harms or threatens service or security.</div></details>
+<details class="qa"><summary>Why keep the contact list offline?</summary><div class="inside">Email and network may be down during the incident.</div></details>
+<details class="qa"><summary>What is a double-blind test?</summary><div class="inside">One in which the security team is not told, so the real response is tested.</div></details>
+<details class="qa"><summary>What is the goal of the learning phase?</summary><div class="inside">Improve controls and the plan so that it does not happen again.</div></details>
+<details class="qa"><summary>Who should talk to the media?</summary><div class="inside">Only the named spokesperson.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

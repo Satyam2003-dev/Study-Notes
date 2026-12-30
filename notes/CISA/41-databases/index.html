@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>41. Databases | Certified Information Systems Auditor (CISA)</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 4: Operations and Business Resilience, topic 41. Course lessons 4.19, 4.20, 4.21, 4.22</p>
+<h1>Databases</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>The database holds what attackers want and what the business needs. Check who can reach it directly, whether its rules keep data correct, and whether it can come back.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Explain keys, normalization and integrity</li>
+<li>Audit database access and administrators</li>
+<li>Compare ways to copy and recover a database</li>
+</ul>
+<h2>Models</h2>
+<div class="table-wrap"><table><thead><tr><th>Model</th><th>Structure</th></tr></thead>
+<tbody><tr><td>Hierarchical</td><td>Tree, each child has one parent</td></tr>
+<tr><td>Network</td><td>Records with many links</td></tr>
+<tr><td>Relational</td><td>Tables connected by keys, asked with SQL (Structured Query Language)</td></tr>
+<tr><td>Object-oriented</td><td>Objects with data and functions</td></tr>
+<tr><td>NoSQL</td><td>Documents, key-value, graphs. Flexible, for large volume</td></tr></tbody></table></div>
+<p>The <b>database management system</b> (DBMS) controls access, storage and integrity. The <b>data dictionary</b> describes the data: names, types, meaning, use.</p>
+<h2>Keys and integrity</h2>
+<div class="table-wrap"><table><thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody><tr><td>Primary key</td><td>Identifies one row. Unique and never empty</td></tr>
+<tr><td>Candidate key</td><td>Could be the primary key</td></tr>
+<tr><td>Alternate key</td><td>A candidate that was not chosen</td></tr>
+<tr><td>Foreign key</td><td>Points to a primary key in another table</td></tr>
+<tr><td>Composite key</td><td>Made of several columns</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>Integrity</th><th>Rule</th></tr></thead>
+<tbody><tr><td>Entity</td><td>Every row has a primary key that is not empty</td></tr>
+<tr><td>Referential</td><td>A foreign key must point to an existing row. No order without a customer</td></tr>
+<tr><td>Domain</td><td>Values fit the type and range</td></tr></tbody></table></div>
+<p><b>Normalization</b> removes duplicate data to avoid conflicts. <b>Denormalization</b> brings some back for speed. That is acceptable if there is a reason and a control against differences.</p>
+<h2>Transactions: ACID</h2>
+<ul>
+<li><b>Atomicity</b>: all or nothing.</li>
+<li><b>Consistency</b>: rules hold before and after.</li>
+<li><b>Isolation</b>: transactions do not disturb each other.</li>
+<li><b>Durability</b>: once saved, it stays.</li>
+</ul>
+<p><b>Concurrency control</b> (locks) stops two users from overwriting each other. <b>Commit</b> saves, <b>rollback</b> undoes.</p>
+<h2>Security</h2>
+<div class="table-wrap"><table><thead><tr><th>Risk</th><th>Control</th></tr></thead>
+<tbody><tr><td>SQL injection</td><td>Parameterized queries, input checks, least privilege for the application</td></tr>
+<tr><td>Powerful administrator</td><td>Named accounts, activity log outside their control, no business duties</td></tr>
+<tr><td>Direct access around the application</td><td>Block it, or log and approve each use</td></tr>
+<tr><td>Default accounts</td><td>Change or remove</td></tr>
+<tr><td>Theft of files or backups</td><td>Encryption, keys stored elsewhere</td></tr>
+<tr><td>Too much shown</td><td><b>Views</b>, masking, column rights</td></tr>
+<tr><td>Guessing secrets from many small answers</td><td>Limits on <b>inference and aggregation</b></td></tr>
+<tr><td>Unpatched software</td><td>Patch process</td></tr></tbody></table></div>
+<p>The database administrator (DBA) needs strong rights. The answer is not to remove them but to <b>watch</b> them.</p>
+<h2>Staying available</h2>
+<div class="table-wrap"><table><thead><tr><th>Method</th><th>How</th><th>Loss of data</th></tr></thead>
+<tbody><tr><td>Backup</td><td>Copy at a point in time</td><td>Since the last copy</td></tr>
+<tr><td>Electronic vaulting</td><td>Sends backups in batches to another site</td><td>Since the last batch</td></tr>
+<tr><td>Log shipping</td><td>Sends transaction logs regularly and applies them</td><td>Minutes</td></tr>
+<tr><td>Remote journaling</td><td>Sends each transaction log entry almost at once</td><td>Very little</td></tr>
+<tr><td>Shadowing, replication</td><td>Live second database</td><td>Near zero</td></tr>
+<tr><td>Cluster</td><td>Several servers, one service</td><td>Protects against server failure</td></tr></tbody></table></div>
+<p>Replication also copies <b>mistakes and attacks</b> at once. It does not replace a backup.</p>
+<div class="callout trap"><strong>Common mistake</strong><p>Referential integrity is about links <b>between</b> tables. Entity integrity is about the primary key <b>in</b> a table.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>ACID</b> (Atomicity, consistency, isolation, durability) keeps transactions clean.</p></div>
+<h2>Worked example: why a transfer must be all or nothing</h2>
+<p>Transfer 500 from account A to account B:</p>
+<figure class="code"><figcaption><span></span></figcaption><pre><code>BEGIN;
+UPDATE accounts SET balance = balance - 500 WHERE id = 'A';
+UPDATE accounts SET balance = balance + 500 WHERE id = 'B';
+COMMIT;</code></pre></figure>
+<div class="table-wrap"><table><thead><tr><th>Event</th><th>Without a transaction</th><th>With a transaction</th></tr></thead>
+<tbody><tr><td>Power fails between the two lines</td><td>500 has vanished</td><td>Both lines are undone (<b>atomic</b>)</td></tr>
+<tr><td>Rule "balance not below 0" is broken</td><td>Wrong balance is stored</td><td>Whole transfer is refused (<b>consistent</b>)</td></tr>
+<tr><td>Two transfers from A at once</td><td>Both read the same balance, one is lost</td><td>One waits for the other (<b>isolated</b>)</td></tr>
+<tr><td>Power fails after COMMIT</td><td>Perhaps lost</td><td>Still there after restart (<b>durable</b>)</td></tr></tbody></table></div>
+<p>Now the auditor's view. An administrator can write <code>UPDATE accounts SET balance = 9000 WHERE id = 'X';</code> directly. All four properties hold, the database is technically perfect, and it is still fraud. ACID protects against <b>failure</b>, not against <b>people</b>. For people you need separate duties, monitoring of privileged users with a log they cannot change, and a comparison with the ledger.</p>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>ACID</td><td>Atomicity, consistency, isolation, durability</td></tr>
+<tr><td>DBA</td><td>Database administrator</td></tr>
+<tr><td>DBMS</td><td>Database management system</td></tr>
+<tr><td>SQL</td><td>Structured Query Language</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 4: Operations and Business Resilience, topic 41. Course lessons 4.19, 4.20, 4.21, 4.22</p>
+<h1>Databases: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>An order exists for a customer who is not in the customer table. Which rule failed?</p>
+<ol class="options"><li>Domain integrity</li><li>Referential integrity</li><li>Durability</li><li>Entity integrity</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>B. Referential integrity.</b> The foreign key points to nothing.</p></details></li>
+<li><p>What is the BEST control over database administrators?</p>
+<ol class="options"><li>Independent review of logs that they cannot change</li><li>Remove all rights</li><li>Yearly training</li><li>Longer passwords</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>A. Independent review of logs that they cannot change.</b> They need the rights, so detection must be independent.</p></details></li>
+<li><p>What is the purpose of normalization?</p>
+<ol class="options"><li>To speed up backups</li><li>To hide columns from users</li><li>To store each fact only once and avoid contradictions</li><li>To encrypt tables</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>C. To store each fact only once and avoid contradictions.</b> If an address is stored in five places, one of them will be old. Denormalization for speed is possible, but should be a documented decision.</p></details></li>
+<li><p>A clerk may see each single salary band, but combines several allowed queries to find one person's salary. What is this called?</p>
+<ol class="options"><li>Replication</li><li>Hashing</li><li>Inference</li><li>Rollback</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>C. Inference.</b> Secret facts are concluded from allowed data. Limits on small result groups are one control.</p></details></li>
+<li><p>Users read the database directly with a spreadsheet tool. Why is this a risk even if they only read?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>They bypass the access rules and logs of the application and may see all rows. Data leaves in files without control. Offer limited views, named accounts and logging, or a reporting system.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 4: Operations and Business Resilience, topic 41. Course lessons 4.19, 4.20, 4.21, 4.22</p>
+<h1>Databases: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>The database holds what attackers want and what the business needs. Check who can reach it directly, whether its rules keep data correct, and whether it can come back.</p></div>
+<div class="callout trap"><strong>Common mistake</strong><p>Referential integrity is about links <b>between</b> tables. Entity integrity is about the primary key <b>in</b> a table.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>ACID</b> (Atomicity, consistency, isolation, durability) keeps transactions clean.</p></div>
+<h2>Self-check</h2>
+<details class="qa"><summary>Primary compared with foreign key?</summary><div class="inside">A primary key identifies a row. A foreign key links to a primary key elsewhere.</div></details>
+<details class="qa"><summary>Why normalize?</summary><div class="inside">To reduce duplicates and conflicting data.</div></details>
+<details class="qa"><summary>What does atomicity mean?</summary><div class="inside">A transaction happens completely or not at all.</div></details>
+<details class="qa"><summary>Best defense against SQL injection?</summary><div class="inside">Parameterized queries, with input checks and least privilege.</div></details>
+<details class="qa"><summary>Vaulting compared with journaling?</summary><div class="inside">Vaulting sends backups in batches. Journaling sends transaction records almost at once.</div></details>
+<details class="qa"><summary>Is replication a backup?</summary><div class="inside">No. It repeats errors and deletions.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

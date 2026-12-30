@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>37. Infrastructure and architecture | Certified Information Systems Auditor (CISA)</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 4: Operations and Business Resilience, topic 37. Course lessons 4.6, 4.7, 4.8, 4.10</p>
+<h1>Infrastructure and architecture</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Know what each part does, then ask three things: is it still supported, is it hardened, and what stops if it fails?</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Describe a multi-tier application</li>
+<li>Name the main hardware parts and their risks</li>
+<li>Audit maintenance and operating systems</li>
+</ul>
+<h2>How an application is built</h2>
+<div class="flow"><span>User's browser</span><span>Web tier</span><span>Application tier</span><span>Database tier</span></div>
+<div class="table-wrap"><table><thead><tr><th>Tier</th><th>Risk</th><th>Control point</th></tr></thead>
+<tbody><tr><td>Front end</td><td>Anything here can be changed by the user</td><td>Never trust checks in the browser alone</td></tr>
+<tr><td>Application</td><td>Logic errors, weak access checks</td><td>Checks repeated on the server</td></tr>
+<tr><td>Database</td><td>Theft of all data</td><td>Private network, least privilege, encryption</td></tr>
+<tr><td>API (Application programming interface)</td><td>Exposed or forgotten interface</td><td>Authentication, limits, inventory, versions</td></tr>
+<tr><td><b>Middleware</b></td><td>Connects programs</td><td>Patching, protected queues</td></tr></tbody></table></div>
+<p>Tiers belong on separate network zones. The database is never directly on the internet.</p>
+<h2>Hardware</h2>
+<div class="table-wrap"><table><thead><tr><th>Part</th><th>Job</th><th>Audit point</th></tr></thead>
+<tbody><tr><td>Processor (CPU), graphics processor (GPU)</td><td>Calculates, GPU does many small tasks at once</td><td>Capacity</td></tr>
+<tr><td>Memory (RAM)</td><td>Working space, lost without power</td><td>May contain secrets, matters in forensics</td></tr>
+<tr><td>Disk (HDD (Hard disk drive), SSD)</td><td>Permanent storage</td><td>Encryption, safe disposal, health</td></tr>
+<tr><td>Firmware, UEFI (Unified Extensible Firmware Interface)</td><td>Starts the machine</td><td>Secure Boot, password, updates</td></tr>
+<tr><td>USB ports</td><td>Connect devices</td><td>Block or control, because they carry data out and malware in</td></tr>
+<tr><td>Power supply, fans</td><td>Keep it alive</td><td>Spare parts</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>Server roles</th><th>Note</th></tr></thead>
+<tbody><tr><td>File, print, web, mail, database, proxy, directory</td><td>One main job per server is easier to secure</td></tr>
+<tr><td>Appliance</td><td>A box for one job, such as a firewall. Still needs patches</td></tr>
+<tr><td>Load balancer</td><td>Shares work between servers</td></tr></tbody></table></div>
+<h2>Operating system</h2>
+<p>It manages memory, processes, files, devices and users. Audit points: supported version, patches, unused services off, default accounts changed, audit log on, file rights, administrators few, and settings compared with a <b>baseline</b> such as the CIS Benchmarks. <b>Parameters</b> decide how it behaves, so check who can change them.</p>
+<h2>Preventive maintenance</h2>
+<p>Maintenance follows the maker's plan and avoids busy times. Check the plan, the log, the contract and who is with the outside technician. <b>Static electricity</b> can kill parts without a sign, so technicians use wrist straps and the room keeps proper humidity.</p>
+<p>Hardware monitoring reports: <b>availability</b>, <b>errors</b>, <b>utilization</b>. A machine always above 85 to 95% needs attention. One that is always low may be wasted money.</p>
+<h2>Core network services</h2>
+<div class="table-wrap"><table><thead><tr><th>Service</th><th>Does</th><th>Risk</th></tr></thead>
+<tbody><tr><td>DNS (Domain Name System)</td><td>Turns names into addresses</td><td>False answers send users to a fake site</td></tr>
+<tr><td>DHCP (Dynamic Host Configuration Protocol)</td><td>Hands out addresses</td><td>A false server or an unknown device joins</td></tr>
+<tr><td>NTP (Network Time Protocol)</td><td>Sets the clocks</td><td>Logs with different times cannot be compared</td></tr></tbody></table></div>
+<div class="callout trap"><strong>Common mistake</strong><p>Checks in the browser help users. They are not a security control. The server must check again.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p>For each part: <b>S</b>upported? <b>H</b>ardened? <b>S</b>pare? Think "<b>SHS</b>".</p></div>
+<h2>Worked example: follow a purchase through three tiers</h2>
+<p>A customer changes the price in the browser from 90 to 9 and presses "buy".</p>
+<div class="table-wrap"><table><thead><tr><th>Tier</th><th>What it should do</th><th>What happens here</th></tr></thead>
+<tbody><tr><td>Presentation (browser)</td><td>Show the page and help with input</td><td>Customer changes the value with simple tools</td></tr>
+<tr><td>Application (server)</td><td>Look up the true price again and calculate</td><td><b>It trusts the price from the browser</b></td></tr>
+<tr><td>Data (database)</td><td>Accept only orders from the application account</td><td>Stores the order at 9</td></tr></tbody></table></div>
+<p>All servers are patched, the firewall works and the traffic is encrypted. The fraud still succeeds, because the error is in the design. Everything that comes from the user's device can be changed by the user. So checks in the browser are for comfort, and checks on the server are for security.</p>
+<p><b>How the auditor tests it:</b> in the test system, send an order with a changed price and see whether it is refused. Then search the production data for orders where the price differs from the price list on that day. The first test shows the weakness, the second shows whether anyone used it.</p>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>API</td><td>Application programming interface</td></tr>
+<tr><td>CIS</td><td>Center for Internet Security (benchmarks), or continuous and intermittent simulation (audit technique)</td></tr>
+<tr><td>CPU</td><td>Central processing unit</td></tr>
+<tr><td>DHCP</td><td>Dynamic Host Configuration Protocol</td></tr>
+<tr><td>DNS</td><td>Domain Name System</td></tr>
+<tr><td>GPU</td><td>Graphics processing unit</td></tr>
+<tr><td>HDD</td><td>Hard disk drive</td></tr>
+<tr><td>NTP</td><td>Network Time Protocol</td></tr>
+<tr><td>RAM</td><td>Random-access memory</td></tr>
+<tr><td>SSD</td><td>Solid-state drive</td></tr>
+<tr><td>UEFI</td><td>Unified Extensible Firmware Interface</td></tr>
+<tr><td>USB</td><td>Universal Serial Bus</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 4: Operations and Business Resilience, topic 37. Course lessons 4.6, 4.7, 4.8, 4.10</p>
+<h1>Infrastructure and architecture: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>An application checks the discount limit only in the browser. What is the risk?</p>
+<ol class="options"><li>Slow pages</li><li>A user can change the request and get any discount</li><li>Lost backup</li><li>Wrong colors</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>B. A user can change the request and get any discount.</b> Everything that runs on the user's machine can be changed.</p></details></li>
+<li><p>Why does an auditor care that all servers have the same time?</p>
+<ol class="options"><li>Lower license cost</li><li>Events in different logs can be put in order</li><li>Employees leave on time</li><li>Backups are smaller</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>B. Events in different logs can be put in order.</b> Without it, an investigation cannot rebuild what happened.</p></details></li>
+<li><p>Which design BEST avoids a single point of failure for a web application?</p>
+<ol class="options"><li>One very strong server</li><li>A longer support contract</li><li>Two or more servers behind redundant load balancers</li><li>A larger disk</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>C. Two or more servers behind redundant load balancers.</b> If one part fails, another takes over. Note that a single load balancer would only move the weak point.</p></details></li>
+<li><p>A preventive maintenance schedule exists, but half the visits were skipped because the machines "ran well". What is the auditor's concern?</p>
+<ol class="options"><li>Higher risk of sudden failure, and possibly loss of the guarantee</li><li>Old manuals</li><li>Too many visitors</li><li>Too much spending</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>A. Higher risk of sudden failure, and possibly loss of the guarantee.</b> The purpose is to act before the failure. Good running today is no evidence for tomorrow.</p></details></li>
+<li><p>A server works at 97% of capacity each afternoon. What do you ask for?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>Trend data, the capacity plan, the business forecast, effects on response time, and the decision taken. Without a plan, a failure at a busy time is likely.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 4: Operations and Business Resilience, topic 37. Course lessons 4.6, 4.7, 4.8, 4.10</p>
+<h1>Infrastructure and architecture: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Know what each part does, then ask three things: is it still supported, is it hardened, and what stops if it fails?</p></div>
+<div class="callout trap"><strong>Common mistake</strong><p>Checks in the browser help users. They are not a security control. The server must check again.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p>For each part: <b>S</b>upported? <b>H</b>ardened? <b>S</b>pare? Think "<b>SHS</b>".</p></div>
+<h2>Self-check</h2>
+<details class="qa"><summary>Name the three tiers of a web application.</summary><div class="inside">Web, application and database.</div></details>
+<details class="qa"><summary>What is middleware?</summary><div class="inside">Software that connects different applications.</div></details>
+<details class="qa"><summary>What does Secure Boot do?</summary><div class="inside">It lets only signed, trusted software start the machine.</div></details>
+<details class="qa"><summary>Which report shows if a machine is overloaded?</summary><div class="inside">The utilization report.</div></details>
+<details class="qa"><summary>What does DHCP do?</summary><div class="inside">It gives network addresses and settings to devices automatically.</div></details>
+<details class="qa"><summary>What is a baseline used for?</summary><div class="inside">To compare actual settings with approved ones.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

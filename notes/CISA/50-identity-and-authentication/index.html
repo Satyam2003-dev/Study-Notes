@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>50. Identity, authentication and single sign-on | Certified Information Systems Auditor (CISA)</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 5: Protection of Information Assets, topic 50. Course lessons 5.9, 5.10, 5.11, 5.12</p>
+<h1>Identity, authentication and single sign-on</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Who are you, prove it, what may you do, and what did you do? If one of these four is weak, the others lose their value.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Follow an identity from hiring to leaving</li>
+<li>Read biometric error rates</li>
+<li>Audit multi-factor login and single sign-on</li>
+</ul>
+<h2>IAAA</h2>
+<div class="table-wrap"><table><thead><tr><th>Step</th><th>Example</th><th>Audit question</th></tr></thead>
+<tbody><tr><td>Identification</td><td>User name</td><td>Is each account tied to one person?</td></tr>
+<tr><td>Authentication</td><td>Password and code</td><td>Is it strong enough for the risk?</td></tr>
+<tr><td>Authorization</td><td>Role "clerk"</td><td>Is it the least needed, and approved?</td></tr>
+<tr><td>Accountability</td><td>Log</td><td>Can actions be traced to a person?</td></tr></tbody></table></div>
+<p>Shared accounts break accountability.</p>
+<h2>Life cycle</h2>
+<div class="flow"><span>Request</span><span>Approval by the data owner</span><span>Create</span><span>Review regularly</span><span>Change when the job changes</span><span>Disable on leaving</span><span>Delete</span></div>
+<p><b>Best test for leavers</b>: take the list from human resources, compare it with active accounts, and look at the dates. <b>Access review</b>: owners confirm rights, mostly each quarter for high rights. A review in which every right is always confirmed was probably not done.</p>
+<h2>Access models</h2>
+<div class="table-wrap"><table><thead><tr><th>Model</th><th>Who decides</th><th>Use</th></tr></thead>
+<tbody><tr><td>DAC, discretionary</td><td>The owner of the file</td><td>Normal office</td></tr>
+<tr><td>MAC, mandatory</td><td>Labels and clearance, set centrally</td><td>Military</td></tr>
+<tr><td>RBAC, role-based</td><td>The job role</td><td>Companies</td></tr>
+<tr><td>ABAC, attribute-based</td><td>Rules on user, device, place, time</td><td>Cloud, Zero Trust</td></tr></tbody></table></div>
+<h2>Factors</h2>
+<p>Something you <b>know</b>, <b>have</b> or <b>are</b>. Multi-factor needs <b>different</b> kinds. Password plus PIN is still one factor. Strength from low to high: SMS code, app code, push with number matching, security key or <b>passkey</b>, which resist phishing.</p>
+<p>Audit: which accounts have <b>no</b> multi-factor login, who approved the exceptions, how a lost device is replaced (attackers call the help desk), and whether old protocols go around it.</p>
+<h2>Biometrics</h2>
+<div class="table-wrap"><table><thead><tr><th>Rate</th><th>Meaning</th><th>Effect</th></tr></thead>
+<tbody><tr><td>FRR, false rejection (type I)</td><td>Right person refused</td><td>Annoying</td></tr>
+<tr><td>FAR, false acceptance (type II)</td><td>Wrong person accepted</td><td><b>Dangerous</b></td></tr>
+<tr><td>EER or CER (Crossover error rate)</td><td>Point where both are equal</td><td>Lower is better, for comparing products</td></tr></tbody></table></div>
+<p>For high security, set the device to a low FAR and accept more false rejections. Store templates encrypted, because a finger cannot be replaced. Check privacy law, hygiene, and a way in for people who cannot use it.</p>
+<h2>Single sign-on</h2>
+<p>One login opens many systems. <b>Reduced sign-on</b> means fewer logins, but not one for all.</p>
+<div class="table-wrap"><table><thead><tr><th>Good</th><th>Bad</th></tr></thead>
+<tbody><tr><td>One strong password, fewer resets</td><td>One stolen login opens everything</td></tr>
+<tr><td>Quick removal of access</td><td>Single point of failure</td></tr>
+<tr><td>Central log</td><td>Old systems may not fit</td></tr></tbody></table></div>
+<p>So combine it with multi-factor login, short sessions and a spare system.</p>
+<div class="table-wrap"><table><thead><tr><th>Technology</th><th>Use</th></tr></thead>
+<tbody><tr><td>Kerberos</td><td>Inside a Windows domain, with tickets from a key distribution center. Clocks must agree</td></tr>
+<tr><td>SAML (Security Assertion Markup Language)</td><td>Web login between companies</td></tr>
+<tr><td>OAuth (Open Authorization) 2.0</td><td>Permission for an app to use data. Not a login by itself</td></tr>
+<tr><td>OpenID Connect</td><td>Login on top of OAuth</td></tr>
+<tr><td>RADIUS (Remote Authentication Dial-In User Service), TACACS+ (Terminal Access Controller Access-Control System Plus)</td><td>Login for network access and devices</td></tr></tbody></table></div>
+<p><b>Federation</b> means trust between organizations: your partner checks the user, you decide the rights.</p>
+<div class="callout trap"><strong>Common mistake</strong><p>The most dangerous biometric error is <b>false acceptance</b>, not false rejection.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p>F<b>A</b>R: <b>a</b>ttacker in. F<b>R</b>R: <b>r</b>ight person out.</p></div>
+<h2>Worked example: count the factors</h2>
+<div class="table-wrap"><table><thead><tr><th>Login</th><th>Factors</th><th>Verdict</th></tr></thead>
+<tbody><tr><td>Password + PIN</td><td>2 × know</td><td>One factor. Not multi-factor</td></tr>
+<tr><td>Bank card + PIN</td><td>Have + know</td><td>Two factors</td></tr>
+<tr><td>Fingerprint + face</td><td>2 × are</td><td>One factor</td></tr>
+<tr><td>Password + code by text message</td><td>Know + have</td><td>Two factors, but the text can be intercepted</td></tr>
+<tr><td>Password + hardware security key</td><td>Know + have</td><td>Two factors, and it resists false websites</td></tr></tbody></table></div>
+<p>Now a choice between two fingerprint readers for a laboratory:</p>
+<div class="table-wrap"><table><thead><tr><th>Reader</th><th>False acceptance (FAR)</th><th>False rejection (FRR)</th><th>Equal error rate</th></tr></thead>
+<tbody><tr><td>X</td><td>0.01%</td><td>4%</td><td>1.5%</td></tr>
+<tr><td>Y</td><td>1.5%</td><td>0.5%</td><td>0.9%</td></tr></tbody></table></div>
+<p>Y is the more accurate device overall, since its equal error rate is lower. In a laboratory with dangerous material, however, letting in the wrong person is the worst mistake. As set now, X is the safer one, and staff have to try twice now and then. For the door of a fitness club, Y would be right. "Best" depends on which error costs more. Many readers can also be adjusted, so ask for the figures at the setting you will really use.</p>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>ABAC</td><td>Attribute-based access control</td></tr>
+<tr><td>CER</td><td>Crossover error rate</td></tr>
+<tr><td>DAC</td><td>Discretionary access control</td></tr>
+<tr><td>EER</td><td>Equal error rate</td></tr>
+<tr><td>FAR</td><td>False acceptance rate</td></tr>
+<tr><td>FRR</td><td>False rejection rate</td></tr>
+<tr><td>IAAA</td><td>Identification, authentication, authorization, accountability</td></tr>
+<tr><td>MAC</td><td>Media Access Control address (networks), or mandatory access control (permissions)</td></tr>
+<tr><td>OAuth</td><td>Open Authorization</td></tr>
+<tr><td>PIN</td><td>Personal identification number</td></tr>
+<tr><td>RADIUS</td><td>Remote Authentication Dial-In User Service</td></tr>
+<tr><td>RBAC</td><td>Role-based access control</td></tr>
+<tr><td>SAML</td><td>Security Assertion Markup Language</td></tr>
+<tr><td>SMS</td><td>Short Message Service</td></tr>
+<tr><td>TACACS+</td><td>Terminal Access Controller Access-Control System Plus</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 5: Protection of Information Assets, topic 50. Course lessons 5.9, 5.10, 5.11, 5.12</p>
+<h1>Identity, authentication and single sign-on: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>Which finding is MOST serious?</p>
+<ol class="options"><li>Users dislike tokens</li><li>One system is outside single sign-on</li><li>Accounts of dismissed employees are active</li><li>Passwords expire every 180 days</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>C. Accounts of dismissed employees are active.</b> A person with a motive still has access.</p></details></li>
+<li><p>Which device is BEST for a high-security room?</p>
+<ol class="options"><li>FAR 0.001%, FRR 3%</li><li>FAR 1%, FRR 1%</li><li>FAR 2%, FRR 0.1%</li><li>EER 5%</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>A. FAR 0.001%, FRR 3%.</b> It accepts the fewest wrong people.</p></details></li>
+<li><p>What is the GREATEST risk of single sign-on?</p>
+<ol class="options"><li>One stolen login opens many systems</li><li>Slow login</li><li>Too many passwords</li><li>More calls to the help desk</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>A. One stolen login opens many systems.</b> The gain in comfort concentrates the risk. So combine it with multi-factor authentication and good monitoring.</p></details></li>
+<li><p>Which access model gives rights by job function?</p>
+<ol class="options"><li>Discretionary</li><li>Random</li><li>Mandatory</li><li>Role-based</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>D. Role-based.</b> Users get roles and roles hold the rights. A change of job means a change of role, which is easy to review.</p></details></li>
+<li><p>The bank uses password and a secret question. The report calls it multi-factor. Do you agree?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>No. Both are things the user knows. Add something the user has or is, such as a security key or an app on a registered phone.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 5: Protection of Information Assets, topic 50. Course lessons 5.9, 5.10, 5.11, 5.12</p>
+<h1>Identity, authentication and single sign-on: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Who are you, prove it, what may you do, and what did you do? If one of these four is weak, the others lose their value.</p></div>
+<div class="callout trap"><strong>Common mistake</strong><p>The most dangerous biometric error is <b>false acceptance</b>, not false rejection.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p>F<b>A</b>R: <b>a</b>ttacker in. F<b>R</b>R: <b>r</b>ight person out.</p></div>
+<h2>Self-check</h2>
+<details class="qa"><summary>What does IAAA stand for?</summary><div class="inside">Identification, authentication, authorization, accountability.</div></details>
+<details class="qa"><summary>What are the three factor types?</summary><div class="inside">Know, have, are.</div></details>
+<details class="qa"><summary>FAR compared with FRR?</summary><div class="inside">FAR accepts an impostor. FRR rejects a real user.</div></details>
+<details class="qa"><summary>Main risk of single sign-on?</summary><div class="inside">One stolen login gives access to all systems, and one failure stops all.</div></details>
+<details class="qa"><summary>Who should approve access to data?</summary><div class="inside">The data owner.</div></details>
+<details class="qa"><summary>Which protocol uses tickets in a Windows domain?</summary><div class="inside">Kerberos.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>54. Physical and environmental controls | Certified Information Systems Auditor (CISA)</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 5: Protection of Information Assets, topic 54. Course lessons 5.22, 5.23</p>
+<h1>Physical and environmental controls</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Anyone who can touch the server can bypass most of its security. Heat, water and power can do as much harm as an attacker.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Test physical access</li>
+<li>Choose a fire suppression system</li>
+<li>Name power problems and their controls</li>
+</ul>
+<h2>Physical access</h2>
+<div class="flow"><span>Fence and light</span><span>Building entrance</span><span>Reception</span><span>Office zone</span><span>Server room</span><span>Locked rack</span></div>
+<div class="table-wrap"><table><thead><tr><th>Control</th><th>Note</th></tr></thead>
+<tbody><tr><td>Badge system</td><td>Rights by role, log, removed on leaving</td></tr>
+<tr><td>Lock types</td><td>Key, code, electronic, biometric. Codes must change</td></tr>
+<tr><td>Mantrap (access control vestibule)</td><td>Two doors, one person. Stops <b>tailgating</b></td></tr>
+<tr><td>Guards</td><td>Can judge, but cost money and can be deceived</td></tr>
+<tr><td>Cameras (CCTV)</td><td>Detect and deter. Check blind spots, storage time and privacy</td></tr>
+<tr><td>Visitors</td><td>Identity, sign in, badge, <b>escort</b>, sign out</td></tr>
+<tr><td>Deliveries</td><td>Separate area</td></tr>
+<tr><td>Computer center</td><td>No signs, no windows, not in the basement or on the top floor</td></tr></tbody></table></div>
+<p><b>Tailgating</b>: someone follows without knowledge. <b>Piggybacking</b>: with consent.</p>
+<p>Audit: compare badge rights with the staff list, walk around, look for doors held open, try (with permission) to get in, watch a visitor's way, look above false ceilings and under raised floors, where walls may end too early.</p>
+<h2>Fire</h2>
+<div class="table-wrap"><table><thead><tr><th>Agent or system</th><th>Fits</th><th>Note</th></tr></thead>
+<tbody><tr><td>Wet pipe</td><td>Offices</td><td>Water always in the pipe. Reliable, may leak</td></tr>
+<tr><td>Dry pipe</td><td>Cold places</td><td>Air in the pipe, water comes on alarm</td></tr>
+<tr><td><b>Pre-action</b></td><td>Computer rooms with water</td><td>Needs two events, so fewer accidents</td></tr>
+<tr><td>Deluge</td><td>High danger areas</td><td>All heads open</td></tr>
+<tr><td>FM-200, Novec 1230, inert gas</td><td>Computer rooms</td><td>No harm to equipment. Room must be tight</td></tr>
+<tr><td>CO2</td><td>Rooms with <b>no people</b></td><td>Takes away oxygen, deadly</td></tr>
+<tr><td>Halon</td><td>Old</td><td>Harms the ozone layer, production has ended</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>Fire class (US)</th><th>Burning</th><th>Use</th></tr></thead>
+<tbody><tr><td>A</td><td>Paper, wood</td><td>Water</td></tr>
+<tr><td>B</td><td>Liquids</td><td>Foam, CO2</td></tr>
+<tr><td>C</td><td>Electrical</td><td>CO2, gas, <b>never water</b></td></tr>
+<tr><td>D</td><td>Metals</td><td>Special powder</td></tr></tbody></table></div>
+<p>Detectors: smoke, heat, flame, above the ceiling and <b>under the raised floor</b>. Hand extinguishers near doors with a current check date. Emergency power-off switch, protected against accident. FM-200 is safe for the ozone layer but is a strong greenhouse gas, so some countries reduce its use.</p>
+<h2>Power</h2>
+<div class="table-wrap"><table><thead><tr><th>Problem</th><th>Meaning</th><th>Control</th></tr></thead>
+<tbody><tr><td>Blackout</td><td>No power</td><td>UPS, then generator</td></tr>
+<tr><td>Brownout, sag</td><td>Low voltage</td><td>UPS, regulator</td></tr>
+<tr><td>Surge, spike</td><td>High voltage</td><td>Surge protection</td></tr>
+<tr><td>Noise</td><td>Interference</td><td>Filter</td></tr></tbody></table></div>
+<p>A <b>UPS</b> covers minutes, a <b>generator</b> covers hours or days. Check load, battery age, fuel, test under real load, and two feeds from different stations.</p>
+<h2>Climate and water</h2>
+<p>Temperature about 18 to 27 °C at the device inlet. Humidity about 40 to 60%: too dry gives <b>static electricity</b>, too wet gives <b>corrosion</b>. (The course says 40 to 50%.) Water detectors under the floor. Cold and hot aisles. Alarms must reach a person at night.</p>
+<div class="callout trap"><strong>Common mistake</strong><p>For people <b>and</b> equipment choose a clean gas or a pre-action system. CO2 is wrong wherever people work.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>B</b>lack is out, <b>B</b>rown is low, <b>S</b>urge is high.</p></div>
+<h2>Worked example: a walk through the server room</h2>
+<div class="table-wrap"><table><thead><tr><th>You see</th><th>Risk</th><th>Recommendation</th></tr></thead>
+<tbody><tr><td>Door held open with a chair, "because of the heat"</td><td>Anyone can enter</td><td>Repair the cooling, alarm for open doors</td></tr>
+<tr><td>Visitor book with first names only</td><td>No proof of who was there</td><td>Full name, company, host, time in and out</td></tr>
+<tr><td>Water pipe above the racks</td><td>Leak destroys servers</td><td>Move it, or add a tray and a sensor</td></tr>
+<tr><td>Water sprinkler, always filled</td><td>Damage by a small leak</td><td>Pre-action system or clean gas</td></tr>
+<tr><td>Cardboard boxes in the corner</td><td>Fire load, dust</td><td>Remove, forbid storage</td></tr>
+<tr><td>UPS from 2017, never tested</td><td>Batteries last some years only</td><td>Load test, replacement plan</td></tr>
+<tr><td>Both power cables in one socket strip</td><td>Two power supplies, one weak point</td><td>Separate circuits</td></tr></tbody></table></div>
+<p>Notice the first row. The visible fault is the open door, the cause is the cooling. If you only write "keep the door closed", the chair will be back tomorrow.</p>
+<p>You need no special tool for this kind of audit, but you must go there. A photo sent by the operator would not have shown the chair. And go once without notice, or at least at another time than announced.</p>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>CCTV</td><td>Closed-circuit television</td></tr>
+<tr><td>CO2</td><td>Carbon dioxide</td></tr>
+<tr><td>UPS</td><td>Uninterruptible power supply</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 5: Protection of Information Assets, topic 54. Course lessons 5.22, 5.23</p>
+<h1>Physical and environmental controls: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>Which control BEST prevents tailgating?</p>
+<ol class="options"><li>Camera</li><li>Mantrap</li><li>Badge log</li><li>Sign</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>B. Mantrap.</b> It lets in one person at a time. A camera only records.</p></details></li>
+<li><p>What is the BEST choice for a staffed server room?</p>
+<ol class="options"><li>Wet pipe</li><li>Halon</li><li>Clean gas such as FM-200</li><li>CO2</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>C. Clean gas such as FM-200.</b> It puts out the fire without harming people or equipment at design levels.</p></details></li>
+<li><p>What is the MAIN purpose of a UPS?</p>
+<ol class="options"><li>To lower the power bill</li><li>To run the building for days</li><li>To bridge the time until the generator runs or systems are shut down cleanly</li><li>To cool the servers</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>C. To bridge the time until the generator runs or systems are shut down cleanly.</b> Batteries last minutes to a few hours. For longer outages a generator with fuel is needed.</p></details></li>
+<li><p>Which system is safest when people work in the room?</p>
+<ol class="options"><li>A clean agent such as FM-200 with an alarm before release</li><li>No extinguishing system</li><li>Halon, newly installed</li><li>Carbon dioxide gas</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>A. A clean agent such as FM-200 with an alarm before release.</b> Carbon dioxide displaces the oxygen and can kill. New Halon is banned because it harms the ozone layer. An alarm and time to leave are still needed.</p></details></li>
+<li><p>The generator is tested monthly without load. What is missing?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>A test with the real load, including the automatic switch and the time until it takes over from the UPS. Also check fuel and its age.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 5: Protection of Information Assets, topic 54. Course lessons 5.22, 5.23</p>
+<h1>Physical and environmental controls: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Anyone who can touch the server can bypass most of its security. Heat, water and power can do as much harm as an attacker.</p></div>
+<div class="callout trap"><strong>Common mistake</strong><p>For people <b>and</b> equipment choose a clean gas or a pre-action system. CO2 is wrong wherever people work.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>B</b>lack is out, <b>B</b>rown is low, <b>S</b>urge is high.</p></div>
+<h2>Self-check</h2>
+<details class="qa"><summary>Tailgating compared with piggybacking?</summary><div class="inside">Tailgating is without knowledge. Piggybacking is with consent.</div></details>
+<details class="qa"><summary>What makes a pre-action system safer for computers?</summary><div class="inside">Two events are needed before water flows.</div></details>
+<details class="qa"><summary>Which problem does low humidity cause?</summary><div class="inside">Static electricity.</div></details>
+<details class="qa"><summary>What does a UPS do?</summary><div class="inside">It bridges short outages until a generator starts or systems shut down.</div></details>
+<details class="qa"><summary>Which fire class is electrical in the US?</summary><div class="inside">Class C.</div></details>
+<details class="qa"><summary>What is needed for each visitor?</summary><div class="inside">Identification, record, badge and escort.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

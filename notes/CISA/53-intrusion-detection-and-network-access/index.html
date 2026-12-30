@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>53. Intrusion detection, wireless and personal devices | Certified Information Systems Auditor (CISA)</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 5: Protection of Information Assets, topic 53. Course lessons 5.18, 5.19, 5.20, 5.21</p>
+<h1>Intrusion detection, wireless and personal devices</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Detection without response is only a recording. Know which devices are on the network, which alarms matter, and what happens if a line fails.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Compare detection and prevention systems</li>
+<li>Audit wireless and personal devices</li>
+<li>Find single points of failure</li>
+</ul>
+<h2>IDS and IPS</h2>
+<div class="table-wrap"><table><thead><tr><th></th><th>IDS (Intrusion detection system)</th><th>IPS (Intrusion prevention system)</th></tr></thead>
+<tbody><tr><td>Place</td><td>Beside the traffic (copy)</td><td>In the traffic</td></tr>
+<tr><td>Action</td><td>Alerts</td><td>Blocks</td></tr>
+<tr><td>Failure effect</td><td>You see less</td><td>Traffic may stop, or pass unchecked</td></tr>
+<tr><td>Risk</td><td>Slow human response</td><td>Blocks good traffic</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>Method</th><th>Finds</th><th>Weak point</th></tr></thead>
+<tbody><tr><td>Signature</td><td>Known attacks</td><td>Misses new ones, needs updates</td></tr>
+<tr><td>Statistical or anomaly</td><td>Difference from normal</td><td>Many false alarms at first</td></tr>
+<tr><td>Protocol or policy</td><td>Breaks of rules</td><td>Needs good rules</td></tr></tbody></table></div>
+<p><b>Network-based</b> sees traffic but not inside encryption. <b>Host-based</b> sees one computer in depth.</p>
+<div class="table-wrap"><table><thead><tr><th>Result</th><th>Meaning</th></tr></thead>
+<tbody><tr><td>True positive</td><td>Attack, alarm</td></tr>
+<tr><td>False positive</td><td>No attack, alarm</td></tr>
+<tr><td><b>False negative</b></td><td>Attack, <b>no alarm</b>. The worst</td></tr>
+<tr><td>True negative</td><td>No attack, no alarm</td></tr></tbody></table></div>
+<p>Audit: sensors at the right places (border, data center, cloud), updates, who tunes and who approves, time to answer, encrypted traffic, a safe test attack.</p>
+<h2>Daily network security</h2>
+<p>Current diagram and device list, standard settings with regular comparison, encrypted management on its own network, changes by ticket, unused services off, capacity watch, review of links to partners. <b>Network access control</b> (NAC) checks identity and health of a device before it joins, and sends sick devices to quarantine.</p>
+<h2>Redundancy</h2>
+<p>Two providers, two cable paths, two routers with automatic takeover (such as VRRP), two power sources. <b>Active-active</b> shares the work. <b>Active-passive</b> waits. Ask: do the two providers use the <b>same cable</b> in the street? When was the takeover last tested? Is one device able to carry the full load?</p>
+<h2>Wireless</h2>
+<div class="table-wrap"><table><thead><tr><th>Standard</th><th>View</th></tr></thead>
+<tbody><tr><td>WEP (Wired Equivalent Privacy), WPA</td><td>Broken or old. Finding</td></tr>
+<tr><td>WPA2 (Wi-Fi Protected Access 2) with AES (Advanced Encryption Standard)</td><td>Accepted</td></tr>
+<tr><td>WPA3 (Wi-Fi Protected Access 3)</td><td>Best</td></tr>
+<tr><td>Personal (one shared key)</td><td>Home, small office</td></tr>
+<tr><td>Enterprise (802.1X)</td><td>Company: each user logs in</td></tr></tbody></table></div>
+<p>Risks: <b>rogue access point</b> (unknown device on your network), <b>evil twin</b> (fake with your name), signal outside the building, WPS (Wi-Fi Protected Setup) on, default passwords. Hiding the network name or filtering MAC addresses is <b>not</b> real security. Guests get a separate network. Walk through with a scanner to find rogue points.</p>
+<h2>Personal devices</h2>
+<div class="table-wrap"><table><thead><tr><th>Policy point</th><th>Why</th></tr></thead>
+<tbody><tr><td>Allowed devices and versions</td><td>Old phones get no patches</td></tr>
+<tr><td>Registration, management (MDM)</td><td>Lock, encryption, remote wipe</td></tr>
+<tr><td><b>Container</b> for work data</td><td>Company data can be removed, private photos stay</td></tr>
+<tr><td>Consent and privacy</td><td>What can the company see?</td></tr>
+<tr><td>Lost device, leaving</td><td>Report at once, remove work data</td></tr>
+<tr><td>Support and cost</td><td>Who pays?</td></tr></tbody></table></div>
+<p><b>BYOD</b> (Bring your own device) is your own device. <b>COPE</b> (Corporate-owned, personally enabled) is a company device with private use. <b>CYOD</b> (Choose your own device) is choice from a list. Check that phones without protection really <b>cannot</b> connect.</p>
+<div class="callout trap"><strong>Common mistake</strong><p>A false negative is worse than a false positive, because nobody knows there is an attack.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p>I<b>D</b>S <b>d</b>etects. I<b>P</b>S <b>p</b>revents.</p></div>
+<h2>Worked example: when most alarms are false</h2>
+<p>A detection system watches 100,000 connections a day. Ten are attacks. It finds 90% of attacks and wrongly reports 1% of normal traffic.</p>
+<figure class="code"><figcaption><span></span></figcaption><pre><code>True alarms   = 10 x 90%      = 9
+False alarms  = 99,990 x 1%   = about 1,000
+Chance that an alarm is real  = 9 / 1,009 = about 0.9%</code></pre></figure>
+<p>A system that is "99% right about normal traffic" still produces 110 false alarms for each true one, since attacks are so rare. The analysts soon stop looking, and this is how real attacks are missed.</p>
+<div class="table-wrap"><table><thead><tr><th>Step</th><th>Effect</th></tr></thead>
+<tbody><tr><td>Tune rules to the own systems (no alarms for Linux attacks on Windows servers)</td><td>Fewer false alarms</td></tr>
+<tr><td>Combine with other sources, such as login data</td><td>More certainty</td></tr>
+<tr><td>Place the sensor behind the firewall</td><td>Sees only what got through</td></tr>
+<tr><td>Set to <b>block</b> only for rules with nearly no errors</td><td>No harm to customers</td></tr></tbody></table></div>
+<p>The last row is the main difference in practice. A wrong alarm from an IDS costs minutes. A wrong block by an IPS can stop an honest customer.</p>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>AES</td><td>Advanced Encryption Standard</td></tr>
+<tr><td>BYOD</td><td>Bring your own device</td></tr>
+<tr><td>COPE</td><td>Corporate-owned, personally enabled</td></tr>
+<tr><td>CYOD</td><td>Choose your own device</td></tr>
+<tr><td>IDS</td><td>Intrusion detection system</td></tr>
+<tr><td>IPS</td><td>Intrusion prevention system</td></tr>
+<tr><td>MAC</td><td>Media Access Control address (networks), or mandatory access control (permissions)</td></tr>
+<tr><td>MDM</td><td>Mobile device management</td></tr>
+<tr><td>NAC</td><td>Network access control</td></tr>
+<tr><td>VRRP</td><td>Virtual Router Redundancy Protocol</td></tr>
+<tr><td>WEP</td><td>Wired Equivalent Privacy</td></tr>
+<tr><td>WPA2</td><td>Wi-Fi Protected Access 2</td></tr>
+<tr><td>WPA3</td><td>Wi-Fi Protected Access 3</td></tr>
+<tr><td>WPA</td><td>Wi-Fi Protected Access</td></tr>
+<tr><td>WPS</td><td>Wi-Fi Protected Setup</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 5: Protection of Information Assets, topic 53. Course lessons 5.18, 5.19, 5.20, 5.21</p>
+<h1>Intrusion detection, wireless and personal devices: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>Which is the MOST serious weakness of an IDS?</p>
+<ol class="options"><li>Attacks that raise no alarm</li><li>High price</li><li>Large logs</li><li>Many false positives</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>A. Attacks that raise no alarm.</b> The company stays unaware.</p></details></li>
+<li><p>An employee loses a private phone with company mail. What is the BEST control?</p>
+<ol class="options"><li>Insurance</li><li>A tracking sticker</li><li>A policy document</li><li>Encrypted work container with remote wipe</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>D. Encrypted work container with remote wipe.</b> The data can be removed without touching private data.</p></details></li>
+<li><p>Which detection method can find a new, unknown attack?</p>
+<ol class="options"><li>Signature-based</li><li>Anomaly-based</li><li>Comparing file names</li><li>None</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>B. Anomaly-based.</b> It reports what differs from normal behavior. The price is more false alarms. Signatures only know known attacks.</p></details></li>
+<li><p>Which protection should a company Wi-Fi use?</p>
+<ol class="options"><li>One password for all, never changed</li><li>Open network with hidden name</li><li>WEP</li><li>WPA3 or WPA2 with individual login (802.1X)</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>D. WPA3 or WPA2 with individual login (802.1X).</b> Each user has an own login that can be removed. A hidden name is easy to find, and WEP was broken long ago.</p></details></li>
+<li><p>The company has two internet lines from two providers. Both stopped when a digger cut one cable. What is the finding?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>The lines shared a path, so redundancy existed only on paper. Ask for route plans, choose separate entries or another medium such as radio, and test the takeover.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 5: Protection of Information Assets, topic 53. Course lessons 5.18, 5.19, 5.20, 5.21</p>
+<h1>Intrusion detection, wireless and personal devices: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Detection without response is only a recording. Know which devices are on the network, which alarms matter, and what happens if a line fails.</p></div>
+<div class="callout trap"><strong>Common mistake</strong><p>A false negative is worse than a false positive, because nobody knows there is an attack.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p>I<b>D</b>S <b>d</b>etects. I<b>P</b>S <b>p</b>revents.</p></div>
+<h2>Self-check</h2>
+<details class="qa"><summary>IDS compared with IPS?</summary><div class="inside">IDS alerts. IPS sits in the path and blocks.</div></details>
+<details class="qa"><summary>Which detection finds new attacks?</summary><div class="inside">Anomaly-based.</div></details>
+<details class="qa"><summary>What is an evil twin?</summary><div class="inside">A fake access point with the name of a real one.</div></details>
+<details class="qa"><summary>Which wireless mode suits a company?</summary><div class="inside">WPA2 or WPA3 Enterprise with 802.1X.</div></details>
+<details class="qa"><summary>What does NAC check?</summary><div class="inside">Identity and health of a device before access.</div></details>
+<details class="qa"><summary>What does MDM allow on a lost phone?</summary><div class="inside">Remote lock and wipe.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

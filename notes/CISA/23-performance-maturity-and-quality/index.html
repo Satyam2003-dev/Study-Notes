@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>23. Performance, maturity and quality | Certified Information Systems Auditor (CISA)</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 2: Governance and Management of IT, topic 23. Course lessons 2.34, 2.35, 2.36, 2.37</p>
+<h1>Performance, maturity and quality</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Measure what matters to the business, know how mature your processes are, and build quality in instead of finding faults at the end.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Use the four views of a balanced scorecard</li>
+<li>Read a maturity level</li>
+<li>Separate quality assurance from quality control</li>
+</ul>
+<h2>The IT balanced scorecard</h2>
+<p>Money alone does not show how IT is doing. The scorecard uses four views.</p>
+<div class="table-wrap"><table><thead><tr><th>View</th><th>Question</th><th>Measure</th></tr></thead>
+<tbody><tr><td>Business contribution</td><td>What value does IT bring?</td><td>Benefits of finished projects</td></tr>
+<tr><td>User orientation</td><td>Are users served well?</td><td>Satisfaction, service levels met</td></tr>
+<tr><td>Operational excellence</td><td>Do processes work well?</td><td>Changes without incident, cost per ticket</td></tr>
+<tr><td>Future orientation</td><td>Are we ready for tomorrow?</td><td>Skills, training, new technology</td></tr></tbody></table></div>
+<p>Each view needs a goal, a measure and a target. The main purpose is to link IT performance to business strategy. <b>Agree on the measures before you start</b>, or nobody can judge the result.</p>
+<h2>Good measures</h2>
+<p>A KPI (Key performance indicator) must be tied to a goal, measurable, reliable and hard to manipulate. If the help desk is judged only on tickets closed, tickets will be closed too early. Audit test: recalculate a reported KPI from the source data.</p>
+<h2>Improvement methods</h2>
+<div class="table-wrap"><table><thead><tr><th>Method</th><th>Idea</th></tr></thead>
+<tbody><tr><td>PDCA</td><td>Plan, Do, Check, Act, again and again</td></tr>
+<tr><td>Six Sigma</td><td>Reduce variation and defects with data. DMAIC: Define, Measure, Analyze, Improve, Control</td></tr>
+<tr><td>Lean</td><td>Remove waste</td></tr>
+<tr><td>Benchmarking</td><td>Compare with others, then learn</td></tr>
+<tr><td>Business process reengineering (BPR)</td><td>Redesign a process from zero. High gain, high risk</td></tr>
+<tr><td>Life cycle cost-benefit analysis</td><td>Weigh all costs over the life</td></tr></tbody></table></div>
+<p>In a <b>BPR audit</b> the main question is whether old <b>controls were lost</b> when steps were removed.</p>
+<h2>Maturity models</h2>
+<div class="table-wrap"><table><thead><tr><th>Level (CMMI)</th><th>Name</th><th>Looks like</th></tr></thead>
+<tbody><tr><td>1</td><td>Initial</td><td>Depends on heroes, unpredictable</td></tr>
+<tr><td>2</td><td>Managed</td><td>Planned and tracked for each project</td></tr>
+<tr><td>3</td><td>Defined</td><td>Standard process for the whole organization</td></tr>
+<tr><td>4</td><td>Quantitatively managed</td><td>Controlled with measurements</td></tr>
+<tr><td>5</td><td>Optimizing</td><td>Always improving</td></tr></tbody></table></div>
+<p>CMMI is the classic model. COBIT 2019 rates capability from 0 to 5. ITIL is a set of service practices and is often used beside a maturity rating. The right target is <b>not always 5</b>. It is the level that the business needs at a sensible cost. Use the result to find gaps and plan a road map. Ask for evidence at each level, because self-ratings are usually too high.</p>
+<h2>Quality</h2>
+<div class="table-wrap"><table><thead><tr><th></th><th>Quality assurance (QA)</th><th>Quality control (QC)</th></tr></thead>
+<tbody><tr><td>Focus</td><td>The process</td><td>The product</td></tr>
+<tr><td>Aim</td><td>Prevent defects</td><td>Find defects</td></tr>
+<tr><td>Example</td><td>Coding standard, process audit, training</td><td>Test, inspection</td></tr></tbody></table></div>
+<p>QA must be <b>independent</b> of the team whose work it checks. ISO 9001 describes a quality management system: customer focus, leadership, processes, evidence, improvement. Auditors look for objectives, records, corrective actions and proof that repeated defects lead to a change in the process.</p>
+<div class="callout trap"><strong>Common mistake</strong><p>Testing the software is quality <b>control</b>. Checking that the team follows its test process is quality <b>assurance</b>.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>QA</b> = <b>A</b>ctivities. <b>QC</b> = <b>C</b>ompleted product.</p></div>
+<h2>Worked example: a measure that lies</h2>
+<p>The help desk reports: "96% of tickets closed within 4 hours. Target 90%. Green."</p>
+<p>Users complain, so the auditor looks closer.</p>
+<div class="table-wrap"><table><thead><tr><th>Test</th><th>Result</th></tr></thead>
+<tbody><tr><td>Definition</td><td>"Closed" is set by the agent, not by the user</td></tr>
+<tr><td>Reopened or new ticket for the same problem</td><td>31%</td></tr>
+<tr><td>Average time to first answer</td><td>5 minutes, very good</td></tr>
+<tr><td>User satisfaction</td><td>2.4 of 5</td></tr></tbody></table></div>
+<p>The staff behave exactly as the measure rewards them: close fast, solve later. The measure is precise and still useless.</p>
+<p><b>Better set:</b> solved at first contact, reopened within 7 days, user rating, and time to solution measured until the user agrees. Two or three measures that hold each other in balance are safer than one.</p>
+<p>In the balanced scorecard you see the same idea. A number from the operations view (speed) needs a partner from the customer view (satisfaction). The auditor also checks who collects the number. If the help desk calculates its own bonus figure, somebody else should repeat the calculation.</p>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>BPR</td><td>Business process reengineering</td></tr>
+<tr><td>CMMI</td><td>Capability Maturity Model Integration</td></tr>
+<tr><td>COBIT</td><td>Control Objectives for Information and Related Technologies</td></tr>
+<tr><td>DMAIC</td><td>Define, Measure, Analyze, Improve, Control</td></tr>
+<tr><td>ISO</td><td>International Organization for Standardization</td></tr>
+<tr><td>IT</td><td>Information technology</td></tr>
+<tr><td>ITIL</td><td>Formerly Information Technology Infrastructure Library. Today only the short name is used</td></tr>
+<tr><td>KPI</td><td>Key performance indicator</td></tr>
+<tr><td>PDCA</td><td>Plan, Do, Check, Act</td></tr>
+<tr><td>QA</td><td>Quality assurance</td></tr>
+<tr><td>QC</td><td>Quality control</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 2: Governance and Management of IT, topic 23. Course lessons 2.34, 2.35, 2.36, 2.37</p>
+<h1>Performance, maturity and quality: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>What must exist BEFORE a balanced scorecard is put in place?</p>
+<ol class="options"><li>Agreed goals and key performance indicators</li><li>A bigger budget</li><li>An external audit</li><li>New software</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>A. Agreed goals and key performance indicators.</b> Without defined measures there is nothing to score.</p></details></li>
+<li><p>What is the GREATEST concern in a business process reengineering project?</p>
+<ol class="options"><li>New job titles</li><li>New forms</li><li>Key controls were removed with the old steps</li><li>Higher training cost</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>C. Key controls were removed with the old steps.</b> Speed often comes from removing approvals and checks.</p></details></li>
+<li><p>What does a key performance indicator show, compared with a key risk indicator?</p>
+<ol class="options"><li>Performance is only for finance</li><li>Both show the same</li><li>Performance shows how well a goal is reached, risk warns that a danger grows</li><li>Risk indicators look only at the past</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>C. Performance shows how well a goal is reached, risk warns that a danger grows.</b> Example: "patches installed on time" shows performance, "critical systems without support" warns of risk.</p></details></li>
+<li><p>An organization is at maturity level 2 and wants to reach level 5 within six months. What should the auditor point out?</p>
+<ol class="options"><li>Only certification matters</li><li>Level 5 is needed by everyone</li><li>Levels build on each other, and the target should fit the business need</li><li>The model is out of date</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>C. Levels build on each other, and the target should fit the business need.</b> Skipping levels rarely works, and the highest level is not always worth its cost.</p></details></li>
+<li><p>A team says it is at maturity level 4. What evidence do you ask for?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>Measured goals for process performance, historic data, control limits and examples of decisions made from the numbers. If they only have written procedures, they are nearer to level 3.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 2: Governance and Management of IT, topic 23. Course lessons 2.34, 2.35, 2.36, 2.37</p>
+<h1>Performance, maturity and quality: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Measure what matters to the business, know how mature your processes are, and build quality in instead of finding faults at the end.</p></div>
+<div class="callout trap"><strong>Common mistake</strong><p>Testing the software is quality <b>control</b>. Checking that the team follows its test process is quality <b>assurance</b>.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>QA</b> = <b>A</b>ctivities. <b>QC</b> = <b>C</b>ompleted product.</p></div>
+<h2>Self-check</h2>
+<details class="qa"><summary>Name the four views of an IT balanced scorecard.</summary><div class="inside">Business contribution, user orientation, operational excellence, future orientation.</div></details>
+<details class="qa"><summary>What is CMMI level 3?</summary><div class="inside">Defined: a standard process across the organization.</div></details>
+<details class="qa"><summary>Should every process reach level 5?</summary><div class="inside">No. The target depends on business need and cost.</div></details>
+<details class="qa"><summary>QA and QC?</summary><div class="inside">QA improves the process to prevent defects. QC checks the product to find defects.</div></details>
+<details class="qa"><summary>What does DMAIC stand for?</summary><div class="inside">Define, Measure, Analyze, Improve, Control.</div></details>
+<details class="qa"><summary>Which test shows that a KPI is honest?</summary><div class="inside">Recalculate it from source data.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

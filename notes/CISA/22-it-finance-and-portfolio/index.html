@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>22. IT finance, portfolio and capacity | Certified Information Systems Auditor (CISA)</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 2: Governance and Management of IT, topic 22. Course lessons 2.32, 2.33</p>
+<h1>IT finance, portfolio and capacity</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>IT spends the company's money, so each amount needs a reason, an owner and a check that the benefit arrived.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Separate capital from operating expense</li>
+<li>Calculate return on investment and on security investment</li>
+<li>Compare ways to charge IT costs</li>
+</ul>
+<h2>Capital and operating expense</h2>
+<div class="table-wrap"><table><thead><tr><th></th><th>CAPEX (Capital expenditure)</th><th>OPEX (Operating expenditure)</th></tr></thead>
+<tbody><tr><td>What</td><td>Buying an asset used for years</td><td>Running cost</td></tr>
+<tr><td>Example</td><td>Data center equipment</td><td>Cloud subscription, support, salaries</td></tr>
+<tr><td>In the accounts</td><td>Spread over years as depreciation</td><td>Charged in the year</td></tr>
+<tr><td>Risk to audit</td><td>Costs wrongly recorded as assets to improve profit</td><td>Spending grows without notice, as with cloud</td></tr></tbody></table></div>
+<p>Moving to cloud changes CAPEX to OPEX. Approval rules made for large purchases may miss many small monthly ones.</p>
+<h2>Is it worth it?</h2>
+<figure class="code"><figcaption><span>Return on investment</span></figcaption><pre><code>ROI = (benefit - cost) / cost
+
+Cost 50,000, benefit 100,000
+ROI = (100,000 - 50,000) / 50,000 = 100%</code></pre></figure>
+<figure class="code"><figcaption><span>Return on security investment</span></figcaption><pre><code>ROSI = (loss avoided - cost of control) / cost of control
+
+Yearly loss before 1,000,000, after 100,000
+Loss avoided 900,000, control costs 100,000
+ROSI = (900,000 - 100,000) / 100,000 = 800%</code></pre></figure>
+<p>Remember to subtract the cost of the control. If you divide only the loss avoided by the cost, you get 900% and overstate the result. The loss avoided is an <b>estimate</b>. The auditor tests the assumptions, not only the arithmetic.</p>
+<p>Other measures: <b>payback period</b> (time until the money is back), <b>net present value</b> (future money in today's value, above zero is good) and <b>total cost of ownership</b> (purchase, running, training, end of life).</p>
+<h2>Who pays for IT?</h2>
+<div class="table-wrap"><table><thead><tr><th>Model</th><th>How</th><th>Effect</th></tr></thead>
+<tbody><tr><td>Shared cost</td><td>Split among departments by a rule</td><td>Simple, but heavy users pay too little</td></tr>
+<tr><td>Chargeback</td><td>Each department pays for what it uses</td><td>Fair, makes users careful, needs good measurement</td></tr>
+<tr><td>Sponsor pays</td><td>The requester pays all</td><td>Clear, but shared needs find no sponsor</td></tr></tbody></table></div>
+<h2>Portfolio management</h2>
+<p>A portfolio looks at all projects, applications and services <b>together</b>: which to start, continue, change or stop, by value, risk and alignment. A project asks "are we on time?". A portfolio asks "should we do this at all?". A red flag is a project that nobody can stop although its reason has gone.</p>
+<h2>Capacity</h2>
+<p>Capacity management keeps resources sufficient for today and tomorrow at reasonable cost. It covers business capacity (future demand), service capacity (does the service meet its level) and component capacity (disk, processor, network). Test: is there a plan, based on business forecasts, with thresholds and alerts?</p>
+<h2>Suppliers</h2>
+<p>Check competitive selection, contract register, comparison of invoices with delivery, renewals that happen without review, and conflicts of interest.</p>
+<div class="callout trap"><strong>Common mistake</strong><p>Payback ignores money that comes after the payback date. A project with quick payback is not always the most valuable.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>CAP</b>EX is a <b>cap</b>tured asset. <b>OP</b>EX keeps it <b>op</b>erating.</p></div>
+<h2>Worked example: which project gets the money?</h2>
+<p>There are 300,000 to spend.</p>
+<div class="table-wrap"><table><thead><tr><th>Project</th><th>Cost</th><th>Benefit per year</th><th>Payback</th><th>Risk</th><th>Strategy</th></tr></thead>
+<tbody><tr><td>A: New warehouse system</td><td>250,000</td><td>100,000</td><td>2.5 years</td><td>Medium</td><td>Strong link</td></tr>
+<tr><td>B: Prettier intranet</td><td>60,000</td><td>10,000</td><td>6 years</td><td>Low</td><td>None</td></tr>
+<tr><td>C: Encryption demanded by law</td><td>50,000</td><td>0</td><td>Never</td><td>Low</td><td>Duty</td></tr>
+<tr><td>D: AI pilot</td><td>200,000</td><td>150,000 hoped</td><td>1.3 years</td><td>High</td><td>Some link</td></tr></tbody></table></div>
+<p>D looks best on payback, but its benefit is only a hope and its risk is high. C never pays back and must still be done, because the law requires it.</p>
+<p><b>Portfolio decision:</b> C first (50,000), then A (250,000). The budget is used. D can be asked to return with a small trial of 20,000 next year.</p>
+<p>What the auditor checks is not whether A is better than D. It is whether all projects were compared with the <b>same criteria</b>, by a body with business members, and whether the promised 100,000 is measured afterwards.</p>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>AI</td><td>Artificial intelligence</td></tr>
+<tr><td>CAPEX</td><td>Capital expenditure</td></tr>
+<tr><td>IT</td><td>Information technology</td></tr>
+<tr><td>OPEX</td><td>Operating expenditure</td></tr>
+<tr><td>ROI</td><td>Return on investment</td></tr>
+<tr><td>ROSI</td><td>Return on security investment</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 2: Governance and Management of IT, topic 22. Course lessons 2.32, 2.33</p>
+<h1>IT finance, portfolio and capacity: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>Which charging method BEST encourages users to use IT efficiently?</p>
+<ol class="options"><li>Chargeback</li><li>No charging</li><li>Shared cost</li><li>Central budget</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>A. Chargeback.</b> Departments pay for what they use, so they think before they ask.</p></details></li>
+<li><p>The auditor finds that routine maintenance was recorded as CAPEX. What is the effect?</p>
+<ol class="options"><li>Assets are too low</li><li>Expenses this year are too low and profit too high</li><li>No effect</li><li>Taxes are always lower</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>B. Expenses this year are too low and profit too high.</b> The cost is spread over years instead of being charged now.</p></details></li>
+<li><p>Servers reach 85% of capacity and demand grows by 5 points each quarter. What should management have?</p>
+<ol class="options"><li>A smaller budget</li><li>A rule against new users</li><li>A plan to act before the limit is reached</li><li>A plan to buy when users complain</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>C. A plan to act before the limit is reached.</b> In three quarters the limit is reached, and purchase and setup take time. Capacity planning looks ahead.</p></details></li>
+<li><p>What does chargeback mean?</p>
+<ol class="options"><li>The supplier refunds the license</li><li>IT pays for errors of users</li><li>The bank returns a payment</li><li>Departments pay for the IT services they use</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>D. Departments pay for the IT services they use.</b> Cost becomes visible to those who cause it. If costs are only shown and not charged, it is called showback.</p></details></li>
+<li><p>A security tool costs 40,000 a year and lowers the expected yearly loss from 150,000 to 50,000. What is the ROSI?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>Loss avoided is 100,000. Minus 40,000 is 60,000. Divided by 40,000 gives 150%. Then check how the loss figures were estimated.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 2: Governance and Management of IT, topic 22. Course lessons 2.32, 2.33</p>
+<h1>IT finance, portfolio and capacity: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>IT spends the company's money, so each amount needs a reason, an owner and a check that the benefit arrived.</p></div>
+<div class="callout trap"><strong>Common mistake</strong><p>Payback ignores money that comes after the payback date. A project with quick payback is not always the most valuable.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>CAP</b>EX is a <b>cap</b>tured asset. <b>OP</b>EX keeps it <b>op</b>erating.</p></div>
+<h2>Self-check</h2>
+<details class="qa"><summary>Give an example of OPEX.</summary><div class="inside">Cloud subscription, support contract or salaries.</div></details>
+<details class="qa"><summary>Formula for ROI?</summary><div class="inside">(Benefit − cost) ÷ cost.</div></details>
+<details class="qa"><summary>Formula for ROSI?</summary><div class="inside">(Loss avoided − cost of the control) ÷ cost of the control.</div></details>
+<details class="qa"><summary>What does portfolio management decide?</summary><div class="inside">Which investments to start, keep, change or stop.</div></details>
+<details class="qa"><summary>What does total cost of ownership add to the price?</summary><div class="inside">Running, support, training and disposal costs.</div></details>
+<details class="qa"><summary>What should a capacity plan be based on?</summary><div class="inside">Business forecasts, along with measured use.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

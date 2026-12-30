@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>56. Data classification, ownership and governance | Certified Information Systems Auditor (CISA)</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 5: Protection of Information Assets, topic 56. Course lessons 5.26, 5.28, 5.29, 5.43, 5.44</p>
+<h1>Data classification, ownership and governance</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Not all data deserves the same protection. The owner decides its value, the label tells everyone, and the controls follow the label.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Set up a classification scheme</li>
+<li>Separate owner, steward, custodian and user</li>
+<li>Audit data loss prevention and data quality</li>
+</ul>
+<h2>Classification</h2>
+<div class="flow"><span>List the data</span><span>Name an owner</span><span>Value it</span><span>Label</span><span>Protect</span><span>Review</span></div>
+<div class="table-wrap"><table><thead><tr><th>Example level</th><th>Data</th><th>Handling</th></tr></thead>
+<tbody><tr><td>Public</td><td>Price list</td><td>No limits, but protect from change</td></tr>
+<tr><td>Internal</td><td>Phone list</td><td>Employees only</td></tr>
+<tr><td>Confidential</td><td>Contracts, customer data</td><td>Encryption, need to know</td></tr>
+<tr><td>Restricted</td><td>Health data, keys, merger plans</td><td>Named people, strict log</td></tr></tbody></table></div>
+<p>Names differ. The course numbers its levels from 0 (public) upward. Three or four levels are enough. Too many confuse people. Criteria: value, law, harm if leaked, changed or lost, age. Data can change its level: results are secret until published. <b>Declassify</b> by rule.</p>
+<p>If data of several levels is together, the <b>highest</b> level applies.</p>
+<h2>Roles</h2>
+<div class="table-wrap"><table><thead><tr><th>Role</th><th>Duty</th></tr></thead>
+<tbody><tr><td>Data owner</td><td>Business manager. Classifies, approves access, <b>accountable</b></td></tr>
+<tr><td>Data steward</td><td>Quality, definitions, rules in daily work</td></tr>
+<tr><td>Data custodian</td><td>IT. Backup, access setup, encryption</td></tr>
+<tr><td>User</td><td>Follows the rules</td></tr>
+<tr><td>Security administrator</td><td>Gives access after approval</td></tr></tbody></table></div>
+<p>IT is almost never the owner. If nobody wants to be owner, ask who suffers if the data is wrong and who decides on its use.</p>
+<h2>Policies</h2>
+<ul>
+<li><b>Information protection</b>: overall rules for all data.</li>
+<li><b>Classification</b>: levels and labels.</li>
+<li><b>Confidential data</b>: storage, sending, printing, clean desk.</li>
+<li><b>Encryption</b>: approved methods, key management, where required.</li>
+</ul>
+<h2>Data governance</h2>
+<p>Governance is the system of decision rights over data: council, owners, rules, quality, measures. Data quality has several sides: <b>accurate, complete, consistent, timely, valid, unique</b>.</p>
+<div class="table-wrap"><table><thead><tr><th>Tool</th><th>Use</th></tr></thead>
+<tbody><tr><td>Data catalog</td><td>Where is which data, and who owns it?</td></tr>
+<tr><td>Data dictionary</td><td>What does the field mean?</td></tr>
+<tr><td>Data lineage</td><td>Where did it come from, what changed it?</td></tr>
+<tr><td>Data flow diagram</td><td>Its way through systems and partners</td></tr>
+<tr><td>Discovery and classification</td><td>Finds personal data in files</td></tr>
+<tr><td>DLP</td><td>Stops data from leaving</td></tr></tbody></table></div>
+<h2>Data loss prevention</h2>
+<div class="table-wrap"><table><thead><tr><th>Place</th><th>Example</th></tr></thead>
+<tbody><tr><td>In use (endpoint)</td><td>Copy to USB, screenshot</td></tr>
+<tr><td>In motion (network)</td><td>Mail with 500 card numbers</td></tr>
+<tr><td>At rest</td><td>Search of file shares and cloud</td></tr></tbody></table></div>
+<p>DLP needs good classification first. Start in watch mode, tune, then block. It does not see encrypted channels or a photo of the screen. Audit: rules cover the data that matters, exceptions are approved, alerts are handled, and a test file is really stopped.</p>
+<div class="callout trap"><strong>Common mistake</strong><p>Who decides the classification? The <b>data owner</b>, not the security team, the database administrator or the auditor.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p>Owner <b>decides</b>, steward <b>defines</b>, custodian <b>does</b>, user <b>obeys</b>.</p></div>
+<h2>Worked example: classify four sets of data</h2>
+<div class="table-wrap"><table><thead><tr><th>Data</th><th>If it became public</th><th>If it were wrong</th><th>Class</th><th>Handling</th></tr></thead>
+<tbody><tr><td>Press photos</td><td>Nothing</td><td>Little</td><td>Public</td><td>None</td></tr>
+<tr><td>Phone list of staff</td><td>Unpleasant</td><td>Little</td><td>Internal</td><td>Only for employees</td></tr>
+<tr><td>Offers to customers</td><td>Competitor wins the deal</td><td>Money lost</td><td>Confidential</td><td>Encrypted when sent, access by team</td></tr>
+<tr><td>Health data of staff</td><td>Law broken, trust lost</td><td>Harm to people</td><td>Restricted</td><td>Named persons only, encrypted, logged</td></tr></tbody></table></div>
+<p>Who decides? The <b>owner</b>: the head of sales for the offers, not the database administrator. The administrator (custodian) carries out the rule: backup, encryption, rights as ordered.</p>
+<p>Two typical mistakes appear in audits:</p>
+<ul>
+<li><b>Everything is "confidential".</b> Then nobody can work, and people ignore the label. Good protection costs money, so use it where it counts.</li>
+<li><b>Nobody ever lowers a class.</b> The annual result is top secret until it is published and public one minute later. Classes need a review date.</li>
+</ul>
+<p>A quick test: open ten random files from the sales folder. How many carry a label, and is it right? A policy that nobody applies protects nothing.</p>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>DLP</td><td>Data loss prevention</td></tr>
+<tr><td>IS</td><td>Information systems</td></tr>
+<tr><td>IT</td><td>Information technology</td></tr>
+<tr><td>USB</td><td>Universal Serial Bus</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 5: Protection of Information Assets, topic 56. Course lessons 5.26, 5.28, 5.29, 5.43, 5.44</p>
+<h1>Data classification, ownership and governance: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>Who should approve access to the customer database?</p>
+<ol class="options"><li>IS auditor</li><li>Database administrator</li><li>Data owner in the business</li><li>Help desk</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>C. Data owner in the business.</b> The owner is accountable for its use.</p></details></li>
+<li><p>What is the FIRST step before buying a DLP tool?</p>
+<ol class="options"><li>Encrypt all mail</li><li>Train administrators</li><li>Block all USB ports</li><li>Identify and classify the data</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>D. Identify and classify the data.</b> A tool cannot protect what nobody has defined.</p></details></li>
+<li><p>Who is accountable for the classification of data?</p>
+<ol class="options"><li>The data custodian</li><li>The auditor</li><li>The data owner</li><li>The user who reads it</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>C. The data owner.</b> The owner knows its value for the business. The custodian protects it as instructed.</p></details></li>
+<li><p>Classified data is copied into a report with public data. Which class does the report get?</p>
+<ol class="options"><li>The class of the first page</li><li>The lowest</li><li>None</li><li>The highest of its parts</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>D. The highest of its parts.</b> The most sensitive part decides. If the public part is needed alone, make a separate report.</p></details></li>
+<li><p>A file mixes public prices with confidential discounts. How is it labeled, and what would be better?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>Confidential, because the highest level applies. Better: split it, so that the public part can be shared freely.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 5: Protection of Information Assets, topic 56. Course lessons 5.26, 5.28, 5.29, 5.43, 5.44</p>
+<h1>Data classification, ownership and governance: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Not all data deserves the same protection. The owner decides its value, the label tells everyone, and the controls follow the label.</p></div>
+<div class="callout trap"><strong>Common mistake</strong><p>Who decides the classification? The <b>data owner</b>, not the security team, the database administrator or the auditor.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p>Owner <b>decides</b>, steward <b>defines</b>, custodian <b>does</b>, user <b>obeys</b>.</p></div>
+<h2>Self-check</h2>
+<details class="qa"><summary>Owner compared with custodian?</summary><div class="inside">The owner is accountable and decides. The custodian protects the data day by day.</div></details>
+<details class="qa"><summary>Name six sides of data quality.</summary><div class="inside">Accurate, complete, consistent, timely, valid, unique.</div></details>
+<details class="qa"><summary>What is data lineage?</summary><div class="inside">The record of where data came from and how it changed.</div></details>
+<details class="qa"><summary>Three places where DLP works?</summary><div class="inside">Endpoint, network and storage.</div></details>
+<details class="qa"><summary>Which level applies to mixed data?</summary><div class="inside">The highest.</div></details>
+<details class="qa"><summary>What does a data steward do?</summary><div class="inside">Looks after quality, definitions and rules.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

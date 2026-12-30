@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>40. Logs, monitoring and detection tools | Certified Information Systems Auditor (CISA)</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 4: Operations and Business Resilience, topic 40. Course lessons 4.14, 4.15, 4.16, 4.17, 4.18</p>
+<h1>Logs, monitoring and detection tools</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>A log that nobody reads, or that an administrator can change, is not a control. Collect it centrally, protect it, and act on it.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Say what a good log entry contains</li>
+<li>Compare the detection tools</li>
+<li>Audit a security operations center</li>
+</ul>
+<h2>A good log</h2>
+<p>Each entry says <b>who, what, when, where, from where, and the result</b>. Log at least: logins and failures, use of administrator rights, changes to rights, settings and logs, access to sensitive data, start and stop of services.</p>
+<div class="table-wrap"><table><thead><tr><th>Stage</th><th>Control</th></tr></thead>
+<tbody><tr><td>Generate</td><td>Right events on, clocks synchronized</td></tr>
+<tr><td>Send</td><td>Encrypted, no loss</td></tr>
+<tr><td>Store</td><td>Central, read-only, separate from the administrators</td></tr>
+<tr><td>Analyze</td><td>Automatic rules and people</td></tr>
+<tr><td>Keep</td><td>Time set by law and need</td></tr>
+<tr><td>Delete</td><td>Safely, after the retention time</td></tr></tbody></table></div>
+<p>Syslog severity goes from <b>0 (emergency)</b> to <b>7 (debug)</b>. A low number is more serious. Never write passwords or full card numbers to a log.</p>
+<p>The administrator must <b>not</b> be able to change the log of their own actions.</p>
+<h2>SIEM</h2>
+<p>A security information and event management system collects logs, puts them in one format, connects events and raises alerts. Login in Delhi and ten minutes later in Paris: each is normal, together they are an alarm.</p>
+<div class="table-wrap"><table><thead><tr><th>Audit question</th><th>Red flag</th></tr></thead>
+<tbody><tr><td>Are all important systems connected?</td><td>Cloud or database missing</td></tr>
+<tr><td>Who writes and tests rules?</td><td>Factory rules only</td></tr>
+<tr><td>Too many false alarms?</td><td>Alerts closed without reading</td></tr>
+<tr><td>Does silence raise an alarm?</td><td>A source stopped months ago</td></tr>
+<tr><td>Follow-up</td><td>No link to tickets</td></tr></tbody></table></div>
+<h2>Detection tools</h2>
+<div class="table-wrap"><table><thead><tr><th>Tool</th><th>Watches</th><th>Acts</th></tr></thead>
+<tbody><tr><td>FIM (file integrity)</td><td>Changes in files, by comparing hashes with a baseline</td><td>Alert</td></tr>
+<tr><td>EDR (Endpoint detection and response)</td><td>Endpoints: processes, files, behavior</td><td>Isolate a computer</td></tr>
+<tr><td>NDR (Network detection and response)</td><td>Network traffic, also devices with no agent</td><td>Alert, block with other tools</td></tr>
+<tr><td>XDR (Extended detection and response)</td><td>Endpoint, network, email, cloud together</td><td>One view, joined response</td></tr>
+<tr><td>SOAR (Security orchestration, automation and response)</td><td>Uses playbooks across tools</td><td>Automates steps</td></tr></tbody></table></div>
+<p>For FIM (File integrity monitoring), a change without a change ticket is the interesting one. The baseline itself needs protection and an update after approved changes. For SOAR, check who approves automatic actions, since a wrong playbook can block the whole company.</p>
+<h2>Security operations center</h2>
+<div class="table-wrap"><table><thead><tr><th>Level</th><th>Work</th></tr></thead>
+<tbody><tr><td>Level 1</td><td>Watches and sorts alerts</td></tr>
+<tr><td>Level 2</td><td>Investigates</td></tr>
+<tr><td>Level 3</td><td>Hunts threats and solves hard cases</td></tr></tbody></table></div>
+<p>It can be internal, outsourced (SOC as a service, managed detection and response) or shared. If outsourced, the company still decides and stays accountable. Check hours, skills, handover between shifts, time to detect and respond, and coverage of real attacks, for example with MITRE ATT&amp;CK.</p>
+<p>Do not mix two meanings of SOC: security operations center, and the SOC report by an auditor.</p>
+<div class="callout trap"><strong>Common mistake</strong><p>The <b>best</b> protection of logs is sending them in real time to a separate system that the administrators of the source cannot change.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>E</b>DR: <b>e</b>ndpoint. <b>N</b>DR: <b>n</b>etwork. <b>X</b>DR: e<b>x</b>tended. SO<b>A</b>R: <b>a</b>utomation.</p></div>
+<h2>Worked example: four harmless lines, one attack</h2>
+<div class="table-wrap"><table><thead><tr><th>Time</th><th>Source</th><th>Entry</th></tr></thead>
+<tbody><tr><td>02:11</td><td>VPN (Virtual private network)</td><td>User mkhan, login from a new country, success after 14 failures</td></tr>
+<tr><td>02:14</td><td>Directory</td><td>mkhan added to the group "Backup operators"</td></tr>
+<tr><td>02:31</td><td>File server</td><td>mkhan reads 9,400 files</td></tr>
+<tr><td>02:50</td><td>Firewall</td><td>6 GB sent to an unknown address</td></tr></tbody></table></div>
+<p>Each system alone sees little. The VPN sees a login, the file server sees an allowed user, and the firewall sees normal encrypted traffic. Only when the lines are put together do they tell the story. This is <b>correlation</b>, the main reason to pay for a central system.</p>
+<p>It works only under three conditions, and the auditor tests each:</p>
+<ul>
+<li><b>Same time.</b> If the firewall clock is 40 minutes wrong, the order is lost. Check the time source on five systems.</li>
+<li><b>Complete sources.</b> Compare the inventory with the list of systems that send logs.</li>
+<li><b>Somebody reacts.</b> Ask what happened at 02:14. If the alert was opened at 09:30, the company has a recording, not a defense.</li>
+</ul>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>ATT&amp;CK</td><td>Adversarial Tactics, Techniques, and Common Knowledge</td></tr>
+<tr><td>EDR</td><td>Endpoint detection and response</td></tr>
+<tr><td>FIM</td><td>File integrity monitoring</td></tr>
+<tr><td>NDR</td><td>Network detection and response</td></tr>
+<tr><td>SIEM</td><td>Security information and event management</td></tr>
+<tr><td>SOAR</td><td>Security orchestration, automation and response</td></tr>
+<tr><td>SOC</td><td>System and Organization Controls (reports), or security operations center (team)</td></tr>
+<tr><td>VPN</td><td>Virtual private network</td></tr>
+<tr><td>XDR</td><td>Extended detection and response</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 4: Operations and Business Resilience, topic 40. Course lessons 4.14, 4.15, 4.16, 4.17, 4.18</p>
+<h1>Logs, monitoring and detection tools: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>What is the auditor's MAIN concern if administrators can delete logs on their own servers?</p>
+<ol class="options"><li>Disk space</li><li>Slow search</li><li>Wrong time zone</li><li>Unauthorized actions can be hidden</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>D. Unauthorized actions can be hidden.</b> The audit trail loses its value as evidence.</p></details></li>
+<li><p>A file integrity tool reports 300 changed system files last night. What is the FIRST check?</p>
+<ol class="options"><li>Reinstall</li><li>Call the police</li><li>Whether an approved change took place at that time</li><li>Turn off the tool</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>C. Whether an approved change took place at that time.</b> Compare with change tickets. What remains without a ticket is investigated.</p></details></li>
+<li><p>Which place for logs is BEST?</p>
+<ol class="options"><li>The administrator's laptop</li><li>The server that creates them</li><li>A separate central system that administrators of the source cannot change</li><li>Printed paper in the office</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>C. A separate central system that administrators of the source cannot change.</b> An attacker or a dishonest administrator can then not clean the traces.</p></details></li>
+<li><p>The analysts receive 5,000 alerts per day and close most without reading. What is the BEST recommendation?</p>
+<ol class="options"><li>Tune the rules and set priorities by risk</li><li>Store the alerts longer</li><li>Hire people to click faster</li><li>Switch the system off</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>A. Tune the rules and set priorities by risk.</b> This is alert fatigue. Fewer and better alerts raise the chance that the true one is seen.</p></details></li>
+<li><p>The SIEM has shown no alerts from the payment server for three months. Is that good?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>Not necessarily. Check whether logs still arrive, whether rules exist for it, and make a test event. Silence often means a broken connection.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 4: Operations and Business Resilience, topic 40. Course lessons 4.14, 4.15, 4.16, 4.17, 4.18</p>
+<h1>Logs, monitoring and detection tools: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>A log that nobody reads, or that an administrator can change, is not a control. Collect it centrally, protect it, and act on it.</p></div>
+<div class="callout trap"><strong>Common mistake</strong><p>The <b>best</b> protection of logs is sending them in real time to a separate system that the administrators of the source cannot change.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>E</b>DR: <b>e</b>ndpoint. <b>N</b>DR: <b>n</b>etwork. <b>X</b>DR: e<b>x</b>tended. SO<b>A</b>R: <b>a</b>utomation.</p></div>
+<h2>Self-check</h2>
+<details class="qa"><summary>What must every log entry show?</summary><div class="inside">Who, what, when, where, source and result.</div></details>
+<details class="qa"><summary>Which syslog number is most severe?</summary><div class="inside">0, emergency.</div></details>
+<details class="qa"><summary>What does a SIEM add to simple log storage?</summary><div class="inside">Correlation of events and alerts in real time.</div></details>
+<details class="qa"><summary>How does file integrity monitoring work?</summary><div class="inside">It compares hashes of files with a trusted baseline.</div></details>
+<details class="qa"><summary>What does SOAR do?</summary><div class="inside">Coordinates tools and automates response with playbooks.</div></details>
+<details class="qa"><summary>Who should not have write access to logs?</summary><div class="inside">The people whose actions are recorded.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

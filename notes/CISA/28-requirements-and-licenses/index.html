@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>28. Requirements and software licenses | Certified Information Systems Auditor (CISA)</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 3: Acquisition, Development and Implementation, topic 28. Course lessons 3.12, 3.13, 3.14</p>
+<h1>Requirements and software licenses</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Every requirement should lead to a test, and every installed program should lead to a license. If you cannot follow the line, you have a finding.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Use a traceability matrix</li>
+<li>Write an abuse case</li>
+<li>Audit software license compliance</li>
+</ul>
+<h2>Kinds of requirements</h2>
+<div class="table-wrap"><table><thead><tr><th>Kind</th><th>Says</th><th>Example</th></tr></thead>
+<tbody><tr><td>Functional</td><td>What the system does</td><td>Transfer money between accounts</td></tr>
+<tr><td>Non-functional</td><td>How well</td><td>Answer in 2 seconds, 99.9% available</td></tr>
+<tr><td>Security</td><td>How it protects</td><td>Multi-factor login for transfers over 1,000</td></tr>
+<tr><td>Legal</td><td>What law demands</td><td>Delete customer data on request</td></tr></tbody></table></div>
+<p>Good requirements are clear, complete, testable, ranked, and approved by users. "User-friendly" cannot be tested. "A new clerk can enter an order in three minutes" can.</p>
+<h2>Traceability</h2>
+<p>A <b>security requirements traceability matrix</b> (SRTM) connects each need with design, code and test.</p>
+<div class="table-wrap"><table><thead><tr><th>No.</th><th>Requirement</th><th>Design</th><th>Test</th><th>Result</th></tr></thead>
+<tbody><tr><td>S-01</td><td>Lock after five wrong logins</td><td>Login module</td><td>T-14</td><td>Passed</td></tr>
+<tr><td>S-02</td><td>Record every change of limits</td><td>Audit log</td><td>T-22</td><td>Failed</td></tr>
+<tr><td>S-03</td><td>Encrypt card data</td><td>Storage</td><td>none</td><td><b>Gap</b></td></tr></tbody></table></div>
+<p>Read it forward to find requirements without a test. Read it backward to find functions nobody asked for.</p>
+<h2>Use, misuse and abuse</h2>
+<ul>
+<li><b>Use case</b>: how a real user reaches a goal.</li>
+<li><b>Misuse case</b>: how a user harms by accident.</li>
+<li><b>Abuse case</b>: how an attacker would use the function. "A thief tries 10,000 passwords" leads to lockout, delay and an alert.</li>
+</ul>
+<h2>License types</h2>
+<div class="table-wrap"><table><thead><tr><th>Type</th><th>Rights</th></tr></thead>
+<tbody><tr><td>Proprietary</td><td>Use under the seller's terms, source closed</td></tr>
+<tr><td>Open source, permissive</td><td>Use and change, keep the notice (MIT, Apache)</td></tr>
+<tr><td>Open source, copyleft</td><td>If you distribute changes, you must share the source under the same license (GPL)</td></tr>
+<tr><td>Freeware</td><td>Free to use, source usually closed</td></tr>
+<tr><td>Shareware, trial</td><td>Free for a time</td></tr>
+<tr><td>Subscription</td><td>Right to use while you pay</td></tr>
+<tr><td>Per user, device, processor or concurrent user</td><td>Counts differ, so read the metric</td></tr>
+<tr><td>OEM (Original equipment manufacturer)</td><td>Sold with a device and often tied to it</td></tr>
+<tr><td>Site or enterprise</td><td>All in one place or company</td></tr></tbody></table></div>
+<p>Free of charge does not mean free of conditions.</p>
+<h2>Software asset management</h2>
+<div class="flow"><span>Policy</span><span>Inventory by tool</span><span>Compare with licenses owned</span><span>Fix gaps</span><span>Repeat</span></div>
+<div class="table-wrap"><table><thead><tr><th>Check</th><th>How</th></tr></thead>
+<tbody><tr><td>Unauthorized software</td><td>Compare a scan with the approved list</td></tr>
+<tr><td>Too few licenses</td><td>Compare installed with bought</td></tr>
+<tr><td>Too many licenses</td><td>Look for unused ones, which waste money</td></tr>
+<tr><td>Prevention</td><td>Users have no local admin rights, central installation</td></tr>
+<tr><td>Open source</td><td>List of components (software bill of materials) and their licenses</td></tr></tbody></table></div>
+<p>Using software without a license brings fines, legal action, bad reputation and no security updates.</p>
+<div class="callout trap"><strong>Common mistake</strong><p>The <b>best evidence</b> of license compliance is a comparison between a scan of installed software and purchase records, not a policy and not a statement from IT.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p>Requirement to <b>test</b>, install to <b>invoice</b>.</p></div>
+<h2>Worked example: from wish to testable requirement</h2>
+<p>The business writes: "The system must be fast and safe."</p>
+<div class="table-wrap"><table><thead><tr><th>Wish</th><th>Testable requirement</th><th>Kind</th></tr></thead>
+<tbody><tr><td>Fast</td><td>A search shows results in under 2 seconds with 500 users at once</td><td>Non-functional</td></tr>
+<tr><td>Safe</td><td>The account locks for 15 minutes after 10 wrong passwords</td><td>Security</td></tr>
+<tr><td>Safe</td><td>Every change of a price is logged with user, time and old value</td><td>Security and audit</td></tr>
+<tr><td>(forgotten)</td><td>Orders over 10,000 need a second approval</td><td>Functional</td></tr></tbody></table></div>
+<p>Each one gets a number and is followed through:</p>
+<div class="table-wrap"><table><thead><tr><th>Number</th><th>Design</th><th>Test case</th><th>Result</th></tr></thead>
+<tbody><tr><td>R-07 lock account</td><td>3.2</td><td>T-41</td><td>Passed</td></tr>
+<tr><td>R-08 log price changes</td><td>3.4</td><td><b>none</b></td><td>–</td></tr>
+<tr><td>–</td><td>5.1 export to spreadsheet</td><td>T-60</td><td>Passed</td></tr></tbody></table></div>
+<p>The matrix shows two problems at a glance. R-08 was never tested. And an export exists that nobody asked for, which could carry customer data out of the system. Ask who wanted it and whether it was approved.</p>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>GPL</td><td>General Public License</td></tr>
+<tr><td>IT</td><td>Information technology</td></tr>
+<tr><td>OEM</td><td>Original equipment manufacturer</td></tr>
+<tr><td>SRTM</td><td>Security requirements traceability matrix</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 3: Acquisition, Development and Implementation, topic 28. Course lessons 3.12, 3.13, 3.14</p>
+<h1>Requirements and software licenses: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>What is the MAIN benefit of a traceability matrix to an auditor?</p>
+<ol class="options"><li>Shows who wrote the code</li><li>Shows that each requirement was built and tested</li><li>Shows project cost</li><li>Replaces testing</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>B. Shows that each requirement was built and tested.</b> Gaps in the chain are visible at once.</p></details></li>
+<li><p>The auditor finds unlicensed software on 30 computers. What should be done?</p>
+<ol class="options"><li>Ignore it if it is useful</li><li>Delete it</li><li>Call the vendor</li><li>Report it to management and recommend removal or purchase, plus prevention</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>D. Report it to management and recommend removal or purchase, plus prevention.</b> The auditor reports. Management fixes it and prevents repetition.</p></details></li>
+<li><p>A company owns 100 licenses for named users. 130 people share them, never more than 90 at once. Is this allowed?</p>
+<ol class="options"><li>No, named user licenses belong to persons, not to simultaneous use</li><li>Yes, if the supplier does not notice</li><li>Only at night</li><li>Yes, fewer than 100 work at once</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>A. No, named user licenses belong to persons, not to simultaneous use.</b> Counting simultaneous use would need concurrent licenses. The type in the contract decides, not the number alone.</p></details></li>
+<li><p>Developers want to include a library under a strong copyleft license in a product that is sold. What should happen FIRST?</p>
+<ol class="options"><li>Legal review of the license duties</li><li>Use it, open source is free</li><li>Remove the author's name</li><li>Ask the users</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>A. Legal review of the license duties.</b> Such licenses may require the company to publish its own source code. "Free" refers to rights, not to the absence of duties.</p></details></li>
+<li><p>Write one abuse case for "reset my password by email" and the control it suggests.</p>
+<details class="answer-box"><summary>Show a solution</summary><p>An attacker who controls the mailbox resets the password and takes the account. Controls: a second factor for the reset, a short-lived link, a notice to another contact and an alert for many resets.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 3: Acquisition, Development and Implementation, topic 28. Course lessons 3.12, 3.13, 3.14</p>
+<h1>Requirements and software licenses: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Every requirement should lead to a test, and every installed program should lead to a license. If you cannot follow the line, you have a finding.</p></div>
+<div class="callout trap"><strong>Common mistake</strong><p>The <b>best evidence</b> of license compliance is a comparison between a scan of installed software and purchase records, not a policy and not a statement from IT.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p>Requirement to <b>test</b>, install to <b>invoice</b>.</p></div>
+<h2>Self-check</h2>
+<details class="qa"><summary>What do you find by reading a matrix backward?</summary><div class="inside">Functions that no requirement asked for.</div></details>
+<details class="qa"><summary>Functional compared with non-functional?</summary><div class="inside">What the system does, compared with how well it does it.</div></details>
+<details class="qa"><summary>What does a copyleft license require?</summary><div class="inside">Distributed changes must be shared under the same license.</div></details>
+<details class="qa"><summary>What is a software bill of materials?</summary><div class="inside">A list of all components in a piece of software.</div></details>
+<details class="qa"><summary>What is an abuse case?</summary><div class="inside">A description of how an attacker would misuse a function.</div></details>
+<details class="qa"><summary>Best preventive control against unlicensed software?</summary><div class="inside">Users cannot install software themselves.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

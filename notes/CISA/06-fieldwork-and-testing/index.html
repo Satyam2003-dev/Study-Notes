@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>6. Fieldwork and testing | Certified Information Systems Auditor (CISA)</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 1: Information Systems Auditing Process, topic 6. Course lessons 1.15, 1.17</p>
+<h1>Fieldwork and testing</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>First ask whether the control is well designed, then whether it really works. The answer decides how much of the data itself you must check.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Choose between compliance and substantive tests</li>
+<li>Separate design from operating effectiveness</li>
+<li>React correctly to signs of fraud</li>
+</ul>
+<h2>Two kinds of test</h2>
+<div class="table-wrap"><table><thead><tr><th></th><th>Compliance test</th><th>Substantive test</th></tr></thead>
+<tbody><tr><td>Asks</td><td>Is the control working as described?</td><td>Is the data or balance correct?</td></tr>
+<tr><td>Looks at</td><td>Control attributes: approved, reviewed, on time</td><td>Values: amount, quantity, completeness</td></tr>
+<tr><td>Example</td><td>Do 40 changes each have an approval?</td><td>Recalculate interest on 100 loans</td></tr>
+<tr><td>Typical sampling</td><td>Attribute</td><td>Variable</td></tr></tbody></table></div>
+<div class="flow"><span>Review the control design</span><span>Test compliance</span><span>Judge control risk</span><span>Decide the amount of substantive testing</span></div>
+<p>Strong controls mean fewer substantive tests. Weak controls mean more. If a control does not exist or is badly designed, do not test whether it operates. Go to substantive testing, and look for compensating controls.</p>
+<h2>Design and operating effectiveness</h2>
+<ul>
+<li><b>Design</b>: if it were performed exactly as written, would it reduce the risk? Check by reading, asking and a walkthrough of one item.</li>
+<li><b>Operating</b>: was it performed every time, by the right person, during the whole period? Check with samples over time.</li>
+</ul>
+<p>A monthly review signed by the same person who enters the data runs perfectly and is still badly designed.</p>
+<h2>Ways to test</h2>
+<div class="table-wrap"><table><thead><tr><th>Technique</th><th>What you do</th><th>Strength</th></tr></thead>
+<tbody><tr><td>Inquiry</td><td>Ask</td><td>Weakest alone</td></tr>
+<tr><td>Observation</td><td>Watch it happen</td><td>Good, but people behave better when watched</td></tr>
+<tr><td>Inspection</td><td>Read records and settings</td><td>Good</td></tr>
+<tr><td>Reperformance</td><td>Do the control yourself and compare</td><td>Strongest</td></tr>
+<tr><td>Walkthrough</td><td>Follow one transaction from start to end</td><td>Best for understanding design</td></tr></tbody></table></div>
+<h2>Workpapers</h2>
+<p>Workpapers are the bridge between the plan and the report. A competent auditor who was not there should be able to repeat the test and reach the same conclusion. Each one shows the purpose, source, period, what was tested, the result, the conclusion, who did it, who reviewed it and the date. They belong to the audit organization. Protect them, because they list every weakness in one place.</p>
+<h2>Supervision and changes</h2>
+<p>A senior reviews the work while it is being done, not only at the end. If you discover something outside the scope, tell audit management and agree on the next step. Do not ignore it, and do not quietly expand the audit.</p>
+<h2>Fraud and illegal acts</h2>
+<p>Preventing and detecting fraud is management's duty. The auditor stays alert for warning signs: one person with too much access, missing documents, a manager who overrides controls, an employee who never takes leave. When you find signs:</p>
+<ul>
+<li>Gather enough facts to judge whether it is more than a mistake.</li>
+<li>Tell audit management quietly. If top managers may be involved, go to the audit committee.</li>
+<li>Do not confront the suspect, and do not alter the evidence.</li>
+<li>Reporting to outside authorities is normally the organization's decision, with legal advice, unless a law requires it from you.</li>
+</ul>
+<div class="callout trap"><strong>Common mistake</strong><p>Finding that a control is missing is not the end. Look for a compensating control before you write the finding.</p></div>
+<h2>Worked example: testing one control from start to end</h2>
+<p><b>Control:</b> "Each program change is approved by the owner before it goes live."</p>
+<div class="table-wrap"><table><thead><tr><th>Step</th><th>What you do</th><th>Result</th></tr></thead>
+<tbody><tr><td>Design</td><td>Read the procedure and walk one change through it</td><td>Design is sound</td></tr>
+<tr><td>Population</td><td>Take the list of deployments from the production server, not from the ticket tool</td><td>240 changes</td></tr>
+<tr><td>Test of control</td><td>Pick 25, look for approval with an earlier date</td><td>21 fine, 4 approved after deployment</td></tr>
+<tr><td>Extend</td><td>Ask why, and look at the 4 changes in detail</td><td>3 urgent repairs, 1 wrong price calculation</td></tr>
+<tr><td>Substantive test</td><td>Recalculate the invoices touched by the wrong price</td><td>63 invoices wrong, 8,900 too much charged</td></tr></tbody></table></div>
+<p>Three lessons. Start from the production server, because changes without a ticket would never show up in the ticket tool. A failed control test does not end the work, it leads to substantive tests. And the amount makes the finding matter to management: "4 of 25 approvals were late" is weak, "customers were overcharged by 8,900" is not.</p>
+
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 1: Information Systems Auditing Process, topic 6. Course lessons 1.15, 1.17</p>
+<h1>Fieldwork and testing: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>An auditor recalculates depreciation for 60 assets. Which kind of test is this?</p>
+<ol class="options"><li>Walkthrough</li><li>Control self-assessment</li><li>Substantive</li><li>Compliance</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>C. Substantive.</b> It checks the correctness of amounts, not whether a control was performed.</p></details></li>
+<li><p>You find that developers can move code to production. What should you do NEXT?</p>
+<ol class="options"><li>Remove their access</li><li>Report a critical finding at once</li><li>Ignore it if no incident happened</li><li>Look for compensating controls such as an independent review of all production changes</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>D. Look for compensating controls such as an independent review of all production changes.</b> The effect depends on whether another control covers the risk. Then you can judge and report it. Removing access is management's work.</p></details></li>
+<li><p>Control tests gave good results. What is the usual effect on substantive testing?</p>
+<ol class="options"><li>It is not needed at all</li><li>It can be reduced</li><li>It must be done by another team</li><li>It must be increased</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>B. It can be reduced.</b> Reliable controls lower the risk of error, so fewer detailed tests are enough. For material areas some substantive work always remains.</p></details></li>
+<li><p>Which is a compliance test (test of controls)?</p>
+<ol class="options"><li>Recalculating interest on 40 loans</li><li>Checking whether 30 new accounts have an approved request</li><li>Counting the stock in the warehouse</li><li>Confirming balances with customers</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>B. Checking whether 30 new accounts have an approved request.</b> It asks whether a rule was followed. The others check whether the amounts or items themselves are correct.</p></details></li>
+<li><p>While testing expenses you see invoices from a supplier whose address matches a manager's home. What do you do?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>Secure copies of the evidence, note the facts and inform audit management discreetly. Do not question the manager yourself. A fraud specialist and legal advice may take over.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 1: Information Systems Auditing Process, topic 6. Course lessons 1.15, 1.17</p>
+<h1>Fieldwork and testing: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>First ask whether the control is well designed, then whether it really works. The answer decides how much of the data itself you must check.</p></div>
+<div class="callout trap"><strong>Common mistake</strong><p>Finding that a control is missing is not the end. Look for a compensating control before you write the finding.</p></div>
+<h2>Self-check</h2>
+<details class="qa"><summary>What does a compliance test prove?</summary><div class="inside">That a control exists and works as described.</div></details>
+<details class="qa"><summary>What does a substantive test prove?</summary><div class="inside">That the data, transactions or balances are correct.</div></details>
+<details class="qa"><summary>Which technique gives the strongest evidence?</summary><div class="inside">Reperformance by the auditor.</div></details>
+<details class="qa"><summary>Should you test operation of a badly designed control?</summary><div class="inside">No. Report the design weakness and rely on substantive testing.</div></details>
+<details class="qa"><summary>Who is responsible for preventing fraud?</summary><div class="inside">Management.</div></details>
+<details class="qa"><summary>What is the test of a good workpaper?</summary><div class="inside">Another competent auditor could repeat the work and reach the same conclusion.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

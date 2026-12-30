@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>44. Business continuity and impact analysis | Certified Information Systems Auditor (CISA)</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 4: Operations and Business Resilience, topic 44. Course lessons 4.30, 4.34</p>
+<h1>Business continuity and impact analysis</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Continuity keeps the business working, not only the computers. The impact analysis tells which processes come first and how fast.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Put the continuity steps in order</li>
+<li>Explain what a business impact analysis delivers</li>
+<li>Audit a continuity policy and plan</li>
+</ul>
+<h2>Two plans</h2>
+<div class="table-wrap"><table><thead><tr><th></th><th>Business continuity plan (BCP)</th><th>Disaster recovery plan (DRP)</th></tr></thead>
+<tbody><tr><td>Saves</td><td>Critical business processes</td><td>IT systems and data</td></tr>
+<tr><td>Includes</td><td>People, places, suppliers, customers, manual work</td><td>Servers, network, applications</td></tr>
+<tr><td>Owner</td><td>Business management</td><td>IT</td></tr></tbody></table></div>
+<p>The DRP is a <b>part</b> of the BCP. Other parts: crisis communication, evacuation (occupant emergency plan), continuity of operations, incident response.</p>
+<h2>Life cycle</h2>
+<div class="flow"><span>Policy and scope</span><span>Business impact analysis</span><span>Strategy</span><span>Write the plan</span><span>Train</span><span>Test</span><span>Maintain</span></div>
+<p>Senior management <b>approves the policy, pays and is responsible</b>. The policy states purpose, scope, roles, targets, rules for testing and review. ISO 22301 is the international standard.</p>
+<h2>Business impact analysis</h2>
+<p>The BIA is the foundation. It answers:</p>
+<ul>
+<li>Which processes are critical, and in which season?</li>
+<li>What do they depend on: people, systems, suppliers, data?</li>
+<li>What does an hour, a day, a week of downtime cost, in money, law and reputation?</li>
+<li>How soon must it be back, and how much data can be lost?</li>
+</ul>
+<p>Sources: questionnaires, interviews and workshops with <b>process owners</b>, not only IT. Rank processes: critical, vital, sensitive, nonsensitive. The risk assessment asks "what can happen?". The BIA asks "what does it hurt?".</p>
+<div class="flow"><span>Cost of downtime rises with time</span><span>Cost of recovery falls with time</span><span>Best point: where the total is lowest</span></div>
+<h2>What a plan contains</h2>
+<p>Conditions for activation and <b>who may declare a disaster</b>, teams and deputies, contact lists, steps, locations, supplies, vital records, manual procedures, communication, suppliers, return to normal. Copies exist <b>off site</b> and on paper. A plan must work when its author is absent.</p>
+<h2>Safety</h2>
+<p>Human life always comes first, before data and equipment.</p>
+<h2>What the auditor checks</h2>
+<div class="table-wrap"><table><thead><tr><th>Check</th><th>Red flag</th></tr></thead>
+<tbody><tr><td>BIA is current and signed by the business</td><td>Made by IT alone, four years old</td></tr>
+<tr><td>Plan matches the BIA</td><td>Payroll in 2 hours according to the BIA, 3 days in the plan</td></tr>
+<tr><td>All critical processes covered</td><td>Only the data center</td></tr>
+<tr><td>Suppliers</td><td>No idea about their plans</td></tr>
+<tr><td>Contacts</td><td>People who left</td></tr>
+<tr><td>Tests</td><td>None, or no action after them</td></tr>
+<tr><td>Staff know their role</td><td>"Which plan?"</td></tr></tbody></table></div>
+<div class="callout trap"><strong>Common mistake</strong><p>The <b>first</b> step after the policy is the BIA. Do not choose a hot site before you know what the business needs.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>B</b>IA comes <b>b</b>efore <b>B</b>CP.</p></div>
+<h2>Worked example: impact analysis of a small web shop</h2>
+<p>Interview the process owners and ask what one hour, one day and one week without the process would cost.</p>
+<div class="table-wrap"><table><thead><tr><th>Process</th><th>1 hour</th><th>1 day</th><th>1 week</th><th>Longest tolerable outage</th></tr></thead>
+<tbody><tr><td>Take orders</td><td>2,000</td><td>60,000</td><td>Customers leave for good</td><td>8 hours</td></tr>
+<tr><td>Ship goods</td><td>0</td><td>15,000</td><td>200,000</td><td>2 days</td></tr>
+<tr><td>Pay salaries</td><td>0</td><td>0 (except on payday)</td><td>Legal trouble</td><td>3 days</td></tr>
+<tr><td>Write newsletter</td><td>0</td><td>0</td><td>Small</td><td>3 weeks</td></tr></tbody></table></div>
+<p>Then ask what each process depends on. Taking orders needs the web server, the payment provider <b>and</b> the stock database. The stock database belongs to the warehouse and was planned with two days. That does not fit: whatever a critical process needs must come back at least as fast as the process itself. So the database moves to 8 hours too.</p>
+<p>This is the real product of the analysis: an order for recovery that the business has agreed on. The IT department alone would probably have started with email. The analysis comes <b>before</b> the choice of a recovery solution, since you cannot choose a solution before you know the time you have.</p>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>BCP</td><td>Business continuity plan</td></tr>
+<tr><td>BIA</td><td>Business impact analysis</td></tr>
+<tr><td>DRP</td><td>Disaster recovery plan</td></tr>
+<tr><td>ISO</td><td>International Organization for Standardization</td></tr>
+<tr><td>IT</td><td>Information technology</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 4: Operations and Business Resilience, topic 44. Course lessons 4.30, 4.34</p>
+<h1>Business continuity and impact analysis: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>Which is the BEST source for deciding recovery priority?</p>
+<ol class="options"><li>Business impact analysis</li><li>Number of users</li><li>Age of the server</li><li>Network diagram</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>A. Business impact analysis.</b> It measures the effect of an outage on the business.</p></details></li>
+<li><p>Who is ultimately responsible for business continuity?</p>
+<ol class="options"><li>Senior management</li><li>IT manager</li><li>Insurance company</li><li>Auditor</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>A. Senior management.</b> It is a business duty that cannot be delegated away.</p></details></li>
+<li><p>What is the FIRST step in building a business continuity program?</p>
+<ol class="options"><li>Get the support of top management</li><li>Test the backup</li><li>Write the phone list</li><li>Buy a second data center</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>A. Get the support of top management.</b> Without money, authority and time from the top, the rest stops halfway. After that comes the business impact analysis.</p></details></li>
+<li><p>What has the HIGHEST priority in any disaster?</p>
+<ol class="options"><li>Data</li><li>Human life</li><li>Buildings</li><li>Reputation</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>B. Human life.</b> This is always the right answer when it is offered. Everything else can be replaced.</p></details></li>
+<li><p>A fire alarm sounds during a backup. The operator wants to wait ten minutes. What does the plan say?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>Leave at once. Human safety has priority over data.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 4: Operations and Business Resilience, topic 44. Course lessons 4.30, 4.34</p>
+<h1>Business continuity and impact analysis: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Continuity keeps the business working, not only the computers. The impact analysis tells which processes come first and how fast.</p></div>
+<div class="callout trap"><strong>Common mistake</strong><p>The <b>first</b> step after the policy is the BIA. Do not choose a hot site before you know what the business needs.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>B</b>IA comes <b>b</b>efore <b>B</b>CP.</p></div>
+<h2>Self-check</h2>
+<details class="qa"><summary>BCP compared with DRP?</summary><div class="inside">BCP keeps the business processes running. DRP restores IT.</div></details>
+<details class="qa"><summary>What are the main results of a BIA?</summary><div class="inside">Critical processes, dependencies, impact over time and recovery targets.</div></details>
+<details class="qa"><summary>Who gives the best input to a BIA?</summary><div class="inside">Owners of the business processes.</div></details>
+<details class="qa"><summary>Which standard covers business continuity?</summary><div class="inside">ISO 22301.</div></details>
+<details class="qa"><summary>Where must copies of the plan be?</summary><div class="inside">Off site as well, and available without the network.</div></details>
+<details class="qa"><summary>What always comes first in a disaster?</summary><div class="inside">Safety of people.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

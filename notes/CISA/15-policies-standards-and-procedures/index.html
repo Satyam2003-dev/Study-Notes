@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>15. Policies, standards and procedures | Certified Information Systems Auditor (CISA)</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 2: Governance and Management of IT, topic 15. Course lessons 2.7, 2.8, 2.9, 2.10, 2.11, 2.12</p>
+<h1>Policies, standards and procedures</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>A policy says what management wants and why. A standard says how much. A procedure says how, step by step. A guideline only advises.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Put a sentence in the right type of document</li>
+<li>Judge the quality of a policy</li>
+<li>Audit common policies such as acceptable use and remote access</li>
+</ul>
+<h2>Four kinds of document</h2>
+<div class="table-wrap"><table><thead><tr><th>Document</th><th>Must follow?</th><th>Answers</th><th>Example</th></tr></thead>
+<tbody><tr><td>Policy</td><td>Yes</td><td>What and why</td><td>Company data must be protected in transit</td></tr>
+<tr><td>Standard</td><td>Yes</td><td>What exactly</td><td>Use TLS (Transport Layer Security) 1.2 or newer</td></tr>
+<tr><td>Procedure</td><td>Yes</td><td>How, step by step</td><td>Steps to install the certificate</td></tr>
+<tr><td>Guideline</td><td>No, recommended</td><td>How could we do it better?</td><td>Prefer the newest version when clients allow</td></tr></tbody></table></div>
+<p>A <b>baseline</b> is the minimum setting for a group of systems. Policies change rarely. Procedures change often, because the systems do.</p>
+<div class="flow"><span>Law and business goals</span><span>Policy</span><span>Standard</span><span>Procedure</span><span>Evidence</span></div>
+<p><b>Top-down</b> development starts with company policy and gives consistency. <b>Bottom-up</b> starts from operational needs and risk, is practical and quick, but can leave gaps and conflicts.</p>
+<h2>Signs of a good policy</h2>
+<ul>
+<li>Approved by senior management, with an owner, version and date.</li>
+<li>Short, clear, and written for the people who must follow it.</li>
+<li>Realistic and enforceable, with consequences.</li>
+<li>Communicated, with signed acceptance.</li>
+<li>Reviewed on a schedule, often yearly, and after big changes.</li>
+<li>With a way to ask for an <b>exception</b>: reason, risk, approval, end date.</li>
+</ul>
+<h2>Life cycle</h2>
+<div class="flow"><span>Need</span><span>Draft with the business</span><span>Approve</span><span>Publish and train</span><span>Enforce and measure</span><span>Review or retire</span></div>
+<h2>Typical policies and what to test</h2>
+<div class="table-wrap"><table><thead><tr><th>Policy</th><th>Core rules</th><th>Test</th></tr></thead>
+<tbody><tr><td>Acceptable use</td><td>What users may do with systems, no sharing of accounts, no expectation of privacy where the law allows</td><td>Signed acceptance before access</td></tr>
+<tr><td>Clear desk and clear screen</td><td>No papers left out, screen locks, secure printing</td><td>Walk through the office after hours</td></tr>
+<tr><td>Physical security</td><td>Zones, badges, visitors</td><td>Try the process, read badge records</td></tr>
+<tr><td>Internet use</td><td>Which sites and services are allowed</td><td>Filter settings and exceptions</td></tr>
+<tr><td>Email</td><td>No auto-forwarding outside, handling of attachments, retention</td><td>Look for forwarding rules</td></tr>
+<tr><td>Remote access</td><td>Who, from which device, with multi-factor login, over an encrypted link</td><td>Compare the user list with approvals</td></tr></tbody></table></div>
+<p>The course describes four levels of internet policy. <b>Promiscuous</b>: everything allowed. <b>Permissive</b>: allowed except known bad. <b>Prudent</b>: blocked except what is needed and approved. <b>Paranoid</b>: almost everything blocked.</p>
+<h2>The auditor's order of work</h2>
+<p>First compare the policy with laws, risk and business needs. Then check that people know it. Then check that practice matches. Then check exceptions.</p>
+<p>If staff break a rule all the time, ask why. The rule may be unknown, unrealistic or not enforced. Each needs a different recommendation.</p>
+<div class="callout trap"><strong>Common mistake</strong><p>No written policy but good practice is still a finding: nothing guarantees that the practice continues. A good policy with bad practice is a finding too.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>P</b>olicy is <b>p</b>rinciple, <b>S</b>tandard is <b>s</b>pecific, <b>P</b>rocedure is <b>p</b>ath, <b>G</b>uideline is <b>g</b>ood advice.</p></div>
+<h2>Worked example: one goal, four documents</h2>
+<p>Goal: company data on lost laptops must stay secret.</p>
+<div class="table-wrap"><table><thead><tr><th>Document</th><th>Text</th><th>Approved by</th></tr></thead>
+<tbody><tr><td>Policy</td><td>"Company data on mobile devices must be protected against loss and theft."</td><td>Board or top management</td></tr>
+<tr><td>Standard</td><td>"All laptops use full disk encryption with AES (Advanced Encryption Standard), 256-bit key."</td><td>Security manager</td></tr>
+<tr><td>Procedure</td><td>"1. Open the management console. 2. Assign the encryption profile. 3. Check that the status is green. 4. Save the recovery key."</td><td>IT operations</td></tr>
+<tr><td>Guideline</td><td>"Avoid leaving a laptop in a car, even in the trunk."</td><td>Security team</td></tr></tbody></table></div>
+<p>If the company later moves to another product, only the procedure changes. If a stronger cipher is needed, the standard changes. The policy stays the same. That is why technical details do not belong in a policy.</p>
+<p><b>How the auditor follows the chain:</b> policy exists and is approved → standard supports it → procedure carries it out → 25 laptops are really encrypted. A break at any point is a finding, and the place of the break tells you the cause.</p>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>AES</td><td>Advanced Encryption Standard</td></tr>
+<tr><td>IT</td><td>Information technology</td></tr>
+<tr><td>TLS</td><td>Transport Layer Security</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 2: Governance and Management of IT, topic 15. Course lessons 2.7, 2.8, 2.9, 2.10, 2.11, 2.12</p>
+<h1>Policies, standards and procedures: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>"Passwords must have at least 14 characters." What is this?</p>
+<ol class="options"><li>Policy</li><li>Guideline</li><li>Procedure</li><li>Standard</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>D. Standard.</b> It is a mandatory, measurable rule.</p></details></li>
+<li><p>An auditor finds that the security policy was last approved six years ago. What is the GREATEST concern?</p>
+<ol class="options"><li>It is too short</li><li>It may not reflect current risk and law</li><li>Its format</li><li>The writer left</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>B. It may not reflect current risk and law.</b> Age matters because business, technology and rules have changed.</p></details></li>
+<li><p>Which document should change if the company replaces its backup software but keeps its goals?</p>
+<ol class="options"><li>The policy</li><li>The audit charter</li><li>The procedure</li><li>The strategy</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>C. The procedure.</b> Steps depend on the tool. The policy states the aim and is not touched.</p></details></li>
+<li><p>What is the MOST important factor for a successful information security policy?</p>
+<ol class="options"><li>Visible support from top management</li><li>Translation into many languages</li><li>Its length</li><li>Many technical details</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>A. Visible support from top management.</b> Without support from the top, rules are ignored and exceptions spread. Technical details even make a policy worse.</p></details></li>
+<li><p>Sales staff forward work email to private accounts because the company phone app is poor. The policy forbids it. What do you recommend?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>Block automatic forwarding and explain the rule, but also fix the cause: a usable and secure way to read mail on phones. Otherwise people will find another way around.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 2: Governance and Management of IT, topic 15. Course lessons 2.7, 2.8, 2.9, 2.10, 2.11, 2.12</p>
+<h1>Policies, standards and procedures: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>A policy says what management wants and why. A standard says how much. A procedure says how, step by step. A guideline only advises.</p></div>
+<div class="callout trap"><strong>Common mistake</strong><p>No written policy but good practice is still a finding: nothing guarantees that the practice continues. A good policy with bad practice is a finding too.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>P</b>olicy is <b>p</b>rinciple, <b>S</b>tandard is <b>s</b>pecific, <b>P</b>rocedure is <b>p</b>ath, <b>G</b>uideline is <b>g</b>ood advice.</p></div>
+<h2>Self-check</h2>
+<details class="qa"><summary>Which of the four documents is optional?</summary><div class="inside">The guideline.</div></details>
+<details class="qa"><summary>Who approves the security policy?</summary><div class="inside">Senior management or the board.</div></details>
+<details class="qa"><summary>What must an exception contain?</summary><div class="inside">Reason, risk assessment, approval by the right person and an end date.</div></details>
+<details class="qa"><summary>What is a baseline?</summary><div class="inside">The minimum security settings for a type of system.</div></details>
+<details class="qa"><summary>What proves that users know the acceptable use policy?</summary><div class="inside">Signed or recorded acceptance and training records.</div></details>
+<details class="qa"><summary>What is a weakness of bottom-up policy writing?</summary><div class="inside">Policies can conflict or miss company-wide needs.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

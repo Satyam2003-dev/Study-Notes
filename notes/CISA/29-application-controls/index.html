@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>29. Application controls | Certified Information Systems Auditor (CISA)</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 3: Acquisition, Development and Implementation, topic 29. Course lessons 3.16</p>
+<h1>Application controls</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Follow the data. It must be right when it enters, unchanged while it is processed, and reach only the right people when it leaves.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Name the right check for a data error</li>
+<li>Test controls between systems</li>
+<li>Choose a test method for an application</li>
+</ul>
+<h2>Input controls</h2>
+<p>Input must be <b>authorized, complete and accurate</b>.</p>
+<div class="table-wrap"><table><thead><tr><th>Check</th><th>Finds</th><th>Example</th></tr></thead>
+<tbody><tr><td>Range or limit</td><td>Value outside limits</td><td>Hours above 80 rejected</td></tr>
+<tr><td>Validity</td><td>Not on the allowed list</td><td>Country code XX</td></tr>
+<tr><td>Reasonableness</td><td>Possible but odd</td><td>Order of 5,000 pizzas</td></tr>
+<tr><td>Existence</td><td>Not in the master file</td><td>Unknown customer number</td></tr>
+<tr><td>Completeness</td><td>Missing field</td><td>Empty date of birth</td></tr>
+<tr><td>Duplicate</td><td>Entered twice</td><td>Same invoice number</td></tr>
+<tr><td>Check digit</td><td>Wrong or swapped digits</td><td>Last digit of a card number</td></tr>
+<tr><td>Logical relationship</td><td>Fields that do not fit</td><td>Hire date before birth date</td></tr>
+<tr><td>Key verification</td><td>Typing error</td><td>Entered twice by two people</td></tr>
+<tr><td>Sequence</td><td>Gap or repeat</td><td>Document 104 after 102</td></tr></tbody></table></div>
+<p>Batch controls compare totals before and after:</p>
+<div class="table-wrap"><table><thead><tr><th>Total</th><th>Adds up</th><th>Meaning by itself</th></tr></thead>
+<tbody><tr><td>Monetary</td><td>Money amounts</td><td>Yes</td></tr>
+<tr><td>Item</td><td>Units</td><td>Yes</td></tr>
+<tr><td>Document</td><td>Number of documents</td><td>Yes</td></tr>
+<tr><td>Hash</td><td>Numbers such as account numbers</td><td>No, used only for checking</td></tr></tbody></table></div>
+<p>Bad records need a defined path: reject the record, reject the batch, hold it, or accept with a flag. All errors go to a log and must be <b>corrected and entered again</b>.</p>
+<h2>Processing controls</h2>
+<ul>
+<li><b>Run-to-run totals</b>: values match from one step to the next.</li>
+<li><b>Limit checks on calculated amounts</b> and exception reports.</li>
+<li><b>Reconciliation of file totals</b>.</li>
+<li><b>File controls</b>: right version, labels, before and after images, one-for-one checking.</li>
+<li><b>Recalculation</b> by hand or program for a sample.</li>
+<li><b>Rollback</b>: an unfinished transaction is fully undone.</li>
+</ul>
+<h2>Output controls</h2>
+<p>Reports are produced on time, checked against input totals, sent only to authorized people, stored safely and destroyed properly. Watch the printer: a pay report in an open tray is a leak. Printer queues may keep copies.</p>
+<h2>Interface controls</h2>
+<p>Data often breaks between two systems. Check record counts and totals on both sides, encryption, authentication of the sender, checksums, duplicate detection, error handling and an owner for the interface. Manual file transfers are the weakest.</p>
+<div class="table-wrap"><table><thead><tr><th>Transmission check</th><th>Idea</th></tr></thead>
+<tbody><tr><td>Parity bit</td><td>One extra bit. Misses double errors</td></tr>
+<tr><td>Checksum, cyclic redundancy check</td><td>Value calculated from a block. Finds accidents</td></tr>
+<tr><td>Hash with a key or signature</td><td>Finds deliberate change too</td></tr></tbody></table></div>
+<h2>How to audit an application</h2>
+<div class="flow"><span>Learn the flow</span><span>Find the risks and controls</span><span>Test access</span><span>Test controls with data</span><span>Check the results</span></div>
+<p>Ways to test: test data, integrated test facility, parallel simulation, audit software on real records, observation of separation of duties. Also check who can change <b>master data</b> and <b>parameters</b>. One change there affects thousands of transactions.</p>
+<div class="callout trap"><strong>Common mistake</strong><p>A check digit finds typing errors. It does not show that the account belongs to the right person.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>ACA</b> at input: <b>A</b>uthorized, <b>C</b>omplete, <b>A</b>ccurate.</p></div>
+<h2>Worked example: follow one payroll through the controls</h2>
+<div class="table-wrap"><table><thead><tr><th>Stage</th><th>Control</th><th>What it would catch</th></tr></thead>
+<tbody><tr><td>Input</td><td>Batch total: 420 employees, sum of hours 67,200</td><td>Lost or added records</td></tr>
+<tr><td>Input</td><td>Range check: 0 to 80 hours a week</td><td>400 typed instead of 40</td></tr>
+<tr><td>Input</td><td>Existence check on employee number</td><td>Payment to an unknown person</td></tr>
+<tr><td>Processing</td><td>Run-to-run total: hours in = hours calculated</td><td>Records lost between programs</td></tr>
+<tr><td>Processing</td><td>Limit check on net pay over 15,000</td><td>Wrong rate or program error</td></tr>
+<tr><td>Output</td><td>Bank file total compared with payroll total</td><td>Change of the file before transfer</td></tr>
+<tr><td>Output</td><td>Report goes only to the payroll manager</td><td>Salaries read by others</td></tr></tbody></table></div>
+<p>One day a clerk types 45 instead of 54 hours. Which control finds it? Not the range check, since 45 is allowed. The <b>batch total</b> finds it, because the sum is 9 too low. A difference that can be divided by 9 is the typical sign of two swapped digits.</p>
+<p>And a dishonest clerk who enters 54 hours for a friend who worked 45? No input check helps. This needs approval of the time sheet by the supervisor. Automatic checks prove that data is *plausible*, not that it is *true*.</p>
+
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 3: Acquisition, Development and Implementation, topic 29. Course lessons 3.16</p>
+<h1>Application controls: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>Which control BEST detects two digits swapped in an account number?</p>
+<ol class="options"><li>Range check</li><li>Completeness check</li><li>Limit check</li><li>Check digit</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>D. Check digit.</b> It is calculated from the digits and their positions.</p></details></li>
+<li><p>500 records were sent to the ledger and 497 arrived. Which control would have found it FIRST?</p>
+<ol class="options"><li>Record count comparison at the interface</li><li>Range check</li><li>Password policy</li><li>Yearly audit</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>A. Record count comparison at the interface.</b> Counts on both sides show missing records immediately.</p></details></li>
+<li><p>Which control ensures that an invoice number is not entered twice?</p>
+<ol class="options"><li>Range check</li><li>Limit check</li><li>Check digit</li><li>Duplicate check</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>D. Duplicate check.</b> It compares the new number with those already stored. A check digit only finds typing errors in one number.</p></details></li>
+<li><p>The interface between two systems failed at night and was started again in the morning. What should be checked FIRST?</p>
+<ol class="options"><li>The user manual</li><li>The age of the server</li><li>That records were not lost or processed twice</li><li>The network speed</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>C. That records were not lost or processed twice.</b> A restart in the middle of a file is the classic cause of missing or double records. Control totals on both sides show it.</p></details></li>
+<li><p>A payroll batch has a total of 1,250,000 before entry and 1,205,000 after. What happened, probably, and what should the system do?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>Digits were swapped in an amount. The batch must be held or rejected, the difference found, corrected and approved, then entered again.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 3: Acquisition, Development and Implementation, topic 29. Course lessons 3.16</p>
+<h1>Application controls: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Follow the data. It must be right when it enters, unchanged while it is processed, and reach only the right people when it leaves.</p></div>
+<div class="callout trap"><strong>Common mistake</strong><p>A check digit finds typing errors. It does not show that the account belongs to the right person.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>ACA</b> at input: <b>A</b>uthorized, <b>C</b>omplete, <b>A</b>ccurate.</p></div>
+<h2>Self-check</h2>
+<details class="qa"><summary>What is a hash total?</summary><div class="inside">A sum of values with no meaning, such as account numbers, used only to check completeness.</div></details>
+<details class="qa"><summary>What does a validity check compare with?</summary><div class="inside">A list of allowed values.</div></details>
+<details class="qa"><summary>What are run-to-run totals?</summary><div class="inside">Checks that values agree between steps of processing.</div></details>
+<details class="qa"><summary>Parity compared with cyclic redundancy check?</summary><div class="inside">Parity is one simple bit. A cyclic redundancy check covers a block and finds more errors.</div></details>
+<details class="qa"><summary>Why does master data need strong control?</summary><div class="inside">One wrong change affects many transactions.</div></details>
+<details class="qa"><summary>What must happen to rejected records?</summary><div class="inside">They are logged, corrected, approved and re-entered.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

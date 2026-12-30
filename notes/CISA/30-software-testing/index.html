@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>30. Software testing | Certified Information Systems Auditor (CISA)</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 3: Acquisition, Development and Implementation, topic 30. Course lessons 3.17, 3.22</p>
+<h1>Software testing</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Testing moves from small to large and from builders to users. The last word belongs to the users, in an environment like production.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Put test levels in order</li>
+<li>Choose the test for a purpose</li>
+<li>Audit test evidence and open defects</li>
+</ul>
+<h2>Levels</h2>
+<div class="flow"><span>Unit</span><span>Integration or interface</span><span>System</span><span>User acceptance</span><span>Go live</span></div>
+<div class="table-wrap"><table><thead><tr><th>Level</th><th>Who</th><th>Checks</th></tr></thead>
+<tbody><tr><td>Unit</td><td>Developer</td><td>One module, inside logic</td></tr>
+<tr><td>Integration, interface</td><td>Developer or tester</td><td>Modules and systems together</td></tr>
+<tr><td>System</td><td>Independent testers</td><td>The whole system: function, load, security, recovery</td></tr>
+<tr><td>Quality assurance test</td><td>IT</td><td>Technical fit with the specification</td></tr>
+<tr><td>User acceptance (UAT)</td><td>Users</td><td>Does it serve the business?</td></tr></tbody></table></div>
+<h2>Kinds of test</h2>
+<div class="table-wrap"><table><thead><tr><th>Test</th><th>Purpose</th></tr></thead>
+<tbody><tr><td>White box</td><td>Tests the inner paths, code is known</td></tr>
+<tr><td>Black box</td><td>Tests function from outside</td></tr>
+<tr><td>Regression</td><td>Repeats old tests after a change, with the <b>same data</b>, to find new errors</td></tr>
+<tr><td>Load</td><td>Expected volume</td></tr>
+<tr><td>Stress</td><td>More than expected, to find the breaking point</td></tr>
+<tr><td>Volume</td><td>Large amounts of data</td></tr>
+<tr><td>Recovery</td><td>Return after failure</td></tr>
+<tr><td>Security</td><td>Weaknesses and access</td></tr>
+<tr><td>Sociability</td><td>Works beside other programs without harm</td></tr>
+<tr><td>Parallel</td><td>Old and new get the same data, results are compared</td></tr>
+<tr><td>Pilot</td><td>A limited part or place</td></tr>
+<tr><td>Alpha, beta</td><td>Inside the company, then by selected outside users</td></tr>
+<tr><td>Smoke</td><td>Quick check whether deeper tests make sense</td></tr></tbody></table></div>
+<h2>Direction</h2>
+<p><b>Bottom-up</b> starts with small modules, so errors in critical modules appear early. Drivers stand in for the missing upper parts. <b>Top-down</b> starts with the main program, so interface errors appear early. Stubs stand in for the missing lower parts.</p>
+<h2>Test data and environments</h2>
+<ul>
+<li>Development, test and production are <b>separate</b>, with different access.</li>
+<li>The test environment looks like production, or the result means little.</li>
+<li>Do not use real personal data. Mask it or create it.</li>
+<li>Test the wrong cases too: bad input, no network, double click, end of year.</li>
+</ul>
+<h2>Defects</h2>
+<p>Every defect gets a number, severity, owner, status and retest. Before go-live management must see all open defects and accept them in writing. <b>Security tests</b> (static, dynamic, component analysis, penetration test) are part of acceptance.</p>
+<h2>What the auditor checks</h2>
+<div class="table-wrap"><table><thead><tr><th>Check</th><th>Red flag</th></tr></thead>
+<tbody><tr><td>Plan written before testing</td><td>Written after</td></tr>
+<tr><td>Cases linked to requirements</td><td>Random clicking</td></tr>
+<tr><td>Expected and actual result recorded</td><td>Only "OK"</td></tr>
+<tr><td>Users really tested</td><td>IT signed for them</td></tr>
+<tr><td>Time was enough</td><td>Testing cut to keep the date</td></tr>
+<tr><td>Defects closed or accepted</td><td>Critical ones open at go-live</td></tr></tbody></table></div>
+<div class="callout trap"><strong>Common mistake</strong><p>The most important test for accepting a system is <b>UAT</b>. The test that shows a change did not break something else is <b>regression</b>.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>W</b>hite box: you see <b>w</b>ithin. <b>B</b>lack box: the <b>b</b>uilding from outside.</p></div>
+<h2>Worked example: testing one rule</h2>
+<p>Rule: "Orders of 100.00 or more get 10% discount. Quantity 1 to 50."</p>
+<div class="table-wrap"><table><thead><tr><th>Test</th><th>Input</th><th>Expected</th><th>Idea behind it</th></tr></thead>
+<tbody><tr><td>1</td><td>99.99</td><td>No discount</td><td>Just below the limit</td></tr>
+<tr><td>2</td><td>100.00</td><td>10%</td><td>Exactly on the limit</td></tr>
+<tr><td>3</td><td>100.01</td><td>10%</td><td>Just above</td></tr>
+<tr><td>4</td><td>Quantity 0</td><td>Refused</td><td>Invalid, below</td></tr>
+<tr><td>5</td><td>Quantity 50 / 51</td><td>Accepted / refused</td><td>Upper limit</td></tr>
+<tr><td>6</td><td>Quantity "abc"</td><td>Refused with a clear message</td><td>Wrong type</td></tr></tbody></table></div>
+<p>Most errors sit at the limits, for example "greater than" instead of "greater than or equal". Test 2 finds this error, and tests with 20.00 and 500.00 never would.</p>
+<p>Later a developer corrects test 2. Now <b>all</b> six tests run again, because the correction may have broken test 3. That is regression testing, and it is the reason to automate.</p>
+<p>The auditor reads the same table with other eyes: were the expected results written <b>before</b> the test? Who ran it, the developer or somebody else? Are the failed tests listed with their correction? A report without a single failure is not a good sign. It is often a sign that nobody really looked.</p>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>IT</td><td>Information technology</td></tr>
+<tr><td>UAT</td><td>User acceptance testing</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 3: Acquisition, Development and Implementation, topic 30. Course lessons 3.17, 3.22</p>
+<h1>Software testing: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>A program was corrected. Which test shows that other functions still work?</p>
+<ol class="options"><li>Stress</li><li>Unit</li><li>Regression</li><li>Pilot</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>C. Regression.</b> The earlier tests are run again with the same data.</p></details></li>
+<li><p>Management wants to skip UAT because system testing passed. What is the GREATEST risk?</p>
+<ol class="options"><li>The system may not meet business needs</li><li>Weak hardware</li><li>Slow reports</li><li>Higher license cost</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>A. The system may not meet business needs.</b> Only users can confirm that it fits their work.</p></details></li>
+<li><p>Who should perform user acceptance testing?</p>
+<ol class="options"><li>The developers</li><li>The network team</li><li>The supplier's sales staff</li><li>Business users</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>D. Business users.</b> Only users can say whether the system supports their work. Developers test whether it was built as designed.</p></details></li>
+<li><p>Which test looks at the internal logic and paths of the code?</p>
+<ol class="options"><li>Load testing</li><li>White-box testing</li><li>Black-box testing</li><li>Acceptance testing</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>B. White-box testing.</b> The tester sees the code. In black-box testing only input and output are known.</p></details></li>
+<li><p>You find real customer names in the test database, open to 40 developers. What do you recommend?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>Remove or mask the data now, limit access, and set a rule for test data. Check if a privacy notice duty exists. Find out how the data was copied and close that path.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 3: Acquisition, Development and Implementation, topic 30. Course lessons 3.17, 3.22</p>
+<h1>Software testing: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Testing moves from small to large and from builders to users. The last word belongs to the users, in an environment like production.</p></div>
+<div class="callout trap"><strong>Common mistake</strong><p>The most important test for accepting a system is <b>UAT</b>. The test that shows a change did not break something else is <b>regression</b>.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>W</b>hite box: you see <b>w</b>ithin. <b>B</b>lack box: the <b>b</b>uilding from outside.</p></div>
+<h2>Self-check</h2>
+<details class="qa"><summary>Put in order: UAT, unit, system, integration.</summary><div class="inside">Unit, integration, system, UAT.</div></details>
+<details class="qa"><summary>Load compared with stress test?</summary><div class="inside">Load uses expected volume. Stress goes beyond it.</div></details>
+<details class="qa"><summary>What is an advantage of top-down testing?</summary><div class="inside">Interface errors and main functions are tested early.</div></details>
+<details class="qa"><summary>What is sociability testing?</summary><div class="inside">Checking that a new system works in its environment without disturbing others.</div></details>
+<details class="qa"><summary>Which data should regression tests use?</summary><div class="inside">The same data as before.</div></details>
+<details class="qa"><summary>Who may accept open defects?</summary><div class="inside">The business owner, in writing.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

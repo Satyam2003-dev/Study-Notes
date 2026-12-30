@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>27. Development methods | Certified Information Systems Auditor (CISA)</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 3: Acquisition, Development and Implementation, topic 27. Course lessons 3.10, 3.11, 3.15</p>
+<h1>Development methods</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>The method decides when mistakes appear. Waterfall finds them late, agile finds them often. Controls must fit the method, but they must exist.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Compare waterfall, V-model, agile and other methods</li>
+<li>Name audit points for each phase</li>
+<li>Explain re-engineering and reverse engineering</li>
+</ul>
+<h2>The life cycle</h2>
+<div class="flow"><span>Feasibility</span><span>Requirements</span><span>Design or selection</span><span>Build or configure</span><span>Test and implement</span><span>Review after go-live</span></div>
+<div class="table-wrap"><table><thead><tr><th>Phase</th><th>Auditor looks for</th></tr></thead>
+<tbody><tr><td>Requirements</td><td>User approval, security and control needs included</td></tr>
+<tr><td>Design</td><td>Controls and audit trail designed, baseline agreed ("design freeze")</td></tr>
+<tr><td>Build</td><td>Coding standard, code review, separate environments</td></tr>
+<tr><td>Test</td><td>Plan, results, user acceptance</td></tr>
+<tr><td>Implementation</td><td>Approval, data conversion, way back, training</td></tr>
+<tr><td>Afterward</td><td>Benefits, open defects, lessons</td></tr></tbody></table></div>
+<p>The cost to fix a fault rises at each phase. The best moment to add a control is requirements and design.</p>
+<h2>Methods</h2>
+<div class="table-wrap"><table><thead><tr><th>Method</th><th>How</th><th>Fits</th><th>Audit concern</th></tr></thead>
+<tbody><tr><td>Waterfall</td><td>One phase after another</td><td>Stable requirements</td><td>Errors found late</td></tr>
+<tr><td>V-model</td><td>Each development level has its own test level</td><td>Safety, regulated systems</td><td>Tests planned early?</td></tr>
+<tr><td>Iterative, spiral</td><td>Repeated cycles, each with risk analysis</td><td>Large, uncertain</td><td>Endless cycles</td></tr>
+<tr><td>Prototyping</td><td>Early working model</td><td>Unclear needs</td><td>Controls and documents forgotten</td></tr>
+<tr><td>RAD (Rapid application development)</td><td>Small team, tools, timeboxes</td><td>Speed</td><td>Quality, integration</td></tr>
+<tr><td>Agile, Scrum</td><td>Sprints of 1 to 4 weeks, ordered backlog</td><td>Changing needs</td><td>Proof of approval, security stories</td></tr>
+<tr><td>SAFe (Scaled Agile Framework)</td><td>Agile for many teams</td><td>Large companies</td><td>Coordination</td></tr>
+<tr><td>DevOps, DevSecOps</td><td>One pipeline from code to operation, with security checks inside</td><td>Frequent releases</td><td>Segregation of duties in the pipeline</td></tr></tbody></table></div>
+<p>In the V-model, unit tests check the detailed design, integration tests check the architecture, system tests check the system requirements, and acceptance tests check the user's needs.</p>
+<p>Object-oriented development joins data and functions in objects. <b>Component-based</b> development joins ready parts. <b>Encapsulation</b> hides the inside of an object, and <b>inheritance</b> passes features on.</p>
+<h2>Programming facts an auditor needs</h2>
+<ul>
+<li><b>Source code</b> is readable. A <b>compiler</b> turns it into <b>object code</b>. The auditor checks that the program in production comes from the approved source.</li>
+<li>An <b>interpreter</b> runs code line by line.</li>
+<li>Common weaknesses: missing input checks, fixed passwords in code, poor error handling, old libraries.</li>
+<li>Review tools: static analysis reads code, dynamic analysis tests the running program, composition analysis lists outside components.</li>
+</ul>
+<h2>Changing old systems</h2>
+<div class="table-wrap"><table><thead><tr><th>Activity</th><th>Meaning</th><th>Risk</th></tr></thead>
+<tbody><tr><td>Re-engineering</td><td>Rebuild or improve an existing system</td><td>Lost functions and controls</td></tr>
+<tr><td>Refactoring</td><td>Clean the code without changing behavior</td><td>Hidden changes</td></tr>
+<tr><td>Reverse engineering</td><td>Study a finished program to learn how it works</td><td>May break the license or law</td></tr></tbody></table></div>
+<p>Reverse engineering can help with lost documents, malware or safety checks. Read the contract first and get legal advice.</p>
+<div class="callout trap"><strong>Common mistake</strong><p>Prototyping and RAD do not remove the need for controls. The typical weakness is a prototype that becomes the live system.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>V</b>-model = <b>v</b>erify each level.</p></div>
+<h2>Worked example: which method for which project?</h2>
+<div class="table-wrap"><table><thead><tr><th>Project</th><th>Good choice</th><th>Why</th></tr></thead>
+<tbody><tr><td>Tax calculation, fixed by law, date fixed</td><td>Waterfall (or V-model)</td><td>Requirements are clear and stable, proof of testing is needed</td></tr>
+<tr><td>Phone app for a new market</td><td>Agile</td><td>Nobody knows yet what customers want</td></tr>
+<tr><td>Screen for doctors, hard to describe</td><td>Prototype first</td><td>Users recognize what they need when they see it</td></tr>
+<tr><td>Rocket or medical device software</td><td>Spiral or V-model</td><td>Risk is analyzed in every round</td></tr></tbody></table></div>
+<p>Now see how controls move. In waterfall the auditor looks for a signed specification. In the agile project there is none, but the same control goals are met elsewhere:</p>
+<div class="table-wrap"><table><thead><tr><th>Goal</th><th>Waterfall evidence</th><th>Agile evidence</th></tr></thead>
+<tbody><tr><td>Business agreed on the content</td><td>Signed specification</td><td>Backlog ordered by the product owner</td></tr>
+<tr><td>It was tested</td><td>Test phase report</td><td>Automatic test result of each build</td></tr>
+<tr><td>It was accepted</td><td>Acceptance form</td><td>Sprint review and "definition of done"</td></tr></tbody></table></div>
+<p>The mistake to avoid is asking an agile team for waterfall papers. Ask for evidence of the <b>goal</b>, not for a certain form.</p>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>RAD</td><td>Rapid application development</td></tr>
+<tr><td>SAFe</td><td>Scaled Agile Framework</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 3: Acquisition, Development and Implementation, topic 27. Course lessons 3.10, 3.11, 3.15</p>
+<h1>Development methods: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>What is the MAIN risk of prototyping?</p>
+<ol class="options"><li>The finished system may lack controls</li><li>It costs more</li><li>Users dislike it</li><li>It needs special hardware</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>A. The finished system may lack controls.</b> The focus is on screens and functions, so controls, audit trails and backup are easily missed.</p></details></li>
+<li><p>In a DevOps pipeline one developer can write, approve and deploy a change. What is the BEST control?</p>
+<ol class="options"><li>A required review by a second person, enforced by the pipeline</li><li>More testing by the author</li><li>A longer sprint</li><li>Monthly meeting</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>A. A required review by a second person, enforced by the pipeline.</b> The tool enforces segregation without slowing delivery much.</p></details></li>
+<li><p>When is it cheapest to add a security control?</p>
+<ol class="options"><li>During requirements and design</li><li>After go-live</li><li>At the yearly audit</li><li>During testing</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>A. During requirements and design.</b> Later changes touch finished code, tests and users. Cost rises with each phase.</p></details></li>
+<li><p>What is the auditor's MAIN interest in an automatic build and release pipeline?</p>
+<ol class="options"><li>The color of the dashboard</li><li>That tests and approval cannot be skipped and the pipeline itself is protected</li><li>The number of releases per day</li><li>The programming language</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>B. That tests and approval cannot be skipped and the pipeline itself is protected.</b> Whoever controls the pipeline can change production. So access to it and its required steps are key controls.</p></details></li>
+<li><p>The company wants to decompile a supplier's product to connect it with another system. What do you advise?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>Check the license and the law first, ask the supplier for an interface, and get legal approval before any work.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 3: Acquisition, Development and Implementation, topic 27. Course lessons 3.10, 3.11, 3.15</p>
+<h1>Development methods: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>The method decides when mistakes appear. Waterfall finds them late, agile finds them often. Controls must fit the method, but they must exist.</p></div>
+<div class="callout trap"><strong>Common mistake</strong><p>Prototyping and RAD do not remove the need for controls. The typical weakness is a prototype that becomes the live system.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>V</b>-model = <b>v</b>erify each level.</p></div>
+<h2>Self-check</h2>
+<details class="qa"><summary>When is waterfall suitable?</summary><div class="inside">When requirements are clear and stable.</div></details>
+<details class="qa"><summary>What does acceptance testing verify in the V-model?</summary><div class="inside">The user's needs and business requirements.</div></details>
+<details class="qa"><summary>What is a design freeze?</summary><div class="inside">The point after which changes need formal approval.</div></details>
+<details class="qa"><summary>When is it cheapest to add a control?</summary><div class="inside">During requirements and design.</div></details>
+<details class="qa"><summary>Re-engineering compared with reverse engineering?</summary><div class="inside">Re-engineering improves a system. Reverse engineering studies it to learn how it works.</div></details>
+<details class="qa"><summary>What does DevSecOps add?</summary><div class="inside">Automatic security checks inside the delivery pipeline.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

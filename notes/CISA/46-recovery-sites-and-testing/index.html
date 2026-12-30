@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>46. Recovery sites and plan testing | Certified Information Systems Auditor (CISA)</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 4: Operations and Business Resilience, topic 46. Course lessons 4.29, 4.32, 4.33</p>
+<h1>Recovery sites and plan testing</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Choose the site from the recovery targets, and trust a plan only after a test has proved it.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Compare recovery sites</li>
+<li>Put the test types in order of effort</li>
+<li>Audit test results and follow-up</li>
+</ul>
+<h2>Sites</h2>
+<div class="table-wrap"><table><thead><tr><th>Site</th><th>Ready</th><th>Recovery</th><th>Cost</th></tr></thead>
+<tbody><tr><td>Mirrored (redundant)</td><td>Same data, always on</td><td>Minutes or none</td><td>Highest</td></tr>
+<tr><td>Hot</td><td>Equipment, software, network. Data nearly current</td><td>Hours</td><td>High</td></tr>
+<tr><td>Warm</td><td>Part of the equipment. Data must be loaded</td><td>Days</td><td>Medium</td></tr>
+<tr><td>Cold</td><td>Room, power, cooling</td><td>Weeks</td><td>Low</td></tr>
+<tr><td>Mobile</td><td>Equipment in a trailer</td><td>Days</td><td>Medium</td></tr>
+<tr><td>Reciprocal agreement</td><td>Two companies promise to help each other</td><td>Uncertain</td><td>Lowest</td></tr>
+<tr><td>Cloud recovery</td><td>Built on demand</td><td>Minutes to hours</td><td>By use</td></tr></tbody></table></div>
+<p>The course uses "mirror" and "hot" almost as one. In the exam a mirrored site is a step above a hot site.</p>
+<p>Reciprocal agreements are hard to enforce, capacity may not suffice, and both may be hit together.</p>
+<p>The site must be <b>far enough</b> away not to share the same flood, power network or strike, and near enough for staff to reach. Check in the contract: who else may use it, how long you can stay, right to test, equipment kept compatible, security equal to the main site.</p>
+<h2>The disaster recovery plan</h2>
+<div class="flow"><span>Assess damage</span><span>Declare disaster</span><span>Activate teams</span><span>Restore in order of priority</span><span>Run at the alternate site</span><span>Return home</span></div>
+<p>Return to the main site starts with the <b>least critical</b> systems, so mistakes there do little harm. Teams: emergency, damage assessment, recovery, network, salvage, relocation.</p>
+<p>Networks need other routes too. <b>Diverse routing</b>: separate cables. <b>Alternative routing</b>: another medium. <b>Last-mile</b> protection: two connections into the building.</p>
+<h2>Types of test</h2>
+<div class="table-wrap"><table><thead><tr><th>Test</th><th>What happens</th><th>Risk to operations</th></tr></thead>
+<tbody><tr><td>Checklist review</td><td>Each team reads its part</td><td>None</td></tr>
+<tr><td>Structured walkthrough, tabletop</td><td>Teams talk through a scenario</td><td>None</td></tr>
+<tr><td>Simulation</td><td>Acting out a scenario, without real switching</td><td>Low</td></tr>
+<tr><td>Parallel</td><td>Recovery site runs beside the main site</td><td>Low</td></tr>
+<tr><td>Full interruption</td><td>Main site is really switched off</td><td>High. Only after the others work</td></tr></tbody></table></div>
+<p><b>Paper test, preparedness test, full operational test</b> is another common grouping, from simple to complete.</p>
+<h2>A good test</h2>
+<div class="flow"><span>Goal and scope</span><span>Scenario</span><span>Run and measure</span><span>Record</span><span>Report</span><span>Correct</span><span>Retest</span></div>
+<p>Measure time against RTO (Recovery time objective) and data loss against RPO (Recovery point objective). Use the backup people, not only the experts. Use the off-site copies, not files from the main site. A test that finds problems is a <b>useful</b> test.</p>
+<h2>What the auditor checks</h2>
+<div class="table-wrap"><table><thead><tr><th>Check</th><th>Red flag</th></tr></thead>
+<tbody><tr><td>Test each year and after big changes</td><td>Last test before the cloud move</td></tr>
+<tr><td>Business users took part</td><td>Only IT</td></tr>
+<tr><td>Results are measured</td><td>"Test OK"</td></tr>
+<tr><td>Problems corrected and retested</td><td>Same problem in two reports</td></tr>
+<tr><td>Plan updated after the test</td><td>Old version date</td></tr>
+<tr><td>Auditor observed</td><td>Only a report to read</td></tr></tbody></table></div>
+<div class="callout trap"><strong>Common mistake</strong><p>The <b>best</b> evidence that a plan works is a successful test, not a complete document. The test with the most assurance, full interruption, also has the greatest risk.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>C</b>hecklist, <b>W</b>alkthrough, <b>S</b>imulation, <b>P</b>arallel, <b>F</b>ull: <b>C</b>areful <b>W</b>orkers <b>S</b>ucceed at <b>P</b>lanned <b>F</b>ailure.</p></div>
+<h2>Worked example: a test that failed usefully</h2>
+<p>Goal: bring the order system back at the warm site within 8 hours.</p>
+<div class="table-wrap"><table><thead><tr><th>Time</th><th>Event</th><th>Lesson</th></tr></thead>
+<tbody><tr><td>08:00</td><td>Test starts. The team leader is on vacation</td><td>Name a second person for each role</td></tr>
+<tr><td>08:50</td><td>The plan lies on the server that "burned down"</td><td>Keep a copy outside and on paper</td></tr>
+<tr><td>11:00</td><td>Backup restored</td><td>Good</td></tr>
+<tr><td>13:30</td><td>Application asks for a license key</td><td>Add keys and contracts to the plan</td></tr>
+<tr><td>17:00</td><td>System runs, 9 hours. <b>Target missed</b></td><td>Remove the obstacles, test again</td></tr></tbody></table></div>
+<p>Management is disappointed. The auditor is not: the test found three faults that would have been far worse in a real disaster. A failed test with a corrected plan is a good result. A failed test that is filed without action is a finding.</p>
+<p>Compare with a company that reports "tested every year, always successful". Ask what was tested. If only the phone list was read aloud each year, the company knows nothing about its 8 hours.</p>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>IT</td><td>Information technology</td></tr>
+<tr><td>RPO</td><td>Recovery point objective</td></tr>
+<tr><td>RTO</td><td>Recovery time objective</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 4: Operations and Business Resilience, topic 46. Course lessons 4.29, 4.32, 4.33</p>
+<h1>Recovery sites and plan testing: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>Which site is BEST for a system with an RTO of 4 hours at reasonable cost?</p>
+<ol class="options"><li>Hot</li><li>Warm</li><li>Reciprocal agreement</li><li>Cold</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>A. Hot.</b> It has equipment and nearly current data ready.</p></details></li>
+<li><p>A company did a full interruption test as its very first test. What is the auditor's view?</p>
+<ol class="options"><li>Too cheap</li><li>Excellent</li><li>Not allowed</li><li>Too risky: simpler tests should come first</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>D. Too risky: simpler tests should come first.</b> An unproven plan could turn a test into a real disaster.</p></details></li>
+<li><p>Which test shows the MOST about real ability without stopping production?</p>
+<ol class="options"><li>Structured walkthrough</li><li>Reading the plan</li><li>Parallel test at the recovery site</li><li>Checklist review</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>C. Parallel test at the recovery site.</b> Systems really run at the other site while production continues. A full interruption test shows more still, but stops the business.</p></details></li>
+<li><p>Two companies promise to help each other after a disaster (reciprocal agreement). What is the MAIN weakness?</p>
+<ol class="options"><li>It needs a lawyer</li><li>It is too fast</li><li>It is too expensive</li><li>It is hard to enforce, and the partner may lack capacity</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>D. It is hard to enforce, and the partner may lack capacity.</b> When it matters, the partner needs its own machines. Different system versions add to the problem.</p></details></li>
+<li><p>Main and recovery sites are 3 km apart beside the same river. What is the finding?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>One flood can hit both. The location does not meet the purpose. Recommend a site outside the shared risk area, or recovery in another cloud region.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 4: Operations and Business Resilience, topic 46. Course lessons 4.29, 4.32, 4.33</p>
+<h1>Recovery sites and plan testing: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Choose the site from the recovery targets, and trust a plan only after a test has proved it.</p></div>
+<div class="callout trap"><strong>Common mistake</strong><p>The <b>best</b> evidence that a plan works is a successful test, not a complete document. The test with the most assurance, full interruption, also has the greatest risk.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>C</b>hecklist, <b>W</b>alkthrough, <b>S</b>imulation, <b>P</b>arallel, <b>F</b>ull: <b>C</b>areful <b>W</b>orkers <b>S</b>ucceed at <b>P</b>lanned <b>F</b>ailure.</p></div>
+<h2>Self-check</h2>
+<details class="qa"><summary>What does a cold site have?</summary><div class="inside">Space, power and cooling, without equipment or data.</div></details>
+<details class="qa"><summary>What is the main weakness of a reciprocal agreement?</summary><div class="inside">It is hard to enforce, and capacity or compatibility may be missing.</div></details>
+<details class="qa"><summary>Which test keeps the main site running while recovery systems work?</summary><div class="inside">Parallel test.</div></details>
+<details class="qa"><summary>What should return to the main site first?</summary><div class="inside">The least critical systems.</div></details>
+<details class="qa"><summary>What should follow every test?</summary><div class="inside">A report, corrections, plan update and retest.</div></details>
+<details class="qa"><summary>Diverse compared with alternative routing?</summary><div class="inside">Diverse uses separate cables. Alternative uses another medium.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

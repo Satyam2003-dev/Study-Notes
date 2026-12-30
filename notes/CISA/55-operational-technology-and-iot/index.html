@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>55. Operational technology and connected devices | Certified Information Systems Auditor (CISA)</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 5: Protection of Information Assets, topic 55. Course lessons 5.24</p>
+<h1>Operational technology and connected devices</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>In an office a stopped computer costs money. In a plant it can hurt people. Safety and availability come before secrecy.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Name the parts of a control system</li>
+<li>Explain why office security rules fail in a plant</li>
+<li>Audit connected devices</li>
+</ul>
+<h2>IT and OT</h2>
+<div class="table-wrap"><table><thead><tr><th></th><th>IT</th><th>OT (Operational technology)</th></tr></thead>
+<tbody><tr><td>Goal order</td><td>Confidentiality, integrity, availability</td><td><b>Safety</b>, availability, integrity, confidentiality</td></tr>
+<tr><td>Life</td><td>3 to 5 years</td><td>15 to 25 years</td></tr>
+<tr><td>Patches</td><td>Monthly</td><td>In planned stops, after the maker agrees</td></tr>
+<tr><td>Restart</td><td>Annoying</td><td>May stop production or cause danger</td></tr>
+<tr><td>Scanning</td><td>Normal</td><td>Can crash devices. Listen passively instead</td></tr>
+<tr><td>Protocols</td><td>Encrypted</td><td>Often no login or encryption (Modbus)</td></tr></tbody></table></div>
+<h2>Parts</h2>
+<div class="table-wrap"><table><thead><tr><th>Part</th><th>Job</th></tr></thead>
+<tbody><tr><td>Sensor, actuator</td><td>Measures, moves</td></tr>
+<tr><td>PLC (Programmable logic controller)</td><td>Small computer that controls a machine</td></tr>
+<tr><td>RTU (Remote terminal unit)</td><td>Controls and reports from a distant place</td></tr>
+<tr><td>IED (Intelligent electronic device)</td><td>Smart device in power stations</td></tr>
+<tr><td>HMI (Human-machine interface)</td><td>Screen for the operator</td></tr>
+<tr><td>SCADA (Supervisory control and data acquisition)</td><td>Watches and controls over a wide area: water, power, pipelines</td></tr>
+<tr><td>DCS (Distributed control system)</td><td>Controls one plant with many controllers</td></tr>
+<tr><td>Historian</td><td>Stores measured values</td></tr>
+<tr><td>Safety system</td><td>Stops the process in danger. Must be separate</td></tr></tbody></table></div>
+<h2>Protection</h2>
+<div class="flow"><span>Office network</span><span>DMZ between both</span><span>Plant control</span><span>Machines</span></div>
+<ul>
+<li>Separate OT and IT. The <b>Purdue model</b> describes levels, and ISA/IEC 62443 describes zones and conduits.</li>
+<li>No direct way from the internet. Remote service only through a jump server, with multi-factor login, a time limit and a record.</li>
+<li>Full device list, made by passive listening.</li>
+<li>Allow-list on control computers, USB control.</li>
+<li>If you cannot patch: isolate, watch, limit.</li>
+<li>Backup of PLC programs and settings, tested.</li>
+<li>Own incident plan with the plant engineers, including working by hand.</li>
+</ul>
+<p>Examples: Stuxnet (2010) changed machine speeds and showed normal values to operators. In the Colonial Pipeline case (2021) the attack hit office IT, and the company stopped the pipeline as a precaution.</p>
+<h2>Connected devices (IoT)</h2>
+<p>Cameras, printers, sensors, building control. Usual flaws: default password, no updates, open services, data sent to a foreign cloud. Controls: buy with security demands, change defaults, own network segment, inventory, update plan, end-of-life date.</p>
+<h2>What the auditor checks</h2>
+<div class="table-wrap"><table><thead><tr><th>Check</th><th>Red flag</th></tr></thead>
+<tbody><tr><td>Who is responsible for OT security?</td><td>IT says plant, plant says IT</td></tr>
+<tr><td>Real connections</td><td>"Not connected", but there is a modem</td></tr>
+<tr><td>Supplier access</td><td>Always on</td></tr>
+<tr><td>Accounts</td><td>One shared login, password on the screen</td></tr>
+<tr><td>Changes</td><td>PLC program changed with no record</td></tr>
+<tr><td>Emergency</td><td>Never practiced without computers</td></tr></tbody></table></div>
+<p>Plan the audit <b>with the engineers</b>. Never run a scan on a live plant without their agreement.</p>
+<div class="callout trap"><strong>Common mistake</strong><p>"Patch at once" and "run a full scan" are wrong first answers in OT. Assess safety first.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p>OT order: <b>S</b>afety, <b>A</b>vailability, <b>I</b>ntegrity, <b>C</b>onfidentiality.</p></div>
+<h2>Worked example: patching a bottling plant</h2>
+<p>A critical flaw is found in the control computer of a filling line. In the office the rule says: patch within 3 days. Here?</p>
+<div class="table-wrap"><table><thead><tr><th>Question</th><th>Office PC</th><th>Filling line</th></tr></thead>
+<tbody><tr><td>What if the patch fails?</td><td>One person waits</td><td>Line stands still, 40,000 an hour</td></tr>
+<tr><td>Who may change it?</td><td>IT</td><td>Only the machine maker, or the guarantee ends</td></tr>
+<tr><td>When is there time?</td><td>Any night</td><td>Next planned stop in 7 weeks</td></tr>
+<tr><td>Can people be hurt?</td><td>No</td><td>Yes, by moving parts</td></tr></tbody></table></div>
+<p><b>Good answer:</b> no blind patch and no shrug. Today: cut the line off from the office network, allow only one jump server, switch off remote access, watch the traffic. Within weeks: test the patch with the maker on a spare controller. At the planned stop: install it, with the old image ready.</p>
+<p>So the risk is lowered at once, and the final repair comes at a safe time. The auditor checks that the owner signed this plan and that the date in 7 weeks is really kept. "We cannot patch" without a plan is a finding. "We patch in 7 weeks and are isolated until then" is good risk management.</p>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>DCS</td><td>Distributed control system</td></tr>
+<tr><td>DMZ</td><td>Demilitarized zone, also called a screened subnet</td></tr>
+<tr><td>HMI</td><td>Human-machine interface</td></tr>
+<tr><td>IEC</td><td>International Electrotechnical Commission</td></tr>
+<tr><td>IED</td><td>Intelligent electronic device</td></tr>
+<tr><td>IoT</td><td>Internet of Things</td></tr>
+<tr><td>ISA</td><td>International Society of Automation</td></tr>
+<tr><td>IT</td><td>Information technology</td></tr>
+<tr><td>OT</td><td>Operational technology</td></tr>
+<tr><td>PLC</td><td>Programmable logic controller</td></tr>
+<tr><td>RTU</td><td>Remote terminal unit</td></tr>
+<tr><td>SCADA</td><td>Supervisory control and data acquisition</td></tr>
+<tr><td>USB</td><td>Universal Serial Bus</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 5: Protection of Information Assets, topic 55. Course lessons 5.24</p>
+<h1>Operational technology and connected devices: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>What has the HIGHEST priority in a chemical plant?</p>
+<ol class="options"><li>Confidentiality of recipes</li><li>Fast patches</li><li>Low cost</li><li>Safety of people</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>D. Safety of people.</b> Safety is always first in OT.</p></details></li>
+<li><p>A control computer runs an old system that cannot be patched. What is the BEST action?</p>
+<ol class="options"><li>Install the patch anyway</li><li>Accept without record</li><li>Isolate and monitor it, with limited access</li><li>Turn it off</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>C. Isolate and monitor it, with limited access.</b> These are compensating controls until replacement.</p></details></li>
+<li><p>What is the BEST way to connect a plant network with the office network?</p>
+<ol class="options"><li>By wireless without password</li><li>Not at all, since data is never needed</li><li>Through a separate zone with firewalls and controlled transfer</li><li>Directly with one cable</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>C. Through a separate zone with firewalls and controlled transfer.</b> Production data can flow without a direct way into the plant. This zone is often called an industrial DMZ.</p></details></li>
+<li><p>A company buys 200 cameras that use a fixed password. What is the GREATEST concern?</p>
+<ol class="options"><li>Anyone who knows the password controls them and may enter the network</li><li>Poor pictures</li><li>Short cables</li><li>High weight</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>A. Anyone who knows the password controls them and may enter the network.</b> Such devices were taken over by the hundred thousand. Do not buy them, or isolate them in a separate network.</p></details></li>
+<li><p>An auditor wants to run a normal vulnerability scan in the plant on Monday morning. What do you say?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>Do not. It can stop controllers. Use passive discovery, read settings with the engineers, or test on spare equipment or in a planned stop.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 5: Protection of Information Assets, topic 55. Course lessons 5.24</p>
+<h1>Operational technology and connected devices: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>In an office a stopped computer costs money. In a plant it can hurt people. Safety and availability come before secrecy.</p></div>
+<div class="callout trap"><strong>Common mistake</strong><p>"Patch at once" and "run a full scan" are wrong first answers in OT. Assess safety first.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p>OT order: <b>S</b>afety, <b>A</b>vailability, <b>I</b>ntegrity, <b>C</b>onfidentiality.</p></div>
+<h2>Self-check</h2>
+<details class="qa"><summary>What is a PLC?</summary><div class="inside">A controller that runs a machine or process.</div></details>
+<details class="qa"><summary>SCADA compared with DCS?</summary><div class="inside">SCADA covers a wide area. DCS controls one plant.</div></details>
+<details class="qa"><summary>Which standard series covers industrial security?</summary><div class="inside">ISA/IEC 62443.</div></details>
+<details class="qa"><summary>Why is active scanning risky in OT?</summary><div class="inside">Old devices can crash.</div></details>
+<details class="qa"><summary>Usual weakness of IoT devices?</summary><div class="inside">Default passwords and no updates.</div></details>
+<details class="qa"><summary>What connects OT and IT safely?</summary><div class="inside">A DMZ with controlled, limited traffic.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

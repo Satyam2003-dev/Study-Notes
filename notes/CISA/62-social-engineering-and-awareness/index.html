@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>62. Social engineering and awareness | Certified Information Systems Auditor (CISA)</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 5: Protection of Information Assets, topic 62. Course lessons 5.41, 5.42</p>
+<h1>Social engineering and awareness</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Attackers ask politely because it works. Training helps people notice, but a good process makes one mistake harmless.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Name the kinds of social engineering</li>
+<li>Measure an awareness program</li>
+<li>Recommend controls beyond training</li>
+</ul>
+<h2>Why it works</h2>
+<p>Authority, urgency, fear, helpfulness, curiosity, greed, trust. Any message that says "secret, now, and break the rule" deserves a pause.</p>
+<div class="table-wrap"><table><thead><tr><th>Attack</th><th>How</th></tr></thead>
+<tbody><tr><td>Phishing</td><td>Mass mail with a false link</td></tr>
+<tr><td>Spear phishing, whaling</td><td>Aimed at one person, or at a leader</td></tr>
+<tr><td>Business email compromise</td><td>False or hijacked mail asks for a payment</td></tr>
+<tr><td>Vishing, smishing, quishing</td><td>Voice call, SMS, QR code</td></tr>
+<tr><td>Pretexting</td><td>An invented story: "I am from the bank"</td></tr>
+<tr><td>Baiting</td><td>USB stick or free download</td></tr>
+<tr><td>Quid pro quo</td><td>Help in exchange for a password</td></tr>
+<tr><td>Tailgating</td><td>Walks in behind you</td></tr>
+<tr><td>Shoulder surfing, dumpster diving</td><td>Looks at the screen, searches the trash</td></tr>
+<tr><td>Watering hole</td><td>Infects a site the victims visit</td></tr>
+<tr><td>Deepfake</td><td>False voice or video of the boss</td></tr></tbody></table></div>
+<p><b>Human-based</b> attacks use contact. <b>Computer-based</b> attacks use technology.</p>
+<h2>Controls in layers</h2>
+<div class="table-wrap"><table><thead><tr><th>Layer</th><th>Control</th></tr></thead>
+<tbody><tr><td>Mail</td><td>SPF (Sender Policy Framework), DKIM (DomainKeys Identified Mail), DMARC (Domain-based Message Authentication, Reporting and Conformance), filter, "external" mark</td></tr>
+<tr><td>Web</td><td>Filter, block of new domains</td></tr>
+<tr><td>Login</td><td>Multi-factor that resists phishing</td></tr>
+<tr><td>Process</td><td><b>Call back on a known number</b> before changing bank details. Two people for payments</td></tr>
+<tr><td>Help desk</td><td>Strict identity check</td></tr>
+<tr><td>People</td><td>Training, easy way to report, no punishment for honest reports</td></tr></tbody></table></div>
+<h2>Awareness, training, education</h2>
+<div class="table-wrap"><table><thead><tr><th></th><th>Aim</th><th>For</th></tr></thead>
+<tbody><tr><td>Awareness</td><td>Attention: "think before you click"</td><td>Everybody</td></tr>
+<tr><td>Training</td><td>Skill: how to do it</td><td>By role</td></tr>
+<tr><td>Education</td><td>Understanding</td><td>Specialists</td></tr></tbody></table></div>
+<p>A program: supported by leaders, starts on the first day, repeated all year, by role (finance, developers, help desk, leaders), includes contractors, in simple language, changed after new attacks.</p>
+<h2>Measuring</h2>
+<div class="table-wrap"><table><thead><tr><th>Weak measure</th><th>Better measure</th></tr></thead>
+<tbody><tr><td>Share who finished the course</td><td>Share who <b>reported</b> the test mail</td></tr>
+<tr><td>Hours of training</td><td>Time until the first report</td></tr>
+<tr><td>Number of posters</td><td>Click rate over time, by department</td></tr>
+<tr><td></td><td>Incidents caused by mistakes</td></tr></tbody></table></div>
+<p>A low click rate alone can mean the test was too easy. A <b>high reporting rate</b> protects the company, since one report can warn everyone.</p>
+<h2>What the auditor checks</h2>
+<p>Plan and approval, content against current risks, records for all staff and contractors, results of tests, action for people who fail repeatedly (help, not shame), signed rules. <b>Interview</b> a few employees: what would you do with a strange mail? Social engineering tests by the auditor need written permission and respect for people.</p>
+<div class="callout trap"><strong>Common mistake</strong><p>The best measure of awareness is changed <b>behavior</b>, not attendance.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>S</b>top, <b>T</b>hink, <b>C</b>all back: <b>STC</b>.</p></div>
+<h2>Worked example: dissect a false message</h2>
+<p>"<b>URGENT!</b> Dear colleague, I am in a meeting and cannot talk. Please buy gift cards for 2,000 for a client by 3 pm and send me the codes. Keep it confidential, it is a surprise. – Director"</p>
+<div class="table-wrap"><table><thead><tr><th>Phrase</th><th>Trick</th></tr></thead>
+<tbody><tr><td>"Director"</td><td>Authority</td></tr>
+<tr><td>"URGENT, by 3 pm"</td><td>Time pressure</td></tr>
+<tr><td>"cannot talk"</td><td>Blocks the easiest check</td></tr>
+<tr><td>"Keep it confidential"</td><td>Prevents asking others</td></tr>
+<tr><td>"send me the codes"</td><td>Payment that cannot be reversed</td></tr></tbody></table></div>
+<p><b>What stops it?</b> Not only training. A rule that says "requests for money by mail are always confirmed by a call to a known number, *even from the director*" takes the decision away from a stressed person. The director must say in public that nobody will be blamed for asking.</p>
+<p><b>Measure it well:</b> in a test 12% clicked in January and 7% in June. Good, but also count who *reported* the mail: 5% in January, 31% in June. The second number matters more. One report in the first minutes lets the security team remove the message from all mailboxes.</p>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>DKIM</td><td>DomainKeys Identified Mail</td></tr>
+<tr><td>DMARC</td><td>Domain-based Message Authentication, Reporting and Conformance</td></tr>
+<tr><td>IT</td><td>Information technology</td></tr>
+<tr><td>QR</td><td>Quick response</td></tr>
+<tr><td>SMS</td><td>Short Message Service</td></tr>
+<tr><td>SPF</td><td>Sender Policy Framework</td></tr>
+<tr><td>USB</td><td>Universal Serial Bus</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 5: Protection of Information Assets, topic 62. Course lessons 5.41, 5.42</p>
+<h1>Social engineering and awareness: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>The accountant gets a mail from the "director" to pay 80,000 today. What is the BEST control?</p>
+<ol class="options"><li>A longer password</li><li>A reply to the mail</li><li>Confirm by calling a known number, and a second approval</li><li>Antivirus</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>C. Confirm by calling a known number, and a second approval.</b> It uses a separate channel and a second person.</p></details></li>
+<li><p>What BEST shows that awareness works?</p>
+<ol class="options"><li>100% attendance</li><li>More employees report suspicious mail, and faster</li><li>A larger budget</li><li>New posters</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>B. More employees report suspicious mail, and faster.</b> It shows real behavior.</p></details></li>
+<li><p>A caller says to be from the IT team and asks for a password "for a test". What is the BEST reaction?</p>
+<ol class="options"><li>Ask for the caller's birthday</li><li>Give half of it</li><li>Give it, since IT needs it</li><li>Refuse, end the call and report it</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>D. Refuse, end the call and report it.</b> Real support never needs a password. A report warns the others. A birthday proves nothing.</p></details></li>
+<li><p>Which training is MOST effective?</p>
+<ol class="options"><li>The same text for everyone once in a career</li><li>Only for the IT team</li><li>Regular, short and fitted to the role</li><li>A thick handbook</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>C. Regular, short and fitted to the role.</b> Finance needs to know payment fraud, developers need secure coding. Repetition keeps the attention alive.</p></details></li>
+<li><p>Each year the same department clicks most in the test. What do you recommend?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>Find out why: type of work, many outside mails, time pressure. Give short training for that role, better filters and stronger login. Measure again after three months.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 5: Protection of Information Assets, topic 62. Course lessons 5.41, 5.42</p>
+<h1>Social engineering and awareness: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Attackers ask politely because it works. Training helps people notice, but a good process makes one mistake harmless.</p></div>
+<div class="callout trap"><strong>Common mistake</strong><p>The best measure of awareness is changed <b>behavior</b>, not attendance.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>S</b>top, <b>T</b>hink, <b>C</b>all back: <b>STC</b>.</p></div>
+<h2>Self-check</h2>
+<details class="qa"><summary>Spear phishing compared with whaling?</summary><div class="inside">Spear phishing aims at a chosen person. Whaling aims at leaders.</div></details>
+<details class="qa"><summary>What is pretexting?</summary><div class="inside">An invented story to gain trust and information.</div></details>
+<details class="qa"><summary>Best control against changed bank details?</summary><div class="inside">Call back on a known number.</div></details>
+<details class="qa"><summary>Awareness compared with training?</summary><div class="inside">Awareness gets attention. Training builds skill.</div></details>
+<details class="qa"><summary>Which mail standards fight false senders?</summary><div class="inside">SPF, DKIM and DMARC.</div></details>
+<details class="qa"><summary>Why not punish people who report late?</summary><div class="inside">Fear stops reports, and the company loses its warning.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

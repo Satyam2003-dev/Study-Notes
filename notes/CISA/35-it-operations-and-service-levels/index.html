@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>35. IT operations and service levels | Certified Information Systems Auditor (CISA)</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 4: Operations and Business Resilience, topic 35. Course lessons 4.1, 4.2, 4.9, 4.39</p>
+<h1>IT operations and service levels</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Operations keeps promises every day. The promises are in the service level agreement, and the proof is in the measurements.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Separate the three kinds of service agreements</li>
+<li>Tell incident, problem and change management apart</li>
+<li>Audit daily operations</li>
+</ul>
+<h2>What operations does</h2>
+<p>Run systems, watch them, run jobs, make backups, handle output, support users, keep hardware healthy and control access to the machine room. <b>Security operations</b> does the daily security work. The <b>information security</b> department sets rules and checks. Those two should not be one person.</p>
+<h2>Service management</h2>
+<div class="table-wrap"><table><thead><tr><th>Reference</th><th>What it is</th></tr></thead>
+<tbody><tr><td>ITIL</td><td>Good practices for IT services. The older edition has five stages: strategy, design, transition, operation, continual improvement. ITIL 4 uses a service value system with 34 practices</td></tr>
+<tr><td>ISO/IEC 20000</td><td>A standard for service management. A company can be certified</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>Practice</th><th>Goal</th></tr></thead>
+<tbody><tr><td>Service desk</td><td>One contact point for users</td></tr>
+<tr><td>Incident management</td><td>Restore the service <b>quickly</b></td></tr>
+<tr><td>Problem management</td><td>Find and remove the <b>root cause</b></td></tr>
+<tr><td>Change management</td><td>Change without harm</td></tr>
+<tr><td>Configuration management</td><td>Know what we have and how it is connected</td></tr>
+<tr><td>Availability and capacity</td><td>Enough, at the right time</td></tr></tbody></table></div>
+<p>A quick restart fixes the incident. If it happens every Monday, there is a problem that needs root cause analysis. A <b>known error</b> has a known cause and a workaround.</p>
+<h2>Agreements</h2>
+<div class="table-wrap"><table><thead><tr><th>Document</th><th>Between</th></tr></thead>
+<tbody><tr><td>SLA (service level agreement)</td><td>Provider and customer</td></tr>
+<tr><td>OLA (operational level agreement)</td><td>Internal teams that support the service</td></tr>
+<tr><td>Underpinning contract</td><td>Provider and outside supplier</td></tr></tbody></table></div>
+<p>The chain must fit. An SLA (Service-level agreement) of 4 hours fails if the supplier promises 24. Good service levels are measurable, agreed with the business, reported and have consequences.</p>
+<h2>Measuring</h2>
+<div class="table-wrap"><table><thead><tr><th>Measure</th><th>Meaning</th></tr></thead>
+<tbody><tr><td>Availability</td><td>(Agreed time − downtime) ÷ agreed time</td></tr>
+<tr><td>MTBF</td><td>Mean time between failures. Higher is better</td></tr>
+<tr><td>MTTR</td><td>Mean time to repair. Lower is better</td></tr>
+<tr><td>Throughput, response time</td><td>Work done, waiting time</td></tr></tbody></table></div>
+<p>99.9% over a year allows about 8.8 hours of downtime. Ask what is counted: planned maintenance is often excluded.</p>
+<h2>Tools and their risks</h2>
+<p>A <b>KVM switch</b> controls several servers from one place, so physical access to it is access to all. <b>Virtual desktops</b> keep data in the center but depend on the network and on one image. <b>Remote administration</b> needs multi-factor login and a log.</p>
+<h2>What the auditor checks</h2>
+<div class="table-wrap"><table><thead><tr><th>Check</th><th>Evidence</th></tr></thead>
+<tbody><tr><td>Procedures exist and are used</td><td>Operator manuals, shift handover</td></tr>
+<tr><td>Operators cannot change programs or data</td><td>Access rights</td></tr>
+<tr><td>Abnormal events are recorded</td><td>Console log, incident tickets</td></tr>
+<tr><td>Service reports are true</td><td>Recalculate from raw data</td></tr>
+<tr><td>Repeated incidents lead to problem records</td><td>Trend analysis</td></tr></tbody></table></div>
+<div class="callout trap"><strong>Common mistake</strong><p>"Restore service" is incident management. "Prevent it from coming back" is problem management. Exam questions mix them on purpose.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>I</b>ncident: <b>i</b>mmediate. <b>P</b>roblem: <b>p</b>ermanent.</p></div>
+<h2>Worked example: calculating availability</h2>
+<p>The agreement promises 99.9% per month for a system used all day, every day. Planned maintenance of up to 4 hours does not count.</p>
+<figure class="code"><figcaption><span></span></figcaption><pre><code>Month of 30 days      = 720 hours
+Minus maintenance     =   3 hours  -&gt; 717 hours agreed service time
+Allowed outage        = 717 x 0.1% = 0.72 hours = about 43 minutes
+Measured outages      = 25 + 12 + 31 minutes = 68 minutes
+Availability          = (717 - 1.13) / 717 = 99.84%</code></pre></figure>
+<p><b>Result:</b> not met. But the provider's report says 100%. Why? It counts only outages over 30 minutes and forgot the third one, "caused by a network partner".</p>
+<div class="table-wrap"><table><thead><tr><th>Lesson</th><th>Clause that is needed</th></tr></thead>
+<tbody><tr><td>Define when an outage starts and ends</td><td>Measured from the user's side</td></tr>
+<tr><td>Define what does not count</td><td>Only planned maintenance, announced in advance</td></tr>
+<tr><td>Do not trust one side's number</td><td>Customer measures too, or has access to raw data</td></tr>
+<tr><td>Make it hurt</td><td>Credit for each missed month</td></tr></tbody></table></div>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>IEC</td><td>International Electrotechnical Commission</td></tr>
+<tr><td>ISO</td><td>International Organization for Standardization</td></tr>
+<tr><td>IT</td><td>Information technology</td></tr>
+<tr><td>ITIL</td><td>Formerly Information Technology Infrastructure Library. Today only the short name is used</td></tr>
+<tr><td>KVM</td><td>Keyboard, video, mouse</td></tr>
+<tr><td>MTBF</td><td>Mean time between failures</td></tr>
+<tr><td>MTTR</td><td>Mean time to repair</td></tr>
+<tr><td>OLA</td><td>Operational level agreement</td></tr>
+<tr><td>SLA</td><td>Service-level agreement</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 4: Operations and Business Resilience, topic 35. Course lessons 4.1, 4.2, 4.9, 4.39</p>
+<h1>IT operations and service levels: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>The same server fails each week and is restarted each time. Which process is missing?</p>
+<ol class="options"><li>Incident management</li><li>Capacity management</li><li>Problem management</li><li>Release management</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>C. Problem management.</b> Nobody is looking for the root cause.</p></details></li>
+<li><p>What is the BEST evidence that a provider meets its SLA?</p>
+<ol class="options"><li>Independent monitoring compared with the agreed levels</li><li>The contract</li><li>Provider's promise</li><li>A visit</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>A. Independent monitoring compared with the agreed levels.</b> Measured results against the target show performance.</p></details></li>
+<li><p>What is the difference between an incident and a problem?</p>
+<ol class="options"><li>A problem is always smaller</li><li>An incident is the disturbance, a problem is its underlying cause</li><li>There is none</li><li>Incidents concern only security</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>B. An incident is the disturbance, a problem is its underlying cause.</b> Incident management restores service quickly. Problem management removes the cause so that it does not return.</p></details></li>
+<li><p>A night operator can change job order and also edit the job log. What is the MAIN concern?</p>
+<ol class="options"><li>Slow jobs</li><li>Missing training</li><li>High electricity cost</li><li>The operator can hide what was done</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>D. The operator can hide what was done.</b> Someone who acts should not be able to change the record of the action. The log belongs in a place the operator can only read.</p></details></li>
+<li><p>The SLA promises 99.5% per month, 24 hours a day. In a month of 30 days the service was down for 5 hours. Was it met?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>720 hours × 0.5% gives 3.6 hours allowed. 5 hours is more, so it was missed (99.3%).</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 4: Operations and Business Resilience, topic 35. Course lessons 4.1, 4.2, 4.9, 4.39</p>
+<h1>IT operations and service levels: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Operations keeps promises every day. The promises are in the service level agreement, and the proof is in the measurements.</p></div>
+<div class="callout trap"><strong>Common mistake</strong><p>"Restore service" is incident management. "Prevent it from coming back" is problem management. Exam questions mix them on purpose.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>I</b>ncident: <b>i</b>mmediate. <b>P</b>roblem: <b>p</b>ermanent.</p></div>
+<h2>Self-check</h2>
+<details class="qa"><summary>Goal of incident management?</summary><div class="inside">Restore normal service as fast as possible.</div></details>
+<details class="qa"><summary>Goal of problem management?</summary><div class="inside">Find and remove the root cause.</div></details>
+<details class="qa"><summary>SLA and OLA?</summary><div class="inside">SLA is with the customer. OLA is between internal teams.</div></details>
+<details class="qa"><summary>Which standard certifies IT service management?</summary><div class="inside">ISO/IEC 20000.</div></details>
+<details class="qa"><summary>Should MTBF be high or low?</summary><div class="inside">High. MTTR should be low.</div></details>
+<details class="qa"><summary>What is a known error?</summary><div class="inside">A problem with an identified cause and a workaround.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

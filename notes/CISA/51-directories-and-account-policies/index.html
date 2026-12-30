@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>51. Directories, accounts and passwords | Certified Information Systems Auditor (CISA)</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 5: Protection of Information Assets, topic 51. Course lessons 5.13, 5.14</p>
+<h1>Directories, accounts and passwords</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>The directory is the key cabinet of the company. Whoever controls it controls everything, so count and watch its administrators first.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Describe the parts of Active Directory</li>
+<li>Audit powerful accounts</li>
+<li>Judge a password policy against today's guidance</li>
+</ul>
+<h2>Directories</h2>
+<p><b>Active Directory</b> (AD) keeps users, computers and groups for Windows networks. <b>LDAP</b> (Lightweight Directory Access Protocol) is the protocol for asking a directory. Port 389 is open text, 636 is encrypted.</p>
+<div class="table-wrap"><table><thead><tr><th>Part</th><th>Meaning</th></tr></thead>
+<tbody><tr><td>Domain</td><td>A group of objects with one management</td></tr>
+<tr><td>Tree, forest</td><td>Related domains. The <b>forest</b> is the real security border</td></tr>
+<tr><td>Organizational unit (OU)</td><td>Folder for objects, used for rules and delegation</td></tr>
+<tr><td>Domain controller</td><td>Server that holds the directory</td></tr>
+<tr><td>Group policy</td><td>Central settings for users and computers</td></tr>
+<tr><td>Trust</td><td>One domain accepts users of another</td></tr></tbody></table></div>
+<h2>What to test</h2>
+<div class="table-wrap"><table><thead><tr><th>Check</th><th>Red flag</th></tr></thead>
+<tbody><tr><td>Members of Domain Admins and similar, also <b>nested groups</b></td><td>40 members</td></tr>
+<tr><td>Separate admin accounts</td><td>Admins read mail with the same account</td></tr>
+<tr><td>Service accounts</td><td>Password never changed, too many rights</td></tr>
+<tr><td>Inactive accounts</td><td>No login in 90 days, still active</td></tr>
+<tr><td>Settings "password never expires" or "not required"</td><td>Many</td></tr>
+<tr><td>Domain controllers</td><td>Other software on them, unpatched</td></tr>
+<tr><td>Changes to groups</td><td>No alert</td></tr>
+<tr><td>Backup</td><td>No tested recovery of the forest</td></tr>
+<tr><td>Old protocols</td><td>LDAP without encryption, NTLM (New Technology LAN Manager)</td></tr></tbody></table></div>
+<p>Cloud directories such as Microsoft Entra ID need the same questions, plus conditional access rules and app permissions.</p>
+<h2>Privileged access</h2>
+<div class="flow"><span>Named admin account</span><span>Multi-factor</span><span>Vault</span><span>Right given for a short time</span><span>Session recorded</span><span>Review</span></div>
+<p><b>Break-glass accounts</b>: one or two emergency accounts, stored safely, with an alarm at each use. <b>Just-in-time</b> access gives high rights for an hour, not forever.</p>
+<h2>Account policy</h2>
+<p>States who may ask, who approves, name rules, temporary accounts with an end date, shared and guest accounts, inactive accounts, and lockout. Vendor accounts are on only when needed.</p>
+<h2>Password policy</h2>
+<div class="table-wrap"><table><thead><tr><th>Older rule</th><th>Current view (NIST (National Institute of Standards and Technology) SP 800-63B)</th></tr></thead>
+<tbody><tr><td>8 characters</td><td>Longer is better. Revision 4 (2025) requires at least 15 when the password is the only factor, 8 with multi-factor</td></tr>
+<tr><td>Mix of character types</td><td>Do not force it. Length matters more</td></tr>
+<tr><td>Change every 90 days</td><td>Change only with a sign of theft</td></tr>
+<tr><td></td><td>Compare with lists of stolen passwords</td></tr>
+<tr><td></td><td>Allow password managers and pasting</td></tr></tbody></table></div>
+<p>Many companies and some standards still demand regular changes. <b>Audit against the policy and the rules that apply</b>, and mention better practice as an improvement. The course teaches the older style with 8 to 14 characters and changes every 90 or 180 days. Know both.</p>
+<p>Passwords are stored only as salted, slow hashes. First passwords are random and changed at first login. Defaults of devices are changed before use. The help desk checks identity before a reset.</p>
+<div class="callout trap"><strong>Common mistake</strong><p>Do not test password strength by asking users for their passwords. Look at system settings and, with permission, use an approved tool.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p>Admin accounts: <b>few, named, watched, temporary</b>.</p></div>
+<h2>Worked example: an access review with real numbers</h2>
+<p>You export all accounts and compare them with the list from human resources.</p>
+<div class="table-wrap"><table><thead><tr><th>Group</th><th>Number</th><th>Question</th><th>Finding</th></tr></thead>
+<tbody><tr><td>Active accounts</td><td>1,240</td><td>–</td><td>–</td></tr>
+<tr><td>Employees</td><td>1,115</td><td>–</td><td>125 more accounts than people</td></tr>
+<tr><td>Service accounts</td><td>82</td><td>Does each have an owner?</td><td>31 have none</td></tr>
+<tr><td>Suppliers</td><td>25</td><td>Is there an end date?</td><td>9 contracts ended</td></tr>
+<tr><td>Leavers</td><td>18</td><td>Last login after leaving?</td><td><b>2 yes. Investigate at once</b></td></tr>
+<tr><td>Domain administrators</td><td>23</td><td>Who really needs it?</td><td>6 named, 17 "historical"</td></tr></tbody></table></div>
+<p>The sum fits: 82 + 25 + 18 = 125. If it did not, there would be a group you have not understood yet. Always explain the full difference.</p>
+<p>Start the discussion with the 2 logins after leaving, because they may be an incident, not only a weakness. Then the 17 administrators, because one stolen account of this kind opens everything.</p>
+<p>The cause of nearly all rows is the same: human resources tells IT about new people, but not reliably about leavers. One automatic message repairs more than 125 manual corrections.</p>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>AD</td><td>Active Directory</td></tr>
+<tr><td>IT</td><td>Information technology</td></tr>
+<tr><td>LDAP</td><td>Lightweight Directory Access Protocol</td></tr>
+<tr><td>NIST</td><td>National Institute of Standards and Technology</td></tr>
+<tr><td>NTLM</td><td>New Technology LAN Manager</td></tr>
+<tr><td>OU</td><td>Organizational unit</td></tr>
+<tr><td>SP</td><td>Special Publication</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 5: Protection of Information Assets, topic 51. Course lessons 5.13, 5.14</p>
+<h1>Directories, accounts and passwords: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>What should an auditor review FIRST in Active Directory?</p>
+<ol class="options"><li>Membership of the high-privilege groups</li><li>Printer names</li><li>Number of units</li><li>Screen colors</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>A. Membership of the high-privilege groups.</b> These accounts can change everything else.</p></details></li>
+<li><p>A supplier needs access for repair twice a year. What is the BEST control?</p>
+<ol class="options"><li>Shared password by email</li><li>Local account without log</li><li>Permanent account</li><li>Account enabled only for the visit, with multi-factor and logging</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>D. Account enabled only for the visit, with multi-factor and logging.</b> Time limit and traceability reduce the risk.</p></details></li>
+<li><p>What is the BEST way to manage shared administrator passwords?</p>
+<ol class="options"><li>A vault that hands them out per use, records it and changes them afterwards</li><li>A sheet in the safe that everyone knows</li><li>The same password for all servers</li><li>Changing them once a year</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>A. A vault that hands them out per use, records it and changes them afterwards.</b> Every use can then be tied to a person. Shared knowledge destroys accountability.</p></details></li>
+<li><p>A user is locked out after 5 wrong passwords, forever, until the help desk helps. Which new risk appears?</p>
+<ol class="options"><li>The log becomes too small</li><li>Passwords become longer</li><li>An attacker can lock out many users on purpose</li><li>Users change names</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>C. An attacker can lock out many users on purpose.</b> The control can be misused for a denial of service. A lock that ends after some minutes or growing delays are a good compromise.</p></details></li>
+<li><p>The policy says 90-day changes. The IT head turned expiry off "because NIST says so". Is there a finding?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>Yes. Practice differs from the approved policy. The idea may be good, but the policy must be changed first, together with length, check against stolen passwords and multi-factor login.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 5: Protection of Information Assets, topic 51. Course lessons 5.13, 5.14</p>
+<h1>Directories, accounts and passwords: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>The directory is the key cabinet of the company. Whoever controls it controls everything, so count and watch its administrators first.</p></div>
+<div class="callout trap"><strong>Common mistake</strong><p>Do not test password strength by asking users for their passwords. Look at system settings and, with permission, use an approved tool.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p>Admin accounts: <b>few, named, watched, temporary</b>.</p></div>
+<h2>Self-check</h2>
+<details class="qa"><summary>Which ports does LDAP use?</summary><div class="inside">389, and 636 with encryption.</div></details>
+<details class="qa"><summary>What is the security border in Active Directory?</summary><div class="inside">The forest.</div></details>
+<details class="qa"><summary>What is just-in-time access?</summary><div class="inside">High rights given only for a short, approved time.</div></details>
+<details class="qa"><summary>What are break-glass accounts?</summary><div class="inside">Emergency accounts, locked away and monitored.</div></details>
+<details class="qa"><summary>What matters most for password strength?</summary><div class="inside">Length, and not being on a list of stolen passwords.</div></details>
+<details class="qa"><summary>Why look at nested groups?</summary><div class="inside">They can give admin rights that are not visible at first.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>47. Backup, storage and RAID | Certified Information Systems Auditor (CISA)</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 4: Operations and Business Resilience, topic 47. Course lessons 4.35, 4.36, 4.37, 4.38</p>
+<h1>Backup, storage and RAID</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>A backup exists only when it has been restored. RAID (Redundant array of independent disks) keeps a system running when a disk fails, but it is never a backup.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Compare full, incremental and differential backups</li>
+<li>Choose a RAID level</li>
+<li>Audit backup, storage and server policies</li>
+</ul>
+<h2>Backup types</h2>
+<div class="table-wrap"><table><thead><tr><th>Type</th><th>Copies</th><th>Backup speed</th><th>To restore you need</th></tr></thead>
+<tbody><tr><td>Full</td><td>Everything</td><td>Slowest</td><td>The full copy</td></tr>
+<tr><td>Incremental</td><td>Changes since the <b>last backup of any kind</b></td><td>Fastest</td><td>Full plus <b>every</b> incremental in order</td></tr>
+<tr><td>Differential</td><td>Changes since the <b>last full</b></td><td>Grows each day</td><td>Full plus the <b>last</b> differential</td></tr></tbody></table></div>
+<p>Example: full on Sunday, failure on Thursday morning. Incremental: Sunday, Monday, Tuesday, Wednesday. Differential: Sunday and Wednesday.</p>
+<h2>Rules</h2>
+<ul>
+<li><b>3-2-1</b>: three copies, two kinds of media, one off site. Today add one copy that cannot be changed or is offline, against ransomware.</li>
+<li><b>Grandfather-father-son</b>: monthly, weekly and daily copies are kept in turn.</li>
+<li>Encrypt copies. Keep the <b>keys</b> separately, and make sure they exist after a disaster.</li>
+<li>Label media, record movements and check storage conditions.</li>
+<li>Keep copies as long as law and business need, then destroy them.</li>
+<li>Do not forget cloud services, network settings and laptops.</li>
+</ul>
+<h2>Audit of backup</h2>
+<div class="table-wrap"><table><thead><tr><th>Check</th><th>Evidence</th></tr></thead>
+<tbody><tr><td>Scope covers critical data</td><td>Compare the backup list with the inventory</td></tr>
+<tr><td>Interval meets RPO (Recovery point objective)</td><td>Schedule</td></tr>
+<tr><td>Jobs succeed</td><td>Logs, handling of failures</td></tr>
+<tr><td><b>Restore is tested</b></td><td>Test report with time and data check</td></tr>
+<tr><td>Off-site copy</td><td>Contract, visit, transport log</td></tr>
+<tr><td>Access</td><td>Backup operators cannot delete everything alone</td></tr></tbody></table></div>
+<h2>Storage</h2>
+<div class="table-wrap"><table><thead><tr><th>Kind</th><th>Features</th></tr></thead>
+<tbody><tr><td>HDD (Hard disk drive)</td><td>Cheap, large, moving parts</td></tr>
+<tr><td>SSD</td><td>Fast, no moving parts, hard to erase by overwriting</td></tr>
+<tr><td>Tape</td><td>Cheap for archives, offline, slow</td></tr>
+<tr><td>DAS (Direct-attached storage)</td><td>Directly attached to one server</td></tr>
+<tr><td>NAS (Network-attached storage)</td><td>Files over the network</td></tr>
+<tr><td>SAN (Storage area network)</td><td>Blocks over a fast storage network</td></tr>
+<tr><td>Object, cloud</td><td>Very large, check public access</td></tr></tbody></table></div>
+<p>Audit points: encryption, access rights to shares, capacity, health warnings, safe disposal.</p>
+<h2>RAID</h2>
+<div class="table-wrap"><table><thead><tr><th>Level</th><th>How</th><th>Min. disks</th><th>Survives</th><th>Use</th></tr></thead>
+<tbody><tr><td>0</td><td>Striping</td><td>2</td><td><b>Nothing</b></td><td>Speed only</td></tr>
+<tr><td>1</td><td>Mirroring</td><td>2</td><td>1 disk</td><td>System disk</td></tr>
+<tr><td>5</td><td>Striping with one parity</td><td>3</td><td>1 disk</td><td>Files, general</td></tr>
+<tr><td>6</td><td>Striping with two parities</td><td>4</td><td>2 disks</td><td>Large arrays</td></tr>
+<tr><td>10</td><td>Mirrors, then striped</td><td>4</td><td>1 per mirror</td><td>Databases</td></tr>
+<tr><td>50</td><td>Several RAID 5, striped</td><td>6</td><td>1 per group</td><td>Large and fast</td></tr></tbody></table></div>
+<p>Usable space: RAID 1 is half. RAID 5 is n−1 disks. RAID 6 is n−2. Four disks of 2 TB in RAID 5 give 6 TB.</p>
+<p>A broken disk that nobody notices is the usual cause of loss. Check alerts, spare disks (<b>hot spare</b>) and rebuild time.</p>
+<h2>Server and application policy</h2>
+<p>Servers: owner, approved build, hardened, patched, logged, limited administrators, physical protection. Applications: security through the life cycle, also for bought software.</p>
+<div class="callout trap"><strong>Common mistake</strong><p>RAID does not protect against deletion, ransomware, fire or software errors. Only a separate backup does.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>I</b>ncremental: since the <b>i</b>mmediately previous. <b>D</b>ifferential: <b>d</b>istance from the full.</p></div>
+<h2>Worked example: what do we need to restore?</h2>
+<p>Full backup on Sunday night. The server fails on <b>Friday</b> at noon.</p>
+<div class="table-wrap"><table><thead><tr><th>Method</th><th>Sets needed</th><th>Data per night (full = 1,000 GB, 50 GB change per day)</th></tr></thead>
+<tbody><tr><td>Full every night</td><td>Thursday</td><td>1,000 GB</td></tr>
+<tr><td>Differential</td><td>Sunday + Thursday</td><td>Mon 50, Tue 100, Wed 150, Thu 200 GB</td></tr>
+<tr><td>Incremental</td><td>Sunday + Mon + Tue + Wed + Thu</td><td>50 GB each</td></tr></tbody></table></div>
+<p>Incremental is quickest at night and slowest in the morning after a disaster. If Tuesday's set is damaged, everything from Tuesday on is gone. With differential, only Sunday and the last set matter.</p>
+<p>Now RAID. Four disks of 2 TB:</p>
+<div class="table-wrap"><table><thead><tr><th>Level</th><th>Usable space</th><th>May fail</th></tr></thead>
+<tbody><tr><td>RAID 0</td><td>8 TB</td><td>None</td></tr>
+<tr><td>RAID 5</td><td>6 TB</td><td>1 disk</td></tr>
+<tr><td>RAID 6</td><td>4 TB</td><td>2 disks</td></tr>
+<tr><td>RAID 10</td><td>4 TB</td><td>1 disk, 2 if in different pairs</td></tr></tbody></table></div>
+<p>A user deletes a folder by mistake. RAID deletes it faithfully on all disks. RAID keeps the system <b>running</b>, a backup brings data <b>back</b>. You need both.</p>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>DAS</td><td>Direct-attached storage</td></tr>
+<tr><td>HDD</td><td>Hard disk drive</td></tr>
+<tr><td>NAS</td><td>Network-attached storage</td></tr>
+<tr><td>RAID</td><td>Redundant array of independent disks</td></tr>
+<tr><td>RPO</td><td>Recovery point objective</td></tr>
+<tr><td>SAN</td><td>Storage area network</td></tr>
+<tr><td>SSD</td><td>Solid-state drive</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 4: Operations and Business Resilience, topic 47. Course lessons 4.35, 4.36, 4.37, 4.38</p>
+<h1>Backup, storage and RAID: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>What is the BEST evidence that backups work?</p>
+<ol class="options"><li>A successful restore test</li><li>A new tape drive</li><li>A log with "completed"</li><li>A signed policy</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>A. A successful restore test.</b> Only a restore proves that the data can be used.</p></details></li>
+<li><p>Which scheme needs the fewest sets to restore on Friday, after a full backup on Sunday, without a full copy each day?</p>
+<ol class="options"><li>Journaling</li><li>Incremental</li><li>RAID 0</li><li>Differential</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>D. Differential.</b> Only the full and the last differential are needed.</p></details></li>
+<li><p>What does the 3-2-1 rule say?</p>
+<ol class="options"><li>3 tests, 2 persons, 1 plan</li><li>3 copies, on 2 kinds of media, 1 of them at another place</li><li>3 years, 2 months, 1 day</li><li>3 servers, 2 lines, 1 backup</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>B. 3 copies, on 2 kinds of media, 1 of them at another place.</b> No single event should destroy all copies. Many add one copy that cannot be changed, against ransomware.</p></details></li>
+<li><p>Backup tapes are carried to another site by a courier. What is the MOST important control?</p>
+<ol class="options"><li>Encryption of the tapes and a signed record of each transfer</li><li>Weekly transport</li><li>A fast car</li><li>Colored boxes</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>A. Encryption of the tapes and a signed record of each transfer.</b> A lost tape is then only a loss of material. The record shows at once if one is missing.</p></details></li>
+<li><p>The backup server uses the same administrator account as all others. Ransomware arrives. What happens, and what do you recommend?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>The attacker can delete the backups too. Use separate accounts with multi-factor login, a copy that cannot be changed or is offline, alerts on deletion and regular restore tests.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 4: Operations and Business Resilience, topic 47. Course lessons 4.35, 4.36, 4.37, 4.38</p>
+<h1>Backup, storage and RAID: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>A backup exists only when it has been restored. RAID (Redundant array of independent disks) keeps a system running when a disk fails, but it is never a backup.</p></div>
+<div class="callout trap"><strong>Common mistake</strong><p>RAID does not protect against deletion, ransomware, fire or software errors. Only a separate backup does.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>I</b>ncremental: since the <b>i</b>mmediately previous. <b>D</b>ifferential: <b>d</b>istance from the full.</p></div>
+<h2>Self-check</h2>
+<details class="qa"><summary>Incremental compared with differential?</summary><div class="inside">Incremental: since the last backup of any type. Differential: since the last full.</div></details>
+<details class="qa"><summary>What is the 3-2-1 rule?</summary><div class="inside">Three copies, two media types, one off site.</div></details>
+<details class="qa"><summary>Which RAID level gives no protection?</summary><div class="inside">RAID 0.</div></details>
+<details class="qa"><summary>How many disk failures does RAID 6 survive?</summary><div class="inside">Two.</div></details>
+<details class="qa"><summary>Usable space of five 1 TB disks in RAID 5?</summary><div class="inside">4 TB.</div></details>
+<details class="qa"><summary>NAS compared with SAN?</summary><div class="inside">NAS shares files. SAN offers block storage over its own network.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

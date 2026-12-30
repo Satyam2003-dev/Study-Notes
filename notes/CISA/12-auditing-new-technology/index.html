@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>12. Auditing AI, analytics and business systems | Certified Information Systems Auditor (CISA)</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 1: Information Systems Auditing Process, topic 12. Course lessons 1.24, 1.25, 1.27</p>
+<h1>Auditing AI, analytics and business systems</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>New technology changes how risk looks, not what the auditor asks: who owns it, is the data right, who can change it, and what happens when it fails?</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>List the audit points for AI used in the business and in audit</li>
+<li>Follow data through a business intelligence environment</li>
+<li>Name key controls for electronic payments and trade</li>
+</ul>
+<h2>AI: two separate questions</h2>
+<div class="table-wrap"><table><thead><tr><th>Question</th><th>Main audit points</th></tr></thead>
+<tbody><tr><td>The <b>business</b> uses AI</td><td>Owner and approved purpose, quality of training data, bias, explanation of results, human oversight, change control for models, drift over time, privacy, supplier terms</td></tr>
+<tr><td>The <b>auditor</b> uses AI</td><td>Check outputs against the source, protect confidential data, know the tool's limits, document how it was used</td></tr></tbody></table></div>
+<p>AI can summarize long documents, compare contracts, group anomalies and draft text. It can also invent facts and repeat bias. The auditor's judgment and responsibility do not move to the tool. Never paste client data into a public tool.</p>
+<p>Useful references: the NIST (National Institute of Standards and Technology) AI Risk Management Framework and ISO/IEC 42001 for an AI management system.</p>
+<h2>Business intelligence</h2>
+<div class="flow"><span>Source systems</span><span>Extract, transform, load</span><span>Data warehouse</span><span>Data mart</span><span>Dashboard</span></div>
+<div class="table-wrap"><table><thead><tr><th>Layer</th><th>What goes wrong</th><th>What to test</th></tr></thead>
+<tbody><tr><td>Sources</td><td>Wrong or late data</td><td>Data ownership and quality rules</td></tr>
+<tr><td>Transform and load</td><td>Records lost or changed</td><td>Compare counts and totals before and after</td></tr>
+<tr><td>Warehouse</td><td>Too many people see everything</td><td>Access by role, sensitive fields masked</td></tr>
+<tr><td>Metadata</td><td>Two teams define "customer" differently</td><td>Agreed definitions, change history</td></tr>
+<tr><td>Dashboard</td><td>A formula error drives a decision</td><td>Review of formulas, version control</td></tr></tbody></table></div>
+<p>A <b>data warehouse</b> serves the whole enterprise. A <b>data mart</b> serves one department. A warehouse is mainly read, not updated, and holds history.</p>
+<h2>Electronic business systems</h2>
+<div class="table-wrap"><table><thead><tr><th>System</th><th>What it does</th><th>Key controls</th></tr></thead>
+<tbody><tr><td>E-commerce</td><td>Sells online</td><td>Encryption, authentication, protection of card data, availability, legal terms</td></tr>
+<tr><td>EDI (Electronic data interchange)</td><td>Exchanges orders and invoices between companies' systems</td><td>Trading partner agreement, sender validation, acknowledgment, sequence and control totals, log</td></tr>
+<tr><td>EFT (Electronic funds transfer)</td><td>Moves money</td><td>Two-person approval, encryption, limits, reconciliation, segregation of duties</td></tr>
+<tr><td>POS (Point of sale)</td><td>Takes payment in the shop</td><td>Encrypted readers, no storage of full card data, network separation, tamper checks</td></tr>
+<tr><td>ATM</td><td>Cash machine</td><td>Encrypted PIN, two people for cash loading, reconciliation, physical protection</td></tr>
+<tr><td>Decision support and expert systems</td><td>Suggest decisions</td><td>Accuracy of the knowledge base, who can change rules, test cases</td></tr>
+<tr><td>RFID (Radio-frequency identification)</td><td>Tracks tagged items by radio</td><td>Encryption, reader authentication, privacy, limits on what the tag stores</td></tr></tbody></table></div>
+<p>In EDI the paper signature disappears. The biggest risk is an unauthorized or false transaction, so authentication and the partner agreement carry the weight. A <b>functional acknowledgment</b> tells the sender that the message arrived. It does not prove that the content was accepted.</p>
+<div class="callout trap"><strong>Common mistake</strong><p>For any new technology the first audit step is not technical. Check that there is a business purpose, a risk assessment and an owner.</p></div>
+<h2>Worked example: auditing a model that filters job applications</h2>
+<p>A company uses an AI tool that ranks applicants. You have five days.</p>
+<div class="table-wrap"><table><thead><tr><th>Question</th><th>Test</th><th>What you find</th></tr></thead>
+<tbody><tr><td>Who owns it?</td><td>Look for a named business owner and approval</td><td>Bought by one recruiter with a credit card</td></tr>
+<tr><td>What data trained it?</td><td>Ask the supplier for documents</td><td>"Ten years of past hires"</td></tr>
+<tr><td>Is it fair?</td><td>Compare acceptance rates by group</td><td>42% of men and 23% of women are passed on</td></tr>
+<tr><td>Can a person overrule it?</td><td>Follow 20 rejected applications</td><td>Nobody ever looks at rejections</td></tr>
+<tr><td>Does it change?</td><td>Look at version and change records</td><td>Updated by the supplier without notice</td></tr></tbody></table></div>
+<p>The rate for women is 23 ÷ 42 = 55% of the rate for men. A well-known US rule of thumb calls anything under 80% a warning sign. It is no proof of discrimination, but it calls for a close look.</p>
+<p>The main finding is not the mathematics. It is that nobody was responsible: no owner, no impact assessment, no human check. Fix the governance first, then the model.</p>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>AI</td><td>Artificial intelligence</td></tr>
+<tr><td>ATM</td><td>Automated teller machine</td></tr>
+<tr><td>EDI</td><td>Electronic data interchange</td></tr>
+<tr><td>EFT</td><td>Electronic funds transfer</td></tr>
+<tr><td>ETL</td><td>Extract, transform, load</td></tr>
+<tr><td>IEC</td><td>International Electrotechnical Commission</td></tr>
+<tr><td>ISO</td><td>International Organization for Standardization</td></tr>
+<tr><td>NIST</td><td>National Institute of Standards and Technology</td></tr>
+<tr><td>PIN</td><td>Personal identification number</td></tr>
+<tr><td>POS</td><td>Point of sale</td></tr>
+<tr><td>RFID</td><td>Radio-frequency identification</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 1: Information Systems Auditing Process, topic 12. Course lessons 1.24, 1.25, 1.27</p>
+<h1>Auditing AI, analytics and business systems: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>A bank uses an AI model to decide on loans. What should concern the auditor MOST?</p>
+<ol class="options"><li>The model runs in the cloud</li><li>Nobody can explain or challenge its decisions</li><li>The model was bought</li><li>It uses many servers</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>B. Nobody can explain or challenge its decisions.</b> Decisions about people need explanation and human oversight. Without them, bias and legal breaches stay hidden.</p></details></li>
+<li><p>Which control BEST ensures that an EDI message comes from a genuine partner?</p>
+<ol class="options"><li>A larger network link</li><li>Authentication such as a digital signature</li><li>Batch totals</li><li>Functional acknowledgment</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>B. Authentication such as a digital signature.</b> Acknowledgment proves receipt, and totals prove completeness. Neither proves who sent it.</p></details></li>
+<li><p>What is the BEST control against wrong statements made up by a generative AI tool in customer letters?</p>
+<ol class="options"><li>Encrypting the letters</li><li>A trained person checks each letter before it is sent</li><li>A faster computer</li><li>A longer prompt</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>B. A trained person checks each letter before it is sent.</b> Such tools can produce false text that sounds right. Human review before release is the most direct control for that risk.</p></details></li>
+<li><p>Employees paste confidential contracts into a public chatbot. What is the auditor's MAIN concern?</p>
+<ol class="options"><li>Slow answers</li><li>Loss of control over confidential data</li><li>License cost</li><li>Poor grammar</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>B. Loss of control over confidential data.</b> The data leaves the company and may be stored or reused by the provider. Policy, an approved tool and data loss prevention are the usual answers.</p></details></li>
+<li><p>The sales dashboard shows 3% more revenue than the ledger. Where do you look?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>Follow the data backward. Compare totals at each step: ledger, extraction, load, warehouse, dashboard formula. Check timing and definitions, for example whether returns are included.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 1: Information Systems Auditing Process, topic 12. Course lessons 1.24, 1.25, 1.27</p>
+<h1>Auditing AI, analytics and business systems: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>New technology changes how risk looks, not what the auditor asks: who owns it, is the data right, who can change it, and what happens when it fails?</p></div>
+<div class="callout trap"><strong>Common mistake</strong><p>For any new technology the first audit step is not technical. Check that there is a business purpose, a risk assessment and an owner.</p></div>
+<h2>Self-check</h2>
+<details class="qa"><summary>What is model drift?</summary><div class="inside">The model gets less accurate because real data moves away from the training data.</div></details>
+<details class="qa"><summary>Data warehouse compared with data mart?</summary><div class="inside">A warehouse serves the enterprise, a data mart serves one department.</div></details>
+<details class="qa"><summary>What is the greatest risk in EDI?</summary><div class="inside">Transaction authorization, because the usual paper controls are gone.</div></details>
+<details class="qa"><summary>What does ETL stand for?</summary><div class="inside">Extract, transform, load.</div></details>
+<details class="qa"><summary>Why do two people load an ATM?</summary><div class="inside">Dual control stops one person from taking cash unseen.</div></details>
+<details class="qa"><summary>May an auditor rely on an AI summary?</summary><div class="inside">Only after checking it against the source.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

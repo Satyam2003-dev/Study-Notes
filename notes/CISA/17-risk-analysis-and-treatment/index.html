@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>17. Risk analysis, treatment and reporting | Certified Information Systems Auditor (CISA)</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 2: Governance and Management of IT, topic 17. Course lessons 2.17, 2.18, 2.19</p>
+<h1>Risk analysis, treatment and reporting</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Analysis gives a size to each risk, treatment chooses what to do, and indicators warn you when things change.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Calculate single and yearly loss</li>
+<li>Choose among the four treatments</li>
+<li>Separate risk, performance and control indicators</li>
+</ul>
+<h2>Three ways to analyze</h2>
+<div class="table-wrap"><table><thead><tr><th>Method</th><th>Result</th><th>Strong point</th><th>Weak point</th></tr></thead>
+<tbody><tr><td>Qualitative</td><td>High, medium, low</td><td>Quick, works with little data</td><td>Subjective</td></tr>
+<tr><td>Semi-quantitative</td><td>Scores, such as 1 to 5</td><td>Easy to rank</td><td>Numbers look more exact than they are</td></tr>
+<tr><td>Quantitative</td><td>Money</td><td>Supports cost decisions</td><td>Needs good data</td></tr></tbody></table></div>
+<p>A score is often likelihood × impact. A likelihood of 1 with an impact of 5 has the same score as 5 with 1, yet they are very different problems. Look at the high-impact ones separately.</p>
+<h2>The money formulas</h2>
+<figure class="code"><figcaption><span>Example: a server worth 10,000</span></figcaption><pre><code>SLE = asset value x exposure factor
+    = 10,000 x 40% = 4,000 per event
+
+ALE = SLE x yearly rate (ARO)
+    = 4,000 x 0.5 (once in two years) = 2,000 per year
+
+Value of a control = ALE before - ALE after - yearly cost
+    = 2,000 - 400 - 1,000 = 600 per year (worth it)</code></pre></figure>
+<p>Do not spend more on a control than the loss it prevents, unless a law or human safety requires it.</p>
+<h2>Watch for connected risks</h2>
+<p><b>Cascading</b> risk: one failure triggers others, such as a login service that stops every application. <b>Aggregated</b> risk: many small risks add up to a large one.</p>
+<h2>Four treatments</h2>
+<div class="table-wrap"><table><thead><tr><th>Treatment</th><th>What happens</th><th>Example</th></tr></thead>
+<tbody><tr><td>Mitigate (reduce)</td><td>Add or improve controls</td><td>Encrypt laptops</td></tr>
+<tr><td>Transfer (share)</td><td>Someone else carries part of the loss</td><td>Insurance, contract</td></tr>
+<tr><td>Avoid</td><td>Stop the activity</td><td>Do not collect card numbers</td></tr>
+<tr><td>Accept</td><td>Take it knowingly</td><td>Low risk, documented and signed</td></tr></tbody></table></div>
+<p>You can transfer the financial loss but <b>not the accountability</b>. If a cloud provider leaks your customers' data, they are still your customers. Acceptance needs a written decision by a person with authority and a review date. Ignoring a risk is not acceptance.</p>
+<h2>Indicators</h2>
+<div class="table-wrap"><table><thead><tr><th>Indicator</th><th>Tells you</th><th>Example</th></tr></thead>
+<tbody><tr><td>KPI (performance)</td><td>How well we reach goals</td><td>99.9% uptime</td></tr>
+<tr><td>KRI (risk)</td><td>Risk is rising</td><td>More critical patches overdue</td></tr>
+<tr><td>KCI (control)</td><td>Whether a control works</td><td>Percent of access reviews done on time</td></tr></tbody></table></div>
+<p>A good KRI (Key risk indicator) is measurable, linked to a real risk, sensitive, reliable and has a <b>threshold</b> with an action. <b>Leading</b> indicators warn before the event (overdue patches). <b>Lagging</b> ones tell what happened (number of incidents). You need both.</p>
+<h2>Reporting</h2>
+<p>Reports go to the level that can decide. The board needs the top risks, the trend, what is outside appetite and what is asked of it. Technicians need detail. Re-assess at planned times and after a trigger: new system, incident, new law, merger.</p>
+<div class="callout trap"><strong>Common mistake</strong><p>Insurance is <b>transfer</b>. A backup, a firewall and training are <b>mitigation</b>. Closing the service is <b>avoidance</b>.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>MATA</b>: <b>M</b>itigate, <b>A</b>void, <b>T</b>ransfer, <b>A</b>ccept.</p></div>
+<h2>Worked example: which control is worth its money?</h2>
+<p>A data center worth 500,000 faces flooding. One flood destroys 40% and is expected once in 5 years.</p>
+<figure class="code"><figcaption><span></span></figcaption><pre><code>Loss per flood (SLE) = 500,000 x 40%  = 200,000
+Floods per year (ARO) = 1 / 5         = 0.2
+Loss per year (ALE)  = 200,000 x 0.2  = 40,000</code></pre></figure>
+<div class="table-wrap"><table><thead><tr><th>Option</th><th>Cost per year</th><th>Loss per year after</th><th>Net benefit</th></tr></thead>
+<tbody><tr><td>Do nothing</td><td>0</td><td>40,000</td><td>0</td></tr>
+<tr><td>Pumps and sensors</td><td>9,000</td><td>12,000</td><td>40,000 − 12,000 − 9,000 = <b>19,000</b></td></tr>
+<tr><td>Move to another site</td><td>45,000</td><td>2,000</td><td>40,000 − 2,000 − 45,000 = <b>−7,000</b></td></tr>
+<tr><td>Insurance</td><td>15,000</td><td>10,000 (own share)</td><td>40,000 − 10,000 − 15,000 = <b>15,000</b></td></tr></tbody></table></div>
+<p>On the numbers, pumps win. But the formula knows nothing about people in the building, a legal duty or reputation. If the site runs an emergency call center, moving may still be right. Use the numbers to support the decision, not to make it. And remember that "once in 5 years" is an estimate, so ask where it comes from.</p>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>ALE</td><td>Annualized loss expectancy</td></tr>
+<tr><td>KCI</td><td>Key control indicator</td></tr>
+<tr><td>KPI</td><td>Key performance indicator</td></tr>
+<tr><td>KRI</td><td>Key risk indicator</td></tr>
+<tr><td>SLE</td><td>Single loss expectancy</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 2: Governance and Management of IT, topic 17. Course lessons 2.17, 2.18, 2.19</p>
+<h1>Risk analysis, treatment and reporting: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>An asset is worth 200,000. A fire would destroy 25% and is expected once in 10 years. What is the yearly loss expectancy?</p>
+<ol class="options"><li>2,500</li><li>5,000</li><li>50,000</li><li>20,000</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>B. 5,000.</b> SLE is 200,000 × 25% = 50,000. Times 0.1 per year gives 5,000.</p></details></li>
+<li><p>Which is the BEST key risk indicator for ransomware?</p>
+<ol class="options"><li>Percent of computers without current endpoint protection</li><li>Cost of licenses</li><li>Number of servers</li><li>Staff satisfaction</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>A. Percent of computers without current endpoint protection.</b> It is linked to the risk, measurable and moves before an incident.</p></details></li>
+<li><p>A company buys cyber insurance. Which treatment is this, and what remains?</p>
+<ol class="options"><li>Avoidance, nothing remains</li><li>Mitigation, the likelihood falls to zero</li><li>Acceptance, all cost remains</li><li>Transfer, the responsibility and the damage to reputation remain</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>D. Transfer, the responsibility and the damage to reputation remain.</b> Only the financial part moves to the insurer. Customers still blame the company.</p></details></li>
+<li><p>When is qualitative risk analysis the BETTER choice?</p>
+<ol class="options"><li>Exact loss data for ten years exists</li><li>Data is scarce and a quick ranking is needed</li><li>The insurance company asks for the yearly loss</li><li>The board demands an amount in money</li></ol>
+<details class="answer-box"><summary>Show a solution</summary><p><b>B. Data is scarce and a quick ranking is needed.</b> High, medium and low can be set by experienced people without exact figures. The other cases need numbers.</p></details></li>
+<li><p>A manager says "we accepted the risk" but there is no record. What do you conclude?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>The risk was not formally accepted. Acceptance needs a documented assessment, approval by a person with authority, and a review date.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 2: Governance and Management of IT, topic 17. Course lessons 2.17, 2.18, 2.19</p>
+<h1>Risk analysis, treatment and reporting: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Analysis gives a size to each risk, treatment chooses what to do, and indicators warn you when things change.</p></div>
+<div class="callout trap"><strong>Common mistake</strong><p>Insurance is <b>transfer</b>. A backup, a firewall and training are <b>mitigation</b>. Closing the service is <b>avoidance</b>.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>MATA</b>: <b>M</b>itigate, <b>A</b>void, <b>T</b>ransfer, <b>A</b>ccept.</p></div>
+<h2>Self-check</h2>
+<details class="qa"><summary>Formula for SLE?</summary><div class="inside">Asset value × exposure factor.</div></details>
+<details class="qa"><summary>Formula for ALE?</summary><div class="inside">SLE × annualized rate of occurrence.</div></details>
+<details class="qa"><summary>Can accountability be transferred?</summary><div class="inside">No. Only part of the financial effect.</div></details>
+<details class="qa"><summary>Leading compared with lagging indicators?</summary><div class="inside">Leading warn before an event, lagging report after it.</div></details>
+<details class="qa"><summary>When is quantitative analysis hard?</summary><div class="inside">When data on frequency and value is poor.</div></details>
+<details class="qa"><summary>What is risk avoidance?</summary><div class="inside">Stopping or not starting the risky activity.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
