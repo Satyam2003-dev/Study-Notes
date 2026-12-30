@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>Lesson 1: Exam Guide and Question Strategies | AWS SAA-C03 topic by topic</title>
+<link rel="stylesheet" href="../../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="m1-l0" data-title="Study notes">
+<header class="page-head">
+<p class="where">Module 1: Exam Foundation (Orientation)</p>
+<h1>Lesson 1: Exam Guide and Question Strategies</h1>
+</header>
+<details class="topic" id="v1-1"><summary><span class="no">1.1</span><span>Exam Logistics</span><span class="time">7m 5s</span></summary>
+<div class="inside">
+<h3>Key points</h3>
+<ul>
+<li>65 questions in 130 minutes. 15 of the 65 are unscored, so answer every question, even with a guess.</li>
+<li>Course quotes a pass mark of 750/1000 (check the current official exam guide; some sources now say 720). Scoring is scaled and each question carries a variable weight by difficulty, so you cannot convert it to a simple percentage.</li>
+<li>Single-answer questions use radio buttons. Multiple-response questions say "select two/three" and you need ALL correct choices for credit.</li>
+<li>Knowing why the wrong answers are wrong matters more than knowing why the right one is right. Eliminating even one of four options improves a guess.</li>
+<li>If a question makes no sense, flag it immediately and come back on a second pass. A later question may jog your memory.</li>
+<li>Read the answer choices after the stem so you know which parts of the question matter.</li>
+<li>Do not memorize look-up facts (max EC2 compute, max throughput between services). Associate-level questions are architectural.</li>
+</ul>
+<h3>More detail from the lesson</h3>
+<ul>
+<li>Multiple-response questions have five or six options and switch the screen from radio buttons to checkboxes.</li>
+<li>The 15 unscored questions are how AWS trials new questions; you cannot tell which ones they are.</li>
+<li>Watch the clock all the way through the exam.</li>
+<li>Learn the official documentation terminology: scenarios use the same wording as the docs.</li>
+</ul>
+<div class="callout plain"><strong>In plain words</strong><p>Treat the exam as 65 chances to eliminate wrong answers. Never leave one blank.</p></div>
+<div class="callout memory"><strong>Remember</strong><p>65 / 130 / 15 = questions / minutes / unscored.</p></div>
+<div class="callout trap"><strong>Exam trap</strong><p>Spending too long on one hard question. Flag it and move on.</p></div>
+<h3>Test yourself</h3>
+<details class="qa"><summary>How many of the 65 questions are unscored?</summary><div class="inside">15, and you cannot tell which, so answer all.</div></details>
+<details class="qa"><summary>What does a checkbox screen tell you?</summary><div class="inside">It is multiple response: pick exactly the number asked, and all must be right.</div></details>
+</div></details>
+<details class="topic" id="v1-2"><summary><span class="no">1.2</span><span>Introduction</span><span class="time">4m 42s</span></summary>
+<div class="inside">
+<h3>Key points</h3>
+<ul>
+<li>Exam guide has three parts: tasks of a solutions architect, knowledge/experience expected, and the exam content (four domains with sub-points).</li>
+<li>First objective: design solutions with AWS technologies based on the Well-Architected Framework.</li>
+<li>Well-Architected whitepapers are hard requirements: the main whitepaper plus the four pillar whitepapers matching the four domains.</li>
+<li>Scope also includes taking an existing infrastructure and improving it in the context of a single pillar.</li>
+</ul>
+<h3>More detail from the lesson</h3>
+<ul>
+<li>The exam guide is a free PDF from AWS.</li>
+<li>The word "design" means translating a technical requirement into a service or feature recommendation.</li>
+<li>Solutions must meet current business needs and projected future needs, so you must reason about things like business continuity even when not stated as a technical requirement.</li>
+</ul>
+<div class="callout plain"><strong>In plain words</strong><p>The exam is the Well-Architected Framework in question form. Read the guide and the whitepapers.</p></div>
+<div class="callout memory"><strong>Remember</strong><p>Four domains = four pillar whitepapers.</p></div>
+<div class="callout trap"><strong>Exam trap</strong><p>Skipping the whitepapers because they feel dry. The course calls them hard requirements.</p></div>
+<h3>Test yourself</h3>
+<details class="qa"><summary>Which documents does the course call hard requirements?</summary><div class="inside">The Well-Architected main whitepaper and the four pillar whitepapers for the examined domains.</div></details>
+<details class="qa"><summary>What does "design" mean in this exam?</summary><div class="inside">Turn a requirement into a service/feature recommendation.</div></details>
+</div></details>
+<details class="topic" id="v1-3"><summary><span class="no">1.3</span><span>Target Candidate Description</span><span class="time">4m 3s</span></summary>
+<div class="inside">
+<h3>Key points</h3>
+<ul>
+<li>The target-candidate description is one sentence; reading it closely shows the breadth and depth of the exam.</li>
+<li>SAA-C03 differs from earlier versions: operations themselves carry security, cost, performance and reliability implications.</li>
+<li>Expect hands-on familiarity (console, CLI, SDK) so you understand the real effort a task involves.</li>
+<li>No questions steering you to custom-built solutions: the answer uses AWS offerings. Custom solutions only start to be correct at specialty and professional level.</li>
+</ul>
+<h3>More detail from the lesson</h3>
+<ul>
+<li>The candidate sentence starts with at least one year of hands-on experience; hands-on matters because without it you cannot judge what you commit other teams to operate.</li>
+<li>The course says the managed solution is almost always the correct answer.</li>
+<li>Custom solutions appear only in harder specialty and professional exams.</li>
+</ul>
+<div class="callout plain"><strong>In plain words</strong><p>Pick AWS managed services over building your own. That is nearly always what the exam wants.</p></div>
+<div class="callout memory"><strong>Remember</strong><p>Associate = "use AWS", Pro = "may build custom".</p></div>
+<div class="callout trap"><strong>Exam trap</strong><p>Choosing a clever custom build (own servers, own software) over a managed service.</p></div>
+<h3>Test yourself</h3>
+<details class="qa"><summary>Which answer style usually wins on SAA?</summary><div class="inside">The managed AWS solution.</div></details>
+<details class="qa"><summary>Why is hands-on stressed?</summary><div class="inside">You must understand the operational effort your design creates.</div></details>
+</div></details>
+<details class="topic" id="v1-4"><summary><span class="no">1.4</span><span>Exam Question Domains</span><span class="time">5m 35s</span></summary>
+<div class="inside">
+<h3>Key points</h3>
+<ul>
+<li>Four domains: Design Secure Architectures 30%, Resilient 26%, High-Performing 24%, Cost-Optimized 20%.</li>
+<li>Certification ladder: Cloud Practitioner (only "recognize"); Associate (Solutions Architect, Developer, SysOps); Professional (Solutions Architect, DevOps Engineer); Specialty.</li>
+<li>Five action verbs: recognize, design, implement, operate, troubleshoot. Associate SA covers design; Professional adds troubleshooting; specialty exams (Network, Security) include all five.</li>
+</ul>
+<h3>More detail from the lesson</h3>
+<ul>
+<li>Security is now front and center: the highest-weighted domain, up from earlier exam versions.</li>
+<li>Only Solutions Architect and Developer use "design"; "implement" belongs to Developer and SysOps; "operate" only to SysOps.</li>
+<li>The course also covers implement/operate ideas because they make you a better architect.</li>
+</ul>
+<div class="callout plain"><strong>In plain words</strong><p>Security (30%) is the biggest block, then Resilient, High-Performing, Cost.</p></div>
+<div class="callout memory"><strong>Remember</strong><p>30-26-24-20: Secure, Resilient, High-Performing, Cost.</p></div>
+<div class="callout trap"><strong>Exam trap</strong><p>Assuming troubleshooting questions appear. That verb starts at Professional/Specialty.</p></div>
+<h3>Test yourself</h3>
+<details class="qa"><summary>Order the domains by weight.</summary><div class="inside">Secure 30, Resilient 26, High-Performing 24, Cost-Optimized 20.</div></details>
+<details class="qa"><summary>Which action verb is absent from Associate SA?</summary><div class="inside">Troubleshoot (also implement and operate).</div></details>
+</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

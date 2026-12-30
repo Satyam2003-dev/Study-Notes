@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>7. Advanced Text File Processing | Linux Fundamentals</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Module 1: Essentials, lesson 7</p>
+<h1>Advanced Text File Processing</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Treat text like a spreadsheet: <b>cut</b> picks columns, <b>sort/uniq</b> order and count, <b>tr</b> swaps characters, <b>awk</b> calculates on columns, <b>sed</b> find-and-replaces. Regular expressions (regex) are the search language behind them.</p></div>
+<h2>After this lesson you can</h2>
+<ul>
+<li>Build a pipeline one step at a time</li>
+<li>Choose between cut, awk and sed</li>
+<li>Produce a count or a top ten from any log</li>
+</ul>
+<h2>Small tools, joined together</h2>
+<p>Each tool does one job on lines of text. The skill is combining them. Add one stage, look at the output, then add the next. That way a mistake is always in the last thing you typed.</p>
+<figure class="code"><pre><code>cut -d: -f7 /etc/passwd | sort | uniq -c | sort -rn</code></pre></figure>
+<p>Read it as: take field 7, bring equal lines together, count each group, put the biggest first. <code>uniq</code> only compares neighbouring lines, which is why <code>sort</code> must come before it.</p>
+<h2>Which tool for which job</h2>
+<div class="table-wrap"><table><thead><tr><th>You need</th><th>Use</th><th>Reason</th></tr></thead>
+<tbody><tr><td>A column with a single clear separator</td><td><code>cut</code></td><td>Shortest to type</td></tr>
+<tr><td>Columns split by several spaces</td><td><code>awk</code></td><td>Treats runs of spaces as one</td></tr>
+<tr><td>A condition or a sum</td><td><code>awk</code></td><td>Can compare and calculate</td></tr>
+<tr><td>Replace or delete text</td><td><code>sed</code></td><td>Edits lines as they pass</td></tr>
+<tr><td>Change or remove single characters</td><td><code>tr</code></td><td>Works on characters, not words</td></tr></tbody></table></div>
+<h2>Reading awk and sed</h2>
+<p>An awk program is a pattern followed by an action: "for lines that match, do this". <code>$1</code> is the first field, <code>$NF</code> the last, <code>$0</code> the whole line and <code>NR</code> the line number.</p>
+<figure class="code"><pre><code>awk -F: '$3 &gt;= 1000 {print $1, $6}' /etc/passwd
+df -h | awk 'NR &gt; 1 {print $5, $6}'</code></pre></figure>
+<p>In sed, <code>s/old/new/</code> replaces the first match on each line, and <code>g</code> at the end replaces all of them. sed prints the result and leaves the file alone. Only <code>-i</code> changes the file, so test without it, then use <code>-i.bak</code> to keep a copy.</p>
+<h2 id="l7-concepts">Key terms and facts</h2><ul><li><b>Field/column thinking</b>: most Linux data is lines of fields separated by a delimiter (<code>:</code> in /etc/passwd, spaces in logs, <code>,</code> in CSV).</li><li><b>Regex basics</b>: <code>.</code> any one char • <code>*</code> zero or more of previous • <code>+</code> one or more (ERE) • <code>?</code> zero or one (ERE) • <code>^</code> line start • <code>$</code> line end • <code>[abc]</code> one of • <code>[^abc]</code> NOT • <code>[0-9]</code> digit • <code>a|b</code> or (ERE) • <code>( )</code> group • <code>{n,m}</code> repeat • <code>\b</code> word edge.</li><li><b>BRE vs ERE</b>: basic regex needs backslashes (<code>\+ \? \|</code>); extended (<code>grep -E</code>, <code>sed -E</code>, <code>awk</code>) does not.</li><li><b>awk</b> reads line by line, splits into <code>$1 $2 ...</code> (<code>$0</code> = whole line, <code>NF</code> = number of fields, <code>NR</code> = line number).</li><li><b>sed</b> is a stream editor: applies edits to each line as it flows past; <code>-i</code> edits the file in place.</li><li>Typical pipeline: <code>command | grep | cut | sort | uniq -c | sort -nr | head</code>.</li></ul>
+</section>
+
+<section class="page" id="commands" data-title="Commands">
+<header class="page-head">
+<p class="where">Module 1: Essentials, lesson 7</p>
+<h1>Advanced Text File Processing: commands</h1>
+</header>
+<div id="l7-cmds"></div><div>
+<details class="topic command" open=""><summary><code>cut</code><span class="what">Pick columns/characters</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">cut</span> <span class="f">-d</span>: <span class="f">-f1</span> /etc/passwd          <span class="cm"># user names</span>
+<span class="b">cut</span> <span class="f">-d</span>: <span class="f">-f1</span>,7 /etc/passwd        <span class="cm"># name + shell</span>
+<span class="b">cut</span> <span class="f">-c1-10</span> file                  <span class="cm"># first 10 characters</span>
+<span class="b">cut</span> <span class="f">-d</span>, <span class="f">-f2-</span> data.csv            <span class="cm"># field 2 to end</span></code></pre></figure><div class="callout tip"><strong>Tip</strong><code>-d</code> delimiter, <code>-f</code> field.</div></div></details>
+<details class="topic command" open=""><summary><code>sort</code><span class="what">Sort lines</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">sort</span> file
+<span class="b">sort</span> <span class="f">-r</span> file            <span class="cm"># reverse</span>
+<span class="b">sort</span> <span class="f">-n</span> numbers.txt     <span class="cm"># numeric (10 after 9)</span>
+<span class="b">sort</span> <span class="f">-u</span> file            <span class="cm"># unique</span>
+<span class="b">sort</span> <span class="f">-t</span>: <span class="f">-k3</span> <span class="f">-n</span> /etc/passwd   <span class="cm"># by 3rd field numerically</span>
+<span class="b">sort</span> <span class="f">-h</span> sizes.txt       <span class="cm"># human sizes (1K 2M)</span></code></pre></figure><div class="callout tip"><strong>Tip</strong>Without -n, <code>10</code> sorts before <code>9</code>.</div></div></details>
+<details class="topic command" open=""><summary><code>uniq</code><span class="what">Remove/count neighbouring duplicates</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">sort</span> file <span class="o">|</span> <span class="b">uniq</span>
+<span class="b">sort</span> file <span class="o">|</span> <span class="b">uniq</span> <span class="f">-c</span>        <span class="cm"># count</span>
+<span class="b">sort</span> file <span class="o">|</span> <span class="b">uniq</span> <span class="f">-d</span>        <span class="cm"># only duplicates</span></code></pre></figure><div class="callout tip"><strong>Tip</strong><b>Always sort first.</b></div></div></details>
+<details class="topic command" open=""><summary><code>tr</code><span class="what">Translate/delete characters (stdin only)</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">echo</span> hello <span class="o">|</span> <span class="b">tr</span> a-z A-Z
+<span class="b">tr</span> <span class="f">-d</span> <span class="s">'\r'</span> <span class="o">&lt;</span> dos.txt <span class="o">&gt;</span> unix.txt
+<span class="b">tr</span> <span class="f">-s</span> <span class="s">' '</span> <span class="o">&lt;</span> file            <span class="cm"># squeeze repeated spaces</span>
+<span class="b">echo</span> <span class="s">'a b c'</span> <span class="o">|</span> <span class="b">tr</span> <span class="s">' '</span> <span class="s">'\n'</span></code></pre></figure><div class="callout tip"><strong>Tip</strong>Cannot take a filename: use <code>&lt;</code>.</div></div></details>
+<details class="topic command" open=""><summary><code>paste</code><span class="what">Join files side by side</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">paste</span> names.txt phones.txt</code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>column</code><span class="what">Pretty table output</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">mount</span> <span class="o">|</span> <span class="b">column</span> <span class="f">-t</span></code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>grep -E</code><span class="what">Extended regex search</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">grep</span> <span class="f">-E</span> <span class="s">'^(root|admin)'</span> /etc/passwd
+<span class="b">grep</span> <span class="f">-E</span> <span class="s">'[0-9]{3}-[0-9]{4}'</span> file
+<span class="b">grep</span> <span class="f">-E</span> <span class="s">'error|fail|denied'</span> log</code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>awk</code><span class="what">Column-based programming</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">awk</span> <span class="s">'{print $1}'</span> file                  <span class="cm"># 1st column</span>
+<span class="b">awk</span> <span class="f">-F</span>: <span class="s">'{print $1, $3}'</span> /etc/passwd   <span class="cm"># custom delimiter</span>
+<span class="b">awk</span> <span class="s">'$3 &gt; 1000'</span> /etc/passwd           <span class="cm"># only rows where col3&gt;1000</span>
+<span class="b">awk</span> <span class="f">-F</span>: <span class="s">'$3&gt;=1000 {print $1}'</span> /etc/passwd
+<span class="b">awk</span> <span class="s">'{sum+=$2} END {print sum}'</span> sales.txt   <span class="cm"># total</span>
+<span class="b">awk</span> <span class="s">'END {print NR}'</span> file             <span class="cm"># line count</span>
+<span class="b">awk</span> <span class="s">'/error/ {print $0}'</span> log          <span class="cm"># pattern</span>
+<span class="b">awk</span> <span class="s">'{print NR": "$0}'</span> file          <span class="cm"># number lines</span>
+<span class="b">awk</span> <span class="s">'BEGIN{print "START"} {print $1} END{print "DONE"}'</span> f</code></pre></figure><div class="callout tip"><strong>Tip</strong>Structure: <code>pattern { action }</code>. BEGIN runs first, END last.</div></div></details>
+<details class="topic command" open=""><summary><code>sed s///</code><span class="what">Substitute text</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">sed</span> <span class="s">'s/old/new/'</span> file          <span class="cm"># first per line</span>
+<span class="b">sed</span> <span class="s">'s/old/new/g'</span> file         <span class="cm"># all per line</span>
+<span class="b">sed</span> <span class="s">'s/old/new/gi'</span> file        <span class="cm"># ignore case</span>
+<span class="b">sed</span> <span class="f">-i</span> <span class="s">'s/foo/bar/g'</span> file      <span class="cm"># EDIT IN PLACE</span>
+<span class="b">sed</span> <span class="f">-i.bak</span> <span class="s">'s/foo/bar/g'</span> file  <span class="cm"># with backup</span>
+<span class="b">sed</span> <span class="s">'s#/usr/bin#/opt/bin#'</span> f   <span class="cm"># other delimiter for paths</span></code></pre></figure><div class="callout tip"><strong>Tip</strong>Always test without <code>-i</code> first.</div></div></details>
+<details class="topic command" open=""><summary><code>sed d / p</code><span class="what">Delete or print lines</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">sed</span> <span class="s">'3d'</span> file               <span class="cm"># delete line 3</span>
+<span class="b">sed</span> <span class="s">'1,5d'</span> file             <span class="cm"># delete lines 1-5</span>
+<span class="b">sed</span> <span class="s">'/^#/d'</span> file            <span class="cm"># delete comments</span>
+<span class="b">sed</span> <span class="s">'/^$/d'</span> file            <span class="cm"># delete blank lines</span>
+<span class="b">sed</span> <span class="f">-n</span> <span class="s">'5,10p'</span> file         <span class="cm"># print only lines 5-10</span>
+<span class="b">sed</span> <span class="f">-n</span> <span class="s">'/error/p'</span> file      <span class="cm"># like grep</span></code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>sed a / i</code><span class="what">Add/insert lines</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">sed</span> <span class="s">'2a New line after 2'</span> file
+<span class="b">sed</span> <span class="s">'1i Header line'</span> file
+<span class="b">sed</span> <span class="f">-E</span> <span class="s">'s/([0-9]+)/&lt;\1&gt;/'</span> file   <span class="cm"># back-reference</span></code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>tee</code><span class="what">Write to screen AND file</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">ls</span> <span class="o">|</span> <span class="b">tee</span> list.txt
+<span class="b">echo</span> <span class="s">"line"</span> <span class="o">|</span> <span class="su">sudo</span> <span class="b">tee</span> <span class="f">-a</span> /etc/hosts</code></pre></figure><div class="callout tip"><strong>Tip</strong><code>sudo tee</code> fixes the 'sudo &gt; file' permission problem.</div></div></details>
+</div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Module 1: Essentials, lesson 7</p>
+<h1>Advanced Text File Processing: practice</h1>
+<p class="lead">Try each task in a virtual machine first. Then open the solution.</p>
+</header>
+<h2>Tasks</h2>
+<ol class="numbered tasks">
+<li><p>From a web log whose first column is the client address, list the ten busiest clients.</p>
+<details class="answer-box"><summary>Show a solution</summary><p><code>awk '{print $1}' access.log | sort | uniq -c | sort -rn | head</code></p></details></li>
+<li><p>Change every <code>http://</code> to <code>https://</code> in <code>links.txt</code> and keep a backup.</p>
+<details class="answer-box"><summary>Show a solution</summary><p><code>sed -i.bak 's|http://|https://|g' links.txt</code>. Using <code>|</code> as the separator avoids escaping the slashes.</p></details></li>
+</ol>
+<h2 id="l7-use">Where you will use this</h2>
+<ul><li>List all human users: <code>awk -F: '$3&gt;=1000 {print $1}' /etc/passwd</code>.</li><li>Top 10 IPs hitting a web server: <code>awk '{print $1}' access.log | sort | uniq -c | sort -nr | head</code>.</li><li>Change a setting in config: <code>sudo sed -i 's/^#\?PermitRootLogin.*/PermitRootLogin no/' /etc/ssh/sshd_config</code>.</li><li>Convert Windows line endings: <code>tr -d '\r' &lt; win.txt &gt; linux.txt</code>.</li><li>Total of a column: <code>awk '{s+=$3} END{print s}' file</code>.</li></ul>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Module 1: Essentials, lesson 7</p>
+<h1>Advanced Text File Processing: quick revision</h1>
+</header>
+<div class="callout memory" id="l7-mem"><strong>Memory tricks</strong><ul><li><b>Pipeline recipe</b>: <code>grep</code> (filter) → <code>cut/awk</code> (pick column) → <code>sort</code> → <code>uniq -c</code> (count) → <code>sort -nr</code> (rank) → <code>head</code> (top).</li><li>awk = <b>A</b>rrange columns &amp; <b>W</b>ork out maths. sed = <b>S</b>earch-<b>E</b>dit <b>D</b>ocument (<code>s/old/new/g</code>).</li><li><code>uniq</code> only sees neighbours → sort first.</li></ul></div>
+<div class="callout trap"><strong>Common mistakes</strong><ul><li>Forgetting <code>-n</code> in sort for numbers.</li><li>Running <code>sed -i</code> without testing first.</li><li>Using <code>/</code> as sed delimiter when the text has paths — use <code>#</code> or <code>|</code>.</li><li>Expecting <code>tr</code> to read a file name (it only reads stdin).</li></ul></div>
+<h2 id="l7-quiz">Self-check</h2>
+<details class="qa"><summary>Print only the username column of /etc/passwd?</summary><div class="inside"><code>cut -d: -f1 /etc/passwd</code></div></details>
+<details class="qa"><summary>Replace all 'cat' by 'dog' in place with backup?</summary><div class="inside"><code>sed -i.bak 's/cat/dog/g' file</code></div></details>
+<details class="qa"><summary>Why sort before uniq?</summary><div class="inside">uniq only removes adjacent duplicates.</div></details>
+<details class="qa"><summary>awk: sum column 2?</summary><div class="inside"><code>awk '{s+=$2} END{print s}' file</code></div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="../recall.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>7.1 Multi-AZ vs multi-region | AWS DevOps Engineer Professional</title>
+<link rel="stylesheet" href="../../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="t7-1" data-title="Study notes">
+<header class="page-head">
+<p class="where">Lesson 7, video 7.1, 4m 58s</p>
+<h1>Multi-AZ vs multi-region</h1>
+</header>
+<div class="callout key"><strong>In short</strong><p>Multi-AZ protects against a data center failure. Multi-region protects against a whole region failing and suits global, always-on apps. The price of extra reliability is cost.</p></div>
+<h2>Key points</h2>
+<ul>
+<li><strong>Availability Zone (AZ):</strong> essentially a data center (or a couple). A region has several AZs.</li>
+<li><strong>Multi-AZ:</strong> for example a database with a master and a standby in different AZs. Protects against <strong>fire, natural disaster or technical problems</strong> in one location. It is the <strong>basic best practice</strong>.</li>
+<li><strong>Region:</strong> a geographic area such as Virginia, US West, Europe.</li>
+<li><strong>Multi-region:</strong> protects if an <strong>entire region goes offline</strong>. You can fail over (for example East Coast to West Coast). Best for apps that must be up 24/7, such as a <strong>payment processing system</strong>.</li>
+<li>More regions raise reliability (more 'nines'), but <strong>moving data between regions is more expensive</strong>.</li>
+<li>It is a <strong>trade-off between reliability and cost</strong>. Multi-AZ already gives very high reliability, so multi-region may not fit your business.</li>
+</ul>
+<h2>Understand it</h2>
+<p>Data copies explain the difference. Between zones the distance is small, so RDS Multi-AZ writes to both places before it confirms, and nothing is lost. Between regions the distance is large, so copies usually arrive with a delay and the last moments can be lost.</p>
+<p>The standby of a normal Multi-AZ database does not answer queries. It exists for failover. If you need more reading capacity, add read replicas. For several regions, look at Aurora Global Database, DynamoDB global tables and S3 Cross-Region Replication, with Route 53 health checks to move users.</p>
+<h2>Compare and remember</h2>
+<div class="table-wrap"><table><caption>Multi-AZ vs Multi-region</caption>
+<thead><tr><th></th><th>Multi-AZ</th><th>Multi-region</th></tr></thead>
+<tbody>
+<tr><td>Protects against</td><td>Data center failure, fire, disaster</td><td>Whole region outage</td></tr>
+<tr><td>Typical use</td><td>Standard best practice (for example databases)</td><td>Global, 24/7, payment-critical apps</td></tr>
+<tr><td>Cost</td><td>Lower</td><td>Higher (cross-region data transfer)</td></tr>
+<tr><td>Reliability</td><td>Very high</td><td>Highest</td></tr>
+</tbody></table></div>
+<div class="callout memory"><strong>Memory hook</strong><p><b>AZ = building · Region = city</b></p><p>Lose a building, use another AZ. Lose a city, use another region.</p></div>
+<div class="callout "><strong>Extra context (not in the video)</strong><p>The video quotes S3 reliability as 'nine nines'. AWS actually states S3 durability as 99.999999999% (11 nines). Availability and durability are different measures.</p></div>
+<h2>Think it through</h2>
+<ol class="numbered tasks">
+<li><p>Reports slow down the main database. Does Multi-AZ help?</p>
+<details class="answer-box"><summary>Show the answer</summary><p>Not in the classic form, because the standby serves no reads. Add a read replica and run the reports there.</p></details></li>
+</ol>
+<h2>Quick check</h2>
+<details class="qa"><summary>What does multi-AZ protect against?</summary><div class="inside">Failure of one data center, such as fire or technical issues.</div></details>
+<details class="qa"><summary>When choose multi-region?</summary><div class="inside">When the app must be up 24/7 globally, such as payment processing.</div></details>
+<details class="qa"><summary>Why not always use multi-region?</summary><div class="inside">It costs more, and multi-AZ may already meet the business need.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>4.1 Aggregate, store and analyse logs and metrics | AWS DevOps Engineer Professional</title>
+<link rel="stylesheet" href="../../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="t4-1" data-title="Study notes">
+<header class="page-head">
+<p class="where">Lesson 4, video 4.1, 4m 7s</p>
+<h1>Aggregate, store and analyse logs and metrics</h1>
+</header>
+<div class="callout key"><strong>In short</strong><p>Store logs in S3 (never runs out), archive with lifecycle policies, and search them with CloudWatch or an Elasticsearch/ELK setup.</p></div>
+<h2>Key points</h2>
+<ul>
+<li><strong>S3 as a log destination:</strong> it is the 'data lake' with effectively infinite storage. A disk cannot fill up and stop you.</li>
+<li>Traditional problem: a 1 TB disk with a database writing 500 MB of verbose logs a day eventually fills. You must keep reclaiming space.</li>
+<li>Use <strong>lifecycle management policies</strong>. Example: after <strong>90 days</strong> move the transaction logs to <strong>Glacier</strong> and delete the copy in S3. This is only practical in the cloud.</li>
+<li><strong>Amazon Elasticsearch Service:</strong> managed by AWS, used with the <strong>ELK stack</strong> when you build your own metric and debugging system. It is more of a PaaS approach.</li>
+<li><strong>CloudWatch (default and most widely used):</strong> metrics from Lambda or EC2 flow in. Search for info, errors and exceptions. Metrics on top can alert your company or page someone.</li>
+</ul>
+<h2>Understand it</h2>
+<p>Separate the signals. A <i>metric</i> is a number over time and is cheap to keep. A <i>log</i> is a detailed line about one event. A <i>trace</i> follows one request through many services. Use metrics to notice, traces to locate and logs to explain.</p>
+<p>The Elasticsearch service from the video is now called <b>Amazon OpenSearch Service</b>. For short investigations, CloudWatch Logs Insights is often enough. For years of logs in S3, use Athena and pay per query. EC2 does not report memory or disk space by itself, so install the CloudWatch agent for those.</p>
+<figure class="code"><pre><code>fields @timestamp, @message
+| filter @message like /ERROR/
+| stats count() by bin(5m)</code></pre></figure>
+<h2>Picture it</h2>
+<h3>Log lifecycle</h3><div class="flow"><span>App / DB logs</span><span>S3 bucket</span><span>After 90 days: lifecycle policy</span><span>Glacier</span><span>Delete S3 copy</span></div>
+<h2>Compare and remember</h2>
+<div class="table-wrap"><table><caption>Where do logs go?</caption>
+<thead><tr><th>Option</th><th>Role</th><th>Use it for</th></tr></thead>
+<tbody>
+<tr><td>S3</td><td>Primary store / aggregation</td><td>Cheap, unlimited log storage</td></tr>
+<tr><td>Glacier (via lifecycle)</td><td>Long-term archive</td><td>Old logs after about 90 days</td></tr>
+<tr><td>Elasticsearch Service (ELK)</td><td>Search and analysis you build</td><td>Custom search / metric systems</td></tr>
+<tr><td>CloudWatch</td><td>Default logs and metrics</td><td>Search errors, build alarms and dashboards</td></tr>
+</tbody></table></div>
+<div class="callout memory"><strong>Memory hook</strong><p><b>Store in S3 · Search in CloudWatch or ELK</b></p><p>Two jobs: where it lives (S3) and how you look at it (CloudWatch or Elasticsearch).</p></div>
+<div class="callout "><strong>Extra context (not in the video)</strong><p>Amazon Elasticsearch Service has since been renamed Amazon OpenSearch Service. ELK = Elasticsearch, Logstash, Kibana.</p></div>
+<h2>Think it through</h2>
+<ol class="numbered tasks">
+<li><p>Logs must be searchable for 30 days and kept for seven years at low cost. Design it.</p>
+<details class="answer-box"><summary>Show the answer</summary><p>CloudWatch Logs with 30 days of retention, a subscription that delivers a copy to S3, and a lifecycle rule that moves it to a Glacier class. Search old data with Athena after restoring it.</p></details></li>
+</ol>
+<h2>Quick check</h2>
+<details class="qa"><summary>Why is S3 good for logs?</summary><div class="inside">Effectively infinite storage, so the disk-full problem disappears.</div></details>
+<details class="qa"><summary>Example lifecycle policy?</summary><div class="inside">After 90 days move logs to Glacier and delete the S3 copy.</div></details>
+<details class="qa"><summary>Which two interfaces search stored logs?</summary><div class="inside">Elasticsearch (ELK) and CloudWatch.</div></details>
+<details class="qa"><summary>Which one is the default and most used?</summary><div class="inside">CloudWatch.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

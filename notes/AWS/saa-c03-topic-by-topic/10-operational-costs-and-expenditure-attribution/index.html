@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>Lesson 10: Operational Costs and Expenditure Attribution | AWS SAA-C03 topic by topic</title>
+<link rel="stylesheet" href="../../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="m5-l1" data-title="Study notes">
+<header class="page-head">
+<p class="where">Module 5: Design Cost-Optimized Architectures (Domain 4 · Cost-Optimized)</p>
+<h1>Lesson 10: Operational Costs and Expenditure Attribution</h1>
+</header>
+<details class="topic" id="v10-1"><summary><span class="no">10.1</span><span>Stop spending money on undifferentiated heavy lifting – Part 1</span><span class="time">6m 7s</span></summary>
+<div class="inside">
+<h3>Key points</h3>
+<ul>
+<li>AWS takes on total cost of ownership and passes the relevant parts to customers.</li>
+<li>On-prem TCO includes everything: hardware and replacement parts, power, cooling (every ton of air conditioning), network, cost per GB moved or stored.</li>
+<li>Organizations that leave these out massively understate what their data center really costs.</li>
+</ul>
+<h3>More detail from the lesson</h3>
+<ul>
+<li>AWS does racking, stacking and powering.</li>
+<li>On-prem includes maintenance contracts, upgrades and hours to revive servers.</li>
+<li>More OS-based resources means more operations and no agility.</li>
+</ul>
+<div class="callout plain"><strong>In plain words</strong><p>Stop paying people to keep machines alive.</p></div>
+<div class="callout memory"><strong>Remember</strong><p>TCO = everything.</p></div>
+<div class="callout trap"><strong>Exam trap</strong><p>Underestimating on-prem TCO.</p></div>
+<h3>Test yourself</h3>
+<details class="qa"><summary>What is undifferentiated heavy lifting?</summary><div class="inside">Work that does not differentiate the business.</div></details>
+<details class="qa"><summary>What is in on-prem TCO?</summary><div class="inside">Hardware, power, cooling, labor, maintenance.</div></details>
+</div></details>
+<details class="topic" id="v10-2"><summary><span class="no">10.2</span><span>Stop spending money on undifferentiated heavy lifting – Part 2</span><span class="time">5m 4s</span></summary>
+<div class="inside">
+<h3>Key points</h3>
+<ul>
+<li>The shared responsibility model is about overall management, in three layers.</li>
+<li>Infrastructure services (like IaaS, AWS has less responsibility): EC2, VPC, EBS where disk space and data are your job.</li>
+<li>Container services (roughly PaaS, AWS manages the platform): RDS, Elastic Beanstalk, Redshift.</li>
+<li>Managed services: straight SaaS-like offerings.</li>
+</ul>
+<h3>More detail from the lesson</h3>
+<ul>
+<li>AWS manages hardware and hypervisors; customer handles OS, network protection, encryption and data on infrastructure services.</li>
+<li>EC2 is the best unmanaged example.</li>
+<li>Container services: you initiate or schedule KTLO tasks.</li>
+<li>Managed examples: S3, DynamoDB, Lambda.</li>
+</ul>
+<div class="callout plain"><strong>In plain words</strong><p>The more managed, the less you do.</p></div>
+<div class="callout memory"><strong>Remember</strong><p>Infra &lt; Container &lt; Managed.</p></div>
+<div class="callout trap"><strong>Exam trap</strong><p>Assuming RDS is fully managed like S3.</p></div>
+<h3>Test yourself</h3>
+<details class="qa"><summary>Examples of managed services?</summary><div class="inside">S3, DynamoDB, Lambda.</div></details>
+<details class="qa"><summary>Best unmanaged example?</summary><div class="inside">EC2.</div></details>
+</div></details>
+<details class="topic" id="v10-3"><summary><span class="no">10.3</span><span>Question Breakdown 1</span><span class="chip">Question</span><span class="time">5m 5s</span></summary>
+<div class="inside">
+<h3>Key points</h3>
+<ul>
+<li>Scenario: manage many EC2 instances; must scale with instance count and minimize operational complexity.</li>
+<li>Security group rules plus SSH needs connectivity to all instances and does not scale to 10,000. The Serial Console works on one instance at a time.</li>
+<li>SSM Run Command runs against any number of instances in a Region (and on-prem with prerequisites) without broad security-group rules.</li>
+<li>Correct: C.</li>
+</ul>
+<div class="callout plain"><strong>In plain words</strong><p>Pick the option that scales to thousands.</p></div>
+<div class="callout trap"><strong>Exam trap</strong><p>Serial Console is one at a time.</p></div>
+<h3>Test yourself</h3>
+<details class="qa"><summary>What scales across fleets?</summary><div class="inside">SSM Run Command.</div></details>
+<details class="qa"><summary>Why not SSH?</summary><div class="inside">Needs connectivity everywhere.</div></details>
+<p class="muted">Practice: cover the notes, re-attempt the question and say why each wrong option fails the requirement.</p>
+</div></details>
+<details class="topic" id="v10-4"><summary><span class="no">10.4</span><span>Analyze and attribute expenditure – Part 1</span><span class="time">6m 20s</span></summary>
+<div class="inside">
+<h3>Key points</h3>
+<ul>
+<li>The cloud makes it easier to attribute costs to revenue streams and workload owners.</li>
+<li>Cost and Usage Report is delivered to S3. Athena runs ad hoc SQL queries on it; QuickSight gives dashboards.</li>
+<li>Workload cost = explicit AWS charges plus other TCO-related costs. Define metrics to judge whether a workload is effective.</li>
+</ul>
+<h3>More detail from the lesson</h3>
+<ul>
+<li>This is a strategy lesson more than a service lesson.</li>
+<li>Understand cost attribution categories and filter to workload cost.</li>
+<li>Account for learning cost too.</li>
+<li>Custom metrics like failed logins or checkouts show effectiveness.</li>
+</ul>
+<div class="callout plain"><strong>In plain words</strong><p>Know exactly what each workload costs.</p></div>
+<div class="callout memory"><strong>Remember</strong><p>CUR → S3 → Athena → QuickSight.</p></div>
+<div class="callout trap"><strong>Exam trap</strong><p>Ignoring non-AWS costs.</p></div>
+<h3>Test yourself</h3>
+<details class="qa"><summary>Which tool queries CUR?</summary><div class="inside">Athena.</div></details>
+<details class="qa"><summary>Dashboards?</summary><div class="inside">QuickSight.</div></details>
+</div></details>
+<details class="topic" id="v10-5"><summary><span class="no">10.5</span><span>Analyze and attribute expenditure – Part 2</span><span class="time">6m</span></summary>
+<div class="inside">
+<h3>Key points</h3>
+<ul>
+<li>Tags should serve finance too: cost center, project ID, executive sponsor (who decides when a budget is exceeded).</li>
+<li>Apply a tag policy at the organization root so every taggable resource needs the tags. Enforcing that tags exist is easier than enforcing values.</li>
+<li>Understand current state (dashboards), forecasts and budgets. Actual workload cost includes operations as well as AWS charges.</li>
+</ul>
+<h3>More detail from the lesson</h3>
+<ul>
+<li>Decide a tag strategy first, then enable organization tag policies.</li>
+<li>Add notifications when thresholds are crossed.</li>
+<li>Provide analysis down to hourly granularity.</li>
+<li>Split workload cost into a static baseline and variable part.</li>
+</ul>
+<div class="callout plain"><strong>In plain words</strong><p>Tag, alert, analyze.</p></div>
+<div class="callout memory"><strong>Remember</strong><p>Tag policy at the root.</p></div>
+<div class="callout trap"><strong>Exam trap</strong><p>Expecting tag policy to enforce values easily.</p></div>
+<h3>Test yourself</h3>
+<details class="qa"><summary>Finance tags?</summary><div class="inside">Cost center, project ID, sponsor.</div></details>
+<details class="qa"><summary>Where apply tag policy?</summary><div class="inside">Organization root.</div></details>
+</div></details>
+<details class="topic" id="v10-6"><summary><span class="no">10.6</span><span>Question Breakdown 2</span><span class="chip">Question</span><span class="time">4m 23s</span></summary>
+<div class="inside">
+<h3>Key points</h3>
+<ul>
+<li>Scenario: make custom AWS tags appear in the monthly bill across several accounts.</li>
+<li>AWS tags are not automatically cost allocation tags. You must explicitly enable each as a user-defined cost allocation tag, but only in the organization management account.</li>
+<li>AWS-managed cost allocation tags do not apply to custom tags. Once enabled, they appear in Cost Explorer, Budgets and the Cost and Usage Report.</li>
+<li>Correct: A.</li>
+</ul>
+<div class="callout plain"><strong>In plain words</strong><p>Tags do not reach the bill until activated.</p></div>
+<div class="callout trap"><strong>Exam trap</strong><p>Assuming AWS tags become cost allocation tags automatically.</p></div>
+<h3>Test yourself</h3>
+<details class="qa"><summary>Where activate?</summary><div class="inside">Management account.</div></details>
+<details class="qa"><summary>Show up in?</summary><div class="inside">Cost Explorer, Budgets, CUR.</div></details>
+<p class="muted">Practice: cover the notes, re-attempt the question and say why each wrong option fails the requirement.</p>
+</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

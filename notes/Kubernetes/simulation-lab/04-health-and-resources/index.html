@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>4. Health + Resources | Kubernetes simulation lab</title>
+<link rel="stylesheet" href="../../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../../shared/common.js"></script>
+</head>
+<body class="wide">
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Cluster aur Pods</p>
+<h1>Health + Resources: study notes</h1>
+</header>
+<p>Teen probes, teen alag sawaal:</p>
+<div class="table-wrap"><table><thead><tr><th>Probe</th><th>Sawaal</th><th>Fail hone par</th></tr></thead>
+<tbody><tr><td>startup</td><td>Kya app start ho chuka?</td><td>Zyada der lage to container restart</td></tr>
+<tr><td>liveness</td><td>Kya app zinda hai?</td><td>Container restart</td></tr>
+<tr><td>readiness</td><td>Kya abhi traffic le sakta hai?</td><td>Service se hata diya jata hai, restart nahi</td></tr></tbody></table></div>
+<p>Liveness mein database check mat karo. Database slow hua to saare Pods ek saath restart honge aur problem badh jayegi. Aisi check readiness mein rakho.</p>
+<p><b>Request</b> scheduler ke liye booking hai. <b>Limit</b> chalte waqt ki had hai. CPU limit paar karne par app dheema hota hai, memory limit paar karne par container maar diya jata hai.</p>
+<h2>Khud socho</h2>
+<ol class="numbered tasks">
+<li><p>App ko start hone mein 90 second lagte hain aur liveness use pehle hi maar deta hai. Fix kya hai?</p>
+<details class="answer-box"><summary>Jawab dekho</summary><p>Startup probe lagao, jaise <code>failureThreshold: 30</code> aur <code>periodSeconds: 5</code>. Jab tak woh pass nahi hota, liveness shuru nahi hota.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="health" data-title="Simulation">
+<header class="page-head">
+<p class="where">Cluster aur Pods</p>
+<h1>Health checks aur Resources (live)</h1>
+</header>
+<div class="grid"><div class="card"><h3>Ek line mein</h3><p>Probes batate hain app theek hai ya nahi; requests/limits batate hain app kitna khayegi.</p></div><div class="card"><h3>Roz ki zindagi mein</h3><p>Doctor ki nabz (liveness), "kya aap kaam par aa sakte ho?" (readiness). Aur canteen ka budget: kam se kam itna milega (request), isse zyada nahi (limit).</p></div><div class="card"><h3>Kyun zaroori</h3><p>Galat probe se app baar baar restart hoti hai; galat limits se OOMKilled ya slow app. Production ki aadhi problems yahin se.</p></div></div>
+
+<h2>Live 1: Probes ki timeline</h2>
+<p>Har khaana 1 second hai. Upar ke <b>Taiyar experiment</b> buttons ek ek karke chalao: <b>(1)</b> slow app bina startupProbe = death loop, <b>(2)</b> startupProbe se fix, <b>(3)</b> database down = sirf readiness fail (restart nahi), <b>(4)</b> deadlock = liveness restart karti hai. Baad mein khud numbers badlo.</p>
+<div id="prb-root"></div>
+<div class="grid">
+  <div class="card"><h3>Probe ke 4 tareeke</h3><p><code>httpGet</code> (200-399 = pass), <code>tcpSocket</code> (port khula = pass), <code>exec</code> (command exit 0 = pass), <code>grpc</code> (gRPC health check). Har probe ke fields: <code>initialDelaySeconds</code> (0), <code>periodSeconds</code> (10), <code>timeoutSeconds</code> (1), <code>failureThreshold</code> (3), <code>successThreshold</code> (1; liveness/startup mein 1 hi hona chahiye).</p></div>
+  <div class="card"><h3>Sunehre niyam</h3><p>1. Liveness <b>sirf apne process</b> ko check kare, database ya doosri service ko nahi.<br>2. Readiness dependencies check kar sakti hai.<br>3. Slow start = startupProbe, bada initialDelay nahi.<br>4. Liveness endpoint halka ho (timeout 1s hai).<br>5. Readiness ke bina rolling update mein traffic adhoore Pods par jayega.</p></div>
+</div>
+
+<h2>Live 2: CPU aur memory: request, limit, throttle, OOMKill, eviction</h2>
+<p>Experiment buttons chalao aur graph dekho: <b>CPU</b> limit par sirf kat jata hai (throttle), <b>memory</b> limit paar karte hi container maara jata hai (OOMKilled). Limit hi na ho to Pod poori node ki memory kha sakta hai, phir kubelet use <b>evict</b> karta hai.</p>
+<div id="res-root"></div>
+<div class="table-wrap"><table><tbody><tr><th></th><th>CPU</th><th>Memory</th></tr>
+  <tr><td>Unit</td><td>1 = 1 core = 1000m. 0.5 = 500m</td><td>Mi, Gi (1024 base). M = 1000 base, galti mat karo</td></tr>
+  <tr><td>Request ka matlab</td><td>Scheduling + CPU share (contention mein utna milega)</td><td>Scheduling + eviction ranking</td></tr>
+  <tr><td>Limit paar karna</td><td>Throttle: CFS quota, har 100ms ke period mein seema</td><td>OOMKilled (exit 137)</td></tr>
+  <tr><td>Type</td><td>Compressible (kam milega, maregi nahi)</td><td>Incompressible (wapas nahi le sakte, maarna padta hai)</td></tr>
+  <tr><td>Aam salah</td><td>Request zaroor do; limit par teams mein bahas hai (bahut log CPU limit nahi lagate)</td><td>Request aur limit dono do, aksar barabar</td></tr>
+</tbody></table></div>
+<div class="callout memory"><strong>Namespace ke default</strong><div><b>LimitRange</b> har naye container ko default requests/limits de deta hai (aur min/max laga sakta hai). <b>ResourceQuota</b> poore namespace ka total budget hai; quota laga ho to har Pod mein requests/limits likhna zaroori ho jata hai.</div></div>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../../shared/study.js"></script>
+<script src="../engine.js"></script>
+<script src="../mount.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

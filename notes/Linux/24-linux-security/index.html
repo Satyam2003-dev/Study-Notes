@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>24. Linux Security | Linux Fundamentals</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Module 4: Advanced Topics, lesson 24</p>
+<h1>Linux Security</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Layers of defence: <b>firewall</b> (who can connect), <b>permissions (DAC)</b> (who owns what), and <b>Mandatory Access Control</b> — <b>SELinux</b> (RHEL) / <b>AppArmor</b> (Ubuntu) — (what a process may do, even as root).</p></div>
+<h2>After this lesson you can</h2>
+<ul>
+<li>Explain how the layers of protection work together</li>
+<li>Open exactly the port you need on both families</li>
+<li>Fix an SELinux denial without switching SELinux off</li>
+</ul>
+<h2>Layers</h2>
+<p>An attacker has to get past every layer, so no single one has to be perfect. The firewall limits what can be reached. The service checks who you are. File permissions limit what the service may touch. SELinux or AppArmor limits it further, even when the service runs as root. Updates close known holes.</p>
+<p>When something is blocked, ask which layer did it:</p>
+<div class="table-wrap"><table><thead><tr><th>Symptom</th><th>Likely layer</th></tr></thead>
+<tbody><tr><td>Connection times out</td><td>Firewall</td></tr>
+<tr><td>Connection refused</td><td>Service is not listening</td></tr>
+<tr><td>"Permission denied" and the mode looks wrong</td><td>File permissions</td></tr>
+<tr><td>"Permission denied" and the mode looks right</td><td>SELinux or AppArmor</td></tr></tbody></table></div>
+<h2>firewalld: running and permanent</h2>
+<p>firewalld keeps two sets of rules. A change without <code>--permanent</code> works now and is gone after a reload. A change with <code>--permanent</code> works only after a reload.</p>
+<figure class="code"><pre><code>sudo firewall-cmd --permanent --add-service=https
+sudo firewall-cmd --reload
+sudo firewall-cmd --list-all</code></pre></figure>
+<p>On Ubuntu, allow SSH before you switch the firewall on: <code>sudo ufw allow OpenSSH</code>, then <code>sudo ufw enable</code>.</p>
+<h2>Fixing an SELinux denial</h2>
+<ol>
+<li>Confirm that it is SELinux: <code>sudo ausearch -m AVC -ts recent</code>.</li>
+<li>Wrong label on a file? For a site in <code>/srv/www</code>:<figure class="code"><pre><code>sudo semanage fcontext -a -t httpd_sys_content_t '/srv/www(/.*)?'
+sudo restorecon -Rv /srv/www</code></pre></figure></li>
+<li>A feature that is switched off? Search with <code>getsebool -a | grep httpd</code> and set it with <code>sudo setsebool -P name on</code>.</li>
+<li>An unusual port? <code>sudo semanage port -a -t http_port_t -p tcp 8888</code>.</li>
+</ol>
+<p><code>chcon</code> also changes a label, but the next relabel undoes it. <code>mv</code> keeps the old label and <code>cp</code> takes the label of the new place, which is why moved files so often cause denials.</p>
+<p>If you need to test, use <code>sudo setenforce 0</code> for a minute, then switch it back with <code>sudo setenforce 1</code>. In that mode violations are only logged.</p>
+<h2>A basic checklist for a new server</h2>
+<ul>
+<li>Install updates and switch on automatic security updates.</li>
+<li>Log in with a normal user and SSH keys. Turn off root and password logins.</li>
+<li>Stop services you don't use. Check with <code>sudo ss -tulnp</code>.</li>
+<li>Allow only the ports you need.</li>
+<li>Leave SELinux enforcing, or AppArmor enabled.</li>
+<li>Keep backups and test that you can restore them.</li>
+</ul>
+<h2 id="l24-concepts">Key terms and facts</h2><ul><li><b>DAC</b> (Discretionary): owner decides permissions (chmod). <b>MAC</b> (Mandatory): system policy decides, overrides owner/root.</li><li><b>SELinux</b> labels everything (<code>user:role:type:level</code>). The <b>type</b> is what matters, e.g. <code>httpd_t</code> process may read <code>httpd_sys_content_t</code> files.</li><li><b>SELinux modes</b>: <b>Enforcing</b> (blocks + logs) • <b>Permissive</b> (only logs — use to debug) • <b>Disabled</b>. Config: <code>/etc/selinux/config</code>.</li><li><b>Don't disable SELinux</b> — fix the label/boolean/port instead.</li><li><b>AppArmor</b> (Ubuntu/SUSE): path-based <b>profiles</b> in <code>/etc/apparmor.d/</code>; modes <b>enforce</b> / <b>complain</b>.</li><li><b>firewalld</b> (RHEL): <b>zones</b> (public, home, trusted, ...) with <b>services/ports</b>; <b>runtime vs permanent</b> config.</li><li><b>ufw</b> (Ubuntu): simple front-end for the netfilter firewall. Underlying engine: <b>nftables</b> (new) / iptables (old).</li><li><b>Defaults</b>: deny incoming, allow outgoing.</li></ul>
+</section>
+
+<section class="page" id="commands" data-title="Commands">
+<header class="page-head">
+<p class="where">Module 4: Advanced Topics, lesson 24</p>
+<h1>Linux Security: commands</h1>
+</header>
+<div id="l24-cmds"></div><div>
+<details class="topic command" open=""><summary><code>firewall-cmd (state)</code><span class="what">Check firewalld</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="su">sudo</span> <span class="b">firewall-cmd</span> <span class="f">--state</span>
+<span class="su">sudo</span> <span class="b">firewall-cmd</span> <span class="f">--get-default-zone</span>
+<span class="su">sudo</span> <span class="b">firewall-cmd</span> <span class="f">--get-active-zones</span>
+<span class="su">sudo</span> <span class="b">firewall-cmd</span> <span class="f">--list-all</span>
+<span class="su">sudo</span> <span class="b">firewall-cmd</span> <span class="f">--get-services</span> <span class="o">|</span> <span class="b">tr</span> <span class="s">' '</span> <span class="s">'\n'</span> <span class="o">|</span> <span class="b">head</span></code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>firewall-cmd (open)</code><span class="what">Allow traffic</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="su">sudo</span> <span class="b">firewall-cmd</span> <span class="f">--add-service=http</span>                  <span class="cm"># runtime only</span>
+<span class="su">sudo</span> <span class="b">firewall-cmd</span> <span class="f">--permanent</span> <span class="f">--add-service=https</span>
+<span class="su">sudo</span> <span class="b">firewall-cmd</span> <span class="f">--permanent</span> <span class="f">--add-port=8080/tcp</span>
+<span class="su">sudo</span> <span class="b">firewall-cmd</span> <span class="f">--reload</span>                            <span class="cm"># apply permanent</span>
+<span class="su">sudo</span> <span class="b">firewall-cmd</span> <span class="f">--runtime-to-permanent</span>              <span class="cm"># save current</span></code></pre></figure><div class="callout tip"><strong>Tip</strong><b>--permanent needs --reload</b>.</div></div></details>
+<details class="topic command" open=""><summary><code>firewall-cmd (close)</code><span class="what">Remove rules</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="su">sudo</span> <span class="b">firewall-cmd</span> <span class="f">--permanent</span> <span class="f">--remove-service=http</span>
+<span class="su">sudo</span> <span class="b">firewall-cmd</span> <span class="f">--permanent</span> <span class="f">--remove-port=8080/tcp</span>
+<span class="su">sudo</span> <span class="b">firewall-cmd</span> <span class="f">--reload</span></code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>firewall-cmd (adv)</code><span class="what">Zones, sources, rich rules</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="su">sudo</span> <span class="b">firewall-cmd</span> <span class="f">--permanent</span> <span class="f">--zone=trusted</span> <span class="f">--add-source=192.168.1.0/24</span>
+<span class="su">sudo</span> <span class="b">firewall-cmd</span> <span class="f">--permanent</span> <span class="f">--add-rich-rule=</span><span class="s">'rule family=ipv4 source address=10.0.0.5 reject'</span></code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>ufw</code><span class="what">Ubuntu firewall</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="su">sudo</span> <span class="b">ufw</span> status verbose
+<span class="su">sudo</span> <span class="b">ufw</span> default deny incoming
+<span class="su">sudo</span> <span class="b">ufw</span> default allow outgoing
+<span class="su">sudo</span> <span class="b">ufw</span> allow 22/tcp           <span class="cm"># or: sudo ufw allow ssh</span>
+<span class="su">sudo</span> <span class="b">ufw</span> allow 80,443/tcp
+<span class="su">sudo</span> <span class="b">ufw</span> allow from 192.168.1.0/24 to any port 3306
+<span class="su">sudo</span> <span class="b">ufw</span> deny 23
+<span class="su">sudo</span> <span class="b">ufw</span> status numbered <span class="o">;</span> <span class="su">sudo</span> <span class="b">ufw</span> delete 3
+<span class="su">sudo</span> <span class="b">ufw</span> enable <span class="o">;</span> <span class="su">sudo</span> <span class="b">ufw</span> disable</code></pre></figure><div class="callout tip"><strong>Tip</strong><b>Allow SSH before <code>ufw enable</code></b> or you lock yourself out remotely.</div></div></details>
+<details class="topic command" open=""><summary><code>nft / iptables</code><span class="what">Low-level view</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="su">sudo</span> <span class="b">nft</span> list ruleset
+<span class="su">sudo</span> <span class="b">iptables</span> <span class="f">-L</span> <span class="f">-n</span> <span class="f">-v</span></code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>getenforce / setenforce / sestatus</code><span class="what">SELinux mode</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">getenforce</span>
+<span class="b">sestatus</span>
+<span class="su">sudo</span> <span class="b">setenforce</span> 0     <span class="cm"># permissive (temporary)</span>
+<span class="su">sudo</span> <span class="b">setenforce</span> 1     <span class="cm"># enforcing</span>
+<span class="cm"># permanent: edit /etc/selinux/config → SELINUX=enforcing</span></code></pre></figure><div class="callout tip"><strong>Tip</strong>Permissive is for <i>testing</i> only.</div></div></details>
+<details class="topic command" open=""><summary><code>ls -Z / ps -Z / id -Z</code><span class="what">See SELinux labels</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">ls</span> <span class="f">-Z</span> /var/www/html
+<span class="b">ps</span> <span class="f">-eZ</span> <span class="o">|</span> <span class="b">grep</span> httpd
+<span class="b">id</span> <span class="f">-Z</span>
+<span class="b">ls</span> <span class="f">-dZ</span> /home/alice</code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>restorecon</code><span class="what">Reset labels to policy default</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="su">sudo</span> <span class="b">restorecon</span> <span class="f">-Rv</span> /var/www/html</code></pre></figure><div class="callout tip"><strong>Tip</strong>Fixes most 'moved a file and it broke' issues (<code>mv</code> keeps old label, <code>cp</code> gets new).</div></div></details>
+<details class="topic command" open=""><summary><code>chcon / semanage fcontext</code><span class="what">Change label (temp / permanent)</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="su">sudo</span> <span class="b">chcon</span> <span class="f">-t</span> httpd_sys_content_t /web/index.html          <span class="cm"># temporary</span>
+<span class="su">sudo</span> <span class="b">semanage</span> fcontext <span class="f">-a</span> <span class="f">-t</span> httpd_sys_content_t <span class="s">"/web(/.*)?"</span>   <span class="cm"># permanent rule</span>
+<span class="su">sudo</span> <span class="b">restorecon</span> <span class="f">-Rv</span> /web
+<span class="su">sudo</span> <span class="b">semanage</span> fcontext <span class="f">-l</span> <span class="o">|</span> <span class="b">grep</span> httpd</code></pre></figure><div class="callout tip"><strong>Tip</strong><b>Permanent = semanage fcontext + restorecon</b>.</div></div></details>
+<details class="topic command" open=""><summary><code>semanage port</code><span class="what">Allow service on custom port</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="su">sudo</span> <span class="b">semanage</span> port <span class="f">-l</span> <span class="o">|</span> <span class="b">grep</span> http
+<span class="su">sudo</span> <span class="b">semanage</span> port <span class="f">-a</span> <span class="f">-t</span> http_port_t <span class="f">-p</span> tcp 8888
+<span class="su">sudo</span> <span class="b">semanage</span> port <span class="f">-a</span> <span class="f">-t</span> ssh_port_t <span class="f">-p</span> tcp 2222</code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>getsebool / setsebool</code><span class="what">SELinux switches (booleans)</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">getsebool</span> <span class="f">-a</span> <span class="o">|</span> <span class="b">grep</span> httpd
+<span class="su">sudo</span> <span class="b">setsebool</span> <span class="f">-P</span> httpd_can_network_connect on     <span class="cm"># -P = permanent</span>
+<span class="su">sudo</span> <span class="b">setsebool</span> <span class="f">-P</span> httpd_enable_homedirs on</code></pre></figure><div class="callout tip"><strong>Tip</strong><code>-P</code> otherwise lost at reboot.</div></div></details>
+<details class="topic command" open=""><summary><code>ausearch / sealert / audit2why</code><span class="what">Troubleshoot denials</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="su">sudo</span> <span class="b">ausearch</span> <span class="f">-m</span> AVC <span class="f">-ts</span> recent
+<span class="su">sudo</span> <span class="b">grep</span> denied /var/log/audit/audit.log <span class="o">|</span> <span class="b">audit2why</span>
+<span class="su">sudo</span> <span class="b">sealert</span> <span class="f">-a</span> /var/log/audit/audit.log
+<span class="su">sudo</span> <span class="b">journalctl</span> <span class="f">-t</span> setroubleshoot</code></pre></figure><div class="callout tip"><strong>Tip</strong>Install <code>setroubleshoot-server</code>.</div></div></details>
+<details class="topic command" open=""><summary><code>aa-status</code><span class="what">AppArmor status</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="su">sudo</span> <span class="b">aa-status</span>
+<span class="su">sudo</span> <span class="b">apparmor_status</span></code></pre></figure><div class="callout tip"><strong>Tip</strong>Shows profiles in enforce/complain.</div></div></details>
+<details class="topic command" open=""><summary><code>aa-enforce / aa-complain / aa-disable</code><span class="what">Change profile mode</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="su">sudo</span> <span class="b">aa-complain</span> /etc/apparmor.d/usr.sbin.mysqld
+<span class="su">sudo</span> <span class="b">aa-enforce</span> /etc/apparmor.d/usr.sbin.mysqld
+<span class="su">sudo</span> <span class="b">aa-disable</span> /etc/apparmor.d/usr.sbin.mysqld
+<span class="su">sudo</span> <span class="b">apparmor_parser</span> <span class="f">-r</span> /etc/apparmor.d/usr.sbin.mysqld   <span class="cm"># reload profile</span></code></pre></figure><div class="callout tip"><strong>Tip</strong><code>apparmor-utils</code> package.</div></div></details>
+<details class="topic command" open=""><summary><code>Other hardening</code><span class="what">Quick wins</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="su">sudo</span> <span class="b">dnf</span> update <span class="f">-y</span> <span class="o">;</span> <span class="su">sudo</span> <span class="b">apt</span> upgrade <span class="f">-y</span>     <span class="cm"># patch</span>
+<span class="su">sudo</span> <span class="b">passwd</span> <span class="f">-l</span> unused_user
+<span class="su">sudo</span> <span class="b">ss</span> <span class="f">-tulpn</span>                                <span class="cm"># review open ports</span>
+<span class="b">find</span> / <span class="f">-perm</span> <span class="f">-4000</span> <span class="o">2&gt;</span>/dev/null                <span class="cm"># SUID review</span></code></pre></figure></div></details>
+</div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Module 4: Advanced Topics, lesson 24</p>
+<h1>Linux Security: practice</h1>
+<p class="lead">Try each task in a virtual machine first. Then open the solution.</p>
+</header>
+<h2>Tasks</h2>
+<ol class="numbered tasks">
+<li><p>Allow TCP port 8443 permanently on both families.</p>
+<details class="answer-box"><summary>Show a solution</summary><p>Red Hat: <code>sudo firewall-cmd --permanent --add-port=8443/tcp</code>, then <code>sudo firewall-cmd --reload</code>. Ubuntu: <code>sudo ufw allow 8443/tcp</code>.</p></details></li>
+<li><p>A web page moved from your home to <code>/var/www/html</code> gives "403 Forbidden", and the mode is 644. What is the fix?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>The file kept its home label. Check with <code>ls -Z</code> and repair it with <code>sudo restorecon -v /var/www/html/page.html</code>.</p></details></li>
+</ol>
+<h2 id="l24-use">Where you will use this</h2>
+<ul><li>Open a new web server: <code>firewall-cmd --permanent --add-service=http --add-service=https</code> → <code>--reload</code>.</li><li>Apache returns 403 although permissions are fine → <code>ls -Z</code> shows wrong label → <code>semanage fcontext</code> + <code>restorecon</code>.</li><li>Web app must call a remote API and SELinux blocks it → <code>setsebool -P httpd_can_network_connect on</code>.</li><li>Run a service on port 8888 → <code>semanage port -a -t http_port_t -p tcp 8888</code> + firewall rule.</li><li>Ubuntu server: <code>ufw allow OpenSSH</code> → <code>ufw allow 'Nginx Full'</code> → <code>ufw enable</code>.</li></ul>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Module 4: Advanced Topics, lesson 24</p>
+<h1>Linux Security: quick revision</h1>
+</header>
+<div class="callout memory" id="l24-mem"><strong>Memory tricks</strong><ul><li><b>SELinux troubleshooting order ("L-B-P")</b>: <b>L</b>abel (<code>ls -Z</code>, <code>restorecon</code>) → <b>B</b>oolean (<code>getsebool</code>) → <b>P</b>ort (<code>semanage port</code>) → then policy.</li><li><b>firewalld</b>: permanent + reload. <code>--runtime-to-permanent</code> saves what works.</li><li><b>Never <code>setenforce 0</code> as a permanent fix</b>: test with it, then fix properly and set back to 1.</li><li>SELinux = <b>labels</b>, AppArmor = <b>paths</b>.</li><li>Firewall has NO effect if the service isn't listening — also check <code>ss -tulpn</code>.</li></ul></div>
+<div class="callout trap"><strong>Common mistakes</strong><ul><li>Disabling firewall/SELinux to "make it work".</li><li>Forgetting <code>--permanent</code> (rules vanish at reboot) or <code>--reload</code> (permanent rules not active).</li><li>Enabling ufw without allowing SSH on a remote server.</li><li>Using <code>chcon</code> and expecting it to survive a relabel (use <code>semanage fcontext</code>).</li></ul></div>
+<h2 id="l24-quiz">Self-check</h2>
+<details class="qa"><summary>SELinux modes?</summary><div class="inside">Enforcing, Permissive, Disabled.</div></details>
+<details class="qa"><summary>Open port 8080 permanently in firewalld?</summary><div class="inside"><code>firewall-cmd --permanent --add-port=8080/tcp</code> then <code>--reload</code>.</div></details>
+<details class="qa"><summary>Permanently label /web for Apache?</summary><div class="inside"><code>semanage fcontext -a -t httpd_sys_content_t "/web(/.*)?"</code> then <code>restorecon -Rv /web</code>.</div></details>
+<details class="qa"><summary>Check AppArmor status?</summary><div class="inside"><code>sudo aa-status</code></div></details>
+<details class="qa"><summary>Default ufw policy for incoming?</summary><div class="inside">Deny.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="../recall.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

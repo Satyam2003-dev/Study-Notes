@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>9. Kubernetes on Cloud | Kubernetes for beginners</title>
+<link rel="stylesheet" href="../../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="ch-8" data-title="Study notes">
+<header class="page-head">
+<p class="where">Chapter 9: Cloud operations</p>
+<h1>Kubernetes on the cloud</h1>
+<p class="lead">Cloud providers can operate much of the Kubernetes control plane for you. Your team still owns application design and important security, reliability and cost decisions.</p>
+</header>
+<h2>9.1 Managed Kubernetes services</h2><div class="grid"><div class="card"><b class="title">Google Kubernetes Engine</b><small class="muted">GKE</small><p>Google Cloud managed Kubernetes, integrated with Google Cloud identity, networking, logging and compute.</p></div><div class="card"><b class="title">Amazon EKS</b><small class="muted">Elastic Kubernetes Service</small><p>AWS managed Kubernetes control plane, integrated with IAM, VPC, load balancers and AWS services.</p></div><div class="card"><b class="title">Azure Kubernetes Service</b><small class="muted">AKS</small><p>Azure managed Kubernetes with integration into Microsoft Entra ID, Azure networking and monitoring.</p></div></div>
+<h2>9.2 What does “managed” mean?</h2><div class="grid"><div class="card"><b class="goodtxt">Provider commonly handles</b><ul class="note-list"><li>Control-plane provisioning and availability.</li><li>Some control-plane upgrades and lifecycle tasks, depending on service and configuration.</li><li>Integration with cloud identity, network and monitoring tools.</li><li>Some node lifecycle or automated node management options.</li></ul></div><div class="card"><b class="warntxt">Your team still handles</b><ul class="note-list"><li>Application images, manifests, resource requests and limits.</li><li>Workload identity, RBAC and application secrets.</li><li>Network policies, ingress, DNS and exposure decisions.</li><li>Application reliability, logs, metrics, data backups and cost control.</li></ul></div></div><div class="callout"><strong>Analogy</strong><div> Managed Kubernetes is like a serviced apartment. The building operator maintains shared infrastructure; you still manage your belongings, visitors, locks and day-to-day use.</div></div>
+<h2>9.3 GKE deployment step by step</h2><p>Assumptions: Google Cloud CLI (<code>gcloud</code>) is installed and authenticated, the sample project ID exists in your account, required APIs are enabled, and you have the needed permissions. Review billing, quotas and pricing before creating resources.</p><figure><figcaption><span>Step 1 · Set project and zone</span></figcaption><pre><code>gcloud config set project k8s-beginner-lab-2026
+gcloud config set compute/zone asia-south1-a</code></pre></figure><figure><figcaption><span>Step 2 · Create a cluster</span></figcaption><pre><code>gcloud container clusters create beginner-cluster \
+  --zone asia-south1-a \
+  --num-nodes 2</code></pre></figure><p class="muted">This beginner example creates a zonal cluster with two nodes in asia-south1-a. For a regional high-availability cluster, use --region instead and check how the chosen node count is applied across zones. Exact options vary by GKE release and organisation policy.</p><figure><figcaption><span>Step 3 · Fetch cluster credentials</span></figcaption><pre><code>gcloud container clusters get-credentials beginner-cluster \
+  --zone asia-south1-a</code></pre></figure><p>This updates kubeconfig so your local <code>kubectl</code> can contact the cluster with the configured credentials.</p><figure><figcaption><span>Step 4 · Check nodes</span></figcaption><pre><code>kubectl get nodes
+NAME                                      STATUS   ROLES    AGE   VERSION
+gke-beginner-cluster-default-pool-12345678-abc1   Ready   &lt;none&gt;   2m   v1.32.0</code></pre></figure><figure><figcaption><span>Step 5 · Apply application manifests</span></figcaption><pre><code>kubectl apply -f .
+kubectl get deployments,services,pods</code></pre></figure>
+<h2>9.4 Self-managed vs managed operations</h2><div class="card"><b>Illustrative operations burden</b><p class="muted">Relative responsibility index only, not a measured cost or performance benchmark.</p><div class="chartbox"><canvas id="managedChart"></canvas></div><div class="callout"><strong>Key idea</strong><div> Managed services reduce work operating the control plane; they do not remove responsibility for workloads, access control, data, cost or app reliability.</div></div></div>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../../shared/study.js"></script>
+<script src="../chart.umd.js"></script>
+<script src="../labs.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

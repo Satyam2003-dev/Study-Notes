@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>Lesson 7: Global &amp; Serverless Architectures | AWS SAA-C03 full notes</title>
+<link rel="stylesheet" href="../../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="l7" data-title="Study notes">
+<header class="page-head">
+<p class="where">Module 4: Design High-Performing Architectures (24% of the exam)</p>
+<h1>Lesson 7: Global &amp; Serverless Architectures</h1>
+<p class="lead">Performance Efficiency principles <b>1: Democratize advanced technologies</b>, <b>2: Go global in minutes</b>, <b>3: Use serverless architectures</b>.</p>
+</header>
+<div class="card"><h3>Goals</h3><ul><li>Pick managed services (RDS Custom, DocumentDB, Fargate) over DIY; know KTLO tasks.</li><li>Choose the right global service: CloudFront, Global Accelerator, S3 Multi-Region Access Points, global databases.</li><li>Design serverless front-end → back-end → data lake pipelines.</li></ul></div>
+
+<details class="topic" open=""><summary><span class="no">7.1</span><span>Democratize advanced technologies — Part 1</span><span class="time">7m</span></summary>
+<div class="inside">
+<div class="callout key"><strong>Key idea</strong><div><b>Principle:</b> Make advanced technology easy by <b>delegating complex tasks to your cloud vendor</b>. Don't make the IT team learn to host, install, configure, sync config, back up, restore, fail over. <b>Consume the technology as a service</b> (NoSQL, media transcoding, machine learning…) so the team focuses on <b>product development</b> rather than provisioning and management.</div></div>
+<div class="table-wrap"><table><tbody><tr><th>Example</th><th>DIY (EC2)</th><th>Managed</th></tr>
+<tr><td>TensorFlow in Docker</td><td>Bootstrap OS (bake <b>AMI</b>), deploy containers to every instance, configure monitoring per resource</td><td><b>ECS on Fargate</b>: task definition (image + CPU/RAM) <i>once</i>, push image to <b>ECR</b> once per version, service once, deploy tasks; <b>auto scaling</b> manages tasks</td></tr>
+<tr><td>MongoDB replica set (cart backend)</td><td>Install on EC2, configure replica set, add secondaries by hand, monitor manually, replace failed nodes by hand</td><td><b>Amazon DocumentDB</b>: primary + replicas via a few clicks/commands; failed nodes replaced automatically; scale easily</td></tr></tbody></table></div>
+</div></details>
+
+<details class="topic" open=""><summary><span class="no">7.2</span><span>Democratize advanced technologies — Part 2 (KTLO &amp; RDS)</span><span class="time">4m</span></summary>
+<div class="inside">
+<p><b>KTLO = "Keep The Lights On"</b>: zero-sum tasks where the best outcome is you didn't break anything (more in Lesson 10).</p>
+<div class="table-wrap"><table><tbody><tr><th>Task</th><th>What RDS gives you</th></tr>
+<tr><td>Provisioning</td><td>Handful of clicks / one command (no OS install, DB create, auth setup)</td></tr>
+<tr><td>Read scaling</td><td><b>Read replicas</b> in one operation</td></tr>
+<tr><td>Monitoring</td><td>Built-in; just opt in</td></tr>
+<tr><td>Backups</td><td><b>Daily automated snapshots</b>, up to <b>35 days</b> retention; <b>manual snapshots</b> kept forever, copy cross-Region, share cross-account</td></tr>
+<tr><td>Failover</td><td>Automatic with <b>Multi-AZ</b> (or promote a replica)</td></tr>
+<tr><td>Replication</td><td>Intrinsic when adding read replicas</td></tr>
+<tr><td>Disk space</td><td><b>Storage auto scaling</b> (current size + max)</td></tr></tbody></table></div>
+<p>Freed time → performance tuning, automation.</p>
+</div></details>
+
+<details class="topic" open=""><summary><span class="no">7.3</span><span>Question Breakdown 1 — Oracle with OS access</span><span class="time">4m</span></summary>
+<div class="inside">
+<div class="card"><h3>Question breakdown</h3><p><b>Scenario:</b> Oracle Database with <b>minimum operational overhead</b> AND <b>access to the OS and software</b> for regulatory reasons.</p>
+<div class="table-wrap"><table><tbody><tr><th>Option</th><th>Verdict</th><th>Why</th></tr>
+<tr><td>A. RDS for Oracle</td><td>❌</td><td>Managed (PaaS-like) but <b>no OS/software access</b>.</td></tr>
+<tr><td><b>B. RDS Custom</b></td><td>✅</td><td>Newer feature for <b>Oracle &amp; SQL Server</b>: most RDS automation <i>plus</i> OS and software-install access.</td></tr>
+<tr><td>C. EC2 with manual Oracle install</td><td>❌</td><td>OS access, but heavy operational overhead.</td></tr>
+<tr><td>D. "No AWS service can do both"</td><td>❌</td><td>Would have been true years ago — outdated.</td></tr></tbody></table></div></div>
+<div class="callout tip"><strong>Exam tip</strong><div><b>Lesson:</b> Keep current — read the <b>"What's New at AWS"</b> page and blogs; yesterday's limitation may be solved.</div></div>
+</div></details>
+
+<details class="topic" open=""><summary><span class="no">7.4</span><span>Go global in minutes — Part 1 (global patterns)</span><span class="time">5m</span></summary>
+<div class="inside">
+<div class="callout key"><strong>Key idea</strong><div><b>Principle:</b> Deploy in <b>multiple Regions</b> → lower latency, better customer experience, at <b>minimal cost</b> (watch inter-Region data-sync charges).</div></div>
+<h3>Centralised access points (favour active/active)</h3>
+<div class="table-wrap"><table><tbody><tr><th>Service</th><th>Notes</th></tr>
+<tr><td><b>CloudFront</b></td><td>Multiple origins, edge locations (Layer 7, caching).</td></tr>
+<tr><td><b>Global Accelerator</b></td><td>Closer to <b>Layer 4</b>; gives <b>static anycast IP addresses</b>.</td></tr>
+<tr><td><b>S3 Multi-Region Access Points</b></td><td>Identical objects in buckets worldwide; <b>latency-based</b> choice of closest bucket (like Route 53 latency routing).</td></tr></tbody></table></div>
+<h3>Active/passive or primary/secondary features</h3>
+<ul><li><b>RDS</b>: cross-Region <b>read replicas</b></li><li><b>Aurora Global Database</b>: primary Region + secondaries</li><li><b>DocumentDB global clusters</b>: standby secondaries</li><li><b>DynamoDB global tables</b>: <b>active-active</b> (optional)</li><li><b>Neptune global databases</b></li><li><b>ElastiCache (Global Datastore)</b>: primary + up to <b>2</b> secondary Regions</li><li><b>KMS multi-Region keys</b></li><li><b>S3 replication</b> (either pattern)</li><li><b>Secrets Manager</b> cross-Region replicas</li></ul>
+</div></details>
+
+<details class="topic" open=""><summary><span class="no">7.5</span><span>Go global in minutes — Part 2 (dual-Region three-tier scenario)</span><span class="time">4m</span></summary>
+<div class="inside">
+<p><b>Requirement:</b> dual-Region 3-tier (web + app + DB), everything replicated to Region 2 <b>with automation</b>.</p>
+<ol class="numbered"><li><b>CloudFront</b> distribution with <b>multiple origins</b> (+ <b>origin failover</b> for active-passive).</li><li>Region 1: <b>ALB → Auto Scaling group of EC2</b> → <b>RDS</b>; <b>Secrets Manager</b> for DB creds; <b>KMS</b> for encryption at rest.</li><li>Region 2: near-identical parallel stack.</li><li>Replicate with native cross-Region features: <b>secrets</b>, <b>KMS multi-Region keys</b>, <b>database</b>; copy <b>AMIs</b> (via <b>Data Lifecycle Manager, AWS Backup, EventBridge + Lambda, or EC2 Image Builder</b>).</li></ol>
+<div class="callout trap"><strong>Exam trap</strong><div><b>Catch:</b> <b>RDS is the only tier that can't go active-active</b> — it supports <b>one-way</b> replication only. (Aurora Global / DynamoDB global tables are alternatives.)</div></div>
+</div></details>
+
+<details class="topic" open=""><summary><span class="no">7.6</span><span>Question Breakdown 2 — IoT with static IP (select three)</span><span class="time">6m</span></summary>
+<div class="inside">
+<div class="card"><h3>Question breakdown</h3><p><b>Scenario:</b> <b>AWS IoT Core</b> over <b>MQTT</b>; need a <b>single static IP</b> (no DNS); <b>high performance</b>. Pick three steps that combine into one solution.</p>
+<div class="table-wrap"><table><tbody><tr><th>Option</th><th>Verdict</th><th>Why</th></tr>
+<tr><td><b>A. IoT <b>Interface endpoint</b> in a VPC (same Region)</b></td><td>✅</td><td>Needed building block (IoT Core has no native static IP).</td></tr>
+<tr><td><b>B. <b>NLB</b> with the IoT interface endpoint as target</b></td><td>✅</td><td>Known pattern: NLB gives static IP in public subnet reaching a private interface endpoint.</td></tr>
+<tr><td>C. ALB with the endpoint as target</td><td>❌</td><td>ALB has no static IP; MQTT isn't HTTP(S); NLB better for performance.</td></tr>
+<tr><td>D. Route 53 alias to endpoint</td><td>❌</td><td>Uses DNS — forbidden.</td></tr>
+<tr><td>E. CloudFront + ALB origin</td><td>❌</td><td>Doesn't give the required single static IP.</td></tr>
+<tr><td><b>F. Global Accelerator with the NLB as endpoint</b></td><td>✅</td><td>Provides <b>static anycast IPs</b> + better performance than NLB alone.</td></tr></tbody></table></div></div>
+<div class="callout memory"><strong>Memory hook</strong><div><b>Hook:</b> Need static IP + non-HTTP + performance → <b>NLB + Global Accelerator</b>.</div></div>
+</div></details>
+
+<details class="topic" open=""><summary><span class="no">7.7</span><span>Use serverless architectures — Part 1</span><span class="time">6m</span></summary>
+<div class="inside">
+<div class="callout key"><strong>Key idea</strong><div><b>Principle:</b> Serverless removes the need to <b>run and maintain physical servers</b> for traditional compute (so <b>never EC2</b>). Examples: S3 static websites, event services hosting code. Lowers operational burden and can lower per-transaction cost. (Link to Perf Efficiency: provision exactly what's needed, de-provision fast.)</div></div>
+<div class="table-wrap"><table><tbody><tr><th>Layer</th><th>Serverless options</th></tr>
+<tr><td>Edge/front end</td><td><b>Route 53</b>, <b>CloudFront</b> (global, edge), <b>API Gateway</b> (Regional), <b>S3</b>, <b>Cognito</b></td></tr>
+<tr><td>Compute</td><td><b>Fargate</b> (ECS &amp; EKS), <b>Lambda</b></td></tr>
+<tr><td>Database</td><td><b>DynamoDB</b>, <b>Aurora Serverless</b>, <b>Amazon Keyspaces</b> (managed Cassandra), <b>Redshift Serverless</b></td></tr></tbody></table></div>
+<h3>Typical serverless web stack and its scale limits</h3>
+<ol class="numbered"><li>Route 53 → resolves to…</li><li><b>CloudFront</b> (caches, can't originate content) → …</li><li><b>S3</b> for static assets (scales per prefix).</li><li><b>API Gateway</b> for dynamic requests (to configured/Regional quota).</li><li><b>Cognito</b> for authentication (Regional quota).</li><li><b>Lambda</b> for logic (on-demand, provisioned concurrency, or Regional quota).</li><li><b>DynamoDB</b> persistence (provisioned limits or Regional quota).</li></ol>
+</div></details>
+
+<details class="topic" open=""><summary><span class="no">7.8</span><span>Use serverless architectures — Part 2 (serverless data lake)</span><span class="time">5m</span></summary>
+<div class="inside">
+<p>Four stages — <b>Ingestion → Decoding → Transformation → Analysis &amp; Consumption</b>.</p>
+<ol class="numbered">
+<li><b>Ingestion:</b> sources → <b>Kinesis Data Stream</b> → <b>Lambda</b> → <b>Firehose</b> → <b>S3 (raw data)</b> (kept for reprocessing). Lambda also forwards on.</li>
+<li><b>Decoding:</b> Lambda → 2nd Kinesis stream → Lambda (light clean/format) → Firehose → <b>S3 (decoded data)</b>.</li>
+<li><b>Transformation:</b> 3rd stream + Lambda; S3 decoded data triggers a <b>serverless EMR</b> job for <b>enrichment</b> → <b>S3 (enriched)</b>.</li>
+<li><b>Analysis &amp; consumption:</b> Lambda → <b>DynamoDB</b>; enriched data queried with <b>Athena</b> and <b>SageMaker</b>; users reach DynamoDB via <b>API Gateway</b>.</li></ol>
+<div class="callout memory"><strong>Memory hook</strong><div><b>Hook:</b> Keep <b>raw</b> data in S3 so you can always reprocess.</div></div>
+</div></details>
+
+<details class="topic" open=""><summary><span class="no">7.9</span><span>Question Breakdown 3 — fast &amp; cheap Lambda (select three)</span><span class="time">5m</span></summary>
+<div class="inside">
+<div class="card"><h3>Question breakdown</h3><p><b>Scenario:</b> Lambda is an <b>EventBridge rule target</b>, <b>rarely concurrent</b>; must execute <b>as quickly as possible</b> and <b>optimise cost</b>.</p>
+<div class="table-wrap"><table><tbody><tr><th>Option</th><th>Verdict</th><th>Why</th></tr>
+<tr><td><b>A. More memory</b></td><td>✅</td><td>More memory ⇒ more vCPU ⇒ shorter run time (may even lower cost).</td></tr>
+<tr><td>B. Less memory</td><td>❌</td><td>Cheaper per ms but slower.</td></tr>
+<tr><td><b>C. Provisioned concurrency — low number</b></td><td>✅</td><td>Pre-warmed copy removes cold start; low because concurrency is rare.</td></tr>
+<tr><td>D. Provisioned concurrency — high number</td><td>❌</td><td>Unneeded cost.</td></tr>
+<tr><td>E. Timeout at the maximum</td><td>❌</td><td>Failing runs burn money for nothing.</td></tr>
+<tr><td><b>F. Timeout at the 95th percentile</b></td><td>✅</td><td>Stops runaway executions → saves money.</td></tr></tbody></table></div></div>
+</div></details>
+
+<h2>Quick recall</h2>
+<details class="qa"><summary>KTLO?</summary><div class="inside">Keep The Lights On — routine ops tasks with no business gain beyond "didn't break".</div></details>
+<details class="qa"><summary>RDS automated backup retention?</summary><div class="inside">Up to 35 days; manual snapshots persist and can be copied/shared.</div></details>
+<details class="qa"><summary>OS access + minimal ops for Oracle?</summary><div class="inside">RDS Custom.</div></details>
+<details class="qa"><summary>Static anycast IP service?</summary><div class="inside">AWS Global Accelerator (Layer 4).</div></details>
+<details class="qa"><summary>S3 Multi-Region Access Point?</summary><div class="inside">One global endpoint, routes to nearest/lowest-latency bucket.</div></details>
+<details class="qa"><summary>Which DB tier lacks active-active (RDS)?</summary><div class="inside">RDS — only one-way replication (use Aurora Global/DynamoDB global tables otherwise).</div></details>
+<details class="qa"><summary>ElastiCache Global Datastore limit?</summary><div class="inside">Primary + up to 2 secondary Regions.</div></details>
+<details class="qa"><summary>Serverless databases?</summary><div class="inside">DynamoDB, Aurora Serverless, Keyspaces, Redshift Serverless.</div></details>
+<details class="qa"><summary>Serverless compute?</summary><div class="inside">Lambda and Fargate (ECS/EKS) — not EC2.</div></details>
+<details class="qa"><summary>Make Lambda faster &amp; cheaper?</summary><div class="inside">More memory, low provisioned concurrency, timeout at p95.</div></details>
+<details class="qa"><summary>NLB vs ALB for MQTT/static IP?</summary><div class="inside">NLB (Layer 4, static IP). ALB is HTTP/HTTPS, no static IP.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

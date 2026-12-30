@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>4.4 Tagging and metadata strategies | AWS DevOps Engineer Professional</title>
+<link rel="stylesheet" href="../../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="t4-4" data-title="Study notes">
+<header class="page-head">
+<p class="where">Lesson 4, video 4.4, 7m 28s</p>
+<h1>Tagging and metadata strategies</h1>
+</header>
+<div class="callout key"><strong>In short</strong><p>Tags solve two problems: operations (find, stop, clone the right machines) and cost (who is spending this?). Tag programmatically at launch.</p></div>
+<h2>Key points</h2>
+<ul>
+<li>Without tags you cannot tell how many EC2 instances belong to <strong>dev, staging or production</strong>.</li>
+<li>Cost example: <strong>1,000 of 1,050 instances were in development</strong>, wasting thousands of dollars a day on experiments with no business value. Tags reveal this.</li>
+<li><strong>VR company story:</strong> thousands of <strong>spot instances</strong> rendering 84 camera shoots; <strong>Client A's</strong> render could cost about <strong>$100,000</strong>. Without a per-client tag you cannot know your budget and could go out of business.</li>
+<li><strong>Console demo:</strong> in a spot request, add a tag (for example key <code>client A</code>, value <code>my movie</code>). Later, filter the instance list by tag.</li>
+<li><strong>Operations demo:</strong> if a 1,000-node job misbehaves and burns about $1,000 an hour, filter by tag → <em>Instance state → Terminate</em> the right ones. Without tags you would shell into each instance.</li>
+<li><strong>Programmatic tagging</strong> is possible by calling the tagging API as the instance spins up. Mind <strong>API rate limits</strong>: space or back off requests.</li>
+<li>Two problems tags solve: <strong>operational</strong> (shut down or clone) and <strong>cost</strong> (which department or client).</li>
+</ul>
+<h2>Understand it</h2>
+<p>Agree on a short list, such as <code>owner</code>, <code>environment</code>, <code>cost-center</code> and <code>application</code>, with fixed spelling, because <code>Prod</code> and <code>prod</code> are different values. Tags appear in cost reports only after you activate them as cost allocation tags, and only from then on.</p>
+<p>Rules keep the list alive. A tag policy in Organizations standardises values, a service control policy can refuse a launch without the tag, and an AWS Config rule reports what slipped through. Tags can control access too: a policy may allow stopping only those instances whose <code>team</code> tag matches the user's.</p>
+<h2>Compare and remember</h2>
+<div class="table-wrap"><table><caption>What to tag</caption>
+<thead><tr><th>Tag idea</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td>Environment (dev / staging / prod)</td><td>See what each environment costs and runs</td></tr>
+<tr><td>Department or owner</td><td>Charge costs to the right team</td></tr>
+<tr><td>Client or project</td><td>Know the budget per job (the VR example)</td></tr>
+<tr><td>Anything you may need to filter or stop in bulk</td><td>Terminate or clone a group quickly</td></tr>
+</tbody></table></div>
+<div class="callout memory"><strong>Memory hook</strong><p><b>Tag = Who · What · Where</b></p><p>Who pays (client or team), what it is (project), where it lives (environment).</p></div>
+<div class="callout trap"><strong>Exam traps</strong><ul>
+<li>Tagging API calls have rate limits. Programmatic tagging at scale may need throttling or retry.</li>
+</ul></div>
+<div class="callout "><strong>Extra context (not in the video)</strong><p>For cost reports, cost-allocation tags must be activated in the Billing console. AWS Organizations tag policies can enforce consistent tag names.</p></div>
+<h2>Think it through</h2>
+<ol class="numbered tasks">
+<li><p>Stop all development servers at 20:00. How do tags help?</p>
+<details class="answer-box"><summary>Show the answer</summary><p>An EventBridge schedule starts a Lambda function or an Automation document that stops every instance with <code>environment=dev</code>. New servers are included automatically.</p></details></li>
+</ol>
+<h2>Quick check</h2>
+<details class="qa"><summary>Two problems tags solve?</summary><div class="inside">Operational control (find, stop, clone) and cost allocation.</div></details>
+<details class="qa"><summary>Why tag by client?</summary><div class="inside">To know the cost and budget for each client's work.</div></details>
+<details class="qa"><summary>How do you stop many instances quickly?</summary><div class="inside">Filter by tag, select them all, then Instance state → Terminate.</div></details>
+<details class="qa"><summary>What is a limit when tagging programmatically?</summary><div class="inside">API rate limits on tagging calls.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

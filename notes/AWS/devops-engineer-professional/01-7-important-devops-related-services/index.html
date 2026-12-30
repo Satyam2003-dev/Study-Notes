@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>1.7 Important DevOps-related services | AWS DevOps Engineer Professional</title>
+<link rel="stylesheet" href="../../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="t1-7" data-title="Study notes">
+<header class="page-head">
+<p class="where">Lesson 1, video 1.7, 4m 59s</p>
+<h1>Important DevOps-related services</h1>
+</header>
+<div class="callout key"><strong>In short</strong><p>Map each DevOps practice to a service: CodeStar and CodeBuild for CI/CD, CloudFormation for IaC, CloudTrail and CloudWatch for audit and monitoring, Lambda for microservices.</p></div>
+<h2>Key points</h2>
+<ul>
+<li><strong>CodeStar:</strong> develop, build and deploy applications. Covers continuous integration and continuous delivery.</li>
+<li><strong>CodeBuild:</strong> set up build jobs like Jenkins and build projects. It also <strong>integrates with Jenkins</strong>. Learn it by building a small GitHub project and testing 'Hello, World!'.</li>
+<li><strong>CloudFormation:</strong> sits under <strong>Management and Governance</strong>. Define infrastructure stacks, check them into the project and deploy from there.</li>
+<li>Everything in <strong>Management and Governance</strong> is fair game: Organizations, CloudWatch, Auto Scaling, CloudFormation, CloudTrail.</li>
+<li><strong>CloudTrail</strong> is the auditing system. It shows step by step every log entry and <strong>exactly which API call was made by which user</strong>.</li>
+<li><strong>OpsWorks</strong> is a Chef-based managed service for infrastructure as code.</li>
+<li><strong>Lambda</strong> is the microservice service. Build from scratch (Python is the best bet), in the console or in Cloud9.</li>
+<li>In Lambda, <strong>Monitoring → View logs in CloudWatch</strong> jumps straight to the logs.</li>
+</ul>
+<h2>Understand it</h2>
+<p><b>CodeStar was shut down on 31 July 2024</b>, so learn the services it used to bundle. In order of the release: CodePipeline is the conductor, CodeBuild compiles and tests, CodeArtifact keeps packages, ECR keeps images, and CodeDeploy puts the release on EC2, ECS or Lambda. CloudFormation creates what they run on, CloudWatch watches it, and CloudTrail records who changed it.</p>
+<p>When a question names a need, find the verb: <i>orchestrate</i> is CodePipeline, <i>build</i> is CodeBuild, <i>deploy with rollback</i> is CodeDeploy, <i>who did it</i> is CloudTrail, <i>how is it doing</i> is CloudWatch.</p>
+<h2>Picture it</h2>
+<h3>Mini Lambda lab from the video</h3><div class="flow"><span>Author from scratch</span><span>Runtime: Python</span><span>Write 2 lines of code</span><span>Test → new event <code>{"color": "blue"}</code></span><span>Save and run</span><span>Monitoring → View logs in CloudWatch</span></div>
+<h2>Compare and remember</h2>
+<div class="table-wrap"><table><caption>Practice → service</caption>
+<thead><tr><th>Practice</th><th>Service</th></tr></thead>
+<tbody>
+<tr><td>Continuous integration</td><td>CodeStar, CodeBuild (Jenkins also integrates)</td></tr>
+<tr><td>Continuous delivery</td><td>CodeStar, CodePipeline</td></tr>
+<tr><td>Infrastructure as code</td><td>CloudFormation (stacks), OpsWorks (Chef)</td></tr>
+<tr><td>Auditing every API call</td><td>CloudTrail</td></tr>
+<tr><td>Metrics, dashboards, logs</td><td>CloudWatch</td></tr>
+<tr><td>Scaling</td><td>Auto Scaling</td></tr>
+<tr><td>Microservices</td><td>Lambda</td></tr>
+</tbody></table></div>
+<h2>Code and commands</h2>
+<figure class="code"><figcaption><span>Lambda function (shape of the demo)</span></figcaption><pre><code>def lambda_handler(event, context):
+    print(f"this was my event {event}")
+    return event</code></pre></figure>
+<div class="callout memory"><strong>Memory hook</strong><p><b>Trail = WHO did WHAT. Watch = HOW is it doing.</b></p><p>CloudTrail records API calls (audit). CloudWatch records metrics and logs (monitoring). Do not mix them up.</p></div>
+<h2>Think it through</h2>
+<ol class="numbered tasks">
+<li><p>Name the services for a pipeline that builds a container image and releases it to ECS gradually.</p>
+<details class="answer-box"><summary>Show the answer</summary><p>CodePipeline runs the stages, CodeBuild builds and pushes the image to ECR, and CodeDeploy moves ECS traffic step by step.</p></details></li>
+</ol>
+<h2>Quick check</h2>
+<details class="qa"><summary>Which service tells you who made which API call?</summary><div class="inside">CloudTrail.</div></details>
+<details class="qa"><summary>Where do you find CloudFormation in the console?</summary><div class="inside">Under Management and Governance.</div></details>
+<details class="qa"><summary>Which service is Chef-based?</summary><div class="inside">OpsWorks.</div></details>
+<details class="qa"><summary>How do you see Lambda logs quickly?</summary><div class="inside">In Lambda, Monitoring → View logs in CloudWatch.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

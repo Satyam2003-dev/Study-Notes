@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>2.5 Deployment strategies on AWS | AWS DevOps Engineer Professional</title>
+<link rel="stylesheet" href="../../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="t2-5" data-title="Study notes">
+<header class="page-head">
+<p class="where">Lesson 2, video 2.5, 7m 11s</p>
+<h1>Deployment strategies on AWS</h1>
+</header>
+<div class="callout key"><strong>In short</strong><p>Know three: A/B testing (compare two versions), blue-green (build a new copy of production then switch), canary (send a tiny share of traffic first). All rely on the cloud's ability to create environments at will.</p></div>
+<h2>Key points</h2>
+<ul>
+<li><strong>A/B testing:</strong> run two versions and <strong>split traffic</strong> between them. Example: a recommendation model earning $1M a day; send 10% to model B and compare revenue before deciding to switch.</li>
+<li>On <strong>SageMaker</strong>, endpoints let you set a <strong>weight</strong> per model (for example A = 90%, B = 10%). Watch metrics such as revenue or health, then switch if B wins.</li>
+<li><strong>Blue-green:</strong> after Dev and Stage, deploy the release to an <strong>alternate production (Prod 2)</strong>. Give it about <strong>1% of traffic</strong> for a health check; if good, do a <strong>full switch</strong> and remove the old prod.</li>
+<li>Switch with <strong>DNS</strong>, for example <strong>Route 53</strong>, or another mechanism that moves traffic automatically.</li>
+<li>You can always <strong>go back</strong> because you have two copies of production running.</li>
+<li><strong>Canary:</strong> the small slice of traffic to the new environment is the canary. Like the canary in the coal mine, if it 'dies' (health fails) you <strong>roll back</strong> and do not complete the deploy.</li>
+<li>Watch <strong>health checks, latency, CPU, memory, transactions and revenue</strong> during the canary.</li>
+<li>These strategies need <strong>n environments on demand</strong>. In a physical data center you would need double or triple the hardware, so they are only practical in the cloud.</li>
+</ul>
+<h2>Understand it</h2>
+<p>Compare strategies by three questions: how many users see a bad release, how fast can you go back, and what does it cost?</p>
+<div class="table-wrap"><table><thead><tr><th>Strategy</th><th>Users at risk</th><th>Way back</th><th>Extra cost</th></tr></thead>
+<tbody><tr><td>All at once</td><td>Everyone</td><td>Redeploy</td><td>None</td></tr>
+<tr><td>Rolling</td><td>One batch at a time</td><td>Slow, roll back batch by batch</td><td>Little</td></tr>
+<tr><td>Canary</td><td>A small share</td><td>Fast, move traffic back</td><td>Little</td></tr>
+<tr><td>Blue-green</td><td>Everyone after the switch</td><td>Fast, switch back</td><td>Two environments for a while</td></tr></tbody></table></div>
+<p>DNS switching has a catch: clients keep the old answer until its TTL ends. A load balancer switch has no such delay. Databases are the hard part, because both versions use the same data. Add new columns first, release the code, and remove old columns in a later release.</p>
+<h2>Picture it</h2>
+<h3>Blue-green flow</h3><div class="flow"><span>Dev</span><span>Stage</span><span>Prod 2 (green)</span><span>1% traffic + health check</span><span>Switch DNS (Route 53)</span><span>Delete old Prod</span></div>
+<h2>Compare and remember</h2>
+<div class="table-wrap"><table><caption>A/B vs Blue-green vs Canary</caption>
+<thead><tr><th>Strategy</th><th>Idea</th><th>Traffic</th><th>Decision</th></tr></thead>
+<tbody>
+<tr><td>A/B testing</td><td>Run two versions side by side to compare</td><td>Split, for example 90 / 10</td><td>Pick the winner by a business metric (revenue, health)</td></tr>
+<tr><td>Blue-green</td><td>Full replica of production, then switch over</td><td>Small test (about 1%), then 100% to new</td><td>If healthy, switch DNS and delete old; easy rollback</td></tr>
+<tr><td>Canary</td><td>Release to a tiny slice first as an early warning</td><td>Small percent</td><td>If metrics are good, complete the release; if not, roll back</td></tr>
+</tbody></table></div>
+<div class="callout memory"><strong>Memory hook</strong><p><b>A/B = Compare · Blue-green = Swap · Canary = Sniff</b></p><p>A/B compares two models. Blue-green swaps the whole stack. A canary sniffs for danger with a tiny slice.</p></div>
+<div class="callout trap"><strong>Exam traps</strong><ul>
+<li>Canary and blue-green overlap in the video: the 1% test on Prod 2 is a canary inside a blue-green. On the exam, read what is being decided: compare versions (A/B) or safely replace one (blue-green / canary).</li>
+</ul></div>
+<div class="callout "><strong>Extra context (not in the video)</strong><p>Related AWS features: CodeDeploy supports in-place and blue/green deployments; Lambda aliases can shift traffic by weight; Elastic Beanstalk can swap environment URLs; Route 53 weighted routing splits traffic by percentage.</p></div>
+<h2>Think it through</h2>
+<ol class="numbered tasks">
+<li><p>A payment service may show a faulty version to 5% of users at most and must return within a minute. Which strategy?</p>
+<details class="answer-box"><summary>Show the answer</summary><p>Canary with automatic rollback, for example CodeDeploy with a CloudWatch alarm that stops the release.</p></details></li>
+</ol>
+<h2>Quick check</h2>
+<details class="qa"><summary>Which strategy compares two model versions on live traffic?</summary><div class="inside">A/B testing (for example SageMaker endpoint weights).</div></details>
+<details class="qa"><summary>How do you switch traffic in blue-green?</summary><div class="inside">Change DNS, for example with Route 53, or another automatic traffic switch.</div></details>
+<details class="qa"><summary>Why is it called canary?</summary><div class="inside">Like the canary in the coal mine: a small release that signals danger early.</div></details>
+<details class="qa"><summary>What do you watch during a canary?</summary><div class="inside">Health checks, latency, CPU, memory, transactions and revenue.</div></details>
+<details class="qa"><summary>Why are these strategies cloud-friendly?</summary><div class="inside">You can create extra environments on demand; on-premise it would take double or triple the hardware.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

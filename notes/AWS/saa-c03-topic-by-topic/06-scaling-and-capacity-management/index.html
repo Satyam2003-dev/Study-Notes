@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>Lesson 6: Scaling and Capacity Management | AWS SAA-C03 topic by topic</title>
+<link rel="stylesheet" href="../../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="m3-l1" data-title="Study notes">
+<header class="page-head">
+<p class="where">Module 3: Design Resilient Architectures (Domain 2 · Resilient)</p>
+<h1>Lesson 6: Scaling and Capacity Management</h1>
+</header>
+<details class="topic" id="v6-1"><summary><span class="no">6.1</span><span>Scale horizontally to increase aggregate workload availability – Part 1</span><span class="time">7m 41s</span></summary>
+<div class="inside">
+<h3>Key points</h3>
+<ul>
+<li>RDS Multi-AZ with a single standby: a write reaches the primary, its EBS volume, then is synchronously written to the standby EBS volume. Success returns to the client only after the standby acknowledges.</li>
+<li>On failure, AWS cuts the RDS DNS endpoint over from primary to standby.</li>
+</ul>
+<h3>More detail from the lesson</h3>
+<ul>
+<li>If the standby EBS volume fails temporarily, changes queue and are delivered when it returns.</li>
+<li>If the standby volume is gone, a new volume is created from the latest snapshot and synchronized.</li>
+<li>If the primary fails, synchronization stops and the engine starts on the standby, which becomes primary.</li>
+<li>Resizing, patching or a manual failover also use failover; resizing updates the standby first.</li>
+<li>A Multi-AZ cluster with two standbys lets you read from both standbys.</li>
+</ul>
+<div class="callout plain"><strong>In plain words</strong><p>Multi-AZ keeps a synchronous copy ready; failover is a DNS flip.</p></div>
+<div class="callout memory"><strong>Remember</strong><p>Write → primary → standby → ACK → client.</p></div>
+<div class="callout trap"><strong>Exam trap</strong><p>Thinking the standby serves reads in single-standby Multi-AZ.</p></div>
+<h3>Test yourself</h3>
+<details class="qa"><summary>When does the client get write success?</summary><div class="inside">After the standby acknowledges.</div></details>
+<details class="qa"><summary>How does failover happen?</summary><div class="inside">DNS cutover to the standby.</div></details>
+</div></details>
+<details class="topic" id="v6-2"><summary><span class="no">6.2</span><span>Scale horizontally to increase aggregate workload availability – Part 2</span><span class="time">6m 52s</span></summary>
+<div class="inside">
+<h3>Key points</h3>
+<ul>
+<li>Hand-deployed containers on hand-provisioned EC2 consume effort better spent on horizontal scaling and automatic recovery.</li>
+<li>An Auto Scaling group can sit in one AZ, several AZs, or across Regions with Route 53 latency/geographic routing and health checks.</li>
+<li>Aurora can use a proxy that spreads traffic across Aurora Compute Units (ACUs); split the app tier into an Auto Scaling group behind an ALB.</li>
+<li>A smaller number of large resources is not always the right call.</li>
+</ul>
+<h3>More detail from the lesson</h3>
+<ul>
+<li>Fargate with ECS or EKS is horizontally scaled by default and serverless.</li>
+<li>A single-AZ Auto Scaling group still scales horizontally; multi-AZ adds resilience.</li>
+<li>Split a combined web proxy, app and database server into ALB, app tier and managed database.</li>
+<li>Aurora proxying spreads load across ACUs.</li>
+</ul>
+<div class="callout plain"><strong>In plain words</strong><p>Break monoliths into tiers and let managed services scale each.</p></div>
+<div class="callout memory"><strong>Remember</strong><p>Many small, spread out, behind a balancer.</p></div>
+<div class="callout trap"><strong>Exam trap</strong><p>Scaling one big instance up.</p></div>
+<h3>Test yourself</h3>
+<details class="qa"><summary>What makes containers serverless?</summary><div class="inside">Fargate.</div></details>
+<details class="qa"><summary>What fronts the web tier?</summary><div class="inside">An ALB that scales automatically across AZs.</div></details>
+</div></details>
+<details class="topic" id="v6-3"><summary><span class="no">6.3</span><span>Question Breakdown 1</span><span class="chip">Question</span><span class="time">5m 13s</span></summary>
+<div class="inside">
+<h3>Key points</h3>
+<ul>
+<li>Scenario: stateful e-commerce app in an Auto Scaling group behind an ALB. Keep shopping carts during scaling events.</li>
+<li>A steady-state group sized for peak raises cost and defeats auto scaling. Duration-based and cookie/application-based stickiness both leave data on individual servers.</li>
+<li>Correct: D, move cart data to a DynamoDB table. It takes upfront effort but makes the app cloud-native and stateless.</li>
+</ul>
+<div class="callout plain"><strong>In plain words</strong><p>If state lives on the server, scaling loses it. Move state out.</p></div>
+<div class="callout trap"><strong>Exam trap</strong><p>Using sticky sessions as a fix: data still sits on one server.</p></div>
+<h3>Test yourself</h3>
+<details class="qa"><summary>Best fix for lost carts when instances scale?</summary><div class="inside">Store carts in DynamoDB.</div></details>
+<details class="qa"><summary>Why not stickiness?</summary><div class="inside">Data stays on one instance.</div></details>
+<p class="muted">Practice: cover the notes, re-attempt the question and say why each wrong option fails the requirement.</p>
+</div></details>
+<details class="topic" id="v6-4"><summary><span class="no">6.4</span><span>Stop guessing capacity – Part 1</span><span class="time">6m 16s</span></summary>
+<div class="inside">
+<h3>Key points</h3>
+<ul>
+<li>Monitor demand and utilization and automate adding/removing resources (ideally horizontally) to avoid over/under-provisioning.</li>
+<li>Know quotas and account/Region limits.</li>
+<li>CloudFront reduces load on costly backends through caching at edge locations.</li>
+<li>Replace on impairment: ALB per Region with health checks, Route 53 failover records, and an S3 static default page if both fail. A CloudWatch alarm can be a health-check source.</li>
+</ul>
+<h3>More detail from the lesson</h3>
+<ul>
+<li>Resource saturation is a common on-prem failure and the goal of denial-of-service attacks.</li>
+<li>S3 gives at least 3,500 writes or 5,500 reads per second per prefix by default.</li>
+<li>Vertical options: more memory, more CPU, or a different CPU architecture (Graviton).</li>
+<li>Route 53 health checks work against external resources too and remove failed ones from service.</li>
+</ul>
+<div class="callout plain"><strong>In plain words</strong><p>Let the system adjust to demand and replace what breaks.</p></div>
+<div class="callout memory"><strong>Remember</strong><p>Monitor → Scale → Replace on impairment.</p></div>
+<div class="callout trap"><strong>Exam trap</strong><p>Forgetting service quotas.</p></div>
+<h3>Test yourself</h3>
+<details class="qa"><summary>What default S3 request rates per prefix?</summary><div class="inside">3,500 writes and 5,500 reads per second.</div></details>
+<details class="qa"><summary>What fails over DNS?</summary><div class="inside">Route 53 health checks with failover records.</div></details>
+</div></details>
+<details class="topic" id="v6-5"><summary><span class="no">6.5</span><span>Stop guessing capacity – Part 2</span><span class="time">3m 5s</span></summary>
+<div class="inside">
+<h3>Key points</h3>
+<ul>
+<li>AWS Auto Scaling is a shared engine for EC2, Aurora read replicas, ECS tasks and DynamoDB read/write capacity.</li>
+<li>Only EC2 Auto Scaling adds predictive scaling: machine learning finds regular patterns and schedules scaling ahead of demand.</li>
+<li>Load test your workloads; you may even test against production if all tiers scale automatically.</li>
+</ul>
+<div class="callout plain"><strong>In plain words</strong><p>One scaling engine, many services; only EC2 can predict.</p></div>
+<div class="callout memory"><strong>Remember</strong><p>Predictive = EC2 only.</p></div>
+<div class="callout trap"><strong>Exam trap</strong><p>Expecting predictive scaling for DynamoDB or ECS.</p></div>
+<h3>Test yourself</h3>
+<details class="qa"><summary>Which services use AWS Auto Scaling?</summary><div class="inside">EC2, Aurora replicas, ECS, DynamoDB.</div></details>
+<details class="qa"><summary>Which has predictive scaling?</summary><div class="inside">EC2.</div></details>
+</div></details>
+<details class="topic" id="v6-6"><summary><span class="no">6.6</span><span>Question Breakdown 2</span><span class="chip">Question</span><span class="time">4m 8s</span></summary>
+<div class="inside">
+<h3>Key points</h3>
+<ul>
+<li>Scenario: throttle web requests when backend latency rises past a threshold.</li>
+<li>ALB can forward but not reject on latency; a CloudFront behavior can only geo-block; WAF rate-based rules and API Gateway throttling use static numbers.</li>
+<li>Correct answer: none of the four meets it natively. A custom solution (EventBridge, CloudWatch, Lambda) would be needed.</li>
+</ul>
+<div class="callout plain"><strong>In plain words</strong><p>Know the limits of built-in throttling: static numbers only.</p></div>
+<div class="callout trap"><strong>Exam trap</strong><p>Choosing WAF rate-based rules for latency-based throttling.</p></div>
+<h3>Test yourself</h3>
+<details class="qa"><summary>Why is WAF rate-based not enough?</summary><div class="inside">It uses a static threshold, not latency.</div></details>
+<details class="qa"><summary>What would solve it?</summary><div class="inside">Custom automation with CloudWatch, EventBridge and Lambda.</div></details>
+<p class="muted">Practice: cover the notes, re-attempt the question and say why each wrong option fails the requirement.</p>
+</div></details>
+<details class="topic" id="v6-7"><summary><span class="no">6.7</span><span>Manage change in automation – Part 1</span><span class="time">5m 16s</span></summary>
+<div class="inside">
+<h3>Key points</h3>
+<ul>
+<li>Hardware retirement events appear in the Personal Health Dashboard and as EventBridge events: filter with a rule, run Lambda to stop/start the instance.</li>
+<li>EventBridge receives events from many services, other event buses, schedules (cron-like) and custom applications.</li>
+<li>AWS Config (Regional) detects, for example, an RDS instance without Multi-AZ and an SSM Automation document enables it.</li>
+</ul>
+<h3>More detail from the lesson</h3>
+<ul>
+<li>Changes to the automation itself must be tracked and reviewed.</li>
+<li>EventBridge has replay; failed events can go to an SQS dead letter queue.</li>
+<li>All CloudTrail API events flow to EventBridge.</li>
+<li>Config records resource properties, not just creation.</li>
+</ul>
+<div class="callout plain"><strong>In plain words</strong><p>Everything that changes emits an event; hook automation to it.</p></div>
+<div class="callout memory"><strong>Remember</strong><p>Event in, rule out, Lambda/SSM acts.</p></div>
+<div class="callout trap"><strong>Exam trap</strong><p>Ignoring failed events: use a dead letter queue.</p></div>
+<h3>Test yourself</h3>
+<details class="qa"><summary>Where do failed EventBridge events go?</summary><div class="inside">An SQS dead letter queue.</div></details>
+<details class="qa"><summary>What tracks resource property changes?</summary><div class="inside">AWS Config.</div></details>
+</div></details>
+<details class="topic" id="v6-8"><summary><span class="no">6.8</span><span>Manage change in automation – Part 2</span><span class="time">5m</span></summary>
+<div class="inside">
+<h3>Key points</h3>
+<ul>
+<li>Immutable infrastructure: deploy parallel infrastructure (CloudFormation, CDK) instead of patching in place.</li>
+<li>Blue/green: shift traffic gradually from the old (blue) to the new (green) version; green becomes next release's blue.</li>
+<li>Canary: send a portion of production traffic (for example one new instance in an ALB target group) to the new version and watch it.</li>
+</ul>
+<h3>More detail from the lesson</h3>
+<ul>
+<li>Immutable deployment gives the highest reliability by replacing, not updating in place.</li>
+<li>Blue/green: ALB plus ASG with Route 53 weighted records starting at 100, then shift weights gradually to v2.</li>
+<li>Canary: update one instance, put it back in the target group, watch, then roll out elsewhere.</li>
+</ul>
+<div class="callout plain"><strong>In plain words</strong><p>Never patch live servers; replace them.</p></div>
+<div class="callout memory"><strong>Remember</strong><p>Blue/green = whole new fleet. Canary = one test instance.</p></div>
+<div class="callout trap"><strong>Exam trap</strong><p>Confusing canary (small subset) with blue/green (full parallel stack).</p></div>
+<h3>Test yourself</h3>
+<details class="qa"><summary>How do you shift traffic gradually in blue/green?</summary><div class="inside">Route 53 weighted records.</div></details>
+<details class="qa"><summary>What is a canary?</summary><div class="inside">A small portion of production traffic on the new version.</div></details>
+</div></details>
+<details class="topic" id="v6-9"><summary><span class="no">6.9</span><span>Question Breakdown 3</span><span class="chip">Question</span><span class="time">4m</span></summary>
+<div class="inside">
+<h3>Key points</h3>
+<ul>
+<li>Inverted question: which is NOT a benefit of immutable infrastructure?</li>
+<li>True benefits: increased security (compromise cannot persist; redeploy the known-good version), simplified deployments, easier scaling (replace instead of update) and QA benefits.</li>
+<li>Correct (the false one): increased performance.</li>
+<li>Remember to check if the stem asks for the wrong choice.</li>
+</ul>
+<div class="callout plain"><strong>In plain words</strong><p>Immutable gives security, simplicity and scalability, but it does not make things faster.</p></div>
+<div class="callout trap"><strong>Exam trap</strong><p>Missing that the question asks which is NOT a benefit.</p></div>
+<h3>Test yourself</h3>
+<details class="qa"><summary>Is performance an immutable infrastructure benefit?</summary><div class="inside">No.</div></details>
+<details class="qa"><summary>Why more secure?</summary><div class="inside">Compromises do not persist; redeploy the known good build.</div></details>
+<p class="muted">Practice: cover the notes, re-attempt the question and say why each wrong option fails the requirement.</p>
+</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

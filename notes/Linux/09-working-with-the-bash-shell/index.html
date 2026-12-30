@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>9. Working with the Bash Shell | Linux Fundamentals</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Module 1: Essentials, lesson 9</p>
+<h1>Working with the Bash Shell</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Bash is the program that reads your commands. Master <b>redirection &amp; pipes</b> (moving data), <b>variables</b> (storing data), <b>history &amp; completion</b> (speed) and the <b>startup files</b> (customisation).</p></div>
+<h2>After this lesson you can</h2>
+<ul>
+<li>Send output and errors where you want them</li>
+<li>Explain how variables, quotes and expansion work</li>
+<li>Write a small script that checks its input</li>
+</ul>
+<h2>Three streams</h2>
+<p>Every program starts with three open channels: input (0), normal output (1) and errors (2). Redirection changes where they lead. Order matters because the shell works from left to right.</p>
+<figure class="code"><pre><code>command &gt; all.txt 2&gt;&amp;1    <span class="cm"># both go into the file</span>
+command 2&gt;&amp;1 &gt; all.txt    <span class="cm"># errors still go to the screen</span></code></pre></figure>
+<p>In the second line, 2 is pointed at the place 1 had at that moment, which was still the screen.</p>
+<h2>Quotes decide what the shell expands</h2>
+<div class="table-wrap"><table><thead><tr><th>Written as</th><th>Result</th></tr></thead>
+<tbody><tr><td><code>"$HOME"</code></td><td>Variables work, spaces are kept</td></tr>
+<tr><td><code>'$HOME'</code></td><td>Everything is plain text</td></tr>
+<tr><td><code>$HOME</code></td><td>Expanded, then split at spaces</td></tr></tbody></table></div>
+<p>Use double quotes around variables by default. An unquoted <code>rm $file</code> with the value <code>my notes.txt</code> tries to delete two files.</p>
+<h2>Shell variables and environment variables</h2>
+<p><code>NAME=value</code> exists only in the current shell. <code>export NAME</code> passes it on to programs started from there. It never travels back: a script cannot change the shell that started it, which is why you <code>source ~/.bashrc</code> instead of running it.</p>
+<p>Login shells read <code>/etc/profile</code> and <code>~/.bash_profile</code> or <code>~/.profile</code>. Other interactive shells read <code>~/.bashrc</code>. Put aliases in <code>~/.bashrc</code>.</p>
+<h2>A first useful script</h2>
+<figure class="code"><pre><code><span class="cm">#!/bin/bash</span>
+<span class="cm"># Back up one directory</span>
+if [ ! -d "$1" ]; then
+    echo "Usage: $0 directory" &gt;&amp;2
+    exit 1
+fi
+name=$(basename "$1")
+tar -czf "/tmp/$name-$(date +%F).tar.gz" "$1" &amp;&amp; echo "Backup done"</code></pre></figure>
+<p><code>$1</code> is the first argument and <code>$?</code> holds the last command's exit code. Zero means success, anything else means failure. <code>&amp;&amp;</code> and <code>||</code> react to that code.</p>
+<h2 id="l9-concepts">Key terms and facts</h2><ul><li><b>3 data streams</b>: stdin (0, keyboard), stdout (1, screen), stderr (2, error screen).</li><li><b>Redirect</b>: <code>&gt;</code> overwrite, <code>&gt;&gt;</code> append, <code>&lt;</code> input, <code>2&gt;</code> errors, <code>2&gt;&amp;1</code> errors to same place as output, <code>&amp;&gt;</code> both.</li><li><b>Pipe</b> <code>|</code> sends stdout of left command to stdin of right.</li><li><b>/dev/null</b> = black hole; <b>/dev/zero</b>, <b>/dev/random</b> exist too.</li><li><b>Variables</b>: <code>NAME=value</code> (no spaces!). Use with <code>$NAME</code>. <code>export</code> makes it visible to child programs.</li><li><b>PATH</b>: colon-separated list of folders searched for commands.</li><li><b>Quoting</b>: <code>"double"</code> allows $variables; <code>'single'</code> is literal; <code>\</code> escapes one char.</li><li><b>Command substitution</b>: <code>$(command)</code> inserts output. <b>Arithmetic</b>: <code>$((2+3))</code>.</li><li><b>Chaining</b>: <code>;</code> always • <code>&amp;&amp;</code> only if previous succeeded • <code>||</code> only if previous failed. Exit status in <code>$?</code> (0 = success).</li><li><b>Startup files</b>: login shell → <code>/etc/profile</code>, <code>~/.bash_profile</code>; every interactive non-login shell → <code>~/.bashrc</code>; logout → <code>~/.bash_logout</code>.</li></ul>
+</section>
+
+<section class="page" id="commands" data-title="Commands">
+<header class="page-head">
+<p class="where">Module 1: Essentials, lesson 9</p>
+<h1>Working with the Bash Shell: commands</h1>
+</header>
+<div id="l9-cmds"></div><div>
+<details class="topic command" open=""><summary><code>&gt; &gt;&gt; &lt;</code><span class="what">Redirect output/input</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">ls</span> <span class="o">&gt;</span> list.txt
+<span class="b">ls</span> <span class="o">&gt;&gt;</span> list.txt
+<span class="b">sort</span> <span class="o">&lt;</span> names.txt
+<span class="b">find</span> / <span class="f">-name</span> x <span class="o">2&gt;</span> errors.txt
+<span class="b">find</span> / <span class="f">-name</span> x <span class="o">&gt;</span> out.txt <span class="o">2&gt;</span> /dev/null
+<span class="b">command</span> <span class="o">&gt;</span> all.txt <span class="o">2&gt;&amp;1</span>     <span class="cm"># both into one file</span>
+<span class="b">command</span> <span class="o">&amp;&gt;</span> all.txt         <span class="cm"># short form</span></code></pre></figure><div class="callout tip"><strong>Tip</strong><code>&gt;</code> OVERWRITES. <code>&gt;&gt;</code> appends.</div></div></details>
+<details class="topic command" open=""><summary><code>|</code><span class="what">Pipe</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">ps</span> aux <span class="o">|</span> <span class="b">grep</span> nginx
+<span class="b">cat</span> /etc/passwd <span class="o">|</span> <span class="b">wc</span> <span class="f">-l</span>
+<span class="b">du</span> <span class="f">-h</span> <span class="o">|</span> <span class="b">sort</span> <span class="f">-h</span> <span class="o">|</span> <span class="b">tail</span> <span class="f">-5</span></code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>tee</code><span class="what">Save and show</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">ls</span> <span class="o">|</span> <span class="b">tee</span> out.txt</code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>history</code><span class="what">Command history</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">history</span>
+<span class="b">history</span> 20
+<span class="b">!!</span>         <span class="cm"># last command</span>
+<span class="b">!42</span>        <span class="cm"># command number 42</span>
+<span class="b">!ssh</span>       <span class="cm"># last command starting with ssh</span>
+<span class="b">!</span>$         <span class="cm"># last argument of previous command</span>
+<span class="b">history</span> <span class="f">-c</span> <span class="cm"># clear</span>
+<span class="cm"># Ctrl+R then type to search</span></code></pre></figure><div class="callout tip"><strong>Tip</strong>History file: <code>~/.bash_history</code>. <code>HISTSIZE</code> sets size.</div></div></details>
+<details class="topic command" open=""><summary><code>Tab completion</code><span class="what">Complete commands, files, variables</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="cm"># Tab once = complete; Tab Tab = list options</span>
+<span class="cm"># Install bash-completion for options of dnf, systemctl, git...</span></code></pre></figure><div class="callout tip"><strong>Tip</strong>Install <code>bash-completion</code>.</div></div></details>
+<details class="topic command" open=""><summary><code>VAR=value</code><span class="what">Create a variable</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">NAME=Alice</span>
+<span class="b">echo</span> <span class="s">"Hello $NAME"</span>
+<span class="b">echo</span> <span class="v">${NAME}</span>_file      <span class="cm"># braces separate the name</span>
+<span class="b">unset</span> NAME</code></pre></figure><div class="callout tip"><strong>Tip</strong>No spaces around <code>=</code>.</div></div></details>
+<details class="topic command" open=""><summary><code>export</code><span class="what">Make variable available to child processes</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">export</span> EDITOR=vim
+<span class="b">export</span> PATH=<span class="v">$PATH</span>:<span class="v">$HOME</span>/bin</code></pre></figure><div class="callout tip"><strong>Tip</strong>Add to <code>~/.bashrc</code> to make permanent.</div></div></details>
+<details class="topic command" open=""><summary><code>env / printenv / set</code><span class="what">Show variables</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">env</span>
+<span class="b">printenv</span> HOME
+<span class="b">set</span> <span class="o">|</span> <span class="b">less</span>    <span class="cm"># all vars + functions</span></code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>alias</code><span class="what">Create command shortcuts</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">alias</span> ll=<span class="s">'ls -lah'</span>
+<span class="b">alias</span> update=<span class="s">'sudo dnf update -y'</span>
+<span class="b">alias</span>            <span class="cm"># list all</span>
+<span class="b">unalias</span> ll</code></pre></figure><div class="callout tip"><strong>Tip</strong>Put in <code>~/.bashrc</code> to keep.</div></div></details>
+<details class="topic command" open=""><summary><code>$( ) and $(( ))</code><span class="what">Substitution &amp; arithmetic</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">echo</span> <span class="s">"Today is $(date +%F)"</span>
+<span class="b">tar</span> <span class="f">-czf</span> backup-<span class="v">$(</span>date +%F).tgz /data
+<span class="b">echo</span> <span class="v">$(</span>(5*4+2))
+<span class="b">files=</span><span class="v">$(</span>ls <span class="o">|</span> <span class="b">wc</span> <span class="f">-l</span>)</code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>&amp;&amp; || ;</code><span class="what">Chain commands</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">mkdir</span> x <span class="o">&amp;&amp;</span> <span class="b">cd</span> x
+<span class="b">cd</span> /nonexist <span class="o">||</span> <span class="b">echo</span> failed
+<span class="b">ls</span> <span class="o">;</span> <span class="b">pwd</span> <span class="o">;</span> <span class="b">date</span>
+<span class="b">echo</span> <span class="v">$?</span>        <span class="cm"># exit code of last command</span></code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>{ } brace expansion</code><span class="what">Generate lists</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">mkdir</span> dir{1..5}
+<span class="b">touch</span> file_{a,b,c}.txt
+<span class="b">cp</span> config{,.bak}          <span class="cm"># cp config config.bak</span></code></pre></figure><div class="callout tip"><strong>Tip</strong>Super handy for quick backups.</div></div></details>
+<details class="topic command" open=""><summary><code>source / .</code><span class="what">Reload a file in current shell</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">source</span> ~/.bashrc
+<span class="b">.</span> ~/.bashrc</code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>type / command -v</code><span class="what">Is it alias, builtin or file?</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">type</span> ll</code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>read</code><span class="what">Read input into variable (scripts)</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">read</span> <span class="f">-p</span> <span class="s">"Name? "</span> NAME
+<span class="b">echo</span> <span class="v">$NAME</span></code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>#!/bin/bash</code><span class="what">Tiny script</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="cm">#!/bin/bash</span>
+<span class="b">echo</span> <span class="s">"Hello $USER"</span>
+<span class="cm"># save as hello.sh, then:</span>
+<span class="b">chmod</span> +x hello.sh
+<span class="b">./hello.sh</span></code></pre></figure><div class="callout tip"><strong>Tip</strong>The first line is the <i>shebang</i>.</div></div></details>
+</div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Module 1: Essentials, lesson 9</p>
+<h1>Working with the Bash Shell: practice</h1>
+<p class="lead">Try each task in a virtual machine first. Then open the solution.</p>
+</header>
+<h2>Tasks</h2>
+<ol class="numbered tasks">
+<li><p>Save the script as <code>backup.sh</code>, make it executable and run it on <code>/etc/ssh</code>.</p>
+<details class="answer-box"><summary>Show a solution</summary><p><code>chmod +x backup.sh</code>, then <code>sudo ./backup.sh /etc/ssh</code>. The <code>./</code> is needed because the current directory is not in <code>PATH</code>.</p></details></li>
+<li><p>List files in <code>/root</code> as a normal user, hiding only the error message.</p>
+<details class="answer-box"><summary>Show a solution</summary><p><code>ls /root 2&gt;/dev/null</code></p></details></li>
+</ol>
+<h2 id="l9-use">Where you will use this</h2>
+<ul><li>Run a long job and keep logs: <code>./job.sh &gt; job.log 2&gt;&amp;1</code>.</li><li>Ignore noisy errors: <code>find / -name core 2&gt;/dev/null</code>.</li><li>Dated backup file name: <code>cp db.sql db-$(date +%F).sql</code>.</li><li>Add your own scripts to PATH: <code>export PATH=$PATH:~/bin</code> in <code>~/.bashrc</code>.</li><li>Make shortcuts: <code>alias ll='ls -lah'</code> in <code>~/.bashrc</code>.</li></ul>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Module 1: Essentials, lesson 9</p>
+<h1>Working with the Bash Shell: quick revision</h1>
+</header>
+<div class="callout memory" id="l9-mem"><strong>Memory tricks</strong><ul><li><b>Streams</b>: 0 in, 1 out, 2 err. <code>2&gt;&amp;1</code> = "errors follow output".</li><li><code>&gt;</code> is a bulldozer, <code>&gt;&gt;</code> is a stapler (appends).</li><li><b>Double quotes allow $, single quotes are literal.</b></li><li><code>.bash_profile</code> = once at login; <code>.bashrc</code> = every new terminal. (Many distros make <code>.bash_profile</code> call <code>.bashrc</code>.)</li><li><code>&amp;&amp;</code> = "and then if OK", <code>||</code> = "or else".</li></ul></div>
+<div class="callout trap"><strong>Common mistakes</strong><ul><li>Spaces around <code>=</code> in <code>VAR = value</code> → error.</li><li><code>cat file &gt; file</code> — empties the file before reading.</li><li>Writing changes in <code>.bashrc</code> and forgetting to <code>source</code> it.</li><li>Editing PATH with <code>PATH=/new</code> (loses everything). Use <code>PATH=$PATH:/new</code>.</li></ul></div>
+<h2 id="l9-quiz">Self-check</h2>
+<details class="qa"><summary>Send stdout and stderr to the same file?</summary><div class="inside"><code>cmd &gt; file 2&gt;&amp;1</code> or <code>cmd &amp;&gt; file</code></div></details>
+<details class="qa"><summary>Which file runs for every new terminal window?</summary><div class="inside"><code>~/.bashrc</code></div></details>
+<details class="qa"><summary>Meaning of <code>$?</code>?</summary><div class="inside">Exit status of the previous command (0 = success).</div></details>
+<details class="qa"><summary>What does <code>!!</code> do?</summary><div class="inside">Repeats the last command.</div></details>
+<details class="qa"><summary>How to make a variable available to child processes?</summary><div class="inside"><code>export VAR</code></div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="../recall.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

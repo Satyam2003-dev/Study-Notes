@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>4.2 Automate monitoring and event management | AWS DevOps Engineer Professional</title>
+<link rel="stylesheet" href="../../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="t4-2" data-title="Study notes">
+<header class="page-head">
+<p class="where">Lesson 4, video 4.2, 4m 49s</p>
+<h1>Automate monitoring and event management</h1>
+</header>
+<div class="callout key"><strong>In short</strong><p>An alert must be actionable. If it repeats, automate the fix. Write a runbook so the response is uniform, and give on-call staff only the permissions they need.</p></div>
+<h2>Key points</h2>
+<ul>
+<li><strong>Actionable?</strong> The story: for years a faulty, non-deterministic metric woke the team daily. It never changed and nobody could act on it. That harmed people's health.</li>
+<li>If you do the same thing every time, <strong>automate it</strong> instead of waking a human.</li>
+<li><strong>Auto Scaling policy example:</strong> CPU at <strong>75%</strong> → provision a new instance; CPU falls to about <strong>23%</strong> → scale in.</li>
+<li><strong>Runbook:</strong> a written list of steps for an outage. Example: 1) restart the EC2 instance, 2) verify the web page loads, 3) cancel the alert in an external system such as <strong>PagerDuty</strong>.</li>
+<li>A runbook makes the response <strong>uniform</strong> and gives you a list of actions you can <strong>later automate</strong>.</li>
+<li><strong>Least privilege for on-call staff (NOC):</strong> allow them to restart or launch EC2 instances, but not delete the production database.</li>
+<li>Do not just put a 'band-aid' over the problem: document, secure and automate.</li>
+</ul>
+<h2>Understand it</h2>
+<p>A good alarm needs three things: it tells about something users feel, someone can act on it, and it links to the runbook. Alarm on symptoms, such as errors and slow answers. Use causes, such as high CPU, for dashboards and scaling.</p>
+<p>Require several bad data points before the alarm fires, for example three out of five minutes, to ignore short spikes. A composite alarm joins several alarms so one outage sends one message. Systems Manager Automation can run the runbook's steps itself.</p>
+<h2>Picture it</h2>
+<h3>From alert to automation</h3><div class="flow"><span>Alert fires</span><span>Is it actionable?</span><span>Write runbook</span><span>Repeat? Automate (Auto Scaling, Lambda)</span><span>Limit permissions (least privilege)</span></div>
+<div class="callout "><strong>Story from the course: The daily alert</strong><p>A broken metric woke engineers every day for years. Lesson: alerts must mean something, and if the fix is always the same, a machine should do it.</p></div>
+<div class="callout memory"><strong>Memory hook</strong><p><b>Act · Document · Automate · Restrict</b></p><p>Make alerts actionable, document in a runbook, automate repeats, restrict permissions.</p></div>
+<div class="callout trap"><strong>Exam traps</strong><ul>
+<li>On-call people do not need to be able to delete the database. Least privilege applies to alerting too.</li>
+</ul></div>
+<h2>Think it through</h2>
+<ol class="numbered tasks">
+<li><p>An alarm on CPU above 80% wakes the team nightly during backups, and users notice nothing. What do you change?</p>
+<details class="answer-box"><summary>Show the answer</summary><p>Alarm on error rate and response time instead. Keep CPU for the dashboard, or mute it in the backup window.</p></details></li>
+</ol>
+<h2>Quick check</h2>
+<details class="qa"><summary>What makes an alert good?</summary><div class="inside">It is actionable: someone can do something about it.</div></details>
+<details class="qa"><summary>What is a runbook?</summary><div class="inside">A documented list of steps to take during an outage.</div></details>
+<details class="qa"><summary>Why write a runbook?</summary><div class="inside">For a uniform response, and so repeated steps can later be automated.</div></details>
+<details class="qa"><summary>How do auto-scaling policies replace a human?</summary><div class="inside">A rule such as CPU at 75% provisions a new instance, and low CPU scales in.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

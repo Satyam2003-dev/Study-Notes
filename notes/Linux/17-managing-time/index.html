@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>17. Managing Time | Linux Fundamentals</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Module 3: Operating Running Systems, lesson 17</p>
+<h1>Managing Time</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Correct time matters for logs, certificates, Kerberos and clusters. Linux keeps <b>UTC</b> inside, shows <b>local time</b> via a time zone, and syncs with <b>NTP</b> servers.</p></div>
+<h2>After this lesson you can</h2>
+<ul>
+<li>Explain system time, hardware time and time zones</li>
+<li>Keep a machine synchronised and prove it</li>
+<li>Convert and format dates in scripts</li>
+</ul>
+<h2>Why correct time matters</h2>
+<p>Logs from two servers can only be compared when their clocks agree. Certificates have start and end dates, so a wrong clock causes TLS errors. Kerberos logins fail when clocks differ by more than about five minutes. Time-based login codes and scheduled jobs depend on it as well.</p>
+<h2>Time is stored once and shown many ways</h2>
+<p>The kernel counts seconds since 1 January 1970 in UTC. A time zone is only a rule for showing that number. Changing the zone does not change the clock, it changes the display. That is why servers in several countries usually stay on UTC: logs line up and daylight saving never repeats or skips an hour.</p>
+<figure class="code"><pre><code>date                              <span class="cm"># local</span>
+date -u                           <span class="cm"># the same moment in UTC</span>
+TZ=Asia/Kolkata date              <span class="cm"># the same moment elsewhere</span>
+date -d @1700000000               <span class="cm"># from epoch seconds</span>
+date -d "next friday" +%F         <span class="cm"># date arithmetic</span></code></pre></figure>
+<h2>Checking synchronisation</h2>
+<p><code>timedatectl</code> should say "System clock synchronized: yes". On a machine with chrony, <code>chronyc sources</code> lists the servers it uses. The one marked <code>^*</code> is selected, and <code>^?</code> means unreachable. <code>chronyc tracking</code> shows how far off the clock is.</p>
+<p>Small errors are corrected by running the clock slightly faster or slower, because a sudden jump backwards can confuse databases. A big error at boot is corrected in one step.</p>
+<h2 id="l17-concepts">Key terms and facts</h2><ul><li><b>Two clocks</b>: <b>system clock</b> (kernel, software) and <b>hardware clock / RTC</b> (battery clock on motherboard).</li><li><b>Time zone</b>: set with <code>timedatectl</code>; data in <code>/usr/share/zoneinfo</code>, link <code>/etc/localtime</code>. Servers are often kept on <b>UTC</b>.</li><li><b>NTP</b> = Network Time Protocol (UDP 123): fetches exact time from servers like <code>pool.ntp.org</code>.</li><li><b>RHEL family</b>: <b>chrony</b> (<code>chronyd</code>, <code>chronyc</code>, <code>/etc/chrony.conf</code>).</li><li><b>Ubuntu</b>: <b>systemd-timesyncd</b> by default (simple client); chrony optional.</li><li><b>Epoch time</b> = seconds since 1 Jan 1970 UTC (<code>date +%s</code>).</li><li>Large jumps: chrony <code>makestep</code> corrects instantly, otherwise it slews (speeds/slows gently).</li></ul>
+</section>
+
+<section class="page" id="commands" data-title="Commands">
+<header class="page-head">
+<p class="where">Module 3: Operating Running Systems, lesson 17</p>
+<h1>Managing Time: commands</h1>
+</header>
+<div id="l17-cmds"></div><div>
+<details class="topic command" open=""><summary><code>date</code><span class="what">Show/format time</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">date</span>
+<span class="b">date</span> <span class="f">-u</span>                     <span class="cm"># UTC</span>
+<span class="b">date</span> +%F<span class="s">" "</span>%T                <span class="cm"># 2026-12-15 11:21:00</span>
+<span class="b">date</span> +%s                     <span class="cm"># epoch</span>
+<span class="b">date</span> <span class="f">-d</span> <span class="s">"tomorrow"</span>
+<span class="b">date</span> <span class="f">-d</span> <span class="s">"2026-12-25"</span> +%A     <span class="cm"># weekday</span>
+<span class="su">sudo</span> <span class="b">date</span> <span class="f">-s</span> <span class="s">"2026-12-15 10:00:00"</span></code></pre></figure><div class="callout tip"><strong>Tip</strong><code>%F</code> date, <code>%T</code> time, <code>%Y %m %d %H %M %S</code>.</div></div></details>
+<details class="topic command" open=""><summary><code>timedatectl</code><span class="what">Master time command</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">timedatectl</span>                      <span class="cm"># status</span>
+<span class="b">timedatectl</span> list-timezones <span class="o">|</span> <span class="b">grep</span> Kolkata
+<span class="su">sudo</span> <span class="b">timedatectl</span> set-timezone Asia/Kolkata
+<span class="su">sudo</span> <span class="b">timedatectl</span> set-ntp true     <span class="cm"># enable sync</span>
+<span class="su">sudo</span> <span class="b">timedatectl</span> set-time <span class="s">"2026-12-15 10:00:00"</span>   <span class="cm"># needs ntp off</span>
+<span class="su">sudo</span> <span class="b">timedatectl</span> set-local-rtc 0</code></pre></figure><div class="callout tip"><strong>Tip</strong>Look for "System clock synchronized: yes".</div></div></details>
+<details class="topic command" open=""><summary><code>hwclock</code><span class="what">Hardware clock</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="su">sudo</span> <span class="b">hwclock</span> <span class="f">-r</span>          <span class="cm"># read RTC</span>
+<span class="su">sudo</span> <span class="b">hwclock</span> <span class="f">--systohc</span>   <span class="cm"># system → hardware</span>
+<span class="su">sudo</span> <span class="b">hwclock</span> <span class="f">--hctosys</span>   <span class="cm"># hardware → system</span></code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>chronyc</code><span class="what">Chrony control (RHEL)</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">chronyc</span> sources <span class="f">-v</span>
+<span class="b">chronyc</span> tracking
+<span class="b">chronyc</span> makestep           <span class="cm"># force correct now</span>
+<span class="su">sudo</span> <span class="b">systemctl</span> enable <span class="f">--now</span> chronyd</code></pre></figure><div class="callout tip"><strong>Tip</strong><code>^*</code> in sources = the server in use.</div></div></details>
+<details class="topic command" open=""><summary><code>timedatectl timesync-status</code><span class="what">systemd-timesyncd (Ubuntu)</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">timedatectl</span> timesync-status
+<span class="su">sudo</span> <span class="b">systemctl</span> restart systemd-timesyncd</code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>TZ variable</code><span class="what">Time zone for one command</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">TZ=America/New_York</span> date
+<span class="b">TZ=Asia/Tokyo</span> date</code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>uptime / who -b</code><span class="what">Boot time</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">uptime</span> <span class="f">-s</span>
+<span class="b">who</span> <span class="f">-b</span></code></pre></figure></div></details>
+</div>
+<h2>/etc/chrony.conf (RHEL)</h2>
+<figure class="code"><figcaption><span>/etc/chrony.conf (RHEL)</span></figcaption><pre><code>pool 2.rhel.pool.ntp.org iburst
+<span class="cm"># server ntp.myco.local iburst</span>
+makestep 1.0 3          <span class="cm"># step the clock if offset &gt; 1s in first 3 updates</span>
+rtcsync
+<span class="cm"># apply: sudo systemctl restart chronyd</span></code></pre></figure>
+<h2>/etc/systemd/timesyncd.conf (Ubuntu)</h2>
+<figure class="code"><figcaption><span>/etc/systemd/timesyncd.conf (Ubuntu)</span></figcaption><pre><code>[Time]
+NTP=0.pool.ntp.org 1.pool.ntp.org
+FallbackNTP=ntp.ubuntu.com
+<span class="cm"># apply: sudo systemctl restart systemd-timesyncd</span></code></pre></figure>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Module 3: Operating Running Systems, lesson 17</p>
+<h1>Managing Time: practice</h1>
+<p class="lead">Try each task in a virtual machine first. Then open the solution.</p>
+</header>
+<h2>Tasks</h2>
+<ol class="numbered tasks">
+<li><p>Set the zone to India, check it, and show the same moment in UTC.</p>
+<details class="answer-box"><summary>Show a solution</summary><p><code>sudo timedatectl set-timezone Asia/Kolkata</code>, <code>timedatectl</code>, <code>date -u</code></p></details></li>
+<li><p><code>chronyc sources</code> shows only <code>^?</code>. Name two likely causes.</p>
+<details class="answer-box"><summary>Show a solution</summary><p>Outgoing UDP port 123 is blocked by a firewall, or the server names cannot be resolved because DNS is broken.</p></details></li>
+</ol>
+<h2 id="l17-use">Where you will use this</h2>
+<ul><li>Fix wrong time on a new VM: <code>timedatectl set-timezone ...</code> + <code>timedatectl set-ntp true</code>.</li><li>Compare log timestamps across servers → set all to UTC and NTP.</li><li>Check sync quality: <code>chronyc tracking</code> (look at <i>System time</i> offset).</li><li>Turn a date into epoch for scripts: <code>date -d "2026-12-25" +%s</code>.</li></ul>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Module 3: Operating Running Systems, lesson 17</p>
+<h1>Managing Time: quick revision</h1>
+</header>
+<div class="callout memory" id="l17-mem"><strong>Memory tricks</strong><ul><li><b>timedatectl = one stop shop</b>: status, zone, ntp.</li><li>RHEL → <b>chrony</b>; Ubuntu → <b>timesyncd</b> (look at <code>timedatectl</code> either way).</li><li>You cannot manually <code>set-time</code> while NTP is on — turn it off first.</li></ul></div>
+<div class="callout trap"><strong>Common mistakes</strong><ul><li>Setting the clock manually and leaving NTP running (it gets overwritten) or vice-versa.</li><li>Mixing local time and UTC in Windows dual boot (<code>set-local-rtc</code>).</li><li>Blocking UDP 123 on the firewall.</li></ul></div>
+<h2 id="l17-quiz">Self-check</h2>
+<details class="qa"><summary>Command to change the time zone?</summary><div class="inside"><code>timedatectl set-timezone Zone/City</code></div></details>
+<details class="qa"><summary>Which service syncs time on RHEL?</summary><div class="inside">chronyd</div></details>
+<details class="qa"><summary>What is epoch time?</summary><div class="inside">Seconds since 1970-01-01 00:00 UTC.</div></details>
+<details class="qa"><summary>Force immediate correction in chrony?</summary><div class="inside"><code>chronyc makestep</code></div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="../recall.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

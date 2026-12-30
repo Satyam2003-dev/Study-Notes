@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>8. Microservices Voting App | Kubernetes for beginners</title>
+<link rel="stylesheet" href="../../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="ch-7" data-title="Study notes">
+<header class="page-head">
+<p class="where">Chapter 8: Real application walkthrough</p>
+<h1>Microservices: the Voting App project</h1>
+<p class="lead">A small voting system shows how different services work together while Kubernetes deploys and connects them.</p>
+</header>
+<h2>8.1 Monolith vs microservices</h2><div class="grid"><div class="card"><b>Monolith</b><div style="background:color-mix(in srgb,var(--accent) 12%,var(--raised))"><b>One application</b><div class="grid"><div class="card">UI</div><div class="card">Logic</div><div class="card">Data</div></div></div><p>One deployable unit contains many features. It can be simpler at first, but features and teams can become tightly coupled as it grows.</p></div><div class="card"><b>Microservices</b><div class="grid"><div class="card">Voting API</div><div class="card">Queue</div><div class="card">Worker</div><div class="card">Database</div><div class="card">Results UI</div><div class="card">Services</div></div><p>Smaller services can be developed and scaled independently, but need careful network, data and operational coordination.</p></div></div>
+<h2>8.2 The five application components</h2><div class="grid"><div class="card"><b>voting-app</b><span class="chip">Python web app</span><p>Frontend where a person chooses Cats or Dogs. It accepts the vote and sends it to the queue.</p></div><div class="card"><b>redis</b><span class="chip">Queue / broker</span><p>Receives votes temporarily so the frontend does not need to write directly to the database.</p></div><div class="card"><b>worker</b><span class="chip">.NET / Java</span><p>Reads queued votes, processes them and writes results to PostgreSQL. The lab implementation may use .NET or Java.</p></div><div class="card"><b>postgres</b><span class="chip">Database</span><p>Stores persistent votes or totals. A real deployment needs persistent storage and backups.</p></div><div class="card"><b>result-app</b><span class="chip">Node.js web app</span><p>Reads vote results from PostgreSQL and displays current totals.</p></div></div>
+<h2>8.3 Service and port mapping</h2><div class="table-wrap"><table><thead><tr><th>Component</th><th>Service type in sample</th><th>Service port</th><th>targetPort</th><th>NodePort</th><th>Purpose</th></tr></thead><tbody><tr><td>voting-app</td><td>NodePort</td><td>80</td><td>80</td><td>31000</td><td>Browser-facing vote page.</td></tr><tr><td>redis</td><td>ClusterIP</td><td>6379</td><td>6379</td><td>—</td><td>Redis client port.</td></tr><tr><td>worker</td><td>No Service normally needed</td><td>—</td><td>—</td><td>—</td><td>Initiates connections to Redis/PostgreSQL.</td></tr><tr><td>postgres</td><td>ClusterIP</td><td>5432</td><td>5432</td><td>—</td><td>PostgreSQL client port.</td></tr><tr><td>result-app</td><td>NodePort</td><td>80</td><td>80</td><td>31001</td><td>Browser-facing results page.</td></tr></tbody></table></div><p class="muted">These are common mappings in the classic beginner Voting App lab. Image versions, service YAML and NodePort choices can differ by lab release; verify the manifests you receive.</p>
+<h2>8.4 Live Voting App simulator</h2><div class="card"><div id="votePipeline" class="grid pipeline"><div class="card" data-pipe="0"><b>1. Vote</b></div><div class="card" data-pipe="1"><b>2. Redis</b></div><div class="card" data-pipe="2"><b>3. Worker</b></div><div class="card" data-pipe="3"><b>4. Postgres</b></div><div class="card" data-pipe="4"><b>5. Results</b></div></div><div class="spread"><button class="btn primary" data-action="vote" data-vote="cats">Vote Cats</button><button class="btn" data-action="vote" data-vote="dogs">Vote Dogs</button><button class="btn" data-action="vote-reset">Reset demo</button></div><div class="grid"><div><b>Live vote totals</b><div class="grid"><div class="card"><div class="muted">Cats</div><div class="metric" id="catCount">0</div></div><div class="card"><div class="muted">Dogs</div><div class="metric" id="dogCount">0</div></div></div><p class="muted" id="voteMessage">Choose a vote to light up the pipeline.</p></div><div class="chartbox" style="height:220px"><canvas id="voteChart"></canvas></div></div></div><p class="muted">This is a browser-side learning simulation; it does not connect to a real Redis queue or PostgreSQL database.</p>
+<h2>8.5 Application flow and deployment order</h2><p>Vote travels: voting-app → Redis queue → worker → PostgreSQL → result-app. Deploy dependencies before services that use them, then verify readiness between dependency layers.</p><ol class="note-list"><li><b>PostgreSQL:</b> create Secret/config, persistent storage, workload (Deployment or StatefulSet) and ClusterIP Service.</li><li><b>Redis:</b> create its Deployment and ClusterIP Service.</li><li><b>Voting app:</b> create Deployment and NodePort or Ingress-facing Service.</li><li><b>Worker:</b> create worker Deployment after Redis and PostgreSQL are reachable.</li><li><b>Result app:</b> create Deployment and externally reachable Service.</li></ol><figure><figcaption><span>Example apply sequence</span></figcaption><pre><code>kubectl apply -f postgres-deployment.yaml
+kubectl apply -f postgres-service.yaml
+kubectl apply -f redis-deployment.yaml
+kubectl apply -f redis-service.yaml
+kubectl apply -f voting-app-deployment.yaml
+kubectl apply -f voting-app-service.yaml
+kubectl apply -f worker-deployment.yaml
+kubectl apply -f result-app-deployment.yaml
+kubectl apply -f result-app-service.yaml</code></pre></figure><figure><figcaption><span>Apply manifests in a prepared folder</span></figcaption><pre><code>kubectl apply -f .</code></pre></figure><p class="muted">The folder command applies supported manifests it finds; it does not guarantee dependency readiness order. Use sequencing or readiness checks where necessary.</p>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../../shared/study.js"></script>
+<script src="../chart.umd.js"></script>
+<script src="../labs.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

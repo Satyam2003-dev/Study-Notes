@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>6.4 Event-driven automated actions | AWS DevOps Engineer Professional</title>
+<link rel="stylesheet" href="../../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="t6-4" data-title="Study notes">
+<header class="page-head">
+<p class="where">Lesson 6, video 6.4, 5m 18s</p>
+<h1>Event-driven automated actions</h1>
+</header>
+<div class="callout key"><strong>In short</strong><p>Do not poll; react to events. An event (S3 upload, CPU alarm) triggers a message that runs a Lambda function. It only runs when needed.</p></div>
+<div class="callout plain"><strong>In plain words</strong><p>Polling = you walk to the mailbox every minute. Events = the mail carrier rings your phone when they arrive.</p></div>
+<h2>Key points</h2>
+<ul>
+<li><strong>Polling (1990s CGI):</strong> a server always runs and checks for work. Like walking to the mailbox every minute.</li>
+<li><strong>Event-driven:</strong> you are told when something happens, like a camera pinging you when the mail carrier arrives. It is cheaper, greener and simpler.</li>
+<li><strong>Example 1:</strong> a file lands in <strong>S3</strong> → an event calls a <strong>Lambda</strong> function → it transcribes the file.</li>
+<li><strong>Example 2:</strong> EC2 CPU goes above 75% → alarm / event → <strong>SNS</strong> (the broker that routes messages anywhere) → a <strong>Lambda</strong> that makes spot requests and sends data to a queue, then starts the business logic.</li>
+<li>Compare the old <strong>'render wrangler'</strong>: a human watching machines and clicking to add servers. That is wrong, because it can be automated.</li>
+<li>AWS is designed for <strong>automation based on events</strong>. In <strong>Cloud9</strong> you can also develop and test the Lambda that handles these events.</li>
+</ul>
+<h2>Understand it</h2>
+<p>Events separate the sender from the receiver. The upload service doesn't know who will react, so you can add a second reaction without touching it. The price is that you must plan for messages that arrive twice or fail.</p>
+<p>Make handlers <i>idempotent</i>: handling the same event twice gives the same result, for example by storing processed IDs in DynamoDB. For failures, asynchronous Lambda calls are retried twice, and then the event goes to a dead-letter queue or failure destination if you set one up. For several steps with decisions and waiting, use Step Functions instead of a chain of Lambda functions.</p>
+<h2>Picture it</h2>
+<h3>S3 event</h3><div class="flow"><span>File lands in S3</span><span>Event</span><span>Lambda runs</span><span>Transcribe file</span></div>
+<h3>CPU event</h3><div class="flow"><span>EC2 CPU &gt; 75%</span><span>CloudWatch alarm</span><span>SNS topic</span><span>Lambda</span><span>Spot requests + queue message</span></div>
+<div class="callout memory"><strong>Memory hook</strong><p><b>Event → Message → Function</b></p><p>Something happens, a message is sent, Lambda reacts.</p></div>
+<div class="callout "><strong>Extra context (not in the video)</strong><p>Amazon EventBridge (formerly CloudWatch Events) routes events to Lambda, SNS, SQS and other targets, and S3 can send event notifications directly.</p></div>
+<h2>Think it through</h2>
+<ol class="numbered tasks">
+<li><p>Customers sometimes get the same email twice after one upload. What is the cause and the fix?</p>
+<details class="answer-box"><summary>Show the answer</summary><p>The event was delivered or retried more than once. Record the event ID before sending, and skip IDs that were already handled.</p></details></li>
+</ol>
+<h2>Quick check</h2>
+<details class="qa"><summary>Polling vs events?</summary><div class="inside">Polling checks repeatedly whether something happened; events notify you when it does.</div></details>
+<details class="qa"><summary>What does SNS do in the CPU example?</summary><div class="inside">Brokers the message and routes it to the Lambda.</div></details>
+<details class="qa"><summary>What replaced the 'render wrangler'?</summary><div class="inside">An automated event-driven Lambda workflow.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

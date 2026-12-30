@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>3.5 AWS configuration management tools | AWS DevOps Engineer Professional</title>
+<link rel="stylesheet" href="../../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="t3-5" data-title="Study notes">
+<header class="page-head">
+<p class="where">Lesson 3, video 3.5, 3m 14s</p>
+<h1>AWS configuration management tools</h1>
+</header>
+<div class="callout key"><strong>In short</strong><p>Legacy tools use recipes and a central server (slow). The modern way is infrastructure as code or GitOps: the infrastructure config is checked in with the project.</p></div>
+<h2>Key points</h2>
+<ul>
+<li><strong>Legacy and 'next-gen' recipe tools:</strong> Radmind, CFEngine, Puppet, Chef, Salt, Ansible, <strong>OpsWorks</strong>, Elastic Beanstalk. All share the idea of a <strong>recipe + central server</strong> that pushes or pulls software onto nodes.</li>
+<li><strong>Downside:</strong> slow. With OpsWorks a change can take several minutes because the central server must talk to the node and provision it.</li>
+<li><strong>Modern: GitOps / Infrastructure as Code.</strong> Everything the project needs is <strong>checked in to the repo</strong>.</li>
+<li>Chef recipes are separate from the app, so you get a <strong>divergent workflow</strong>. With <strong>Terraform, CloudFormation or GitOps</strong> your microservice and its infrastructure config sit in the same repo.</li>
+<li>With <strong>containers</strong> you can run the exact configuration locally, then deploy the same thing to the cloud.</li>
+<li>Legacy tools (Puppet, Salt, Ansible, OpsWorks) will be around for a long time. Modern tools: Terraform, CloudFormation.</li>
+</ul>
+<h2>Understand it</h2>
+<p>There are two jobs here. <i>Provisioning</i> creates networks, servers and databases: CloudFormation, CDK or Terraform. <i>Configuration</i> sets up what is inside a server: Systems Manager, Ansible, Chef. OpsWorks, mentioned in the video, has reached end of life, and Systems Manager is the usual AWS answer now.</p>
+<p>The stronger pattern is to avoid changing running servers at all. Bake an image with EC2 Image Builder, deploy it, and replace servers instead of repairing them. CloudFormation drift detection shows when someone changed a resource by hand, and a change set shows what an update will do before you run it.</p>
+<h2>Compare and remember</h2>
+<div class="table-wrap"><table><caption>Legacy vs modern</caption>
+<thead><tr><th></th><th>Legacy configuration management</th><th>Modern IaC / GitOps</th></tr></thead>
+<tbody>
+<tr><td>Examples</td><td>Puppet, Chef, Salt, Ansible, OpsWorks</td><td>Terraform, CloudFormation</td></tr>
+<tr><td>Where config lives</td><td>Separate recipes + central server</td><td>Same repo as the project</td></tr>
+<tr><td>Speed</td><td>Slower (minutes for a change)</td><td>Fast, repeatable</td></tr>
+<tr><td>Local test</td><td>Hard</td><td>Containers run the same config on your laptop</td></tr>
+</tbody></table></div>
+<div class="callout memory"><strong>Memory hook</strong><p><b>Recipe server vs file in the repo</b></p><p>If the infra is described in a file that travels with your code, it is IaC.</p></div>
+<h2>Think it through</h2>
+<ol class="numbered tasks">
+<li><p>Someone opened a port by hand on a server that CloudFormation created. How do you find it and prevent it?</p>
+<details class="answer-box"><summary>Show the answer</summary><p>Run drift detection on the stack to find it. Prevent it by removing manual change rights and using an AWS Config rule that reports or repairs open ports.</p></details></li>
+</ol>
+<h2>Quick check</h2>
+<details class="qa"><summary>What does infrastructure as code mean?</summary><div class="inside">The infrastructure configuration is checked into the project's repo with the code.</div></details>
+<details class="qa"><summary>Name two modern IaC tools.</summary><div class="inside">Terraform and CloudFormation.</div></details>
+<details class="qa"><summary>What is a weakness of OpsWorks-style tools?</summary><div class="inside">They are slow: changes can take minutes through a central server.</div></details>
+<details class="qa"><summary>What is the benefit of containers with GitOps?</summary><div class="inside">You can run exactly what will run in production on your laptop.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

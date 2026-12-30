@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>10. Storage + Config | Kubernetes simulation lab</title>
+<link rel="stylesheet" href="../../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../../shared/common.js"></script>
+</head>
+<body class="wide">
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Network, storage aur security</p>
+<h1>Storage + Config: study notes</h1>
+</header>
+<p>Teen naam, ek kahani. <b>PVC</b> app ki maang hai ("10 GB chahiye"). <b>PV</b> asli disk ka record hai. <b>StorageClass</b> batati hai disk kaise banani hai. PVC banate hi provisioner PV bana deta hai aur dono <i>Bound</i> ho jate hain.</p>
+<div class="table-wrap"><table><thead><tr><th>Access mode</th><th>Matlab</th></tr></thead>
+<tbody><tr><td>ReadWriteOnce</td><td>Ek node se read aur write</td></tr>
+<tr><td>ReadOnlyMany</td><td>Kai nodes se sirf read</td></tr>
+<tr><td>ReadWriteMany</td><td>Kai nodes se read aur write, jaise NFS</td></tr>
+<tr><td>ReadWriteOncePod</td><td>Sirf ek Pod</td></tr></tbody></table></div>
+<p><code>reclaimPolicy: Delete</code> mein PVC hatane par asli disk bhi chali jati hai. Zaroori data ke liye <code>Retain</code> rakho aur backup lo.</p>
+<p>ConfigMap mein normal settings, Secret mein password. Secret sirf base64 mein hota hai, jo encryption nahi hai. RBAC se access rokna aur etcd encryption chalu karna zaroori hai. Volume se mount ki hui value kuch der baad update hoti hai, environment variable Pod restart ke baad hi.</p>
+<h2>Khud socho</h2>
+<ol class="numbered tasks">
+<li><p>PVC <code>Pending</code> hai. Do aam wajah batao.</p>
+<details class="answer-box"><summary>Jawab dekho</summary><p>StorageClass ka naam galat hai ya default nahi hai. Ya <code>volumeBindingMode: WaitForFirstConsumer</code> hai aur abhi koi Pod PVC use nahi kar raha.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="storage" data-title="Simulation">
+<header class="page-head">
+<p class="where">Network, storage aur security</p>
+<h1>Storage + Config</h1>
+</header>
+<div class="grid"><div class="card"><h3>Ek line mein</h3><p>Container ka data temporary hai; zaroori data PVC ke through asli disk par rakho. Settings ConfigMap/Secret mein.</p></div><div class="card"><h3>Roz ki zindagi mein</h3><p>Hotel ka kamra (Pod) roz badalta hai, par locker (PV) aapke naam par rehta hai.</p></div><div class="card"><h3>Kyun zaroori</h3><p>Database ka data Pod ke saath udd gaya = sabse bura din.</p></div></div>
+<p>Do scenes: (1) Persistent storage: PVC, PV, StorageClass, aur Pod badalne par data ka bachna. (2) ConfigMap/Secret ka env vs volume ka farak.</p>
+<div id="sto-scenes"></div>
+<h2>Volume types ek nazar mein</h2>
+<div class="table-wrap"><table><tbody><tr><th>Type</th><th>Zindagi</th><th>Use</th></tr>
+  <tr><td>emptyDir</td><td>Pod ke saath</td><td>Scratch space, containers ke beech sharing</td></tr>
+  <tr><td>configMap / secret</td><td>Object ke saath</td><td>Config files (secret tmpfs mein)</td></tr>
+  <tr><td>persistentVolumeClaim</td><td>PV ke saath (Pod se alag)</td><td>Database, uploads</td></tr>
+  <tr><td>hostPath</td><td>Node ki disk</td><td>Sirf agent/debug; production app ke liye nahi (node se chipak jata hai, security risk)</td></tr>
+  <tr><td>projected / downwardAPI</td><td>Pod ke saath</td><td>Pod ki apni info (labels, limits) files mein</td></tr></tbody></table></div>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../../shared/study.js"></script>
+<script src="../engine.js"></script>
+<script src="../scenes.js"></script>
+<script src="../glossary.js"></script>
+<script src="../mount.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

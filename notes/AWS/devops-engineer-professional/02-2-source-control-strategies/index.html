@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>2.2 Source control strategies | AWS DevOps Engineer Professional</title>
+<link rel="stylesheet" href="../../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="t2-2" data-title="Study notes">
+<header class="page-head">
+<p class="where">Lesson 2, video 2.2, 4m 11s</p>
+<h1>Source control strategies</h1>
+</header>
+<div class="callout key"><strong>In short</strong><p>Map branches to environments. Merging dev into staging auto-deploys to a production replica for testing; production stays gated so you control each release.</p></div>
+<h2>Key points</h2>
+<ul>
+<li>Create <strong>multiple branches that map directly to environments</strong>.</li>
+<li><strong>Development branch</strong> → dev cluster. This holds the latest changes (it may or may not be master).</li>
+<li><strong>Staging branch</strong> → staging cluster: an <strong>exact replica of production</strong> (same database type, same web server configuration). The only difference: <strong>no customers</strong>.</li>
+<li>Use staging for <strong>load testing and quality control</strong>, and for regulatory or compliance checks (for example in financial services).</li>
+<li>Flow: develop rapidly → changes propagate to dev → <strong>merge dev into staging</strong> → staging auto-deploys → test.</li>
+<li><strong>Production branch</strong> is where the continuous delivery mindset applies: software is always deployable to prod, but <strong>you explicitly gate which release goes live</strong>.</li>
+<li>Every push to a branch <strong>auto-deploys</strong> to its environment. You get automation and control.</li>
+<li><strong>Rollback:</strong> use a specific <strong>tag</strong> so you can go back to a good release if production has problems.</li>
+</ul>
+<h2>Understand it</h2>
+<p>Branches that map to environments are easy to understand, but long-lived branches drift apart. Many teams use trunk-based development instead: small changes merge into one main branch daily, and unfinished work is hidden behind a feature flag. The same build then moves from staging to production after approval.</p>
+<p>Whichever model you use, protect the production branch: no direct pushes, a review by another person, and passing checks before a merge. For questions about several AWS accounts, expect one account per environment, with the pipeline taking a role in each.</p>
+<h2>Picture it</h2>
+<h3>Branch → environment</h3><div class="flow"><span>dev branch → Dev cluster</span><span>merge</span><span>staging branch → Staging (prod replica)</span><span>load test + QC</span><span>prod branch → Production</span></div>
+<div class="callout memory"><strong>Memory hook</strong><p><b>Branch = Environment</b></p><p>Whatever branch you push to decides where it is deployed. Tags let you roll back.</p></div>
+<div class="callout trap"><strong>Exam traps</strong><ul>
+<li>Continuous delivery does not mean everything auto-deploys to production. It means it can, and you decide when.</li>
+</ul></div>
+<h2>Think it through</h2>
+<ol class="numbered tasks">
+<li><p>An urgent fix must go to production while the dev branch holds unfinished work. What do you do?</p>
+<details class="answer-box"><summary>Show the answer</summary><p>Branch from the production version, fix and test it there, release it through the pipeline, then merge the fix back into dev so it isn't lost.</p></details></li>
+</ol>
+<h2>Quick check</h2>
+<details class="qa"><summary>What is different between staging and production?</summary><div class="inside">Only that no customers use staging. It is otherwise an exact replica.</div></details>
+<details class="qa"><summary>What is staging used for?</summary><div class="inside">Load testing, quality control and compliance checks.</div></details>
+<details class="qa"><summary>How do you roll back?</summary><div class="inside">Redeploy a previous tagged version.</div></details>
+<details class="qa"><summary>What happens when you push to a branch?</summary><div class="inside">It auto-deploys to the environment mapped to that branch.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

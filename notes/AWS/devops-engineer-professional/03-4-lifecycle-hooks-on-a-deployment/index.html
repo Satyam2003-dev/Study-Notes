@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>3.4 Lifecycle hooks on a deployment | AWS DevOps Engineer Professional</title>
+<link rel="stylesheet" href="../../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="t3-4" data-title="Study notes">
+<header class="page-head">
+<p class="where">Lesson 3, video 3.4, 3m 40s</p>
+<h1>Lifecycle hooks on a deployment</h1>
+</header>
+<div class="callout key"><strong>In short</strong><p>Lifecycle hooks are the 'last mile of automation': steps that run at specific moments after a service is created or started.</p></div>
+<h2>Key points</h2>
+<ul>
+<li>Easy to forget until a step turns out not to be automated.</li>
+<li>Example: <strong>SageMaker notebook → lifecycle configuration.</strong></li>
+<li><strong>On start:</strong> hook in something that must always be there, such as a <strong>custom company library</strong>.</li>
+<li><strong>On create:</strong> pre-provision data, such as syncing a dataset from <strong>S3</strong> every time a new notebook is created.</li>
+<li>Security bonus: clean <strong>personally identifiable information</strong> (social security or driver's licence numbers) before data scientists ever see it.</li>
+<li>The deployment system provisions the instances first (even 100 of them). The hook then does the final customisation.</li>
+<li>It works with <strong>many services</strong> and runs after the service already exists.</li>
+</ul>
+<h2>Understand it</h2>
+<p>With an Auto Scaling group, a lifecycle hook holds an instance in a waiting state. At launch it is <code>Pending:Wait</code>: install software, then signal that you are ready. At the end it is <code>Terminating:Wait</code>: copy logs and finish open work. Without a signal, the hook ends after its timeout, one hour by default, and then does what its default result says.</p>
+<p>CodeDeploy uses the word for something else: the steps in <code>appspec.yml</code>, such as <code>BeforeInstall</code>, <code>AfterInstall</code>, <code>ApplicationStart</code> and <code>ValidateService</code>. The last one is the place for a health check.</p>
+<h2>Picture it</h2>
+<h3>SageMaker example</h3><div class="flow"><span>Deployment provisions notebooks</span><span>Hook: on start → load library</span><span>Hook: on create → sync data from S3</span><span>Clean PII first</span><span>Data scientists work</span></div>
+<div class="callout memory"><strong>Memory hook</strong><p><b>Hook = last mile</b></p><p>Everything is automated except one step? That step is a lifecycle hook.</p></div>
+<div class="callout "><strong>Extra context (not in the video)</strong><p>Same idea elsewhere: EC2 Auto Scaling lifecycle hooks (wait states while instances launch or terminate) and CodeDeploy hooks (ApplicationStop, BeforeInstall, AfterInstall, ApplicationStart, ValidateService).</p></div>
+<h2>Think it through</h2>
+<ol class="numbered tasks">
+<li><p>Logs are lost whenever Auto Scaling removes a server. How do you fix it?</p>
+<details class="answer-box"><summary>Show the answer</summary><p>Send logs to CloudWatch Logs all the time. For what remains, add a termination hook that uploads the files before the instance is allowed to end.</p></details></li>
+</ol>
+<h2>Quick check</h2>
+<details class="qa"><summary>What is the 'last mile of automation'?</summary><div class="inside">The final step after creation that is still manual unless you add a lifecycle hook.</div></details>
+<details class="qa"><summary>Two SageMaker lifecycle events in the video?</summary><div class="inside">Start of a notebook and creation of a notebook.</div></details>
+<details class="qa"><summary>How can a hook improve security?</summary><div class="inside">It can clean PII before data scientists get the data.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

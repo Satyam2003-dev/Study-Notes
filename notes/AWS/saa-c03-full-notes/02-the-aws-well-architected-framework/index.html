@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>Lesson 2: The AWS Well-Architected Framework | AWS SAA-C03 full notes</title>
+<link rel="stylesheet" href="../../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="l2" data-title="Study notes">
+<header class="page-head">
+<p class="where">Module 1: Exam Foundation</p>
+<h1>Lesson 2: The AWS Well-Architected Framework</h1>
+<p class="lead">The <b>6 pillars</b> and their <b>design principles</b>. This is the "operating system" behind every exam question. Principles = AWS's version of <i>best practices</i>: general philosophies, <u>never</u> a specific diagram or service combo.</p>
+</header>
+<div class="card"><h3>Goals</h3><ul><li>Name all 6 pillars and which 4 are tested.</li><li>Recite the principles of each pillar (this lesson gives you the master list — later lessons dive deeper).</li><li>Understand overlaps (managed services, automation, right-sizing recur across pillars) and that <b>there are always trade-offs</b>.</li></ul></div>
+
+<details class="topic" open=""><summary><span class="no">2.1</span><span>The Six Pillars</span><span class="time">4m</span></summary>
+<div class="inside">
+<p><b>What is it?</b> It teaches you to <b>design, use and manage workloads in the cloud</b> (note: "cloud", not "AWS" — the principles apply to other public/private clouds too). It also teaches how to <b>translate business + technical requirements into architecture recommendations</b> (services, features, <i>and operations</i>) following best practices.</p>
+<div class="table-wrap"><table><tbody><tr><th>#</th><th>Pillar</th><th>On exam?</th><th>One-liner</th></tr>
+<tr><td>1</td><td>Operational Excellence</td><td>❌ not in scope</td><td>Run &amp; improve operations to deliver business value</td></tr>
+<tr><td>2</td><td>Security</td><td>✅ (30%)</td><td>Protect data, systems, assets</td></tr>
+<tr><td>3</td><td>Reliability</td><td>✅ (26%)</td><td>HA, disaster recovery, business continuity</td></tr>
+<tr><td>4</td><td>Performance Efficiency</td><td>✅ (24%)</td><td>High performance <i>without</i> over/under-provisioning</td></tr>
+<tr><td>5</td><td>Cost Optimization</td><td>✅ (20%)</td><td>Hardest skill: needs architecture + operations skills</td></tr>
+<tr><td>6</td><td>Sustainability</td><td>❌ (newest pillar)</td><td>Reuses points from OpEx, Reliability, Perf, Cost</td></tr></tbody></table></div>
+<div class="callout memory"><strong>Memory hook</strong><div><b>Hook:</b> <b>O-S-R-P-C-S</b> → "<b>O</b>ur <b>S</b>ecure <b>R</b>ockets <b>P</b>erform <b>C</b>ost-saving <b>S</b>tunts". Tested = the middle four (S-R-P-C).</div></div>
+</div></details>
+
+<details class="topic" open=""><summary><span class="no">2.2</span><span>Operational Excellence Pillar</span><span class="time">7m</span></summary>
+<div class="inside">
+<div class="callout key"><strong>Key idea</strong><div><b>Definition:</b> ability to <b>support development and run workloads effectively, gain insight into operations, and continuously improve</b> supporting processes to <b>deliver business value</b>. (Ops is often a cost centre — but the goal is business value.)</div></div>
+<p>Why it still matters: when you choose services you commit other people to operations — they must be known and done with quality.</p>
+<ol class="numbered">
+<li><b>Perform operations as code</b> – DevOps idea: treat ops like software dev (source repos, code reviews…).</li>
+<li><b>Annotated documentation</b> – use <i>self-documenting</i> infrastructure: <b>CloudFormation, CDK, AWS Config</b> (inventory at any time).</li>
+<li><b>Make frequent, small, reversible changes</b> – on-prem teams batch 30–100 changes into rare windows → when something breaks you can't tell which change did it.</li>
+<li><b>Refine operations procedures frequently</b> – split into atomic tasks you can instrument and improve.</li>
+<li><b>Anticipate failure</b> – "design for failure" also for <i>operations</i>: know your rollback/recovery before it happens.</li>
+<li><b>Learn from all operational failures</b> – feedback loop: root cause → feed back to the start of the pipeline.</li></ol>
+<div class="callout memory"><strong>Memory hook</strong><div><b>Hook:</b> "<b>Code, Document, Small changes, Refine, Anticipate, Learn.</b>"</div></div>
+</div></details>
+
+<details class="topic" open=""><summary><span class="no">2.3</span><span>Security Pillar</span><span class="time">6m</span></summary>
+<div class="inside">
+<div class="callout key"><strong>Key idea</strong><div><b>Definition:</b> ability to <b>protect data, systems and assets</b> and take advantage of cloud tech to <b>improve</b> your security.</div></div>
+<div class="table-wrap"><table><tbody><tr><th>#</th><th>Principle</th><th>What to remember</th></tr>
+<tr><td>1</td><td><b>Implement a strong identity foundation</b></td><td>One central authentication for <i>everything</i> — near-impossible on-prem. Applies to AWS resources <b>and your applications</b>.</td></tr>
+<tr><td>2</td><td><b>Enable traceability</b></td><td>Auditability: instrument everything AWS doesn't already log.</td></tr>
+<tr><td>3</td><td><b>Apply security at all layers</b></td><td><b>Defense in depth</b>. On-prem = mostly network security; in AWS many services have no network → use service-level security features too.</td></tr>
+<tr><td>4</td><td><b>Automate security best practices</b></td><td>AWS is <b>100% API-driven</b> → "if you can script it, you can automate it". Use AWS offerings that do it for you.</td></tr>
+<tr><td>5</td><td><b>Protect data in transit and at rest</b></td><td>Transit: <b>TLS</b> / <b>VPN</b>. At rest: keys encrypt objects/file systems/volumes on disk.</td></tr>
+<tr><td>6</td><td><b>Keep people away from data</b></td><td>Obfuscate sensitive data from end users. Overlaps with reliability's loosely-coupled idea.</td></tr>
+<tr><td>7</td><td><b>Prepare for security events</b></td><td>Incident response: preparation → execution → learn &amp; feed back.</td></tr></tbody></table></div>
+<div class="callout memory"><strong>Memory hook</strong><div><b>Hook:</b> <b>I-T-L-A-D-K-P</b> → "<b>I</b>dentity, <b>T</b>race, <b>L</b>ayers, <b>A</b>utomate, <b>D</b>ata protect, <b>K</b>eep away, <b>P</b>repare". (Lessons 3–4 follow this order exactly.)</div></div>
+</div></details>
+
+<details class="topic" open=""><summary><span class="no">2.4</span><span>Reliability Pillar</span><span class="time">5m</span></summary>
+<div class="inside">
+<div class="callout key"><strong>Key idea</strong><div><b>Definition:</b> ability of a workload to perform its intended function <b>correctly and consistently when expected</b>, including the ability to <b>operate and test</b> it through its whole lifecycle.</div></div>
+<ol class="numbered">
+<li><b>Automatically recover from failure</b> – prefer PaaS/SaaS-like (managed) services over IaaS: recovery is built-in.</li>
+<li><b>Test recovery procedures</b> – you can spin up temporary resources cheaply in AWS; untested recovery plans are guesses.</li>
+<li><b>Scale horizontally to increase aggregate availability</b> – vertical scaling ≈ interruption; adding/removing discrete resources ≈ no outage.</li>
+<li><b>Stop guessing capacity</b> – on-prem teams over-bought hardware for peak and had no plan B. Auto-scale far above any expected peak.</li>
+<li><b>Manage change in automation</b> – scaling is an operation; the more automated, the more reliable.</li></ol>
+<div class="callout trap"><strong>Exam trap</strong><div><b>Trap:</b> "Scale <i>up</i> (bigger instance)" is rarely the reliability answer — it usually causes downtime. Think <b>scale out</b>.</div></div>
+</div></details>
+
+<details class="topic" open=""><summary><span class="no">2.5</span><span>Performance Efficiency Pillar</span><span class="time">7m</span></summary>
+<div class="inside">
+<div class="callout key"><strong>Key idea</strong><div><b>Definition:</b> use computing resources <b>efficiently</b> to meet requirements and <b>maintain</b> that efficiency as demand changes and technology evolves. Efficient = scale <i>exactly</i> what's needed.</div></div>
+<ol class="numbered">
+<li><b>Democratize advanced technologies</b> – AWS becomes the expert in "keeping the lights on" (backups, failover, scaling, upgrades) and hands you a <b>managed service</b>; your team learns far fewer things.</li>
+<li><b>Go global in minutes</b> – Regions, AZs, <b>edge locations</b>, global services.</li>
+<li><b>Use serverless architectures</b> – no discrete server/CPU/RAM/OS to manage → easier to scale (not always the best fit, but consider it).</li>
+<li><b>Experiment more often</b> – temporary test environments; performance-test to find limits; pair with <b>CloudFormation/CDK</b> automation.</li>
+<li><b>Consider mechanical sympathy</b> – pick the technology that <u>exactly</u> fits the requirement. With 200+ services you rarely need to compromise requirements as on-prem teams do.</li></ol>
+<div class="callout memory"><strong>Memory hook</strong><div><b>Hook:</b> <b>D-G-S-E-M</b> → "<b>D</b>emocratise, <b>G</b>lobal, <b>S</b>erverless, <b>E</b>xperiment, <b>M</b>echanical sympathy".</div></div>
+</div></details>
+
+<details class="topic" open=""><summary><span class="no">2.6</span><span>Cost Optimization Pillar</span><span class="time">5m</span></summary>
+<div class="inside">
+<div class="callout key"><strong>Key idea</strong><div><b>Definition:</b> ability to run systems to <b>deliver business value at the lowest price point</b>. Hard unless you re-architect to <b>cloud-native</b> instead of lift-and-shift.</div></div>
+<ol class="numbered">
+<li><b>Adopt a consumption model</b> – provision exactly what demand needs, at the last possible moment.</li>
+<li><b>Measure overall efficiency</b> – monitoring, logs gathered &amp; analysed, ML insights (overlaps with SysOps cert).</li>
+<li><b>Stop spending money on data-centre operations</b> – no agility, adds risk, costly (<b>TCO</b> discussed in Lesson 10).</li>
+<li><b>Analyze and attribute expenditure</b> – act on the data; <b>tag everything</b> so you can filter/sort the bill.</li>
+<li><b>Use managed services to reduce cost of ownership</b> – removes keeping-the-lights-on work.</li></ol>
+</div></details>
+
+<details class="topic" open=""><summary><span class="no">2.7</span><span>Sustainability Pillar</span><span class="time">5m</span></summary>
+<div class="inside">
+<div class="callout key"><strong>Key idea</strong><div><b>Definition:</b> focus on <b>environmental impact</b>, esp. <b>energy consumption &amp; efficiency</b>, as levers to reduce resource usage. Newest pillar; not an exam domain but overlaps heavily.</div></div>
+<ol class="numbered">
+<li><b>Understand your impact</b> – instrument &amp; inventory (overlaps OpEx).</li>
+<li><b>Establish sustainability goals</b> – unique to this pillar.</li>
+<li><b>Maximize utilization</b> – right amount of resources (overlaps Perf &amp; Cost).</li>
+<li><b>Anticipate and adopt new, more efficient hardware/software</b> – e.g. <b>Graviton</b> (AWS-made <b>ARM64</b>): faster than Intel, cheaper, much lower power. <u>Trade-off:</u> apps compiled for other architectures may need rebuilding.</li>
+<li><b>Use managed services</b> – lower TCO.</li>
+<li><b>Reduce downstream impact of workloads</b> – automate change, less effort.</li></ol>
+<div class="callout key"><strong>Key idea</strong><div><b>Big idea:</b> The Framework always has <b>trade-offs</b>: prioritising one pillar usually compromises another.</div></div>
+</div></details>
+
+<h2>Quick recall</h2>
+<details class="qa"><summary>Which 4 pillars are tested?</summary><div class="inside">Security, Reliability, Performance Efficiency, Cost Optimization.</div></details>
+<details class="qa"><summary>Why not "specific diagram" as a best practice?</summary><div class="inside">Best practices must apply to all customers/workloads/apps — so principles are philosophies, not infrastructure designs.</div></details>
+<details class="qa"><summary>Self-documenting infrastructure examples?</summary><div class="inside">CloudFormation, CDK, AWS Config.</div></details>
+<details class="qa"><summary>Security principle that equals "defense in depth"?</summary><div class="inside">Apply security at all layers.</div></details>
+<details class="qa"><summary>Why can AWS automate every security task?</summary><div class="inside">Everything is API-driven → scriptable → automatable.</div></details>
+<details class="qa"><summary>Vertical vs horizontal scaling for reliability?</summary><div class="inside">Horizontal (scale out). Vertical usually incurs interruption.</div></details>
+<details class="qa"><summary>"Democratize advanced technologies" means…</summary><div class="inside">AWS carries the expertise burden and offers it as a managed service.</div></details>
+<details class="qa"><summary>"Mechanical sympathy" means…</summary><div class="inside">Choose the technology that exactly meets the requirement (200+ services).</div></details>
+<details class="qa"><summary>Cost pillar: how do you slice the bill?</summary><div class="inside">Tag everything (analyze &amp; attribute expenditure).</div></details>
+<details class="qa"><summary>Graviton in one line?</summary><div class="inside">AWS ARM64 CPUs: faster &amp; cheaper than Intel, lower power; may require rebuilding apps.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

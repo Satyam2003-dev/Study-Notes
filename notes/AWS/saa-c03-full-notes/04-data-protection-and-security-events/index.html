@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>Lesson 4: Data Protection &amp; Security Events | AWS SAA-C03 full notes</title>
+<link rel="stylesheet" href="../../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="l4" data-title="Study notes">
+<header class="page-head">
+<p class="where">Module 2: Design Secure Architectures (30% of the exam)</p>
+<h1>Lesson 4: Data Protection &amp; Security Events</h1>
+<p class="lead">Last three Security principles: <b>(5) protect data in transit &amp; at rest, (6) keep people away from data, (7) prepare for security events</b> — strongly tied to privacy &amp; compliance.</p>
+</header>
+<div class="card"><h3>Goals</h3><ul><li>Classify data; map encryption in transit/at rest for each service; know S3 encryption options and S3 Replication rules.</li><li>Use Systems Manager, Kinesis, QuickSight, API Gateway to avoid direct/manual data access.</li><li>Run the <b>Prevent → Recognize → Mitigate</b> incident-response loop.</li></ul></div>
+
+<details class="topic" open=""><summary><span class="no">4.1</span><span>Protect data in transit and at rest</span><span class="time">7m</span></summary>
+<div class="inside">
+<div class="callout key"><strong>Key idea</strong><div><b>Principle:</b> <b>Classify your data</b> into sensitivity levels and use <b>encryption, tokenization and access control</b> where appropriate.</div></div>
+<p><b>Classification steps:</b> ① identify where data is stored → ② define protection controls (read/write/delete, how apps reach it) → ③ <b>lifecycle management</b> (move to other storage class, archive, delete after N time) → ④ <b>automate</b> it. Higher protection = more operational overhead and cost.</p>
+<div class="table-wrap"><table><tbody><tr><th>Class</th><th>Meaning</th><th>Example</th></tr>
+<tr><td><b>Public</b></td><td>Freely accessible (your name alone)</td><td>Name</td></tr>
+<tr><td><b>Private</b></td><td>Not public; can unlock other info</td><td>SSN; birth date + home address</td></tr>
+<tr><td><b>Internal</b></td><td>Business data for employees, not public</td><td>All-hands PowerPoint</td></tr>
+<tr><td><b>Confidential</b></td><td>Private + extra controls / limited access</td><td>Prior-year tax records, law-enforcement record</td></tr></tbody></table></div>
+<h3>ABAC data-protection example (tags from every direction)</h3>
+<ol class="numbered"><li><b>Tag S3 objects</b> to mark sensitivity.</li><li><b>Bucket policy</b> forces tags on every uploaded object (deny PUT without tags).</li><li><b>KMS CMK key policy</b> only usable on objects carrying those tags.</li><li><b>IAM user tags</b> say whether they may access sensitive data; permission policies grant access to resources with matching tags.</li><li><b>Bucket policy</b> allows access only to properly tagged principals.</li><li><b>Organizations tag policy</b> enforces that required tag names exist on all resource types.</li></ol>
+</div></details>
+
+<details class="topic" open=""><summary><span class="no">4.2</span><span>Encryption &amp; data lifecycle management</span><span class="time">9m</span></summary>
+<div class="inside">
+<h3>Encryption in transit / at rest per service</h3>
+<div class="table-wrap"><table><tbody><tr><th>Service</th><th>In transit</th><th>At rest</th></tr>
+<tr><td><b>CloudFront</b></td><td>TLS cert (edge)</td><td>— (doesn't store data at rest)</td></tr>
+<tr><td><b>ALB</b></td><td>TLS</td><td>— (no storage)</td></tr>
+<tr><td><b>EC2 / EBS</b></td><td>e.g. self-signed certs</td><td><b>EBS encryption</b> with KMS CMK</td></tr>
+<tr><td><b>EFS</b> (shared storage)</td><td>TLS via <b>EFS mount utility</b></td><td>KMS CMK</td></tr>
+<tr><td><b>RDS</b></td><td>TLS</td><td>EBS encryption (KMS)</td></tr>
+<tr><td><b>Redshift</b></td><td>TLS</td><td><b>KMS or CloudHSM</b></td></tr>
+<tr><td><b>S3 / Glacier</b></td><td>TLS</td><td>KMS (or SSE options)</td></tr></tbody></table></div>
+<ul><li><b>ACM</b> (Certificate Manager) generates/manages TLS certs. <b>KMS</b> holds CMKs for <b>symmetric</b> encryption at rest.</li>
+<li>CloudFront &amp; ALB are <b>reverse proxies</b>: they terminate TLS then re-encrypt to the backend → data is briefly <b>unencrypted</b> in between.</li></ul>
+<h3>Lifecycle "action words"</h3>
+<div class="table-wrap"><table><tbody><tr><th>Need</th><th>Use</th></tr>
+<tr><td><b>Retention</b></td><td>Glacier <b>Vault Lock</b> policies; <b>AWS Backup</b> (+ lockable backup vault policies)</td></tr>
+<tr><td><b>Destruction</b></td><td><b>S3 lifecycle rules</b>; AWS Backup retention</td></tr>
+<tr><td><b>Access management</b></td><td>IAM &amp; resource-based policies</td></tr>
+<tr><td><b>Transformation</b></td><td><b>EMR, AWS Glue, Lambda</b></td></tr>
+<tr><td><b>Sharing</b></td><td>Cross-account IAM / resource policies, Organizations, <b>AWS RAM</b> (Resource Access Manager)</td></tr></tbody></table></div>
+<h3>S3 Replication (formerly "Cross-Region Replication")</h3>
+<ul><li><b>Versioning must be enabled on source <u>and</u> destination</b> buckets.</li>
+<li>Variants: <b>same-Region</b> (SRR), <b>cross-Region</b> (CRR), <b>cross-account</b>, <b>cross-Region + cross-account</b>, <b>multi-destination</b>, <b>multi-way</b> (between 2+ buckets).</li>
+<li>Always needs an <b>IAM role</b> for replication; cross-account is trickier; can <b>change object ownership</b> to destination owner.</li>
+<li>Destination can use a <b>cheaper storage class</b> (e.g. DR copy). Multiple rules have a <b>priority</b> order.</li>
+<li>Existing objects: <b>S3 Batch Replication</b> (one-time job) — multi-way/large amounts may involve AWS Support.</li></ul>
+<h3>Amazon Macie</h3><p>Works on a bucket or prefix: <b>auto-classifies data</b> (PII etc.), analyses <b>CloudTrail + S3 access logs + bucket config</b> to detect improper access to sensitive data.</p>
+</div></details>
+
+<details class="topic" open=""><summary><span class="no">4.3</span><span>Question Breakdown 1 — "most secure" S3 encryption</span><span class="time">5m</span></summary>
+<div class="inside">
+<div class="card"><h3>Question breakdown</h3><p><b>Scenario:</b> Data in S3 must be encrypted at rest in the <b>most secure</b> method possible.</p>
+<p><small>Chain of trust = Root CA → master key → data encryption key.</small></p>
+<div class="table-wrap"><table><tbody><tr><th>Option</th><th>Who owns the chain of trust</th><th>Verdict</th></tr>
+<tr><td>A. <b>SSE-S3</b> (AES-256)</td><td>AWS owns <b>all three</b></td><td>❌ better than nothing, not by much; zero overhead.</td></tr>
+<tr><td>B. <b>SSE-KMS</b></td><td>AWS owns Root CA; <b>you own the rest</b> (if AWS-generated key material)</td><td>❌ much better than A but adds cost/overhead (key access, cross-account complexity); encryption still happens in S3.</td></tr>
+<tr><td>C. <b>SSE-C</b> (you upload the key with the object)</td><td>You can own the whole chain</td><td>❌ more secure than B, but AWS still sees the plaintext key during encryption.</td></tr>
+<tr><td>D. <b>Client-side encryption</b></td><td>You own <b>entire</b> chain; AWS never sees plaintext</td><td>✅ <b>Correct</b> — counter-intuitive because you do all the work, but most secure.</td></tr></tbody></table></div></div>
+<div class="callout memory"><strong>Memory hook</strong><div><b>Security ladder:</b> SSE-S3 &lt; SSE-KMS &lt; SSE-C &lt; <b>Client-side</b>. Trade-off: more security = more work &amp; cost.</div></div>
+</div></details>
+
+<details class="topic" open=""><summary><span class="no">4.4</span><span>Keep people away from data</span><span class="time">8m</span></summary>
+<div class="inside">
+<div class="callout key"><strong>Key idea</strong><div><b>Principle:</b> Use mechanisms and tools to <b>reduce or eliminate direct access or manual processing</b> of data → reduces mishandling, modification and <b>human error</b>. (A human at a keyboard = inherent risk.)</div></div>
+<h3>Example 1 — accessing EC2</h3>
+<ol class="numbered"><li>Public subnet + public IP + direct client access = <b>anti-pattern</b>.</li><li><b>Bastion host</b> (jump box) = better, but <b>still an anti-pattern</b> (manual actions on the resource).</li><li><b>AWS Systems Manager</b> (Session Manager/Run Command/Patch/Inventory): SSM agent on instance connects <u>outbound</u> to the SSM API; no direct inbound connection. Initially via NAT/IGW.</li><li>Best: add a <b>VPC Interface endpoint for Systems Manager</b> → fully private (no NAT/IGW/public network).</li></ol>
+<h3>Example 2 — RDS accessed from on-prem (VPN/Direct Connect)</h3>
+<p>Direct DB connection = anti-pattern. Better: <b>Amazon QuickSight</b> with RDS as a data source, or <b>API Gateway + ORM</b> (client calls an API method; it generates SQL → <b>no arbitrary SQL</b> from clients).</p>
+<h3>Data-level protections</h3>
+<ul><li><b>Always encrypt at rest</b>.</li><li><b>Anonymization</b> — <b>one-way hash</b>, can't re-identify.</li><li><b>Pseudonymization</b> — split PII across objects so no single object identifies a person/place/thing.</li><li>Use <b>state-of-the-art algorithms</b> (privacy frameworks require it).</li></ul>
+</div></details>
+
+<details class="topic" open=""><summary><span class="no">4.5</span><span>Data processing with Kinesis</span><span class="time">5m</span></summary>
+<div class="inside">
+<p>Goal: avoid manually processing/transforming data.</p>
+<div class="table-wrap"><table><tbody><tr><th></th><th>Kinesis Data Streams</th><th>Kinesis Data Firehose</th></tr>
+<tr><td>Model</td><td>Endpoint to put events; <b>sharded</b>; you write <b>consumers</b></td><td>Delivery stream with <b>targets</b> (no consumers to build)</td></tr>
+<tr><td>Producers</td><td>EC2, apps, mobile, on-prem — via <b>Kinesis Producer Library (KPL)</b> or API</td><td>SDK/CLI, <b>Kinesis agent</b>, <b>Data Streams</b>, <b>CloudWatch Logs subscription</b>, <b>EventBridge rule</b>, <b>IoT rule</b></td></tr>
+<tr><td>Consumers</td><td><b>Kinesis Client Library (KCL)</b>; whole stream or individual shards → transform/filter → <b>S3, DynamoDB, Redshift, EMR (Spark/Hive ETL)</b>, or Firehose</td><td>Built-in: <b>compress</b>, <b>buffer &amp; batch</b> (time/size), <b>convert format (e.g. Parquet)</b>, <b>partition</b>, <b>Lambda transform</b></td></tr>
+<tr><td>Destinations</td><td>—</td><td><b>OpenSearch, S3, Redshift</b> (via S3 load), 3rd-party (<b>Datadog, MongoDB, Splunk</b>), custom <b>HTTP endpoint</b></td></tr></tbody></table></div>
+<div class="callout memory"><strong>Memory hook</strong><div><b>Hook:</b> Streams = "<i>you</i> consume"; Firehose = "<i>AWS delivers</i>".</div></div>
+</div></details>
+
+<details class="topic" open=""><summary><span class="no">4.6</span><span>Question Breakdown 2 — tokenizing PII (EFS)</span><span class="time">5m</span></summary>
+<div class="inside">
+<div class="card"><h3>Question breakdown</h3><p><b>Scenario:</b> On-prem app stores <b>PII</b> on an <b>EFS</b> file system reachable via <b>site-to-site VPN</b>. Each file needs certain fields <b>tokenized as quickly as possible</b>, <b>entirely within AWS</b>.</p>
+<div class="table-wrap"><table><tbody><tr><th>Option</th><th>Verdict</th><th>Why</th></tr>
+<tr><td>A. Lambda → KMS-encrypt fields inline</td><td>❌</td><td>Works, but <b>encryption ≠ tokenization</b> (encrypted data can be decrypted; tokenization separates the data).</td></tr>
+<tr><td><b>B. Lambda reads EFS, replaces each field with a random string, encrypts the plaintext with KMS, stores in <b>DynamoDB</b> keyed by the string</b></td><td>✅</td><td>Near-real-time <b>tokenization/pseudonymization</b>; Lambda can mount EFS when in the VPC.</td></tr>
+<tr><td>C. EMR + KMS inline</td><td>❌</td><td>No tokenization, and EMR is asynchronous (not "as soon as possible").</td></tr>
+<tr><td>D. AWS Batch job (same flow as B)</td><td>❌</td><td>Batch is not near real-time.</td></tr></tbody></table></div></div>
+<div class="callout tip"><strong>Exam tip</strong><div><b>Shortcut:</b> If you can eliminate EMR because it's not real-time, you can also eliminate Batch.</div></div>
+</div></details>
+
+<details class="topic" open=""><summary><span class="no">4.7</span><span>Prepare for security events</span><span class="time">10m</span></summary>
+<div class="inside">
+<div class="callout key"><strong>Key idea</strong><div><b>Principle:</b> Have <b>incident-management &amp; investigation policies</b> that match your org; <b>run incident-response simulations</b>; use <b>automation</b> to speed up <b>detection, investigation, recovery</b>. (Easy in AWS: resources are virtual, no upfront hardware, destroy when done.)</div></div>
+<div class="table-wrap"><table><tbody><tr><th>Phase</th><th>Goal</th><th>Tools / actions</th></tr>
+<tr><td><b>1. PREVENT</b></td><td>Policies, guardrails, security features</td><td><b>Separate VPCs</b> (still one account = account compromise hits all) → <b>separate AWS accounts</b> (real isolation, more overhead) → <b>Organizations</b>: OUs, <b>SCPs, Firewall Manager</b>. <b>Config</b> (inventory), <b>CloudFormation templates</b>, <b>Systems Manager</b>, <b>Network Analyzer, IAM Access Analyzer, Security Hub, Config</b> to find/track/prioritise risks.</td></tr>
+<tr><td><b>2. RECOGNIZE</b></td><td>Monitor &amp; audit; baseline normal → spot abnormal</td><td><b>CloudWatch</b> (baselines, threshold alerts), <b>GuardDuty, WAF</b>, <b>VPC Flow Logs</b> — <i>and an analysis capability</i> (logs nobody analyses are useless). Notify via <b>AWS Chatbot</b>, <b>SNS</b> (text/ticket/Slack; email is the least effective).</td></tr>
+<tr><td><b>3. MITIGATE</b></td><td>Scale, isolate, delete, repair, re-provision</td><td><b>Quarantine security group</b> (no inbound/outbound), <b>revoke IAM role sessions</b>, <b>rotate access keys</b>, <b>rotate/disable KMS backing keys</b>, keep forensic data: <b>EBS snapshot / AMI without reboot</b>, <b>S3</b>, <b>CloudWatch Logs</b>/CloudTrail.</td></tr></tbody></table></div>
+<div class="callout key"><strong>Key idea</strong><div><b>It's a loop:</b> learnings from <b>mitigate</b> feed back into <b>prevent</b>.</div></div>
+<div class="callout memory"><strong>Memory hook</strong><div><b>Hook:</b> <b>P-R-M</b> — "<b>P</b>repare, <b>R</b>ecognise, <b>M</b>itigate (then loop)".</div></div>
+</div></details>
+
+<details class="topic" open=""><summary><span class="no">4.8</span><span>Question Breakdown 3 — compromised EC2</span><span class="time">4m</span></summary>
+<div class="inside">
+<div class="card"><h3>Question breakdown</h3><p><b>Scenario:</b> AWS emailed an <b>abuse notice</b> to the root account (you have <b>24 hours</b> to act). A compromised EC2 instance must stop all activity <b>without affecting the running OS or other workloads</b>.</p>
+<div class="table-wrap"><table><tbody><tr><th>Option</th><th>Verdict</th><th>Why</th></tr>
+<tr><td>A. <b>New SG with no rules, <u>replace</u> the instance's SG</b></td><td>✅</td><td>Isolates only that instance. <b>Replace</b> because with several SGs on one ENI the <b>most permissive wins</b>.</td></tr>
+<tr><td>B. Same SG but <b>attach</b> (in addition)</td><td>❌</td><td>Most permissive rule wins → no effect.</td></tr>
+<tr><td>C. NACL block all outbound</td><td>❌</td><td>Partial; <b>big blast radius</b> (whole subnet).</td></tr>
+<tr><td>D. NACL block inbound &amp; outbound</td><td>❌</td><td>Better isolation but still hits every resource in the subnet.</td></tr></tbody></table></div></div>
+<div class="callout trap"><strong>Exam trap</strong><div><b>Trap:</b> NACL = subnet-wide blast radius. SG swap = surgical.</div></div>
+</div></details>
+
+<h2>Quick recall</h2>
+<details class="qa"><summary>4 data classes?</summary><div class="inside">Public, Private, Internal, Confidential.</div></details>
+<details class="qa"><summary>Which AWS services never store data at rest (no at-rest encryption talk)?</summary><div class="inside">CloudFront and ALB (they terminate/re-encrypt TLS as reverse proxies).</div></details>
+<details class="qa"><summary>S3 Replication prerequisites?</summary><div class="inside">Versioning on source + destination; an IAM role.</div></details>
+<details class="qa"><summary>S3 "most secure" encryption?</summary><div class="inside">Client-side encryption (you own the whole chain of trust).</div></details>
+<details class="qa"><summary>Why is a bastion still an anti-pattern?</summary><div class="inside">You still perform manual actions directly on the resource holding the data. Use Systems Manager (+ interface endpoint).</div></details>
+<details class="qa"><summary>Anonymization vs pseudonymization?</summary><div class="inside">Anonymization = one-way hash. Pseudonymization = split identifying data across objects.</div></details>
+<details class="qa"><summary>Streams vs Firehose?</summary><div class="inside">Streams: shards + your consumers (KCL). Firehose: managed delivery to targets with transform/convert/compress.</div></details>
+<details class="qa"><summary>Tokenization vs encryption?</summary><div class="inside">Encryption is reversible by key holders; tokenization replaces data with a token and stores the real value elsewhere.</div></details>
+<details class="qa"><summary>Incident response cycle?</summary><div class="inside">Prevent → Recognize → Mitigate → (learn) → Prevent.</div></details>
+<details class="qa"><summary>Quarantine an EC2 instance surgically?</summary><div class="inside">Replace its SG with an empty SG (no inbound/outbound). Snapshot/AMI (no reboot) for forensics.</div></details>
+<details class="qa"><summary>Which Macie data source?</summary><div class="inside">S3 buckets/prefixes: classifies data, reads CloudTrail + access logs + config.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>7. Scheduler + Drain | Kubernetes simulation lab</title>
+<link rel="stylesheet" href="../../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../../shared/common.js"></script>
+</head>
+<body class="wide">
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Workloads</p>
+<h1>Scheduler + Drain: study notes</h1>
+</header>
+<p>Scheduler do kaam karta hai. <b>Filter</b>: jin nodes par Pod chal hi nahi sakta unhe hatao. <b>Score</b>: bache hue nodes ko number do aur sabse accha chuno. Scheduler <i>requests</i> dekhta hai, asli use nahi. Isliye node khaali dikhe tab bhi Pod <code>Pending</code> reh sakta hai.</p>
+<div class="table-wrap"><table><thead><tr><th>Tool</th><th>Matlab</th></tr></thead>
+<tbody><tr><td><code>nodeSelector</code>, node affinity</td><td>Pod is node ko chahta hai</td></tr>
+<tr><td>taint aur toleration</td><td>Node Pods ko door rakhta hai, toleration ijazat hai</td></tr>
+<tr><td>pod anti-affinity, topology spread</td><td>Copies ko alag nodes ya zones mein phailao</td></tr></tbody></table></div>
+<p>Toleration sirf ijazat hai, bulawa nahi. Pod ko usi node par bhejna hai to affinity bhi lagao.</p>
+<p>Node ki maintenance:</p>
+<figure class="code"><pre><code>kubectl drain node1 --ignore-daemonsets --delete-emptydir-data
+kubectl uncordon node1</code></pre></figure>
+<p><code>--delete-emptydir-data</code> temporary data mita deta hai, isliye pehle check karo. PodDisruptionBudget drain ko rokta hai agar bahut kam copies bachengi.</p>
+<h2>Khud socho</h2>
+<ol class="numbered tasks">
+<li><p>Drain aage nahi badh raha. Kya check karoge?</p>
+<details class="answer-box"><summary>Jawab dekho</summary><p>PodDisruptionBudget. Agar <code>minAvailable</code> replicas ke barabar hai to koi Pod hat nahi sakta. Replicas badhao ya budget theek karo.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="scheduler" data-title="Simulation">
+<header class="page-head">
+<p class="where">Workloads</p>
+<h1>Scheduler: Pod ko kaun si node milegi</h1>
+</header>
+<div class="grid"><div class="card"><h3>Ek line mein</h3><p>Scheduler har naye Pod ke liye sabse sahi node chunta hai: pehle chhaanta hai, phir number deta hai.</p></div><div class="card"><h3>Roz ki zindagi mein</h3><p>Hotel receptionist: pehle dekhta hai kaun se kamre khali aur aapki zaroorat (AC, ground floor) wale hain, phir sabse achha deta hai.</p></div><div class="card"><h3>Kyun zaroori</h3><p>Pending Pods ka 90% kaaran yahin: requests, taints, selectors.</p></div></div>
+<p>Neeche 3 nodes hain: <b>node-1</b> (4 CPU, 8Gi, disk=hdd), <b>node-2</b> (2 CPU, 4Gi, disk=ssd), <b>node-3</b> (8 CPU, 16Gi, gpu=true, taint). Pod ki requests chuno aur dekho Filter → Score → Bind. Pehle <b>Demo: 6 Pods</b> chalao, phir khud experiment karo (jaise 4000m CPU mango, ya gpu taint tolerate kiye bina gpu=true selector do).</p>
+<div id="sch-root"></div>
+<div class="grid">
+  <div class="card"><h3>Scheduler sirf "requests" dekhta hai</h3><p>Node par asli CPU kitni use ho rahi hai, wo scheduler ko nahi dikhta. Wo sirf Pods ke <b>requests ka jod</b> allocatable ke saath tolta hai. Isliye requests bahut badi rakho to node "full" dikhegi jabki asli use 10% ho (resource waste). Bahut chhoti rakho to node overload hogi.</p></div>
+  <div class="card"><h3>Requests vs Limits</h3><p><b>Request</b>: kam se kam itna chahiye (scheduling + guarantee). <b>Limit</b>: isse zyada nahi.</p><p><b>CPU limit</b> paar karna: throttle (dheema). <b>Memory limit</b> paar karna: <b>OOMKilled</b>.</p></div>
+  <div class="card"><h3>QoS classes (eviction order)</h3><p><b>Guaranteed</b>: har container ke cpu+memory ke requests = limits. Sabse safe.</p><p><b>Burstable</b>: kuch requests/limits set, barabar nahi.</p><p><b>BestEffort</b>: kuch bhi set nahi. Node par pressure aaye to <b>pehle yehi evict</b> hote hain.</p></div>
+  <div class="card"><h3>Placement ke aur tareeke</h3><p><b>nodeSelector</b>: simple label match. <b>Node affinity</b>: required/preferred rules, zyada expressive. <b>Pod (anti-)affinity</b>: "in Pods ke saath/door". <b>topologySpreadConstraints</b>: zones/nodes mein barabar failao.</p><p><b>Taint (node par) + Toleration (Pod par)</b>: node kehti hai "mujh par mat aao jab tak ye toleration na ho". Effects: NoSchedule, PreferNoSchedule, NoExecute (maujooda Pods bhi nikalta hai).</p></div>
+  <div class="card"><h3>Pending ka sabse common karan</h3><p><code>0/N nodes are available: ...</code> message mein har reason ki ginti hoti hai: Insufficient cpu/memory, untolerated taint, node affinity mismatch, PVC bind nahi, port conflict. Scheduler poora <b>preemption</b> bhi try karta hai: zyada priority wale Pod ke liye kam priority wale Pods nikal sakta hai (PriorityClass).</p></div>
+  <div class="card"><h3>Node drain / cordon</h3><p><code>kubectl cordon node-1</code>: nayi scheduling band (purane Pods chalte rahenge). <code>kubectl drain node-1</code>: cordon + Pods ko gracefully nikalna (maintenance se pehle). PodDisruptionBudget ensure karta hai ki ek saath zyada Pods na nikalein.</p></div>
+</div>
+<h2>Scene: node maintenance bina downtime</h2>
+<div id="drain-scene"></div>
+<h2>Taint effects ek nazar mein</h2>
+<div class="table-wrap"><table><tbody><tr><th>Effect</th><th>Naye Pods</th><th>Pehle se chal rahe Pods</th></tr>
+  <tr><td>NoSchedule</td><td>Bina toleration nahi aayenge</td><td>Chalte rahenge</td></tr>
+  <tr><td>PreferNoSchedule</td><td>Koshish karega na aayein (soft)</td><td>Chalte rahenge</td></tr>
+  <tr><td>NoExecute</td><td>Nahi aayenge</td><td>Bina toleration nikal diye jayenge (tolerationSeconds tak ruk sakte)</td></tr>
+</tbody></table></div>
+<figure class="code"><pre><code>kubectl taint nodes node-3 gpu=true:NoSchedule     <span class="cm"># lagao</span>
+kubectl taint nodes node-3 gpu=true:NoSchedule-    <span class="cm"># hatao (aakhri "-")</span>
+<span class="cm"># Pod mein:</span>
+tolerations:
+- {key: gpu, operator: Equal, value: "true", effect: NoSchedule}</code></pre></figure>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../../shared/study.js"></script>
+<script src="../engine.js"></script>
+<script src="../scenes.js"></script>
+<script src="../glossary.js"></script>
+<script src="../mount.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

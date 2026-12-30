@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>Lesson 5: Automated Recovery &amp; Testing | AWS SAA-C03 full notes</title>
+<link rel="stylesheet" href="../../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="l5" data-title="Study notes">
+<header class="page-head">
+<p class="where">Module 3: Design Resilient Architectures (26% of the exam)</p>
+<h1>Lesson 5: Automated Recovery &amp; Testing</h1>
+<p class="lead">Reliability pillar principles <b>1: Automatically recover from failure</b> and <b>2: Test recovery procedures</b> — monitoring pipeline, business-continuity vocabulary, and the <b>4 DR patterns</b>.</p>
+</header>
+<div class="card"><h3>Goals</h3><ul><li>Explain KPI-driven automation and the 4 monitoring phases: <b>Generate → Aggregate → Process → Store &amp; Analyze</b>.</li><li>Define BC, DR, <b>RTO, RPO</b> and compare <b>Backup &amp; Restore, Pilot Light, Warm Standby, Active-Active</b>.</li></ul></div>
+
+<details class="topic" open=""><summary><span class="no">5.1</span><span>Automatically recover from failure — Part 1 (Generate &amp; Aggregate)</span><span class="time">9m</span></summary>
+<div class="inside">
+<div class="callout key"><strong>Key idea</strong><div><b>Principle (4 parts):</b> ① monitor <b>KPIs</b> and trigger automation when a threshold is breached; ② KPIs must measure <b>business value</b> (revenue, user experience), <u>not</u> technical stats like average CPU; ③ automatic notification/tracking of failures and automated recovery that works around or repairs failure; ④ with sophistication, <b>anticipate and fix failures before they occur</b>.</div></div>
+<div class="callout trap"><strong>Exam trap</strong><div><b>Pillar conflict:</b> Reliability nudges you to <b>over-provision slightly</b> to absorb failure; Performance Efficiency says provision <b>exactly</b> what demand needs.</div></div>
+<h3>4 phases of monitoring</h3>
+<p><b>Phase 1 — GENERATE</b> metrics &amp; events</p>
+<ul><li><b>CloudWatch</b>: EC2 default metrics (+ custom), ECS container metrics, <b>ELB</b> (latency, requests/sec), <b>RDS</b> (generic + engine-specific).</li>
+<li><b>CloudWatch agent</b> on EC2 adds <b>memory &amp; disk</b> (not default) + custom metrics. Needs an <b>IAM role</b> on the instance + connectivity to CloudWatch API via <b>IGW</b>/<b>NAT</b> or a private <b>Interface endpoint</b>.</li>
+<li>Agent on <b>on-prem servers</b>: needs <b>static credentials</b> (no role); reach CloudWatch over internet, or via <b>Direct Connect / VPN + interface endpoint</b>.</li>
+<li><b>Personal Health Dashboard</b> (AWS Health): not really a service — reports on <b>AWS hardware/service outages</b>, hardware retirement, hypervisor reboots, storage maintenance affecting <i>your</i> resources.</li></ul>
+<p><b>Phase 2 — AGGREGATE</b> — send logs to <b>CloudWatch Logs</b> from: <b>CloudTrail</b>, <b>API Gateway</b> (access/execution logs), <b>ECS containers</b>, <b>Lambda</b> (default), <b>RDS/Aurora</b> (if configured), <b>Systems Manager Run Command output</b> (e.g. 5,000 instances → one log group), <b>EC2</b> (CloudWatch agent).</p>
+</div></details>
+
+<details class="topic" open=""><summary><span class="no">5.2</span><span>Automatically recover from failure — Part 2 (Process, Store &amp; Analyze)</span><span class="time">7m</span></summary>
+<div class="inside">
+<p><b>Phase 3 — PROCESS</b></p>
+<ul><li><b>SNS</b>: email (use a distribution list), <b>HTTP/S</b> endpoint (e.g. create Jira ticket), <b>SMS</b> to on-call. These are <u>manual</u> mitigation.</li>
+<li><b>Automate</b>: <b>CloudWatch alarm → Auto Scaling</b> action, or <b>alarm → Lambda</b> (custom business logic).</li></ul>
+<p><b>Phase 4 — STORE &amp; ANALYZE</b></p>
+<ul><li>Log group <b>retention</b> (expire after N days). <b>CloudWatch Logs Insights</b> = SQL-like queries → turn into metrics → alarms.</li>
+<li><b>Subscription</b> to <b>Kinesis Data Firehose</b> → S3 / Redshift / OpenSearch (with optional transformation). Direct subscription to <b>OpenSearch</b> also possible (no buffer/transform).</li>
+<li><b>Export to S3</b> from a log group is <b>on-demand only</b>; for <b>continuous</b> delivery use <b>Firehose subscription</b>.</li></ul>
+<h3>Build it: CloudWatch Logs → Firehose → S3</h3>
+<ol class="numbered"><li>Create the <b>S3 bucket</b>.</li><li>IAM role A: trust = <b>Firehose</b>, permission = write to the bucket.</li><li>Create <b>Firehose delivery stream</b> (role A ARN + bucket ARN).</li><li>IAM role B: trust = <b>CloudWatch Logs</b>, permission = put into the delivery stream.</li><li>Create a <b>subscription filter</b> on the log group (role B ARN + stream ARN).</li><li>Delivery follows Firehose <b>buffer size/time</b>; optionally analyse with <b>Kinesis Data Analytics (SQL)</b>.</li></ol>
+<div class="callout memory"><strong>Memory hook</strong><div><b>Hook:</b> <b>G-A-P-S</b> = <b>G</b>enerate · <b>A</b>ggregate · <b>P</b>rocess · <b>S</b>tore/analyse.</div></div>
+</div></details>
+
+<details class="topic" open=""><summary><span class="no">5.3</span><span>Question Breakdown 1 — monitoring a private app (select two)</span><span class="time">5m</span></summary>
+<div class="inside">
+<div class="card"><h3>Question breakdown</h3><p><b>Scenario:</b> Internal app on EC2 in a private subnet listening on <b>port 8080</b>. Monitoring will compute availability for business continuity and <b>automated failover</b>. Choose <b>two</b> recommendations that are the <b>most reliable</b>.</p>
+<div class="table-wrap"><table><tbody><tr><th>Option</th><th>Verdict</th><th>Why</th></tr>
+<tr><td>A. Cron script every minute → custom CloudWatch metric</td><td>❌</td><td>Works, but a cron'd shell script isn't the most reliable.</td></tr>
+<tr><td>B. CloudWatch agent pushes a metric testing the listener</td><td>❌</td><td>Agent has no built-in listener test (needs third-party tooling).</td></tr>
+<tr><td><b>C. CloudWatch Synthetics canary</b> to test the port</td><td>✅</td><td>Canary = Lambda deployed in your VPC; tests via TCP/HTTP; more reliable than cron.</td></tr>
+<tr><td><b>D. CloudWatch alarm → Route 53 health check using the alarm</b></td><td>✅</td><td>Route 53 health checks can be driven by a <b>CloudWatch alarm</b> (works for private resources).</td></tr>
+<tr><td>E. Route 53 health check using the metric directly</td><td>❌</td><td>Health checks accept <b>alarms</b>, not raw metrics.</td></tr></tbody></table></div></div>
+<div class="callout key"><strong>Key idea</strong><div><b>Fact:</b> Route 53 health check source = endpoint, other health checks (calculated), or <b>CloudWatch alarm</b> — never a bare metric.</div></div>
+</div></details>
+
+<details class="topic" open=""><summary><span class="no">5.4</span><span>Test recovery procedures — Part 1 (definitions, Backup &amp; Restore, Pilot Light)</span><span class="time">10m</span></summary>
+<div class="inside">
+<div class="callout key"><strong>Key idea</strong><div><b>Principle:</b> On-prem, testing proves the workload works but rarely validates <b>recovery</b> (expensive; how do you fail back?). In AWS you can <b>test failures and validate recovery</b>, even with <b>temporary resources</b>; use automation to simulate failures or <b>recreate past failures</b> (keep forensic evidence!). Exposes failure paths before real failures → lower risk.</div></div>
+<h3>Vocabulary</h3>
+<div class="table-wrap"><table><tbody><tr><th>Term</th><th>Meaning</th></tr>
+<tr><td><b>Business Continuity (BC)</b></td><td>Keep the business functional in some capacity during/after a critical incident; includes security incident response. <u>Not</u> the same as DR.</td></tr>
+<tr><td><b>Disaster Recovery (DR)</b></td><td>Save &amp; recover <b>data and business processes</b> during/after an incident; feeds the BC plan.</td></tr>
+<tr><td><b>RTO</b> (Recovery Time Objective)</td><td><b>Max acceptable delay</b> between interruption and restoration (seconds→days).</td></tr>
+<tr><td><b>RPO</b> (Recovery Point Objective)</td><td><b>Max acceptable time since the last recovery point</b> (data loss window) → about backups.</td></tr></tbody></table></div>
+<div class="callout memory"><strong>Memory hook</strong><div><b>Hook:</b> RTO = "Time to <b>T</b>ake back up". RPO = "<b>P</b>oint = how far back is my data".</div></div>
+<p>Lower RTO/RPO → <b>higher cost &amp; overhead</b>. Moving left→right: Backup &amp; Restore → Pilot Light → Warm Standby → Active-Active increases cost, complexity, and readiness.</p>
+<h3>1) Backup &amp; Restore (cheapest, slowest)</h3>
+<ul><li><b>Prepare:</b> get data into AWS as point-in-time backups — <b>Storage Gateway (File Gateway)</b>, <b>Snowball</b>, or manual copy to <b>S3</b>; build <b>AMIs</b>; pre-create <b>VPC</b> infrastructure (cheap to keep, slow to make).</li>
+<li><b>Execute (disaster):</b> provision <b>load balancers + Route 53 DNS</b>, launch <b>EC2 from AMIs</b> + <b>RDS</b>, <b>restore data</b> (e.g. snapshot → EBS), instant DNS cutover (source is down), then set up <b>CI/CD (CodeBuild/CodeDeploy)</b> + monitoring (ideally via <b>CloudFormation/CDK</b>).</li>
+<li><b>RTO &lt; 24 hours · RPO: hours (can be days/weeks/months).</b></li></ul>
+<h3>2) Pilot Light</h3>
+<ul><li>Same prep <b>plus</b> pre-provision the <b>persistence tier</b> (e.g. <b>RDS</b>) and configure <b>continuous replication</b> from on-prem.</li>
+<li>Execute: <b>scale up compute + RDS</b>, <b>promote replica to primary</b>, DNS cutover, CI/CD &amp; monitoring.</li>
+<li><b>RTO: hours · RPO: minutes.</b></li></ul>
+</div></details>
+
+<details class="topic" open=""><summary><span class="no">5.5</span><span>Test recovery procedures — Part 2 (Warm Standby &amp; Active-Active)</span><span class="time">9m</span></summary>
+<div class="inside">
+<h3>3) Warm Standby</h3>
+<ul><li>Pilot-light steps + a <b>small, running, scaled-down full copy</b> of the app in AWS at the same time as on-prem (Auto Scaling at a <b>minimum</b>).</li>
+<li><b>DB replication challenge:</b> <b>RDS has no native two-way replication</b> (3rd-party like Oracle GoldenGate possible). Options: run the DB on <b>EC2</b> for two-way replication, <b>or</b> keep RDS with <b>one-way replication</b> and point the AWS app servers at the <b>on-prem DB</b> over VPN/Direct Connect (higher latency).</li>
+<li><b>Route 53 weighted routing</b>: most traffic on-prem, a small "trickle" to AWS (enough to exercise all workflows).</li>
+<li>Execute: <b>fully scale out</b> compute + DB (vertical RDS scaling can cause a brief interruption), set on-prem weight to <b>0</b> → traffic shifts; Auto Scaling absorbs load.</li>
+<li><b>RTO: minutes · RPO: seconds.</b></li></ul>
+<h3>4) Active-Active (really fault tolerance)</h3>
+<ul><li>Everything <b>fully scaled all the time</b> (RDS, app tier, load balancers) to handle full production load.</li>
+<li>Write-sync trick: app writes to a <b>message queue</b>; an async consumer writes to <b>both databases</b>.</li>
+<li>DNS: weighted or <b>health-check based</b> — if on-prem fails its health check, Route 53 fails over <b>automatically</b>, no human cutover.</li>
+<li><b>RTO: zero · RPO: near-zero.</b> Cost: <b>highest</b>, plus operational complexity.</li></ul>
+<div class="table-wrap"><table><tbody><tr><th>Pattern</th><th>RTO</th><th>RPO</th><th>Cost</th><th>AWS running before disaster</th></tr>
+<tr><td>Backup &amp; Restore</td><td>&lt;24 h</td><td>hours</td><td>$</td><td>Nothing (just backups/AMIs/VPC)</td></tr>
+<tr><td>Pilot Light</td><td>hours</td><td>minutes</td><td>$$</td><td>Replicated DB only</td></tr>
+<tr><td>Warm Standby</td><td>minutes</td><td>seconds</td><td>$$$</td><td>Scaled-down full stack</td></tr>
+<tr><td>Active-Active</td><td>~0</td><td>~0</td><td>$$$$</td><td>Full-scale stack</td></tr></tbody></table></div>
+<div class="callout memory"><strong>Memory hook</strong><div><b>Hook:</b> "Backup &amp; Restore = <i>cold</i>; Pilot Light = <i>just the flame (DB)</i>; Warm Standby = <i>small running copy</i>; Active-Active = <i>everything on</i>."</div></div>
+</div></details>
+
+<details class="topic" open=""><summary><span class="no">5.6</span><span>Question Breakdown 2 — cross-Region DynamoDB DR</span><span class="time">4m</span></summary>
+<div class="inside">
+<div class="card"><h3>Question breakdown</h3><p><b>Scenario:</b> Cross-Region recovery for a <b>DynamoDB table</b>; must be able to <b>recover deleted items</b> within a retention window. Source table has <b>DynamoDB Streams</b> (a log of <b>C</b>reate/<b>U</b>pdate/<b>D</b>elete).</p>
+<div class="table-wrap"><table><tbody><tr><th>Option</th><th>Verdict</th><th>Why</th></tr>
+<tr><td>A. <b>Global table</b> + DR Region</td><td>❌</td><td>Global tables <b>replicate deletes</b> too.</td></tr>
+<tr><td><b>B. Lambda triggered by the stream; propagate <u>only Create &amp; Update</u></b></td><td>✅</td><td>Deleted items stay in the remote table → recoverable.</td></tr>
+<tr><td>C. Lambda propagates <u>all</u> operations</td><td>❌</td><td>Equivalent to a global table; replicates deletes.</td></tr>
+<tr><td>D. EventBridge → Lambda → apply all events</td><td>❌</td><td>Same as C, plus unnecessary EventBridge (Lambda can use the stream directly).</td></tr></tbody></table></div></div>
+</div></details>
+
+<h2>Quick recall</h2>
+<details class="qa"><summary>What should KPIs measure?</summary><div class="inside">Business value (revenue, user experience), not raw technical metrics like CPU.</div></details>
+<details class="qa"><summary>Which metrics need the CloudWatch agent?</summary><div class="inside">Memory and disk (and custom/on-prem metrics).</div></details>
+<details class="qa"><summary>Personal Health Dashboard shows…</summary><div class="inside">AWS-side events impacting your resources: outages, retirements, hypervisor reboots, storage maintenance.</div></details>
+<details class="qa"><summary>Continuous logs CloudWatch → S3?</summary><div class="inside">Firehose subscription filter (export tasks are on-demand only).</div></details>
+<details class="qa"><summary>Alarm-driven automation targets?</summary><div class="inside">Auto Scaling, Lambda, SNS notifications.</div></details>
+<details class="qa"><summary>Define RTO / RPO.</summary><div class="inside">RTO: max downtime. RPO: max data-loss window since last recovery point.</div></details>
+<details class="qa"><summary>Order of DR patterns by cost?</summary><div class="inside">Backup &amp; Restore &lt; Pilot Light &lt; Warm Standby &lt; Active-Active.</div></details>
+<details class="qa"><summary>Pilot light vs warm standby?</summary><div class="inside">Pilot light: only DB replicated, compute off. Warm standby: scaled-down running stack serving a trickle of traffic.</div></details>
+<details class="qa"><summary>Does RDS support two-way replication natively?</summary><div class="inside">No.</div></details>
+<details class="qa"><summary>Route 53 health check sources?</summary><div class="inside">Endpoints, calculated checks, CloudWatch alarms (not raw metrics).</div></details>
+<details class="qa"><summary>DynamoDB Streams capture?</summary><div class="inside">Create, Update, Delete item changes.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

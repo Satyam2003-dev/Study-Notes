@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>21. Containers and Linux | Linux Fundamentals</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Module 4: Advanced Topics, lesson 21</p>
+<h1>Containers and Linux</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>A <b>container</b> is a normal Linux process wrapped in isolation (<b>namespaces</b> for what it sees, <b>cgroups</b> for what it can use). An <b>image</b> is the recipe/template; a <b>container</b> is a running copy.</p></div>
+<h2>After this lesson you can</h2>
+<ul>
+<li>Explain what a container is and what isolates it</li>
+<li>Run a service with a port and lasting data</li>
+<li>Build a small image of your own</li>
+</ul>
+<h2>A container is a process with walls</h2>
+<p>A container is an ordinary Linux process that the kernel shows a limited view. Namespaces give it its own process list, network, host name and file tree. Control groups limit CPU and memory. Nothing boots, which is why it starts so quickly. It also means a container uses the host's kernel, so its walls are thinner than those of a virtual machine.</p>
+<h2>Images, containers and data</h2>
+<p>An image is a stack of read-only layers. Starting a container adds one thin writable layer on top. Remove the container and that layer is gone. Anything worth keeping belongs in a volume.</p>
+<div class="table-wrap"><table><thead><tr><th>Option</th><th>Meaning</th></tr></thead>
+<tbody><tr><td><code>-d</code></td><td>Run in the background</td></tr>
+<tr><td><code>--name web</code></td><td>A name you can use later</td></tr>
+<tr><td><code>-p 8080:80</code></td><td>Host port 8080 leads to container port 80</td></tr>
+<tr><td><code>-v data:/var/lib/app</code></td><td>A named volume, managed for you</td></tr>
+<tr><td><code>-v ./site:/srv:Z</code></td><td>A host directory, labelled for SELinux</td></tr>
+<tr><td><code>-e KEY=value</code></td><td>An environment variable</td></tr>
+<tr><td><code>--rm</code></td><td>Remove the container when it stops</td></tr></tbody></table></div>
+<p>Rootless containers cannot use host ports below 1024 by default, so publish 8080 rather than 80.</p>
+<h2>When a container stops at once</h2>
+<p>A container lives as long as its main process. If that process ends, the container ends. Look at <code>podman ps -a</code> for the exit code and <code>podman logs name</code> for the reason. To look around inside, start a shell: <code>podman run --rm -it image sh</code>.</p>
+<h2>Building well</h2>
+<p>Each instruction in a Containerfile creates a layer, and unchanged layers come from the cache. Copy the dependency list and install it before you copy your own code, so a code change does not reinstall everything. Use a fixed version tag, keep secrets out of the image, and set <code>USER</code> so the program does not run as root.</p>
+<h2 id="l21-concepts">Key terms and facts</h2><ul><li><b>Container vs VM</b>: containers share the host kernel (tiny, start in seconds); VMs bring their own kernel (heavier, stronger isolation).</li><li><b>Image</b> (read-only layers) → run → <b>container</b> (adds a writable layer). Delete the container → its writable data is lost unless you use a <b>volume</b>.</li><li><b>Registry</b>: where images live (Docker Hub, quay.io, registry.access.redhat.com).</li><li><b>Podman</b> (RHEL default): daemonless, can run <b>rootless</b>, CLI is Docker-compatible (<code>alias docker=podman</code>). <b>Docker</b>: uses a root daemon (<code>dockerd</code>).</li><li><b>Port mapping</b> <code>-p hostport:containerport</code> exposes a service.</li><li><b>Volumes / bind mounts</b> <code>-v host:container</code> keep data. On SELinux systems add <code>:Z</code> (or <code>:z</code>) to label it.</li><li><b>Containerfile / Dockerfile</b>: text recipe to build your own image.</li><li><b>One container = one main process.</b> Containers are disposable (cattle, not pets).</li></ul>
+</section>
+
+<section class="page" id="commands" data-title="Commands">
+<header class="page-head">
+<p class="where">Module 4: Advanced Topics, lesson 21</p>
+<h1>Containers and Linux: commands</h1>
+</header>
+<div id="l21-cmds"></div><div>
+<details class="topic command" open=""><summary><code>podman pull / images</code><span class="what">Get and list images</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">podman</span> pull docker.io/library/nginx
+<span class="b">podman</span> images
+<span class="b">podman</span> search nginx
+<span class="b">podman</span> rmi nginx</code></pre></figure><div class="callout tip"><strong>Tip</strong>Replace <code>podman</code> with <code>docker</code> if using Docker.</div></div></details>
+<details class="topic command" open=""><summary><code>podman run</code><span class="what">Create + start a container</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">podman</span> run hello-world
+<span class="b">podman</span> run <span class="f">-d</span> <span class="f">--name</span> web <span class="f">-p</span> 8080:80 nginx       <span class="cm"># detached, port map</span>
+<span class="b">podman</span> run <span class="f">-it</span> <span class="f">--rm</span> ubuntu bash                   <span class="cm"># interactive, auto-delete</span>
+<span class="b">podman</span> run <span class="f">-d</span> <span class="f">-e</span> MYSQL_ROOT_PASSWORD=pass <span class="f">--name</span> db mariadb
+<span class="b">podman</span> run <span class="f">-d</span> <span class="f">-v</span> /srv/data:/data:Z <span class="f">--name</span> app myimage
+<span class="b">podman</span> run <span class="f">-d</span> <span class="f">--restart=always</span> <span class="f">--name</span> web nginx</code></pre></figure><div class="callout tip"><strong>Tip</strong><code>-d</code> background • <code>-it</code> interactive terminal • <code>--rm</code> clean up • <code>-p</code> ports • <code>-v</code> volume • <code>-e</code> env var.</div></div></details>
+<details class="topic command" open=""><summary><code>podman ps</code><span class="what">List containers</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">podman</span> ps          <span class="cm"># running</span>
+<span class="b">podman</span> ps <span class="f">-a</span>       <span class="cm"># all incl. stopped</span></code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>podman stop/start/restart</code><span class="what">Control</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">podman</span> stop web
+<span class="b">podman</span> start web
+<span class="b">podman</span> restart web
+<span class="b">podman</span> kill web</code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>podman rm</code><span class="what">Delete containers</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">podman</span> rm web
+<span class="b">podman</span> rm <span class="f">-f</span> web           <span class="cm"># force (running)</span>
+<span class="b">podman</span> container prune      <span class="cm"># remove all stopped</span></code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>podman logs</code><span class="what">Container output</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">podman</span> logs web
+<span class="b">podman</span> logs <span class="f">-f</span> <span class="f">--tail</span> 50 web</code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>podman exec</code><span class="what">Run a command inside</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">podman</span> exec <span class="f">-it</span> web bash
+<span class="b">podman</span> exec web ls /usr/share/nginx/html</code></pre></figure><div class="callout tip"><strong>Tip</strong>Get a shell in a running container.</div></div></details>
+<details class="topic command" open=""><summary><code>podman inspect / stats / top</code><span class="what">Details &amp; usage</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">podman</span> inspect web
+<span class="b">podman</span> inspect <span class="f">-f</span> <span class="s">'{{.NetworkSettings.IPAddress}}'</span> web
+<span class="b">podman</span> stats
+<span class="b">podman</span> top web</code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>podman build</code><span class="what">Build your image</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">podman</span> build <span class="f">-t</span> myapp:1.0 .
+<span class="b">podman</span> tag myapp:1.0 quay.io/me/myapp:1.0
+<span class="b">podman</span> push quay.io/me/myapp:1.0
+<span class="b">podman</span> login quay.io</code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>podman volume / network</code><span class="what">Persistent data &amp; networks</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">podman</span> volume create data
+<span class="b">podman</span> volume ls
+<span class="b">podman</span> network ls</code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>podman cp</code><span class="what">Copy files in/out</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">podman</span> cp index.html web:/usr/share/nginx/html/
+<span class="b">podman</span> cp web:/etc/nginx/nginx.conf .</code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>podman system prune</code><span class="what">Clean everything unused</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">podman</span> system prune <span class="f">-a</span></code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>Run as systemd service</code><span class="what">Start container at boot</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="cm"># Modern way (Quadlet): put a .container file in ~/.config/containers/systemd/ or /etc/containers/systemd/</span>
+<span class="cm"># Older way:</span>
+<span class="b">podman</span> generate systemd <span class="f">--name</span> web <span class="f">--files</span> <span class="f">--new</span>
+<span class="b">systemctl</span> <span class="f">--user</span> enable <span class="f">--now</span> container-web.service</code></pre></figure><div class="callout tip"><strong>Tip</strong>Rootless users: <code>loginctl enable-linger $USER</code>.</div></div></details>
+<details class="topic command" open=""><summary><code>docker (if installed)</code><span class="what">Same commands, daemon-based</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="su">sudo</span> <span class="b">systemctl</span> enable <span class="f">--now</span> docker
+<span class="su">sudo</span> <span class="b">usermod</span> <span class="f">-aG</span> docker alice     <span class="cm"># run docker without sudo (security risk: = root)</span>
+<span class="b">docker</span> run <span class="f">-d</span> <span class="f">-p</span> 80:80 nginx</code></pre></figure></div></details>
+</div>
+<h2>Containerfile / Dockerfile</h2>
+<figure class="code"><figcaption><span>Containerfile / Dockerfile</span></figcaption><pre><code>FROM docker.io/library/ubuntu:24.04
+RUN apt-get update &amp;&amp; apt-get install -y nginx &amp;&amp; rm -rf /var/lib/apt/lists/*
+COPY index.html /var/www/html/
+EXPOSE 80
+CMD ["nginx", "-g", "daemon off;"]
+
+<span class="cm"># build:  podman build -t mysite .</span>
+<span class="cm"># run:    podman run -d -p 8080:80 mysite</span></code></pre></figure>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Module 4: Advanced Topics, lesson 21</p>
+<h1>Containers and Linux: practice</h1>
+<p class="lead">Try each task in a virtual machine first. Then open the solution.</p>
+</header>
+<h2>Tasks</h2>
+<ol class="numbered tasks">
+<li><p>Serve a local folder with nginx on port 8080 and check it.</p>
+<details class="answer-box"><summary>Show a solution</summary><p><code>podman run -d --name web -p 8080:80 -v ./site:/usr/share/nginx/html:Z docker.io/library/nginx</code>, then <code>curl localhost:8080</code></p></details></li>
+<li><p>Stop and remove the container, then remove unused images.</p>
+<details class="answer-box"><summary>Show a solution</summary><p><code>podman rm -f web</code>, then <code>podman image prune -a</code>. The second command removes every image without a container.</p></details></li>
+</ol>
+<h2 id="l21-use">Where you will use this</h2>
+<ul><li>Test software without installing: <code>podman run -it --rm python:3 python</code>.</li><li>Run a web server quickly: <code>podman run -d -p 8080:80 nginx</code> then <code>curl localhost:8080</code>.</li><li>Run a database for a project with data kept: <code>podman run -d -v dbdata:/var/lib/mysql ... mariadb</code>.</li><li>Package your app so it runs the same everywhere: write Containerfile → <code>build</code> → <code>push</code>.</li></ul>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Module 4: Advanced Topics, lesson 21</p>
+<h1>Containers and Linux: quick revision</h1>
+</header>
+<div class="callout memory" id="l21-mem"><strong>Memory tricks</strong><ul><li><b>Image = class / recipe; Container = object / cake.</b></li><li><code>run</code> flags: <b>d</b>etach, <b>i</b>nteractive <b>t</b>ty, <b>p</b>ort, <b>v</b>olume, <b>e</b>nv, <code>--rm</code>, <code>--name</code>.</li><li>Container data disappears with the container → <b>use volumes</b>.</li><li>Can't reach it? Check <code>-p</code> mapping, firewall, and <code>podman logs</code>.</li></ul></div>
+<div class="callout trap"><strong>Common mistakes</strong><ul><li>Storing important data inside the container only.</li><li>Forgetting <code>-p</code> and wondering why the port is closed.</li><li>SELinux denial on bind mount → add <code>:Z</code>.</li><li>Giving users <code>docker</code> group access (it is effectively root).</li></ul></div>
+<h2 id="l21-quiz">Self-check</h2>
+<details class="qa"><summary>Image vs container?</summary><div class="inside">Image = read-only template; container = running instance of it.</div></details>
+<details class="qa"><summary>Run nginx in background on host port 8080?</summary><div class="inside"><code>podman run -d -p 8080:80 nginx</code></div></details>
+<details class="qa"><summary>Get a shell inside a running container?</summary><div class="inside"><code>podman exec -it NAME bash</code></div></details>
+<details class="qa"><summary>How to keep data after deleting a container?</summary><div class="inside">Use volumes / bind mounts.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="../recall.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

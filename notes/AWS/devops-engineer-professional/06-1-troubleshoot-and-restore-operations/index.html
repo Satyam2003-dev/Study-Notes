@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>6.1 Troubleshoot and restore operations | AWS DevOps Engineer Professional</title>
+<link rel="stylesheet" href="../../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="t6-1" data-title="Study notes">
+<header class="page-head">
+<p class="where">Lesson 6, video 6.1, 7m 51s</p>
+<h1>Troubleshoot and restore operations</h1>
+</header>
+<div class="callout key"><strong>In short</strong><p>Suspect humans and changes first, do not assume, look at data, load test, log a lot, and use Linux tools such as strace as a last resort.</p></div>
+<h2>Key points</h2>
+<ul>
+<li><strong>Humans first.</strong> Machines rarely fail alone. Ask: <strong>did we just release a new version?</strong> Check source control. <strong>Did someone change production</strong> (SSH, console)?</li>
+<li>Start <strong>skeptically</strong>: who did what, what changed?</li>
+<li>Ask the person where <strong>not</strong> to look. The thing they are most confident is the cause is the first thing to check. Humans are poor at troubleshooting; machines and data are better.</li>
+<li><strong>Do not assume.</strong> Look at <strong>logs, metrics and the last release</strong>. Take 5–10 minutes to survey before taking a corrective action that could make it worse.</li>
+<li><strong>Load test the problem</strong> (Loader.io, Locust in Python). A mechanic who drives round the block will not hear the rattle at low speed. Exercising at scale reveals missing servers, inefficient code, a missing library, or a home-made load balancer with one of three nodes always offline.</li>
+<li><strong>You can never log enough</strong>, especially early on. Rich context in log lines pays off.</li>
+<li><strong>Linux skills:</strong> <strong>strace</strong> attaches to a process and shows file operations. A Python launch making about 60,000 file operations on a network path nearly killed a file server; limiting the search path cut launch from ~60 s to sub-second.</li>
+<li><strong>Anomaly detection:</strong> in a normal distribution events about <strong>three standard deviations</strong> from the median are very rare. If a server's median response is 200 ms and one takes 20 s, that is a flag you can act on automatically.</li>
+</ul>
+<h2>Understand it</h2>
+<p>Restore first, explain later. During an outage, returning to the last good version is usually faster than finding the cause. Save the evidence, such as logs and a snapshot, before you replace a broken machine.</p>
+<p>A calm order: note when it began, list what changed shortly before, find which layer shows the first error, test one idea at a time, and write everything down. Afterwards hold a review without blame. Ask why the system allowed the mistake, and leave with a few actions that have owners.</p>
+<h2>Picture it</h2>
+<h3>Troubleshooting order</h3><div class="flow"><span>What changed? Who did what?</span><span>Do not assume: read logs and metrics</span><span>Load test to reproduce</span><span>More logging</span><span>strace as last resort</span></div>
+<div class="callout memory"><strong>Memory hook</strong><p><b>CHANGE → DATA → LOAD → STRACE</b></p><p>Check what changed, read the data, load-test it, and only then reach for strace.</p></div>
+<div class="callout trap"><strong>Exam traps</strong><ul>
+<li>Do not jump to 'I know what it is'. Spend a few minutes on data first.</li>
+<li>The most confident suspect is the first one to verify, not to trust.</li>
+</ul></div>
+<h2>Think it through</h2>
+<ol class="numbered tasks">
+<li><p>Errors began at 14:05. How do you find what changed, on AWS?</p>
+<details class="answer-box"><summary>Show the answer</summary><p>Check the deployment history in CodePipeline or CodeDeploy, CloudTrail for API calls between 13:45 and 14:05, and the AWS Config timeline of the affected resource.</p></details></li>
+</ol>
+<h2>Quick check</h2>
+<details class="qa"><summary>First troubleshooting question?</summary><div class="inside">What changed, or who did what? Did a new release go out?</div></details>
+<details class="qa"><summary>Why load test while troubleshooting?</summary><div class="inside">Some problems only appear under production-like load.</div></details>
+<details class="qa"><summary>What does strace help you see?</summary><div class="inside">File operations and system activity of a process.</div></details>
+<details class="qa"><summary>What does a value three standard deviations away signal?</summary><div class="inside">A rare event, so something may be wrong.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>5.2 Optimise cost through automation | AWS DevOps Engineer Professional</title>
+<link rel="stylesheet" href="../../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="t5-2" data-title="Study notes">
+<header class="page-head">
+<p class="where">Lesson 5, video 5.2, 5m 52s</p>
+<h1>Optimise cost through automation</h1>
+</header>
+<div class="callout key"><strong>In short</strong><p>Scale automatically with rules, and mix a steady on-demand baseline with cheaper spot capacity for bursts. Spot is 70–90% cheaper but may not always be available.</p></div>
+<h2>Key points</h2>
+<ul>
+<li><strong>Elasticity rules:</strong> at <strong>75% CPU</strong> spin up an instance; at about <strong>50%</strong> (video) scale back down.</li>
+<li><strong>On-demand vs spot:</strong> spot can be <strong>70–90% cheaper</strong>. Keep a steady baseline (for example one on-demand web server behind an <strong>ELB</strong>) and let burst capacity be <strong>spot</strong>.</li>
+<li><strong>Trade-off:</strong> spot instances may not be available to bid on, so it is a case-by-case choice. A web service can be fine with spot for the transient extra servers.</li>
+<li><strong>AWS Batch:</strong> always keep at least <strong>one on-demand</strong> instance; the rest can be spot. If spot cannot launch, the work is just slower but still done. Batch watches the queue and adds or removes instances.</li>
+<li><strong>EMR:</strong> the <strong>master node is on-demand</strong> (orchestrates), <strong>workers can be spot</strong>.</li>
+<li><strong>SageMaker</strong> also supports this on-demand plus spot pattern.</li>
+<li>The video also describes an Aurora multi-AZ cluster with the master on-demand and replicas on spot. See the careful note below.</li>
+<li>Takeaway: many AWS services can mix on-demand and spot. Get the <strong>ratio</strong> right.</li>
+</ul>
+<h2>Understand it</h2>
+<p>Match the price model to the shape of the load:</p>
+<div class="table-wrap"><table><thead><tr><th>Load</th><th>Buy</th></tr></thead>
+<tbody><tr><td>Always there</td><td>Savings Plans or Reserved Instances</td></tr>
+<tr><td>Changes, can't be interrupted</td><td>On-Demand with Auto Scaling</td></tr>
+<tr><td>Can stop and restart</td><td>Spot</td></tr>
+<tr><td>Short and irregular</td><td>Lambda or Fargate</td></tr></tbody></table></div>
+<p>A Spot Instance gets a two-minute warning before it is taken back. Save progress, use several instance types and zones, and react to the warning. Savings also come from switching off: development servers that run only in working hours cost about a quarter to a third of always-on ones.</p>
+<p>Current EC2 scaling usually uses <i>target tracking</i>: you name a target such as 50% CPU, and AWS adds and removes instances to stay near it.</p>
+<h2>Compare and remember</h2>
+<div class="table-wrap"><table><caption>On-demand + spot patterns</caption>
+<thead><tr><th>Service</th><th>On-demand part</th><th>Spot part</th></tr></thead>
+<tbody>
+<tr><td>Web tier behind ELB</td><td>Baseline web server(s)</td><td>Extra servers during traffic spikes</td></tr>
+<tr><td>AWS Batch</td><td>At least one instance (guarantees completion)</td><td>Additional instances for speed</td></tr>
+<tr><td>EMR</td><td>Master node</td><td>Worker nodes</td></tr>
+<tr><td>SageMaker</td><td>Core capacity</td><td>Extra training capacity</td></tr>
+</tbody></table></div>
+<div class="callout memory"><strong>Memory hook</strong><p><b>Base on demand · Burst on spot</b></p><p>Pay for reliability only where you need it. Everything transient goes to spot.</p></div>
+<div class="callout trap"><strong>Exam traps</strong><ul>
+<li>Careful: spot discounts do not apply to RDS or Aurora in practice. The instructor mentions Aurora replicas on spot, but in real AWS they run on on-demand or reserved capacity. For exam practice, prefer the Batch, EMR, EC2 Auto Scaling and SageMaker spot patterns.</li>
+</ul></div>
+<div class="callout "><strong>Extra context (not in the video)</strong><p>EC2 Auto Scaling groups also support mixed instances policies, which combine on-demand and spot in one group.</p></div>
+<h2>Think it through</h2>
+<ol class="numbered tasks">
+<li><p>A nightly job of 1,000 independent items must be cheap and may take a few extra hours. Design it.</p>
+<details class="answer-box"><summary>Show the answer</summary><p>AWS Batch or an Auto Scaling group on Spot with a queue. An interrupted item returns to the queue and is done again.</p></details></li>
+</ol>
+<h2>Quick check</h2>
+<details class="qa"><summary>How much cheaper can spot be?</summary><div class="inside">About 70–90% less than on-demand.</div></details>
+<details class="qa"><summary>How does Batch guarantee work completes?</summary><div class="inside">It keeps at least one on-demand instance; spot is only extra speed.</div></details>
+<details class="qa"><summary>Which EMR node is on-demand?</summary><div class="inside">The master node. Workers can be spot.</div></details>
+<details class="qa"><summary>What is the downside of spot?</summary><div class="inside">It may not be available to bid on when you want it.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

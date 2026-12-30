@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>6.2 Automate event management and alerting | AWS DevOps Engineer Professional</title>
+<link rel="stylesheet" href="../../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="t6-2" data-title="Study notes">
+<header class="page-head">
+<p class="where">Lesson 6, video 6.2, 4m 22s</p>
+<h1>Automate event management and alerting</h1>
+</header>
+<div class="callout key"><strong>In short</strong><p>CloudWatch alarm: pick a metric, set a threshold (static or anomaly-detection band), then trigger an action such as SNS or an Auto Scaling policy.</p></div>
+<h2>Key points</h2>
+<ul>
+<li>In CloudWatch go to <strong>Alarms → Create alarm → Select metric</strong> (example: EC2 → CPUUtilization).</li>
+<li><strong>Conditions:</strong> a <strong>static</strong> threshold (for example CPU &gt; 75%) or <strong>anomaly detection</strong>, a statistical band where anything outside it is flagged as abnormal.</li>
+<li><strong>Actions:</strong> an <strong>SNS topic notification</strong> (SNS is a message bus: send to a phone, email or a <strong>Lambda function</strong> that does corrective action), an <strong>email</strong>, or an <strong>Auto Scaling action</strong> (add instances).</li>
+<li>Pick the metric by trial and error: CPU for some cases, memory for others.</li>
+<li>The true DevOps way is <strong>end-to-end automation</strong>: no human reads the email and clicks things.</li>
+</ul>
+<h2>Understand it</h2>
+<p>There are two different routes. A <b>CloudWatch alarm</b> watches a number and changes state at a threshold. An <b>EventBridge rule</b> matches something that happened, such as an instance stopping, a failed build or a finding from GuardDuty. Use alarms for "too high for too long" and events for "this just happened".</p>
+<p>SNS sends one message to many receivers. SQS stores messages until a worker is ready. Placing SQS behind SNS means nothing is lost when a receiver is down. For missing data, decide on purpose whether an alarm should treat it as fine or as bad. A dead server sends no data at all.</p>
+<h2>Picture it</h2>
+<h3>Alarm flow</h3><div class="flow"><span>CloudWatch metric (CPU)</span><span>Condition: static or anomaly band</span><span>Action</span><span>SNS → phone / email / Lambda</span><span>or Auto Scaling group adds instances</span></div>
+<h2>Compare and remember</h2>
+<div class="table-wrap"><table><caption>Static vs anomaly detection</caption>
+<thead><tr><th></th><th>Static threshold</th><th>Anomaly detection</th></tr></thead>
+<tbody>
+<tr><td>How it works</td><td>A fixed number, e.g. CPU &gt; 75%</td><td>Learns a normal band and flags anything outside it</td></tr>
+<tr><td>Best when</td><td>You know the limit</td><td>Normal changes over time or you do not know the limit</td></tr>
+</tbody></table></div>
+<div class="callout memory"><strong>Memory hook</strong><p><b>Metric → Condition → Action</b></p><p>M-C-A. Pick the metric, set the condition, choose the action.</p></div>
+<h2>Think it through</h2>
+<ol class="numbered tasks">
+<li><p>The team wants a chat message whenever a pipeline fails. Which route?</p>
+<details class="answer-box"><summary>Show the answer</summary><p>An EventBridge rule for the pipeline's failed state, with an SNS topic as its target.</p></details></li>
+</ol>
+<h2>Quick check</h2>
+<details class="qa"><summary>Steps to build a CloudWatch alarm?</summary><div class="inside">Pick a metric, set the condition (static or anomaly detection), choose an action.</div></details>
+<details class="qa"><summary>What is SNS?</summary><div class="inside">A message bus that can send to phones, email or Lambda.</div></details>
+<details class="qa"><summary>Alarm action for full automation?</summary><div class="inside">Auto Scaling action (or SNS to Lambda).</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

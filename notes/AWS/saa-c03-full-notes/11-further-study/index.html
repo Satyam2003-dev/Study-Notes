@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>Lesson 11: Further Study | AWS SAA-C03 full notes</title>
+<link rel="stylesheet" href="../../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="l11" data-title="Study notes">
+<header class="page-head">
+<p class="where">Module 6: Next Steps</p>
+<h1>Lesson 11: Further Study</h1>
+<p class="lead">No exam content here — this is <b>how to prepare</b>: which documents to read per domain, how to get free hands-on practice, and the Well-Architected Tool. <i>Passing the exam doesn't guarantee architect skill, but shows you know fundamentals and can apply them to simple scenarios.</i></p>
+</header>
+<details class="topic" open=""><summary><span class="no">11.1</span><span>Documentation — what to read per domain</span><span class="time">5m</span></summary>
+<div class="inside">
+<p>Key: <b>W</b> = whitepaper · <b>WA</b> = Well-Architected pillar · <b>D</b> = documentation/user guide · <b>TG</b> = technical guide.</p>
+<div class="table-wrap"><table><tbody><tr><th>Domain</th><th>Read this</th></tr>
+<tr><td><b>1. Secure</b></td><td><b>WA</b> Security Pillar · <b>TG</b> AWS <b>Security Incident Response Guide</b> · <b>D</b> <b>Security Hub</b> user guide · <b>W</b> <b>AWS Governance at Scale</b></td></tr>
+<tr><td><b>2. Resilient</b></td><td><b>WA</b> Reliability Pillar · <b>W</b> <b>Disaster Recovery of Workloads on AWS: Recovery in the Cloud</b> (source of the 4 DR patterns) · <b>D</b> <b>AWS Backup</b> user guide</td></tr>
+<tr><td><b>3. High-performing</b></td><td><b>WA</b> Performance Efficiency Pillar (read end-to-end) · <b>W</b> <b>Right Sizing: Provisioning Instances to Match Workloads</b> · <b>TG</b> <b>Best Practices Design Patterns: Optimizing S3 Performance</b> · <b>D</b> <b>CloudWatch</b> user guide</td></tr>
+<tr><td><b>4. Cost-optimized</b></td><td><b>WA</b> Cost Optimization Pillar · <b>W</b> <b>EC2 Reserved Instances and Other Reservation Models</b> · <b>W</b> <b>Optimizing Enterprise Economics with Serverless Architectures</b> (50,000-ft strategy view)</td></tr></tbody></table></div>
+<div class="callout tip"><strong>Exam tip</strong><div>Reminder from Lesson 1: exam wording mirrors AWS docs — reading them teaches you the vocabulary.</div></div>
+</div></details>
+
+<details class="topic" open=""><summary><span class="no">11.2</span><span>Hands-on learning</span><span class="time">6m</span></summary>
+<div class="inside">
+<h3>AWS Free Tier (needs an AWS account)</h3>
+<div class="table-wrap"><table><tbody><tr><th>Type</th><th>Meaning</th><th>Examples</th></tr>
+<tr><td><b>12 months free</b></td><td>First year after account creation</td><td>EC2, RDS</td></tr>
+<tr><td><b>Always free</b></td><td>Small perpetual allowance</td><td>CloudWatch, SNS, S3, DynamoDB</td></tr>
+<tr><td><b>Trials</b></td><td>15 or 30 days</td><td>Inspector, Security Hub</td></tr></tbody></table></div>
+<div class="callout trap"><strong>Exam trap</strong><div><b>Important:</b> a free-tier dashboard shows usage but <b>nothing prevents you from spending</b> → <b>create an AWS Budget</b> as soon as you start spending.</div></div>
+<h3>Other practice options</h3>
+<ul><li><b>AWS Quick Starts</b> — CloudFormation-deployed reference architectures (multi-Region application architecture, Instance Scheduler, scaling out computing, Trusted Advisor Explorer).</li>
+<li><b>AWS Well-Architected Labs</b> — mirror the pillars (all six): <i>Operational excellence</i> (inventory &amp; patch management, dependency monitoring); <i>Security</i> (first IAM users/groups/roles → CloudFront with WAF → incident response with console &amp; CLI); <i>Reliability</i> (reliable multi-tier with CloudFormation, test backup &amp; restore, health checks &amp; dependencies); <i>Performance</i> (CloudWatch dashboards for Windows/Linux); <i>Cost</i> (cost &amp; usage analysis, EC2 right sizing, Athena + CUR); <i>Sustainability</i> (Redshift data sharing, CUR → efficiency reports).</li>
+<li><b>QuickLabs</b> (third party, paid subscription, <b>no AWS account needed</b>) — intro to IAM, EC2, RDS for apps, CLI scripting, HA with Auto Scaling for Linux, web apps with CloudFormation.</li></ul>
+</div></details>
+
+<details class="topic" open=""><summary><span class="no">11.3</span><span>AWS Well-Architected Tool</span><span class="time">3m</span></summary>
+<div class="inside">
+<ul><li>Not a scoped service; <b>creates no resources</b>, no integration with other AWS services. It's a <b>questionnaire</b> to judge if a workload is well-architected.</li>
+<li>Default: pillar-based questions for all <b>six pillars</b>. Add <b>lenses</b> for specific workload types, or build a <b>custom lens</b> (your own questions &amp; answers/best practices, e.g. legacy or stricter needs → consistent reports).</li>
+<li>Example question: <i>"How do you design your workload to withstand component failures?"</i> (radio buttons / check boxes).</li>
+<li>Output: <b>risk report — low / medium / high</b> + <b>recommendations</b> (mitigation tasks with doc links).</li></ul>
+</div></details>
+
+<details class="topic" open=""><summary><span class="no">End</span><span>Summary</span><span class="time">1m</span></summary>
+<div class="inside">
+<ul><li>You've covered prerequisites, all four question domains, many question breakdowns and deployment patterns.</li>
+<li><b>Go through the material more than once</b> to retain the harder topics.</li>
+<li>Register for the exam at <b>aws.training</b>.</li></ul>
+</div></details>
+
+<h2>Quick recall</h2>
+<details class="qa"><summary>Where do the 4 DR patterns come from?</summary><div class="inside">Whitepaper "Disaster Recovery of Workloads on AWS: Recovery in the Cloud".</div></details>
+<details class="qa"><summary>Free tier types?</summary><div class="inside">12 months free, always free, short trials (15/30 days).</div></details>
+<details class="qa"><summary>Does free tier prevent overspending?</summary><div class="inside">No — set an AWS Budget.</div></details>
+<details class="qa"><summary>What is the Well-Architected Tool?</summary><div class="inside">Questionnaire (not a service) that rates workloads low/medium/high risk with recommendations; supports lenses/custom lenses.</div></details>
+<details class="qa"><summary>Hands-on without an AWS account?</summary><div class="inside">QuickLabs (paid, third-party).</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

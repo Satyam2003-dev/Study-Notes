@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>23. Managing Hardware | Linux Fundamentals</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Module 4: Advanced Topics, lesson 23</p>
+<h1>Managing Hardware</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Linux exposes hardware through the kernel (<code>/sys</code>, <code>/proc</code>, <code>/dev</code>). <b>udev</b> (<code>systemd-udevd</code>) creates device nodes and applies rules when hardware appears. A few <code>ls*</code> commands tell you everything.</p></div>
+<h2>After this lesson you can</h2>
+<ul>
+<li>List the hardware of any machine from the terminal</li>
+<li>Follow a device from the plug to its name in /dev</li>
+<li>Write a simple udev rule</li>
+</ul>
+<h2>What happens when you plug something in</h2>
+<ol>
+<li>The kernel notices the device and creates an entry in <code>/sys</code>.</li>
+<li>It sends an event called a uevent.</li>
+<li>udev receives the event, loads a matching module if needed and applies its rules.</li>
+<li>udev creates the node in <code>/dev</code>, sets its permissions and adds links such as <code>/dev/disk/by-uuid/...</code>.</li>
+</ol>
+<p>Watch it live: run <code>sudo udevadm monitor</code> in one terminal and plug in a USB stick.</p>
+<h2>Three questions for a device that does not work</h2>
+<div class="table-wrap"><table><thead><tr><th>Question</th><th>Command</th></tr></thead>
+<tbody><tr><td>Does the kernel see it?</td><td><code>lspci -nn</code> or <code>lsusb</code></td></tr>
+<tr><td>Is a driver attached?</td><td><code>lspci -k</code>, look for "Kernel driver in use"</td></tr>
+<tr><td>Did the driver complain?</td><td><code>sudo dmesg -T | tail -30</code></td></tr></tbody></table></div>
+<p>If the device is listed without a driver, the module or its firmware is missing. If it is not listed at all, suspect the cable, the slot or a firmware setting.</p>
+<h2>Writing a rule</h2>
+<p>Rules match on properties and then assign something. <code>==</code> compares and <code>=</code> sets. Find properties to match with <code>udevadm info -a -n /dev/sdb</code>.</p>
+<figure class="code"><pre><code><span class="cm"># /etc/udev/rules.d/99-usb-serial.rules</span>
+SUBSYSTEM=="tty", ATTRS{idVendor}=="0403", SYMLINK+="myadapter", GROUP="dialout", MODE="0660"</code></pre></figure>
+<p>Then load and apply it: <code>sudo udevadm control --reload</code> and <code>sudo udevadm trigger</code>. The adapter is now always <code>/dev/myadapter</code>, whatever port you use. Keep commands started from a rule very short, because udev stops long ones. Start a systemd service for real work.</p>
+<h2>Disk health</h2>
+<p><code>sudo smartctl -H /dev/sda</code> gives a quick verdict and <code>-a</code> the details. Rising numbers of reallocated or pending sectors mean the disk should be replaced. A good result is not a promise, so keep backups.</p>
+<h2 id="l23-concepts">Key terms and facts</h2><ul><li><b>udev</b> reacts to kernel <b>uevents</b> (device plugged/unplugged): creates <code>/dev/...</code> nodes, loads modules, applies permissions/names, runs scripts.</li><li><b>Rules</b>: vendor <code>/usr/lib/udev/rules.d/</code>, yours <code>/etc/udev/rules.d/</code> (<code>NN-name.rules</code>; lower number runs first).</li><li><b>Device nodes in /dev</b>: <code>sda</code> disks, <code>tty</code> terminals, <code>null</code>, <code>zero</code>, <code>random</code>, <code>loop0</code>...</li><li><b>Persistent names</b>: <code>/dev/disk/by-uuid/</code>, <code>by-id/</code>, <code>by-label/</code> never change.</li><li><b>CPU architecture</b>: <code>x86_64</code> (Intel/AMD 64-bit), <code>aarch64</code> (ARM64), <code>i686</code> (32-bit old). Flags like <code>vmx</code>(Intel) / <code>svm</code>(AMD) = hardware virtualization; <code>lm</code> = 64-bit capable.</li><li><b>DMI/SMBIOS</b> gives BIOS, motherboard, serial, RAM slot info (<code>dmidecode</code>).</li></ul>
+</section>
+
+<section class="page" id="commands" data-title="Commands">
+<header class="page-head">
+<p class="where">Module 4: Advanced Topics, lesson 23</p>
+<h1>Managing Hardware: commands</h1>
+</header>
+<div id="l23-cmds"></div><div>
+<details class="topic command" open=""><summary><code>lscpu</code><span class="what">CPU details</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">lscpu</span>
+<span class="b">lscpu</span> <span class="o">|</span> <span class="b">grep</span> <span class="f">-E</span> <span class="s">'Model name|Socket|Core|Thread|Flags'</span>
+<span class="b">nproc</span></code></pre></figure><div class="callout tip"><strong>Tip</strong>See cores, threads, architecture, virtualization.</div></div></details>
+<details class="topic command" open=""><summary><code>lspci</code><span class="what">PCI devices (GPU, NIC, storage ctrl)</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">lspci</span>
+<span class="b">lspci</span> <span class="f">-k</span>           <span class="cm"># + kernel driver in use</span>
+<span class="b">lspci</span> <span class="f">-nn</span>          <span class="cm"># with vendor:device IDs</span>
+<span class="b">lspci</span> <span class="f">-v</span> <span class="o">|</span> <span class="b">less</span></code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>lsusb</code><span class="what">USB devices</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">lsusb</span>
+<span class="b">lsusb</span> <span class="f">-v</span> <span class="o">|</span> <span class="b">less</span>
+<span class="b">lsusb</span> <span class="f">-t</span>           <span class="cm"># tree</span></code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>lsblk</code><span class="what">Disks</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">lsblk</span>
+<span class="b">lsblk</span> <span class="f">-o</span> NAME,SIZE,MODEL,SERIAL</code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>lsmem / free</code><span class="what">RAM</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">lsmem</span>
+<span class="b">free</span> <span class="f">-h</span>
+<span class="b">grep</span> MemTotal /proc/meminfo</code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>lshw</code><span class="what">Full hardware list</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="su">sudo</span> <span class="b">lshw</span> <span class="f">-short</span>
+<span class="su">sudo</span> <span class="b">lshw</span> <span class="f">-class</span> network
+<span class="su">sudo</span> <span class="b">lshw</span> <span class="f">-class</span> disk
+<span class="su">sudo</span> <span class="b">lshw</span> <span class="f">-html</span> <span class="o">&gt;</span> hw.html</code></pre></figure><div class="callout tip"><strong>Tip</strong>Install <code>lshw</code> if missing.</div></div></details>
+<details class="topic command" open=""><summary><code>dmidecode</code><span class="what">BIOS/board/RAM facts</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="su">sudo</span> <span class="b">dmidecode</span> <span class="f">-t</span> system
+<span class="su">sudo</span> <span class="b">dmidecode</span> <span class="f">-t</span> bios
+<span class="su">sudo</span> <span class="b">dmidecode</span> <span class="f">-t</span> memory
+<span class="su">sudo</span> <span class="b">dmidecode</span> <span class="f">-s</span> system-serial-number</code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>udevadm info</code><span class="what">Query device attributes</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">udevadm</span> info /dev/sda
+<span class="b">udevadm</span> info <span class="f">-a</span> <span class="f">-n</span> /dev/sdb <span class="o">|</span> <span class="b">less</span>        <span class="cm"># attributes for writing rules</span>
+<span class="b">udevadm</span> info <span class="f">--query=property</span> <span class="f">--name=/dev/sda</span></code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>udevadm monitor</code><span class="what">Watch events live</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">udevadm</span> monitor
+<span class="cm"># now plug/unplug a USB device</span></code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>udevadm trigger / control</code><span class="what">Apply rule changes</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="su">sudo</span> <span class="b">udevadm</span> control <span class="f">--reload-rules</span>
+<span class="su">sudo</span> <span class="b">udevadm</span> trigger
+<span class="su">sudo</span> <span class="b">udevadm</span> test /sys/class/block/sdb</code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>systemd-udevd</code><span class="what">The service</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">systemctl</span> status systemd-udevd</code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>lsmod / modprobe</code><span class="what">Drivers</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">lsmod</span> <span class="o">|</span> <span class="b">head</span>
+<span class="b">lspci</span> <span class="f">-k</span> <span class="o">|</span> <span class="b">grep</span> <span class="f">-A3</span> <span class="f">-i</span> ethernet</code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>sensors</code><span class="what">Temperatures/fans</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="su">sudo</span> <span class="b">apt</span> install lm-sensors <span class="o">&amp;&amp;</span> <span class="su">sudo</span> <span class="b">sensors-detect</span>
+<span class="b">sensors</span></code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>/proc &amp; /sys</code><span class="what">Raw info</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">cat</span> /proc/cpuinfo <span class="o">|</span> <span class="b">grep</span> <span class="f">-m1</span> <span class="s">'model name'</span>
+<span class="b">cat</span> /sys/class/net/enp0s3/address
+<span class="b">ls</span> /sys/block
+<span class="b">ls</span> <span class="f">-l</span> /dev/disk/by-uuid</code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>hdparm / smartctl</code><span class="what">Disk speed &amp; health</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="su">sudo</span> <span class="b">hdparm</span> <span class="f">-I</span> /dev/sda
+<span class="su">sudo</span> <span class="b">smartctl</span> <span class="f">-a</span> /dev/sda
+<span class="su">sudo</span> <span class="b">smartctl</span> <span class="f">-H</span> /dev/sda</code></pre></figure><div class="callout tip"><strong>Tip</strong><code>smartmontools</code> package.</div></div></details>
+<details class="topic command" open=""><summary><code>dmesg</code><span class="what">Hardware messages</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">dmesg</span> <span class="o">|</span> <span class="b">grep</span> <span class="f">-i</span> <span class="f">-E</span> <span class="s">'usb|sd[a-z]|eth|error'</span></code></pre></figure></div></details>
+</div>
+<h2>udev rule example: /etc/udev/rules.d/99-usb-backup.rules</h2>
+<figure class="code"><figcaption><span>udev rule example: /etc/udev/rules.d/99-usb-backup.rules</span></figcaption><pre><code><span class="cm"># give a specific USB disk a fixed symlink + permissions</span>
+SUBSYSTEM=="block", ATTRS{serial}=="ABC123456", SYMLINK+="backupdisk", MODE="0660", GROUP="backup"
+
+<span class="cm"># apply:</span>
+<span class="cm">#   sudo udevadm control --reload-rules</span>
+<span class="cm">#   sudo udevadm trigger</span></code></pre></figure>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Module 4: Advanced Topics, lesson 23</p>
+<h1>Managing Hardware: practice</h1>
+<p class="lead">Try each task in a virtual machine first. Then open the solution.</p>
+</header>
+<h2>Tasks</h2>
+<ol class="numbered tasks">
+<li><p>Find the CPU model, number of cores and whether hardware virtualisation is available.</p>
+<details class="answer-box"><summary>Show a solution</summary><p><code>lscpu</code>. The "Virtualization" line shows VT-x or AMD-V when it is available.</p></details></li>
+<li><p>Find which driver your network card uses.</p>
+<details class="answer-box"><summary>Show a solution</summary><p><code>lspci -k | grep -A3 -i ethernet</code>, or <code>ethtool -i enp0s3</code></p></details></li>
+</ol>
+<h2 id="l23-use">Where you will use this</h2>
+<ul><li>What network card/driver do I have? <code>lspci -k | grep -A3 -i net</code>.</li><li>Is this a 64-bit machine with virtualization? <code>lscpu</code> (Architecture, Flags: vmx/svm).</li><li>Plugged a USB drive and it doesn't show → <code>udevadm monitor</code> + <code>dmesg | tail</code> + <code>lsblk</code>.</li><li>Need server serial number for support: <code>sudo dmidecode -s system-serial-number</code>.</li><li>Fixed device name for a scripted backup disk → udev rule with SYMLINK.</li></ul>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Module 4: Advanced Topics, lesson 23</p>
+<h1>Managing Hardware: quick revision</h1>
+</header>
+<div class="callout memory" id="l23-mem"><strong>Memory tricks</strong><ul><li><b>List commands</b>: <code>lscpu</code> CPU • <code>lspci</code> PCI • <code>lsusb</code> USB • <code>lsblk</code> block • <code>lsmod</code> modules • <code>lshw</code> all.</li><li><code>lspci -k</code> = which <b>k</b>ernel driver is bound.</li><li>udev rule loop: <b>edit → reload-rules → trigger → test</b>.</li><li>Use <code>/dev/disk/by-uuid</code> for stable disk names.</li></ul></div>
+<div class="callout trap"><strong>Common mistakes</strong><ul><li>Using <code>/dev/sdX</code> names in scripts (they change). Use UUID/label.</li><li>Forgetting <code>sudo</code> for <code>lshw</code>/<code>dmidecode</code> (partial or no output).</li><li>Putting rules in the vendor directory (overwritten on update).</li></ul></div>
+<h2 id="l23-quiz">Self-check</h2>
+<details class="qa"><summary>Show which driver a PCI device uses?</summary><div class="inside"><code>lspci -k</code></div></details>
+<details class="qa"><summary>Where to put custom udev rules?</summary><div class="inside"><code>/etc/udev/rules.d/</code></div></details>
+<details class="qa"><summary>Command to watch plug/unplug events?</summary><div class="inside"><code>udevadm monitor</code></div></details>
+<details class="qa"><summary>Which CPU flags show hardware virtualization?</summary><div class="inside"><code>vmx</code> (Intel), <code>svm</code> (AMD)</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="../recall.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

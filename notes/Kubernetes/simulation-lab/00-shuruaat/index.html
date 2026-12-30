@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>0. Shuruaat | Kubernetes simulation lab</title>
+<link rel="stylesheet" href="../../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../../shared/common.js"></script>
+</head>
+<body class="wide">
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Shuruaat</p>
+<h1>Shuruaat: study notes</h1>
+</header>
+<p>Kubernetes ek hi idea baar baar use karta hai: tum <b>desired state</b> likhte ho ("mujhe 3 copies chahiye"), aur controllers <b>actual state</b> ko dekh kar farq mitate rehte hain. Isi chakkar ko <i>reconcile loop</i> kehte hain.</p>
+<p>Isi wajah se Pod delete karne par naya Pod aa jata hai. Tumne ek copy hatayi, lekin desired number wahi raha. Kam copies chahiye to Pod mat hatao, desired number badlo.</p>
+<h2>Khud socho</h2>
+<ol class="numbered tasks">
+<li><p>Live cluster mein ek Pod maaro aur dekho naya Pod kaun banata hai.</p>
+<details class="answer-box"><summary>Jawab dekho</summary><p>ReplicaSet controller dekhta hai ki ek copy kam hai aur naya Pod banata hai. Phir scheduler use node deta hai aur us node ka kubelet container chalata hai.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="overview" data-title="Simulation">
+<header class="page-head">
+<p class="where">Shuruaat</p>
+<h1>Kubernetes kya hai, aur kaise seekhein</h1>
+</header>
+<h2>Kubernetes ko step-by-step samjho</h2>
+<p>Agar Kubernetes pehli baar padh rahe ho, tension mat lo. Is lab ko ek interactive course ki tarah use karo: pehle basic idea samjho, phir animation dekho, phir khud controls chala kar practice karo. Har technical term ka simple explanation aur glossary bhi di gayi hai.</p>
+<p class="muted">Suggested path: 30–45 min per session</p>
+<ol class="numbered">
+<li><b>Containers se shuru karo.</b> Image, container, Pod aur Node ka farq samjho. Ye foundation hai; yahan se baaki topics aasaan lagenge. <a href="../01-containers/index.html">Containers kholo</a></li>
+<li><b>Cluster ka naksha dekho.</b> Control plane, worker nodes, API server, etcd aur scheduler ka role animated scenes mein dekho. <a href="../02-architecture/index.html">Architecture kholo</a></li>
+<li><b>Pods ko chala kar dekho.</b> Pod lifecycle, health checks, CPU/memory, crashes aur rolling updates ko interactive labs mein test karo. <a href="../03-pod/index.html">Pod kholo</a></li>
+<li><b>Practice aur test karo.</b> Network, storage, autoscaling aur security explore karo; phir incident drill aur quiz se revision karo. <a href="../14-incident-drill/index.html">Incident drill kholo</a></li>
+</ol>
+<div class="grid"><div class="card"><h3>Container</h3><p>App process aur uski dependencies ka isolated package.</p></div><div class="card"><h3>Pod</h3><p>Kubernetes ki smallest deployable unit; ek ya zyada containers.</p></div><div class="card"><h3>Node</h3><p>Machine jahan Pods run hote hain.</p></div><div class="card"><h3>Cluster</h3><p>Control plane aur worker nodes ka poora group.</p></div></div>
+<p class="muted">Simple explanation = easy language. Highlighted box = active step ya component. Dark terminal = sample kubectl output. Kisi word par atko to <a href="../13-glossary/index.html">Glossary</a> mein search karo.</p>
+
+<h2>Live cluster: pehle khelo, phir padho</h2>
+<p>Yeh ek chalta hua cluster hai. Har chamakta dot ek user request hai jo <b>Ingress</b>, phir <b>Service</b>, phir kisi <b>Pod</b> tak udti hai. Laal dot = fail hui request. Neeche ke buttons se cluster ko todo aur dekho Kubernetes khud kaise sambhalta hai.</p>
+<ol class="numbered">
+<li>"Pod maaro" dabao: Pod phatega, phir apne aap naya aayega.</li>
+<li>"Deploy v2": rang badalte dekho, laal dot ek bhi nahi.</li>
+<li>"Traffic spike" bina HPA, phir HPA on karke.</li>
+<li>"Node crash": pehle kuch requests fail, phir recovery.</li>
+<li>Chaos monkey on karke 45 second tik ke dikhao.</li>
+</ol>
+<div id="cl-root"></div>
+
+<h2>Kubernetes kya hai, aur kyun?</h2>
+<p><b>Kubernetes (K8s)</b> ek container orchestrator hai: tum batate ho "mujhe yeh app 5 copies mein chahiye", aur wo 100 machines mein se jagah dhoondkar chalata hai, mar jaye to dobara chalata hai, traffic baant-ta hai, naya version bina band kiye badalta hai. Naam Greek <i>kubernetes</i> (jahaz ka helmsman) se aaya; "K8s" mein K aur s ke beech 8 akshar hain. Google ke andar ke Borg system ke tajurbe se bana, 2014 mein open-source hua, aur ab CNCF ke under hai.</p>
+
+<div class="grid">
+  <div class="card"><h3>Self-healing</h3><p>Container mara? Naya chalega. Node mari? Pods doosri node par. Health check fail? Restart ya traffic band.</p></div>
+  <div class="card"><h3>Scaling</h3><p>Replicas badlo ya HPA se automatic. Zaroorat khatam to wapas kam.</p></div>
+  <div class="card"><h3>Rolling updates</h3><p>Naya version dheere dheere, purane ko tab tak nahi hatate jab tak naya Ready na ho. Gadbad ho to rollback.</p></div>
+  <div class="card"><h3>Service discovery + LB</h3><p>Pods ka IP badalta rehta hai; Service ek stable naam/IP deti hai aur traffic baant-ti hai.</p></div>
+  <div class="card"><h3>Config + Secrets</h3><p>Image ek hi, settings alag-alag environments ke liye bahar se.</p></div>
+  <div class="card"><h3>Storage orchestration</h3><p>Disk ko Pod se jodo, Pod badle to bhi data wahi.</p></div>
+</div>
+
+<h2>Sabse bada idea: desired state aur control loop</h2>
+<p>Tum Kubernetes ko <b>commands</b> nahi dete, <b>desired state</b> dete ho ("replicas: 3"). Har controller baar-baar yeh loop chalata hai, thermostat ki tarah:</p>
+<div class="loop" aria-label="control loop"><div class="st">1. Observe<br><small>actual state dekho</small></div><span class="ar">→</span><div class="st">2. Compare<br><small>desired se farq?</small></div><span class="ar">→</span><div class="st">3. Act<br><small>farq mitao</small></div><span class="ar">↻</span></div>
+<p>Is poore page ki har animation isi loop ka koi na koi roop hai. "5. Deployment + Labels" page mein ek Pod maar ke khud dekho.</p>
+
+<h2>Yaad rakhne ka tareeka: building ka udaharan</h2>
+<div class="table-wrap"><table><tbody><tr><th>Kubernetes</th><th>Building mein</th><th>Kyun</th></tr>
+  <tr><td>Cluster</td><td>Poori company building</td><td>Sab kuch ek jagah</td></tr>
+  <tr><td>Node</td><td>Ek floor / office space</td><td>Jahan kaam hota hai</td></tr>
+  <tr><td>Pod</td><td>Ek kamra jisme ek ya zyada employees ek desk share karte hain</td><td>Containers ek IP aur storage share karte hain</td></tr>
+  <tr><td>Container</td><td>Ek employee</td><td>Asli process</td></tr>
+  <tr><td>Deployment</td><td>HR manager: "hamesha 5 employees present rahein"</td><td>Replicas + update sambhalta hai</td></tr>
+  <tr><td>Service</td><td>Reception ka fixed phone number</td><td>Employee badle, number wahi</td></tr>
+  <tr><td>Ingress</td><td>Main gate ka guard jo visitor ko sahi department bhejta hai</td><td>Host/path routing</td></tr>
+  <tr><td>Namespace</td><td>Department</td><td>Naming + quota + RBAC ka dayra</td></tr>
+  <tr><td>ConfigMap / Secret</td><td>Notice board / locker</td><td>Settings / raaz</td></tr>
+  <tr><td>PV / PVC</td><td>Almari / almari ki maang ka form</td><td>Data jo employee ke jaane par bhi rahe</td></tr>
+  <tr><td>API server / etcd</td><td>Reception desk (ek hi darwaza) / master register</td><td>Sab request yahin se, sab record wahin</td></tr>
+  <tr><td>Scheduler / kubelet</td><td>Seat allocator / floor supervisor</td><td>Kahan baithna hai / baitha kar kaam shuru karana</td></tr>
+</tbody></table></div>
+
+<h2>Kubernetes ke bina ek din (kahani)</h2>
+<div class="card"><p>Raat 2 baje tumhara server crash hua. Kubernetes ke bina: phone bajta hai, tum uthkar SSH karte ho, app dobara chalate ho. Diwali sale par traffic 10 guna: tum jaldi-jaldi naye servers banate ho, config copy karte ho, load balancer mein jodte ho. Naya version daalna hai: raat ko "maintenance window", sab band, phir chalu.</p>
+<p><b>Kubernetes ke saath:</b> crash hua, kubelet ne 10 second mein khud restart kiya. Node hi mar gayi, Pods doosri node par. Traffic badha, HPA ne Pods 3 se 12 kiye. Naya version: rolling update, ek bhi request fail nahi. Tum so rahe the.</p></div>
+
+<h2>Pehle yeh 10 shabd pakki tarah</h2>
+<div class="grid">
+  <div class="card"><h3>Container</h3><p>App + uska saman, ek dabbe mein.</p></div>
+  <div class="card"><h3>Pod</h3><p>1 ya zyada containers ka ghar. Ek IP.</p></div>
+  <div class="card"><h3>Node</h3><p>Machine jahan Pods chalte hain.</p></div>
+  <div class="card"><h3>Cluster</h3><p>Nodes ka group + control plane.</p></div>
+  <div class="card"><h3>Deployment</h3><p>"Itne Pods hamesha chahiye" + update.</p></div>
+  <div class="card"><h3>Service</h3><p>Pods ka pakka naam/number.</p></div>
+  <div class="card"><h3>Namespace</h3><p>Cluster ke andar alag department.</p></div>
+  <div class="card"><h3>Label</h3><p><code>app=web</code> jaisi chippi, jisse cheezein ek doosre ko dhoondti hain.</p></div>
+  <div class="card"><h3>kubectl</h3><p>Cluster se baat karne ka command.</p></div>
+  <div class="card"><h3>YAML</h3><p>Wo file jisme tum "desired state" likhte ho.</p></div>
+</div>
+<p>Koi bhi shabd samajh na aaye to <a href="../13-glossary/index.html">13. Glossary</a> mein dhoondo (90+ shabd).</p>
+
+<h2>Har simulation kaise chalayein</h2>
+<div class="grid">
+  <div class="card"><h3>Step-by-step scenes</h3><p><b>Auto-play</b> dabao ya <b>Agla</b>. Keyboard: scene par click karke ← → arrow keys. Har step mein: <b>neeli patti</b> = saral bhasha, uske neeche poori technical detail, kaala box = us waqt ka asli <code>kubectl</code> output. Narangi chamakta box = abhi jo kaam kar raha hai.</p></div>
+  <div class="card"><h3>Live simulations</h3><p>Yeh page khulte hi chalne lagti hain. Buttons se cheezein todo (Pod maaro, image kharab karo, load badhao) aur graph mein asar dekho. Page badalne par ruk jaati hain.</p></div>
+</div>
+
+<h2>Seekhne ka sahi order</h2>
+<div class="grid">
+  <div class="card"><p><b>Din 1-2:</b> <a href="../01-containers/index.html">Containers</a>, phir <a href="../02-architecture/index.html">Architecture</a> ke 4 scenes.</p><p><b>Din 3-4:</b> <a href="../03-pod/index.html">Pod</a> aur <a href="../04-health-and-resources/index.html">Health + Resources</a> (probes aur OOMKill khud karke dekho).</p><p><b>Din 5-6:</b> <a href="../05-deployment-and-labels/index.html">Deployment + Labels</a>, <a href="../06-statefulset-daemonset-job/index.html">StatefulSet/DaemonSet/Job</a>.</p></div>
+  <div class="card"><p><b>Din 7-8:</b> <a href="../07-scheduler-and-drain/index.html">Scheduler + Drain</a>, <a href="../08-network/index.html">Network</a>.</p><p><b>Din 9-10:</b> <a href="../09-autoscaling/index.html">Autoscaling</a>, <a href="../10-storage-and-config/index.html">Storage</a>, <a href="../11-security/index.html">Security</a>.</p><p><b>Hamesha:</b> <a href="../12-cheat-sheet/index.html">Cheat sheet</a> + <a href="../15-quiz/index.html">Quiz</a>. Practice: laptop par <code>kind create cluster</code> ya <code>minikube start</code>.</p></div>
+</div>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../../shared/study.js"></script>
+<script src="../engine.js"></script>
+<script src="../mount.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

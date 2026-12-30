@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>3.3 Security in resource provisioning | AWS DevOps Engineer Professional</title>
+<link rel="stylesheet" href="../../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="t3-3" data-title="Study notes">
+<header class="page-head">
+<p class="where">Lesson 3, video 3.3, 6m 45s</p>
+<h1>Security in resource provisioning</h1>
+</header>
+<div class="callout key"><strong>In short</strong><p>Three ideas appear everywhere: least privilege, encryption in transit and encryption at rest. Most breaches come from missing one of them.</p></div>
+<h2>Key points</h2>
+<ul>
+<li><strong>Principle of Least Privilege (PLP):</strong> give a user, group or resource <strong>only</strong> the privileges needed to do its job.</li>
+<li>Example: an EC2 server that only needs to read S3 should not be able to make admin calls. If it is compromised, attackers can spin up servers, mine Bitcoin, steal or corrupt data.</li>
+<li>Example: a network admin who only needs to restart servers should not be able to delete servers or copy customer data.</li>
+<li><strong>Encryption in transit:</strong> protect traffic between laptop and server. Use <strong>HTTPS</strong>, not HTTP, so passwords cannot be intercepted.</li>
+<li><strong>Encryption at rest:</strong> encrypt stored data (S3, EBS, SageMaker and nearly all AWS storage supports it). Even if someone pulls the data out, they only get encrypted data they cannot use.</li>
+<li>It is the <strong>DevOps professional's job to enable it</strong> when deploying.</li>
+<li>Modern ransomware also threatens to <strong>publish that you were breached</strong>, which can end a business.</li>
+</ul>
+<h2>Understand it</h2>
+<p>Give identities to machines, not keys. An EC2 instance gets an instance profile and a Lambda function gets an execution role. AWS then supplies short-lived credentials and renews them. An access key inside an image or repository is the mistake that questions want you to notice.</p>
+<p>Build least privilege in steps: start with the exact actions and resources you know, use IAM Access Analyzer to see what is really used, and remove the rest. For limits that no account may cross, use service control policies in Organizations.</p>
+<h2>Picture it</h2>
+<h3>The security trio</h3><div class="flow"><span>Least privilege</span><span>Encrypt in transit (HTTPS)</span><span>Encrypt at rest (S3, EBS…)</span></div>
+<div class="callout memory"><strong>Memory hook</strong><p><b>Least · Rest · Transit</b></p><p>Give the Least, lock data at Rest, lock data in Transit.</p></div>
+<div class="callout trap"><strong>Exam traps</strong><ul>
+<li>Giving everyone admin 'to be safe' is the most common security hole.</li>
+<li>HTTPS is encryption in transit; S3/EBS encryption is at rest. Do not swap them.</li>
+</ul></div>
+<div class="callout "><strong>Extra context (not in the video)</strong><p>In practice: use IAM roles for EC2 instead of long-lived access keys, KMS to manage encryption keys, and security groups to limit open ports.</p></div>
+<h2>Think it through</h2>
+<ol class="numbered tasks">
+<li><p>An application on EC2 reads one S3 bucket. Describe the permission setup.</p>
+<details class="answer-box"><summary>Show the answer</summary><p>A role attached to the instance, allowing <code>s3:GetObject</code> on that bucket's objects only. No access keys on the machine.</p></details></li>
+</ol>
+<h2>Quick check</h2>
+<details class="qa"><summary>What is least privilege?</summary><div class="inside">Only grant the permissions required for a user, group or resource to do its job.</div></details>
+<details class="qa"><summary>Encryption in transit example?</summary><div class="inside">HTTPS between a browser and a web server.</div></details>
+<details class="qa"><summary>Encryption at rest example?</summary><div class="inside">Encrypting data stored in S3, EBS or SageMaker.</div></details>
+<details class="qa"><summary>Why does encryption at rest still protect you after a breach?</summary><div class="inside">Stolen data is encrypted and unusable without the keys.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

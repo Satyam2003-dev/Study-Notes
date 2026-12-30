@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>3.2 Deployment models by business needs | AWS DevOps Engineer Professional</title>
+<link rel="stylesheet" href="../../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="t3-2" data-title="Study notes">
+<header class="page-head">
+<p class="where">Lesson 3, video 3.2, 6m 26s</p>
+<h1>Deployment models by business needs</h1>
+</header>
+<div class="callout key"><strong>In short</strong><p>Three ways to run a website: classic EC2, Elastic Beanstalk, or a static site built by a generator and hosted on S3 with CloudFront. Static is far cheaper and faster to deploy.</p></div>
+<div class="callout plain"><strong>In plain words</strong><p>A running server is like a refrigerator: you pay even when nobody opens the door. A static site on S3 is like food appearing exactly when you ask for it.</p></div>
+<h2>Key points</h2>
+<ul>
+<li><strong>1. Classic website on EC2:</strong> provision Linux → configure PHP (WordPress) → set up DNS → map to a hosted domain. You manage everything, including restarts and config. It is <strong>pull-based</strong>: the server is always running waiting for requests.</li>
+<li><strong>2. PaaS (Elastic Beanstalk):</strong> provision Beanstalk and add your <code>app.py</code>. It scales <strong>up and down automatically</strong> and you worry only about the business logic. But something is still always running and needs monitoring.</li>
+<li><strong>3. Static website:</strong> keep content in <strong>GitHub</strong>; a build system (<strong>CodePipeline</strong> or a SaaS build server) runs a generator such as <strong>Hugo</strong> (can build around a million pages in under a second); the HTML is synchronised to <strong>S3</strong>, which has static website hosting.</li>
+<li>Add <strong>Route 53</strong> to point your domain at the bucket, and <strong>CloudFront</strong> (a global CDN) so people in Asia, Europe and America get low latency.</li>
+<li>No servers to manage at all. It is event-based. Deploys can be <strong>sub-second</strong>.</li>
+<li>Example: a sports social network publishing 100 posts a day could cut hosting cost by about <strong>99%</strong> with static generation.</li>
+<li>Choose by business need. A content publisher fits static; a dynamic app may not.</li>
+</ul>
+<h2>Understand it</h2>
+<p>Decide by asking what changes per visitor. If every visitor sees the same page, it can be static, and files on S3 behind CloudFront are cheap and hard to overload. If some parts are personal, keep the pages static and call an API, such as API Gateway with Lambda, for those parts only.</p>
+<p>Keep the bucket private and let only CloudFront read it through origin access control. After a release, CloudFront may still serve old files. Use file names that include a version, or create an invalidation.</p>
+<h2>Picture it</h2>
+<h3>Static site pipeline</h3><div class="flow"><span>GitHub (source)</span><span>CodePipeline / SaaS build</span><span>Hugo builds HTML</span><span>S3 (static hosting)</span><span>Route 53 (DNS)</span><span>CloudFront (global CDN)</span></div>
+<h2>Compare and remember</h2>
+<div class="table-wrap"><table><caption>Three website styles</caption>
+<thead><tr><th>Style</th><th>Effort</th><th>Cost</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td>EC2 (classic)</td><td>Highest: install, configure, restart, monitor</td><td>Always charged, like a fridge</td><td>Pull-based; server always waiting</td></tr>
+<tr><td>Elastic Beanstalk (PaaS)</td><td>Medium: app logic only</td><td>Scales up and down</td><td>Still always running; monitor it</td></tr>
+<tr><td>Static site on S3</td><td>Lowest: no servers</td><td>Very low</td><td>Hugo → S3 → Route 53 → CloudFront; sub-second deploys</td></tr>
+</tbody></table></div>
+<div class="callout memory"><strong>Memory hook</strong><p><b>Fridge, Beanstalk, Hugo</b></p><p>EC2 = always-on fridge. Beanstalk = managed but still running. Hugo static = nothing running.</p></div>
+<h2>Think it through</h2>
+<ol class="numbered tasks">
+<li><p>A blog on one EC2 server goes down whenever a post becomes popular. Suggest a design.</p>
+<details class="answer-box"><summary>Show the answer</summary><p>Generate static pages, store them in S3, serve them with CloudFront, and let a pipeline rebuild them on each commit.</p></details></li>
+</ol>
+<h2>Quick check</h2>
+<details class="qa"><summary>Which website style has no servers to manage?</summary><div class="inside">A static site generated with Hugo and hosted on S3 (with CloudFront).</div></details>
+<details class="qa"><summary>What does CloudFront add?</summary><div class="inside">A global CDN so content is served at low latency worldwide.</div></details>
+<details class="qa"><summary>What does Route 53 do in the static workflow?</summary><div class="inside">Points your domain (DNS) at the S3 bucket.</div></details>
+<details class="qa"><summary>Why is EC2 'pull-based' wasteful?</summary><div class="inside">The server runs all the time waiting for someone to request it, and you pay for it.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

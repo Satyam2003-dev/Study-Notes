@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>1.6 Accelerate hands-on practice | AWS DevOps Engineer Professional</title>
+<link rel="stylesheet" href="../../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="t1-6" data-title="Study notes">
+<header class="page-head">
+<p class="where">Lesson 1, video 1.6, 6m 53s</p>
+<h1>Accelerate hands-on practice</h1>
+</header>
+<div class="callout key"><strong>In short</strong><p>Practise with your team (game days) and start every experiment in Cloud9, the instructor's 'space station' on AWS.</p></div>
+<div class="callout plain"><strong>In plain words</strong><p>Cloud9 is your space station: you dock there, set up a complex operation, then fly off to other 'planets' (services), refuel and bring more crew.</p></div>
+<h2>Key points</h2>
+<ul>
+<li>Practice is also a <strong>team activity</strong>. AWS calls simulated rehearsals <strong>game days</strong>: run a load test, or make sure everyone can auto-deploy.</li>
+<li><strong>Cloud9</strong> is called 'one of the best ways to practice' on AWS.</li>
+<li>Create an environment (the demo calls it <code>devops-practice</code>); choose a new EC2 instance. A <strong>micro instance is free-tier eligible</strong> and fine for many tasks. You can also pick huge machines (the demo mentions 72 CPUs and 140 GB RAM).</li>
+<li>Choose <strong>Amazon Linux</strong> (not Ubuntu) for exam study.</li>
+<li><strong>Auto time-out after 30 minutes</strong> saves cost: no forgotten instances or still-active spot requests.</li>
+<li>Environment is ready in <strong>30 to 60 seconds</strong>. You can spin up many.</li>
+<li><strong>Credentials are preloaded</strong> through role-based security, so commands such as <code>aws s3 ls</code> just work.</li>
+<li><strong>Pair programming:</strong> invite teammates into the same Cloud9 environment.</li>
+<li>You can <strong>author and run Lambda functions locally</strong> inside Cloud9, with JSON payloads, or test an API Gateway.</li>
+<li>Good practice labs: build a Docker image and push it to ECR, or SSH into a spot instance.</li>
+</ul>
+<h2>Understand it</h2>
+<p><b>Cloud9 is closed to new customers since July 2024.</b> If you can't open it, use CloudShell in the console, or your own editor with the AWS CLI. The learning method stays the same: a clean, temporary place where you can break things. Set a billing alarm first, tag everything <code>practice</code>, and delete the stack at the end of each session.</p>
+<p>A good game day has one written guess, such as "if we stop one server, users notice nothing". Then you cause the failure, watch, and write down what surprised you.</p>
+<h2>Picture it</h2>
+<h3>Cloud9 workflow</h3><div class="flow"><span>Create environment</span><span>Pick instance (micro = free tier)</span><span>Amazon Linux</span><span>30 min auto-stop</span><span>Ready in 30–60 s</span><span>Run AWS commands, no keys to set up</span></div>
+<div class="callout "><strong>Story from the course: Allen Iverson and 'practice'</strong><p>A basketball star who scored 30 a game was criticised for skipping practice. The lesson: even a star affects teammates who do not know what he will do. In DevOps, practise as a team too. That is a game day.</p></div>
+<div class="callout memory"><strong>Memory hook</strong><p><b>Cloud9 = cheap, safe, ready</b></p><p>Cheap (auto-stops in 30 min), safe (role-based credentials), ready (30–60 s, tools included).</p></div>
+<div class="callout "><strong>Extra context (not in the video)</strong><p>AWS stopped onboarding new customers to Cloud9 in 2024. If you cannot create one, use AWS CloudShell or a small EC2 or local development machine for the same practice. Check current availability.</p></div>
+<h2>Think it through</h2>
+<ol class="numbered tasks">
+<li><p>Plan a 30-minute game day for a website behind a load balancer.</p>
+<details class="answer-box"><summary>Show the answer</summary><p>Guess: the site stays up when one instance stops. Stop it while a small load test runs. Watch healthy hosts, errors and response time. Note how long the replacement took and what alerted you.</p></details></li>
+</ol>
+<h2>Quick check</h2>
+<details class="qa"><summary>What is a game day?</summary><div class="inside">A team rehearsal that simulates real events, for example a load test or an automatic deployment, so everyone knows what will happen.</div></details>
+<details class="qa"><summary>Why does Cloud9's 30-minute timeout matter?</summary><div class="inside">It stops you being billed for forgotten instances or live spot requests.</div></details>
+<details class="qa"><summary>Which instance and OS for study?</summary><div class="inside">A micro instance (free tier) and Amazon Linux.</div></details>
+<details class="qa"><summary>Why can you run <code>aws s3 ls</code> in Cloud9 without setup?</summary><div class="inside">It already has role-based security credentials.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

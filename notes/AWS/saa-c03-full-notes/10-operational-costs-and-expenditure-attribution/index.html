@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>Lesson 10: Operational Costs &amp; Expenditure Attribution | AWS SAA-C03 full notes</title>
+<link rel="stylesheet" href="../../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="l10" data-title="Study notes">
+<header class="page-head">
+<p class="where">Module 5: Design Cost-Optimized Architectures (20% of the exam)</p>
+<h1>Lesson 10: Operational Costs &amp; Expenditure Attribution</h1>
+<p class="lead">Final two Cost principles: <b>4: Stop spending money on undifferentiated heavy lifting</b> (TCO, KTLO, shared responsibility tiers) and <b>5: Analyze and attribute expenditure</b> (tagging, CUR, KPIs).</p>
+</header>
+<div class="card"><h3>Goals</h3><ul><li>Define undifferentiated heavy lifting, TCO and KTLO; place services in infrastructure / container / managed tiers.</li><li>Build a cost-attribution pipeline (CUR → Athena/QuickSight) and a tagging strategy (tag policies, cost-allocation tags).</li><li>Choose business-relevant KPIs.</li></ul></div>
+
+<details class="topic" open=""><summary><span class="no">10.1</span><span>Undifferentiated heavy lifting — Part 1 (TCO &amp; KTLO)</span><span class="time">6m</span></summary>
+<div class="inside">
+<div class="callout key"><strong>Key idea</strong><div><b>Principle:</b> AWS does the <b>heavy lifting of data-centre operations</b> (racking, stacking, powering) and removes the burden of managing OS and applications with <b>managed services</b> (also provides hypervisors) → you focus on <b>customers and business projects</b>, not IT infrastructure.</div></div>
+<p><b>Undifferentiated heavy lifting</b> = any task that merely keeps things running — adds no agility or performance; the only "benefit" is no interruption.</p>
+<h3>TCO — Total Cost of Ownership (more than purchase price!)</h3>
+<ul><li>Building/facility management, <b>air-conditioning, power</b>.</li>
+<li>Compute, storage and network <b>hardware</b>, switches/routers, <b>maintenance contracts</b>, upgrades, repairs, replacement parts (dead drives…).</li>
+<li><b>Human time</b> (employees/contractors) to fix and maintain — the commonly <u>missed</u> cost.</li>
+<li>Per-unit costs: moving 1 GB server-to-server, storing 1 GB a month.</li>
+<li>Organisations that omit these <b>massively understate</b> on-prem cost.</li></ul>
+<h3>KTLO — Keep The Lights On</h3>
+<ul><li><b>Zero-sum</b> operations: best outcome = "didn't cause an outage".</li>
+<li>Proportional to the number of <b>unmanaged resources</b> (EC2 instances/VMs).</li>
+<li><b>Can't improve agility</b> and <b>don't scale</b> (need humans at keyboards).</li></ul>
+</div></details>
+
+<details class="topic" open=""><summary><span class="no">10.2</span><span>Undifferentiated heavy lifting — Part 2 (shared responsibility tiers)</span><span class="time">5m</span></summary>
+<div class="inside">
+<p>The shared responsibility model applies to <b>operations</b>, not just security. 3 service tiers:</p>
+<div class="table-wrap"><table><tbody><tr><th>Tier</th><th>Analogy</th><th>AWS manages</th><th>You manage</th><th>Examples</th></tr>
+<tr><td><b>Infrastructure services</b> (unmanaged)</td><td>IaaS</td><td>Hardware, hypervisor</td><td>OS, network throughput/protection, encryption, data, lots of KTLO</td><td><b>EC2, VPC, EBS</b></td></tr>
+<tr><td><b>Container services</b></td><td>PaaS-ish</td><td>The platform (runs on EC2/EBS/ASG/ELB underneath)</td><td>Still KTLO, but you <b>initiate/schedule</b> rather than perform</td><td><b>RDS, Elastic Beanstalk, Redshift</b> (EMR)</td></tr>
+<tr><td><b>Managed (abstracted) services</b></td><td>SaaS-like</td><td>Almost all KTLO</td><td>Mostly <b>your data and its encryption</b></td><td><b>S3, DynamoDB, Lambda</b></td></tr></tbody></table></div>
+<div class="callout key"><strong>Key idea</strong><div>Less flexibility ↔ much lower TCO as you move down the table. ("Container services" is an older AWS naming — predates Docker.)</div></div>
+<div class="callout memory"><strong>Memory hook</strong><div><b>Hook:</b> "<b>I</b>nfra = I do most · <b>C</b>ontainer = I schedule · <b>M</b>anaged = I just bring data."</div></div>
+</div></details>
+
+<details class="topic" open=""><summary><span class="no">10.3</span><span>Question Breakdown 1 — OS access at fleet scale</span><span class="time">5m</span></summary>
+<div class="inside">
+<div class="card"><h3>Question breakdown</h3><p><b>Scenario:</b> App migrated to EC2; plan OS access as the fleet scales. Must <b>scale with instance count</b> and <b>minimise operational complexity</b>.</p>
+<div class="table-wrap"><table><tbody><tr><th>Option</th><th>Verdict</th><th>Why</th></tr>
+<tr><td>A. Security group rules + SSH</td><td>❌</td><td>Needs network connectivity to every instance always; breaks down at thousands.</td></tr>
+<tr><td>B. EC2 Serial Console</td><td>❌</td><td>For boot failures/unreachable instances; <b>one instance at a time</b>.</td></tr>
+<tr><td><b>C. Systems Manager Run Command</b></td><td>✅</td><td>Run commands on <b>any number</b> of instances in a Region (or on-prem with prerequisites); <b>phased rollouts</b>, output &amp; error reporting.</td></tr>
+<tr><td>D. Systems Manager Session Manager</td><td>❌ (better than A)</td><td>Replaces SSH with no inbound/outbound client TCP needed, but is still one terminal per instance → doesn't scale for fleet actions.</td></tr></tbody></table></div></div>
+<div class="callout memory"><strong>Memory hook</strong><div><b>Hook:</b> One instance → <b>Session Manager</b>. Many instances → <b>Run Command</b>.</div></div>
+</div></details>
+
+<details class="topic" open=""><summary><span class="no">10.4</span><span>Analyze &amp; attribute expenditure — Part 1 (CUR, costs, KPIs)</span><span class="time">6m</span></summary>
+<div class="inside">
+<div class="callout key"><strong>Key idea</strong><div><b>Principle:</b> The cloud makes cost &amp; usage of workloads easy to identify → <b>transparent attribution of IT costs to revenue streams and workload owners</b>; lets you measure <b>ROI</b> and optimise. Even <b>non-technical product leads</b> must understand AWS pricing.</div></div>
+<h3>Cost &amp; Usage Report (CUR) pipeline</h3>
+<ol class="numbered"><li>Generate the <b>Cost and Usage Report</b> (can be <b>hourly</b>, with <b>resource IDs</b>).</li><li>Delivered to an <b>S3 bucket</b>.</li><li><b>Athena</b> → ad-hoc SQL queries / on-demand reports.</li><li><b>QuickSight</b> (S3 as data source) → dashboards &amp; visualisations.</li></ol>
+<h3>Attribution categories</h3>
+<ul><li><b>Explicit AWS charges</b>, filtered by <b>tags</b>, environment, new/old/temporary resources → individual workload cost.</li>
+<li><b>Hidden costs in TCO</b>: learning, <b>training/staff development</b>, new-service adoption, <b>idea &amp; proof-of-concept time</b>.</li></ul>
+<h3>KPI quality ladder</h3>
+<div class="table-wrap"><table><tbody><tr><th>Level</th><th>Examples</th><th>Use</th></tr>
+<tr><td>❌ Bad</td><td>CPU, memory, network traffic</td><td>Infrastructure health checks only</td></tr>
+<tr><td>👍 Better</td><td>Load-balancer <b>latency</b>, <b>uptime</b>, <b>requests per second</b></td><td>Relates to usability</td></tr>
+<tr><td>⭐ Best (custom metrics)</td><td><b>Failed logins/checkouts</b>, <b>conversion rate</b>, <b>revenue per transaction</b></td><td>Tells you <b>ROI</b></td></tr></tbody></table></div>
+</div></details>
+
+<details class="topic" open=""><summary><span class="no">10.5</span><span>Analyze &amp; attribute expenditure — Part 2 (tagging &amp; tooling)</span><span class="time">6m</span></summary>
+<div class="inside">
+<h3>Tagging, tagging, tagging</h3>
+<ul><li>One <b>centralised tagging strategy</b> across all accounts/environments.</li>
+<li><b>Finance tags</b>: <b>cost center</b>, <b>project ID</b>, <b>executive sponsor</b> (who decides when a budget is exceeded). <b>Tech tags</b>: environment, application tier, last audited. Tags can change over time.</li>
+<li>Enforce with <b>AWS Organizations tag policies</b>, applied to the <b>root</b> → every taggable resource must have the tag (enforcing <i>values</i> is harder than existence).</li></ul>
+<h3>Billing &amp; cost tooling checklist</h3>
+<div class="table-wrap"><table><tbody><tr><th>Need</th><th>Meaning</th></tr>
+<tr><td>Reports</td><td>Cost/usage summary (Cost Explorer)</td></tr><tr><td>Notifications</td><td>Alert the right people when thresholds crossed</td></tr><tr><td>Current state</td><td>Dashboards: start of month → now → projection</td></tr><tr><td>Trends</td><td>Spot services trending up (investigate why)</td></tr><tr><td>Forecasts</td><td>Where will we be at month/year end</td></tr><tr><td>Tracking</td><td>Actual vs goals/targets</td></tr><tr><td>Analysis</td><td>Deep dive down to <b>hourly</b> granularity with filter dimensions</td></tr></tbody></table></div>
+<h3>Allocate cost using workload metrics</h3>
+<p>KPIs show workload busyness → compute workload cost = explicit AWS charges + other TCO costs (operations). Split into <b>static baseline</b> (monthly known) + <b>variable</b> (justified growth). Use AWS recommendations to optimise, then <b>implement and validate</b> (even in non-prod) that they work.</p>
+</div></details>
+
+<details class="topic" open=""><summary><span class="no">10.6</span><span>Question Breakdown 2 — custom tags in monthly bill</span><span class="time">4m</span></summary>
+<div class="inside">
+<div class="card"><h3>Question breakdown</h3><p><b>Scenario:</b> Several <b>custom (user-defined) tags</b> across multiple accounts in one Organization must appear in the <b>monthly bill</b> for accounting.</p>
+<div class="table-wrap"><table><tbody><tr><th>Option</th><th>Verdict</th><th>Why</th></tr>
+<tr><td><b>A. Enable user-defined cost allocation tags for each tag in the <u>Organization management account</u></b></td><td>✅</td><td>Tags aren't cost-allocation tags by default; enabling once in the <b>management account</b> is enough for the whole org.</td></tr>
+<tr><td>B. Enable user-defined cost allocation tags in <b>all member accounts</b></td><td>❌</td><td>Unnecessary — only needed in the management account.</td></tr>
+<tr><td>C. Enable <b>AWS-managed</b> cost allocation tags</td><td>❌</td><td>Tags here are custom, not AWS-generated.</td></tr>
+<tr><td>D. No action required</td><td>❌</td><td>Tags are <b>not</b> activated by default.</td></tr></tbody></table></div></div>
+<div class="callout tip"><strong>Exam tip</strong><div><b>Pattern trick:</b> Two near-identical answers (A/B, differ by one phrase) → one of them is usually correct.</div></div>
+</div></details>
+
+<h2>Quick recall</h2>
+<details class="qa"><summary>Undifferentiated heavy lifting?</summary><div class="inside">Work that only keeps things running; gives no agility/performance benefit (racking, patching, etc.).</div></details>
+<details class="qa"><summary>What do people forget in TCO?</summary><div class="inside">Human time for maintenance, plus power/cooling and per-GB movement/storage costs.</div></details>
+<details class="qa"><summary>KTLO properties?</summary><div class="inside">Zero-sum, proportional to unmanaged resources, doesn't scale, no agility.</div></details>
+<details class="qa"><summary>Three service tiers?</summary><div class="inside">Infrastructure (EC2, VPC, EBS) → Container (RDS, Beanstalk, Redshift) → Managed (S3, DynamoDB, Lambda).</div></details>
+<details class="qa"><summary>Fleet command execution?</summary><div class="inside">SSM Run Command. (Session Manager = one-instance terminal; Serial Console = boot issues.)</div></details>
+<details class="qa"><summary>CUR analysis path?</summary><div class="inside">CUR → S3 → Athena (SQL) / QuickSight (dashboards).</div></details>
+<details class="qa"><summary>Best KPI examples?</summary><div class="inside">Conversion rate, revenue per transaction, failed checkouts/logins.</div></details>
+<details class="qa"><summary>Enforce tags org-wide?</summary><div class="inside">Organizations tag policies at the root.</div></details>
+<details class="qa"><summary>Where to activate cost allocation tags?</summary><div class="inside">Organization management account.</div></details>
+<details class="qa"><summary>Who benefits from tag "executive sponsor"?</summary><div class="inside">Finance — identifies the decision-maker when a budget is exceeded.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

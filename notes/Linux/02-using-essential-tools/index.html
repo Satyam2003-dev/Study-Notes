@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>2. Using Essential Tools | Linux Fundamentals</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Module 1: Essentials, lesson 2</p>
+<h1>Using Essential Tools</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>The terminal is a conversation: <b>command + options + arguments</b>. Learn to log in, become admin safely with <code>sudo</code>, move around, and — most important — <b>get help yourself</b> with <code>man</code>.</p></div>
+<h2>After this lesson you can</h2>
+<ul>
+<li>Read a prompt and break a command into its parts</li>
+<li>Find help without leaving the terminal</li>
+<li>Reuse earlier commands instead of typing them again</li>
+</ul>
+<h2>The parts of a command</h2>
+<p>Take <code>ls -l /etc</code>. The first word is the command, <code>-l</code> is an option that changes how it behaves, and <code>/etc</code> is the argument it works on. Short options can be joined, so <code>ls -l -a</code> equals <code>ls -la</code>. Long options start with two dashes, such as <code>--all</code>. Linux is case sensitive: <code>-r</code> and <code>-R</code> can mean different things.</p>
+<p>The prompt tells you who and where you are. In <code>alice@web1:~$</code>, alice is the user, web1 is the machine and <code>~</code> is the home directory. A <code>$</code> ends a normal user's prompt and <code>#</code> ends root's.</p>
+<h2>Built in, alias or program</h2>
+<p>The shell looks for a command in a fixed order: aliases first, then functions, then built-in commands, then programs in the directories listed in <code>$PATH</code>. That is why <code>cd</code> has no program file, and why <code>type</code> is more reliable than <code>which</code> when something behaves oddly.</p>
+<figure class="code"><pre><code>type cd      <span class="cm"># cd is a shell builtin</span>
+type -a ls   <span class="cm"># shows the alias and the program behind it</span></code></pre></figure>
+<h2>Finding help in the right order</h2>
+<ol>
+<li><code>command --help</code> for a quick list of options.</li>
+<li><code>man command</code> for the full page. Press <code>/</code> to search, <code>n</code> for the next hit and <code>q</code> to leave.</li>
+<li><code>apropos word</code> when you don't know the command's name.</li>
+<li><code>help cd</code> for commands built into Bash, because these have no page of their own.</li>
+</ol>
+<p>Man pages are split into sections. Section 1 holds user commands, 5 holds file formats and 8 holds administration commands. So <code>man passwd</code> describes the command, while <code>man 5 passwd</code> describes the file.</p>
+<h2 id="l2-concepts">Key terms and facts</h2><ul><li><b>Prompt</b>: <code>user@host:~$</code> → <code>$</code> means normal user, <code>#</code> means root.</li><li><b>Command anatomy</b>: <code>command -options arguments</code> e.g. <code>ls -l /etc</code>. Short options use <code>-</code>, long options use <code>--</code>. Short ones can be combined: <code>-l -a -h</code> = <code>-lah</code>.</li><li><b>sudo</b>: run ONE command as root using your own password. Safer than logging in as root.</li><li><b>Everything is case-sensitive</b>: <code>File</code> and <code>file</code> are different.</li><li><b>Help sources</b>: <code>man</code>, <code>--help</code>, <code>info</code>, <code>/usr/share/doc</code>, <code>apropos</code>, and the internet.</li><li><b>man sections</b>: 1 = user commands, 5 = config file formats, 8 = admin commands. <code>man 5 passwd</code> = the file; <code>man 1 passwd</code> = the command.</li><li><b>Tab key</b> completes names. <b>Up arrow</b> brings back old commands. These two save hours.</li></ul>
+</section>
+
+<section class="page" id="commands" data-title="Commands">
+<header class="page-head">
+<p class="where">Module 1: Essentials, lesson 2</p>
+<h1>Using Essential Tools: commands</h1>
+</header>
+<div id="l2-cmds"></div><div>
+<details class="topic command" open=""><summary><code>whoami</code><span class="what">Print the current user name</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">whoami</span></code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>id</code><span class="what">Show user ID, group ID and all groups</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">id</span>
+<span class="b">id</span> alice</code></pre></figure><div class="callout tip"><strong>Tip</strong>Great for checking if you are in the <code>wheel</code>/<code>sudo</code> group.</div></div></details>
+<details class="topic command" open=""><summary><code>hostname</code><span class="what">Show the computer name</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">hostname</span></code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>pwd</code><span class="what">Print working directory (where am I?)</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">pwd</span></code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>ls</code><span class="what">List files</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">ls</span>
+<span class="b">ls</span> <span class="f">-l</span>      <span class="cm"># details</span>
+<span class="b">ls</span> <span class="f">-a</span>      <span class="cm"># include hidden (.files)</span>
+<span class="b">ls</span> <span class="f">-lh</span>     <span class="cm"># human sizes</span></code></pre></figure><div class="callout tip"><strong>Tip</strong>More in Lesson 4.</div></div></details>
+<details class="topic command" open=""><summary><code>cd</code><span class="what">Change directory</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">cd</span> /etc
+<span class="b">cd</span> ..       <span class="cm"># one up</span>
+<span class="b">cd</span> ~        <span class="cm"># home</span>
+<span class="b">cd</span> -        <span class="cm"># previous dir</span></code></pre></figure><div class="callout tip"><strong>Tip</strong><code>cd</code> alone goes home.</div></div></details>
+<details class="topic command" open=""><summary><code>echo</code><span class="what">Print text or variable</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">echo</span> Hello
+<span class="b">echo</span> <span class="v">$HOME</span>
+<span class="b">echo</span> <span class="v">$USER</span></code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>date</code><span class="what">Show date/time</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">date</span>
+<span class="b">date</span> +%F      <span class="cm"># 2026-12-15</span>
+<span class="b">date</span> +%H:%M    <span class="cm"># 11:21</span></code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>cal</code><span class="what">Show calendar</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">cal</span>
+<span class="b">cal</span> 2026</code></pre></figure><div class="callout tip"><strong>Tip</strong>Install <code>cal</code> or <code>ncal</code> if missing.</div></div></details>
+<details class="topic command" open=""><summary><code>clear</code><span class="what">Clear the screen (or Ctrl+L)</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">clear</span></code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>who / w</code><span class="what">Who is logged in (w also shows what they run)</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">who</span>
+<span class="b">w</span></code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>sudo</code><span class="what">Run a command as root</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="su">sudo</span> <span class="b">dnf</span> install nano
+<span class="su">sudo</span> <span class="f">-i</span>        <span class="cm"># root shell</span>
+<span class="su">sudo</span> <span class="b">!!</span>        <span class="cm"># re-run previous command with sudo</span></code></pre></figure><div class="callout tip"><strong>Tip</strong><code>sudo !!</code> is a lifesaver after "permission denied".</div></div></details>
+<details class="topic command" open=""><summary><code>man</code><span class="what">Open the manual page</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">man</span> ls
+<span class="b">man</span> 5 passwd     <span class="cm"># section 5</span>
+<span class="b">man</span> <span class="f">-k</span> password  <span class="cm"># search by keyword</span></code></pre></figure><div class="callout tip"><strong>Tip</strong>Inside man: <code>/word</code> search, <code>n</code> next, <code>q</code> quit, Space = next page.</div></div></details>
+<details class="topic command" open=""><summary><code>apropos</code><span class="what">Search man pages by keyword (same as man -k)</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">apropos</span> copy</code></pre></figure><div class="callout tip"><strong>Tip</strong>If empty, run <code>sudo mandb</code> once.</div></div></details>
+<details class="topic command" open=""><summary><code>--help</code><span class="what">Short built-in help for most commands</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">ls</span> <span class="f">--help</span>
+<span class="b">cp</span> <span class="f">--help</span> <span class="o">|</span> <span class="b">less</span></code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>info</code><span class="what">GNU documentation (more detailed than man)</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">info</span> coreutils</code></pre></figure><div class="callout tip"><strong>Tip</strong>Use arrows/Enter, <code>q</code> to quit.</div></div></details>
+<details class="topic command" open=""><summary><code>type / which</code><span class="what">Tell what a command really is / where it lives</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">type</span> ls
+<span class="b">which</span> python3</code></pre></figure><div class="callout tip"><strong>Tip</strong><code>type</code> also shows aliases and built-ins.</div></div></details>
+<details class="topic command" open=""><summary><code>history</code><span class="what">List previously typed commands</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">history</span> <span class="o">|</span> <span class="b">tail</span>
+<span class="b">!42</span>        <span class="cm"># run line 42</span></code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>reboot / poweroff</code><span class="what">Restart / shut down</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="su">sudo</span> <span class="b">reboot</span>
+<span class="su">sudo</span> <span class="b">poweroff</span></code></pre></figure></div></details>
+</div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Module 1: Essentials, lesson 2</p>
+<h1>Using Essential Tools: practice</h1>
+<p class="lead">Try each task in a virtual machine first. Then open the solution.</p>
+</header>
+<h2>Tasks</h2>
+<ol class="numbered tasks">
+<li><p>Find a command that shows the calendar without searching the web.</p>
+<details class="answer-box"><summary>Show a solution</summary><p>Run <code>apropos calendar</code> or <code>man -k calendar</code>. If it finds nothing on a new system, build the index first with <code>sudo mandb</code>.</p></details></li>
+<li><p>Run the last command that started with <code>ls</code> again, then rerun your previous command as administrator.</p>
+<details class="answer-box"><summary>Show a solution</summary><p><code>!ls</code> repeats the last command starting with ls. <code>sudo !!</code> repeats the previous command with sudo.</p></details></li>
+</ol>
+<h2 id="l2-use">Where you will use this</h2>
+<ul><li>Forgot the options of <code>tar</code>? → <code>man tar</code> or <code>tar --help</code>.</li><li>Don't know the command name? → <code>man -k "change password"</code> or <code>apropos password</code>.</li><li>Got "Permission denied"? → <code>sudo !!</code>.</li><li>Need to confirm you are the right user before deleting → <code>whoami</code> + <code>pwd</code>.</li></ul>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Module 1: Essentials, lesson 2</p>
+<h1>Using Essential Tools: quick revision</h1>
+</header>
+<div class="callout memory" id="l2-mem"><strong>Memory tricks</strong><ul><li><b>Keyboard magic</b>: <code>Ctrl+C</code> stop • <code>Ctrl+D</code> exit/EOF • <code>Ctrl+L</code> clear • <code>Ctrl+A</code> line start • <code>Ctrl+E</code> line end • <code>Ctrl+U</code> cut to start • <code>Ctrl+K</code> cut to end • <code>Ctrl+W</code> delete word • <code>Ctrl+R</code> search history • <code>Tab</code> complete.</li><li>Man sections: <b>1 user, 5 files, 8 admin</b>.</li><li><code>$</code> = human, <code>#</code> = root.</li></ul></div>
+<div class="callout trap"><strong>Common mistakes</strong><ul><li>Typing <code>sudo</code> for everything. Use root powers only when needed.</li><li>Not using Tab → typos.</li><li>Reading man pages top to bottom. Search with <code>/</code> instead.</li></ul></div>
+<h2 id="l2-quiz">Self-check</h2>
+<details class="qa"><summary>What does <code>#</code> in the prompt mean?</summary><div class="inside">You are root.</div></details>
+<details class="qa"><summary>How to look for man pages about 'password'?</summary><div class="inside"><code>man -k password</code> or <code>apropos password</code></div></details>
+<details class="qa"><summary>Which man section is for config file formats?</summary><div class="inside">Section 5.</div></details>
+<details class="qa"><summary>Shortcut to search command history?</summary><div class="inside"><code>Ctrl+R</code></div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="../recall.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

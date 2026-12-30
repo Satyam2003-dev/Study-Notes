@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>11. Permissions Management | Linux Fundamentals</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Module 2: Essential Administration Tasks, lesson 11</p>
+<h1>Permissions Management</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Every file has an <b>owner</b>, a <b>group</b>, and 3 sets of permissions (<b>u</b>ser, <b>g</b>roup, <b>o</b>thers) each with <b>r</b>ead, <b>w</b>rite, e<b>x</b>ecute. Numbers: r=4, w=2, x=1.</p></div>
+<h2>After this lesson you can</h2>
+<ul>
+<li>Work out what any permission string allows</li>
+<li>Set up a shared directory that works for a whole team</li>
+<li>Decide when an ACL is the right answer</li>
+</ul>
+<h2>How Linux decides</h2>
+<p>The kernel checks once, in this order: are you the owner, are you in the group, otherwise you are "other". The first match wins and it does not look further. So an owner with <code>---</code> is refused even when others may read.</p>
+<p>To reach a file you also need <code>x</code> on every directory in the path. That is the usual reason for "Permission denied" on a file that looks readable. <code>namei -l /full/path/file</code> shows every step.</p>
+<h2>Directories behave differently</h2>
+<p>Deleting a file changes the directory, not the file. With write permission on the directory you can delete a file you cannot even read. With <code>r</code> but no <code>x</code> you see names but cannot open anything.</p>
+<div class="table-wrap"><table><thead><tr><th>Mode</th><th>Typical use</th></tr></thead>
+<tbody><tr><td>755</td><td>Programs and public directories</td></tr>
+<tr><td>644</td><td>Ordinary files</td></tr>
+<tr><td>700</td><td>Private directory such as <code>~/.ssh</code></td></tr>
+<tr><td>600</td><td>Secrets and private keys</td></tr>
+<tr><td>2770</td><td>Team directory with shared group</td></tr>
+<tr><td>1777</td><td><code>/tmp</code>, everyone writes, only owners delete</td></tr></tbody></table></div>
+<h2>Capital X</h2>
+<p><code>chmod -R 755 site</code> makes every document executable. <code>chmod -R u=rwX,go=rX site</code> gives <code>x</code> only to directories and to files that already had it.</p>
+<h2>A team directory, step by step</h2>
+<figure class="code"><pre><code>sudo groupadd devs
+sudo mkdir -p /srv/devs
+sudo chgrp devs /srv/devs
+sudo chmod 2770 /srv/devs
+sudo setfacl -d -m g:devs:rwx /srv/devs</code></pre></figure>
+<p>The 2 is SGID, so new files get the group devs. The default ACL makes them writable for the group even when someone's umask is 022.</p>
+<p>When an ACL exists, <code>ls -l</code> shows a <code>+</code>. The group column then shows the ACL mask, which is the upper limit for named users and groups. Use <code>getfacl</code> to see the truth.</p>
+<h2 id="l11-concepts">Key terms and facts</h2><ul><li><code>ls -l</code> shows <code>-rwxr-xr-- 1 alice devs 120 Dec 15 notes.sh</code>: first char = type (<code>-</code> file, <code>d</code> dir, <code>l</code> link), then 3×3 permissions.</li><li><b>On a file</b>: r = read content, w = modify content, x = run it as a program.</li><li><b>On a directory</b>: r = list names, w = create/delete/rename files inside (!), x = enter (<code>cd</code>) and access items.</li><li><b>Numeric</b>: 7=rwx, 6=rw-, 5=r-x, 4=r--, 0=---. <code>chmod 754</code> = u:rwx g:r-x o:r--.</li><li><b>umask</b>: permissions REMOVED from new items. Max = 666 files / 777 dirs. umask 022 → files 644, dirs 755. umask 077 → files 600, dirs 700.</li><li><b>SUID (4)</b> on a program: runs as the file's owner (e.g. <code>/usr/bin/passwd</code>). Shows <code>s</code> in owner x.</li><li><b>SGID (2)</b> on a directory: new files inherit the directory's GROUP → perfect for shared folders. On a program: runs as group.</li><li><b>Sticky bit (1)</b> on a directory: users can delete only their OWN files (like <code>/tmp</code>). Shows <code>t</code>.</li><li><b>ACLs</b>: fine-grained extra permissions for specific users/groups beyond owner/group/others.</li><li><b>Attributes</b>: <code>chattr +i</code> makes a file immutable even for root.</li></ul>
+</section>
+
+<section class="page" id="commands" data-title="Commands">
+<header class="page-head">
+<p class="where">Module 2: Essential Administration Tasks, lesson 11</p>
+<h1>Permissions Management: commands</h1>
+</header>
+<div id="l11-cmds"></div><div>
+<details class="topic command" open=""><summary><code>ls -l / ls -ld</code><span class="what">Read permissions</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">ls</span> <span class="f">-l</span> file
+<span class="b">ls</span> <span class="f">-ld</span> /tmp         <span class="cm"># the directory itself</span>
+<span class="b">stat</span> <span class="f">-c</span> <span class="s">'%A %a %U %G %n'</span> file</code></pre></figure><div class="callout tip"><strong>Tip</strong><code>stat -c %a</code> prints numeric.</div></div></details>
+<details class="topic command" open=""><summary><code>chmod</code><span class="what">Change permissions</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">chmod</span> 644 file          <span class="cm"># numeric</span>
+<span class="b">chmod</span> 755 script.sh
+<span class="b">chmod</span> u+x script.sh     <span class="cm"># symbolic: add x for user</span>
+<span class="b">chmod</span> g-w,o-rwx file    <span class="cm"># remove</span>
+<span class="b">chmod</span> a+r file          <span class="cm"># all can read</span>
+<span class="b">chmod</span> u=rwx,g=rx,o= f   <span class="cm"># set exactly</span>
+<span class="b">chmod</span> <span class="f">-R</span> 755 dir/       <span class="cm"># recursive</span>
+<span class="b">chmod</span> <span class="f">-R</span> u=rwX,g=rX,o= dir/   <span class="cm"># X = x only on dirs</span></code></pre></figure><div class="callout tip"><strong>Tip</strong>Symbolic: who(<code>ugoa</code>) + operator(<code>+ - =</code>) + what(<code>rwx</code>).</div></div></details>
+<details class="topic command" open=""><summary><code>chmod special</code><span class="what">SUID / SGID / sticky</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">chmod</span> u+s program     <span class="cm"># SUID (4000)</span>
+<span class="b">chmod</span> g+s sharedDir    <span class="cm"># SGID (2000)</span>
+<span class="b">chmod</span> +t publicDir     <span class="cm"># sticky (1000)</span>
+<span class="b">chmod</span> 2775 sharedDir   <span class="cm"># SGID + rwxrwxr-x</span>
+<span class="b">chmod</span> 1777 /tmp</code></pre></figure><div class="callout tip"><strong>Tip</strong>Find them: <code>find / -perm -4000 2&gt;/dev/null</code>.</div></div></details>
+<details class="topic command" open=""><summary><code>chown</code><span class="what">Change owner (and group)</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="su">sudo</span> <span class="b">chown</span> alice file
+<span class="su">sudo</span> <span class="b">chown</span> alice:devs file
+<span class="su">sudo</span> <span class="b">chown</span> :devs file       <span class="cm"># group only</span>
+<span class="su">sudo</span> <span class="b">chown</span> <span class="f">-R</span> alice:devs project/</code></pre></figure><div class="callout tip"><strong>Tip</strong>Only root can give files away.</div></div></details>
+<details class="topic command" open=""><summary><code>chgrp</code><span class="what">Change group</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="su">sudo</span> <span class="b">chgrp</span> devs file</code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>umask</code><span class="what">View/set default mask</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">umask</span>          <span class="cm"># e.g. 0022</span>
+<span class="b">umask</span> 027      <span class="cm"># files 640, dirs 750 (this shell only)</span>
+<span class="b">umask</span> <span class="f">-S</span></code></pre></figure><div class="callout tip"><strong>Tip</strong>Persist in <code>~/.bashrc</code> or <code>/etc/profile</code>.</div></div></details>
+<details class="topic command" open=""><summary><code>getfacl</code><span class="what">Show ACLs</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">getfacl</span> file</code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>setfacl</code><span class="what">Set ACLs</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">setfacl</span> <span class="f">-m</span> u:bob:rw file          <span class="cm"># give bob rw</span>
+<span class="b">setfacl</span> <span class="f">-m</span> g:devs:rwx dir/
+<span class="b">setfacl</span> <span class="f">-R</span> <span class="f">-m</span> u:bob:rX dir/       <span class="cm"># recursive</span>
+<span class="b">setfacl</span> <span class="f">-d</span> <span class="f">-m</span> g:devs:rwx dir/     <span class="cm"># DEFAULT for new files</span>
+<span class="b">setfacl</span> <span class="f">-x</span> u:bob file             <span class="cm"># remove bob</span>
+<span class="b">setfacl</span> <span class="f">-b</span> file                   <span class="cm"># remove all ACLs</span></code></pre></figure><div class="callout tip"><strong>Tip</strong><code>ls -l</code> shows <code>+</code> at the end when ACLs exist.</div></div></details>
+<details class="topic command" open=""><summary><code>lsattr / chattr</code><span class="what">File attributes</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">lsattr</span> file
+<span class="su">sudo</span> <span class="b">chattr</span> +i file     <span class="cm"># immutable: can't edit/delete</span>
+<span class="su">sudo</span> <span class="b">chattr</span> <span class="f">-i</span> file
+<span class="su">sudo</span> <span class="b">chattr</span> +a log.txt  <span class="cm"># append-only</span></code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>namei</code><span class="what">Check permissions along a whole path</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">namei</span> <span class="f">-l</span> /var/www/html/index.html</code></pre></figure><div class="callout tip"><strong>Tip</strong>Finds the blocking directory.</div></div></details>
+</div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Module 2: Essential Administration Tasks, lesson 11</p>
+<h1>Permissions Management: practice</h1>
+<p class="lead">Try each task in a virtual machine first. Then open the solution.</p>
+</header>
+<h2>Tasks</h2>
+<ol class="numbered tasks">
+<li><p>What does 640 allow, and what would a umask of 027 give new files and directories?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>Owner reads and writes, the group reads, others get nothing. Umask 027 gives files 640 and directories 750.</p></details></li>
+<li><p>Let only the user <code>audit</code> read <code>/srv/report.txt</code> without changing its owner or group.</p>
+<details class="answer-box"><summary>Show a solution</summary><p><code>sudo setfacl -m u:audit:r /srv/report.txt</code>. The user also needs <code>x</code> on <code>/srv</code>.</p></details></li>
+</ol>
+<h2 id="l11-use">Where you will use this</h2>
+<ul><li>Secure an SSH private key: <code>chmod 600 ~/.ssh/id_ed25519</code> (SSH refuses looser permissions).</li><li>Make a script executable: <code>chmod +x backup.sh</code>.</li><li>Team shared folder: <code>groupadd devs; chgrp devs /srv/proj; chmod 2770 /srv/proj</code> — everyone in devs can collaborate, newly created files get group devs.</li><li>Give one extra person access without changing group: <code>setfacl -m u:bob:rwx /srv/proj</code>.</li><li>Stop accidental deletion of a key config: <code>chattr +i /etc/resolv.conf</code>.</li></ul>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Module 2: Essential Administration Tasks, lesson 11</p>
+<h1>Permissions Management: quick revision</h1>
+</header>
+<div class="callout memory" id="l11-mem"><strong>Memory tricks</strong><ul><li><b>r4 w2 x1</b> — add them up. 7=all, 6=rw, 5=rx, 4=r.</li><li>Common: <b>644</b> file, <b>755</b> dir/script, <b>600</b> secret, <b>700</b> private dir, <b>777</b> = never.</li><li>Special bits: <b>4 SUID, 2 SGID, 1 sticky</b> — <i>"S-S-S: User, Group, Sticky"</i> → 4-2-1.</li><li>umask = <b>subtract</b> from 666/777 (022 → 644/755).</li><li>Directory <code>w</code> + <code>x</code> lets you delete files inside — even other people's (unless sticky).</li></ul></div>
+<div class="callout trap"><strong>Common mistakes</strong><ul><li><code>chmod -R 777</code> to "fix" a problem — creates a security hole.</li><li>Applying <code>chmod -R 644</code> to directories → they lose <code>x</code> and become inaccessible. Use <code>X</code>.</li><li>Thinking you need write on a FILE to delete it — you need write on the DIRECTORY.</li><li>Setting SUID on scripts (ignored, and unsafe).</li></ul></div>
+<h2 id="l11-quiz">Self-check</h2>
+<details class="qa"><summary>What does chmod 640 mean?</summary><div class="inside">owner rw-, group r--, others ---</div></details>
+<details class="qa"><summary>umask 027 gives which perms on new files/dirs?</summary><div class="inside">Files 640, directories 750.</div></details>
+<details class="qa"><summary>What does SGID on a directory do?</summary><div class="inside">New files inherit the directory's group.</div></details>
+<details class="qa"><summary>What is the sticky bit used for?</summary><div class="inside">Only owner can delete their files in a shared dir (e.g. /tmp).</div></details>
+<details class="qa"><summary>Give user bob read-write via ACL?</summary><div class="inside"><code>setfacl -m u:bob:rw file</code></div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="../recall.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

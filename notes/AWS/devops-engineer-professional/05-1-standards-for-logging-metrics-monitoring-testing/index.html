@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>5.1 Standards for logging, metrics, monitoring, testing and security | AWS DevOps Engineer Professional</title>
+<link rel="stylesheet" href="../../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="t5-1" data-title="Study notes">
+<header class="page-head">
+<p class="where">Lesson 5, video 5.1, 7m 34s</p>
+<h1>Standards for logging, metrics, monitoring, testing and security</h1>
+</header>
+<div class="callout key"><strong>In short</strong><p>The worst dark pattern is a try/except that hides the error. Always log failures with context (environment, version, file, host, customer, time) so distributed systems can be debugged.</p></div>
+<h2>Key points</h2>
+<ul>
+<li><strong>Dark pattern:</strong> <code>try / except</code> that <strong>throws the error away</strong>, sometimes followed by <code>sys.exit(0)</code>. The instructor calls it 'pure evil'.</li>
+<li>Why bad: if saving a payment fails and you hide the exception, you never know a customer's card was not stored.</li>
+<li><strong>Instead:</strong> log the exception explicitly with details that make debugging easy.</li>
+<li><strong>Distributed systems (for example 4 concurrent Lambdas):</strong> if you throw errors away you cannot tell which one failed. You need explicit logging.</li>
+<li>Log the <strong>environment</strong> (dev / staging / prod) to avoid chasing errors that are only in development.</li>
+<li>Log the <strong>software version</strong> (for example 1.3.7 vs 1.3.8) to discover a deployment that did not really roll out, even across a million Lambdas.</li>
+<li>Log the <strong>source file</strong> (<code>app.py</code>) and <strong>line number</strong>.</li>
+<li>Log the <strong>database host</strong> to catch writing to the staging database by mistake.</li>
+<li>Log a <strong>customer ID and timestamp</strong> for the failing operation.</li>
+<li>Goal: <strong>context for every log message.</strong> There is no single right amount of metadata.</li>
+</ul>
+<h2>Understand it</h2>
+<p>Write logs as JSON, one object per line, so that tools can filter by field. Create a correlation ID when a request enters, pass it to every service and log it each time. One search then shows the whole journey.</p>
+<figure class="code"><pre><code>{"time":"2026-01-10T08:15:02Z","level":"ERROR","env":"prod",
+ "version":"1.3.8","request_id":"7f3a","msg":"card not saved"}</code></pre></figure>
+<p>Use levels with a fixed meaning: ERROR needs attention, WARN is odd but handled, INFO is normal business, DEBUG is off in production. Never log passwords, tokens or card numbers.</p>
+<h2>Compare and remember</h2>
+<div class="table-wrap"><table><caption>Log context checklist</caption>
+<thead><tr><th>Field</th><th>Catches this problem</th></tr></thead>
+<tbody>
+<tr><td>Environment</td><td>Dev errors confused with production errors</td></tr>
+<tr><td>Software version</td><td>A deploy that never happened (still on 1.3.7)</td></tr>
+<tr><td>File and line</td><td>Where in the code it failed</td></tr>
+<tr><td>Database host</td><td>Writing to staging instead of production</td></tr>
+<tr><td>Customer ID and timestamp</td><td>Which operation failed, and when</td></tr>
+</tbody></table></div>
+<h2>Code and commands</h2>
+<figure class="code"><figcaption><span>Bad: hide the error</span></figcaption><pre><code>try:
+    save_payment(customer_id)
+except Exception:
+    pass          # error vanishes, nobody knows</code></pre></figure>
+<figure class="code"><figcaption><span>Good: log with context, then re-raise</span></figcaption><pre><code>import json, logging
+logger = logging.getLogger()
+
+try:
+    save_payment(customer_id)
+except Exception:
+    logger.exception(json.dumps({
+        "env": "prod", "version": "1.3.8",
+        "file": "app.py", "db_host": "host5.bb",
+        "customer_id": customer_id
+    }))
+    raise</code></pre></figure>
+<div class="callout "><strong>Story from the course: The silent library</strong><p>At a film studio, a year of code kept failing quietly. The author caught every exception and called <code>sys.exit(0)</code>, so the failure was invisible. Printing or logging the error would have shown the cause at once.</p></div>
+<div class="callout memory"><strong>Memory hook</strong><p><b>E · V · F · H · C · T</b></p><p>Environment, Version, File, Host, Customer, Time. The six fields of a useful error log.</p></div>
+<div class="callout trap"><strong>Exam traps</strong><ul>
+<li>Hiding errors is worse than crashing. Log and surface them.</li>
+</ul></div>
+<h2>Think it through</h2>
+<ol class="numbered tasks">
+<li><p>Four Lambda functions handle one order and one fails now and then. How do you find it?</p>
+<details class="answer-box"><summary>Show the answer</summary><p>Log the same request ID in all four and search for it in Logs Insights, or switch on X-Ray and look at the trace.</p></details></li>
+</ol>
+<h2>Quick check</h2>
+<details class="qa"><summary>What is the worst logging dark pattern?</summary><div class="inside">A try/except that swallows the error (and perhaps exits quietly).</div></details>
+<details class="qa"><summary>Why log the software version?</summary><div class="inside">To prove which version is actually running, for example that 1.3.8 really deployed.</div></details>
+<details class="qa"><summary>Why log the database host?</summary><div class="inside">To catch accidentally talking to the staging database instead of production.</div></details>
+<details class="qa"><summary>Why is explicit logging crucial in a distributed system?</summary><div class="inside">Many copies run at once, so you must know which one failed and where.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

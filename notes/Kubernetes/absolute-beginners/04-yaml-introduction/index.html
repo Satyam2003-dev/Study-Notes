@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>4. YAML Introduction | Kubernetes for beginners</title>
+<link rel="stylesheet" href="../../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="ch-3" data-title="Study notes">
+<header class="page-head">
+<p class="where">Chapter 4: Configuration files</p>
+<h1>YAML introduction</h1>
+<p class="lead">YAML is a readable way to describe the objects you want Kubernetes to create.</p>
+</header>
+<h2>4.1 Key-value pairs, lists and dictionaries</h2><div class="grid"><div class="card"><b>Key-value pair</b><figure><figcaption><span>Example</span></figcaption><pre><code>name: Aarav
+age: 25</code></pre></figure><p>A key names a field; the value gives its data. Like a form label with an answer beside it.</p></div><div class="card"><b>List / array</b><figure><figcaption><span>Example</span></figcaption><pre><code>fruits:
+  - apple
+  - mango
+  - orange</code></pre></figure><p>An ordered set of items. Like a shopping list.</p></div><div class="card"><b>Dictionary / map</b><figure><figcaption><span>Example</span></figcaption><pre><code>car:
+  make: Tata
+  model: Nexon
+  year: 2024</code></pre></figure><p>A named group of key-value pairs. Like a labelled folder of information.</p></div></div>
+<h2>4.2 Indentation and punctuation rules</h2><div class="grid"><div class="card"><ul class="note-list"><li><b>Spaces, not tabs.</b> YAML indentation defines nesting.</li><li><b>Use consistent indentation.</b> Two spaces is a common Kubernetes convention.</li><li><b>Colon + space:</b> write <code>name: web</code>, not <code>name:web</code>.</li><li><b>Comments:</b> start with <code>#</code>; they are not data.</li><li><b>Lists:</b> dash followed by a space: <code>- item</code>.</li><li><b>Quote tricky strings:</b> avoid ambiguous values or special characters.</li></ul></div><div class="card"><b>Nutrition example</b><figure><figcaption><span>Example</span></figcaption><pre><code>meal:
+  name: breakfast
+  calories: 420
+  items:
+    - idli
+    - sambar
+    - banana
+  is_vegetarian: true # comment</code></pre></figure><p class="muted">Nested fields belong to <code>meal</code>; the list contains three items.</p></div></div>
+<h2>4.3 YAML vs JSON</h2><div class="grid"><div><span class="chip">YAML</span><figure><figcaption><span>Example</span></figcaption><pre><code>name: web
+replicas: 3
+labels:
+  app: demo</code></pre></figure><p class="muted">Indentation carries structure.</p></div><div><span class="chip">JSON</span><figure><figcaption><span>Example</span></figcaption><pre><code>{
+  "name": "web",
+  "replicas": 3,
+  "labels": {"app": "demo"}
+}</code></pre></figure><p class="muted">Uses braces, commas and quoted keys/strings.</p></div></div><p>Kubernetes accepts YAML or JSON API objects. YAML is common in manifests because it is easy to scan and edit.</p>
+<h2>4.4 Top five syntax mistakes and fixes</h2><div class="table-wrap"><table><thead><tr><th>Mistake</th><th>Why it fails</th><th>Fix</th></tr></thead><tbody><tr><td>Using a tab</td><td>Tabs are not valid YAML indentation.</td><td>Use spaces.</td></tr><tr><td>Wrong indentation</td><td>Fields become children of the wrong parent.</td><td>Keep sibling keys aligned.</td></tr><tr><td>No space after colon</td><td>Mapping may not parse as intended.</td><td><code>key: value</code></td></tr><tr><td>List dash misaligned</td><td>List attaches to the wrong field.</td><td>Indent <code>- item</code> under its list key.</td></tr><tr><td>Wrong value type</td><td>API expects a string, number or boolean.</td><td>Use the field's expected type; quote strings when needed.</td></tr></tbody></table></div>
+<h2>4.5 The Big Four Kubernetes fields</h2><div class="grid"><div class="card"><span class="muted">1</span><b class="title">apiVersion</b><p class="muted">API group and version for this object.</p></div><div class="card"><span class="muted">2</span><b class="title">kind</b><p class="muted">Object type: Pod, Service, Deployment…</p></div><div class="card"><span class="muted">3</span><b class="title">metadata</b><p class="muted">Identity and description: name, labels, namespace.</p></div><div class="card"><span class="muted">4</span><b class="title">spec</b><p class="muted">Desired configuration for the object.</p></div></div><div class="callout"><strong>Analogy</strong><div> A shipping form has a form type, package type, address/identity and delivery instructions. The Big Four organise a Kubernetes object.</div></div>
+<h2>4.6 Live YAML checker and object preview</h2><div class="card"><div class="spread"><div><b>Try a manifest</b><p class="muted">Beginner-friendly structural checker for these examples; not a replacement for Kubernetes API validation.</p></div><select id="yamlPreset"><option value="pod">Pod preset</option><option value="replicaset">ReplicaSet preset</option><option value="deployment">Deployment preset</option></select></div><div class="grid"><div><textarea id="yamlInput" spellcheck="false" aria-label="YAML input"></textarea><div class="spread"><button class="btn primary" data-action="validate-yaml">Validate YAML</button><button class="btn" data-action="format-yaml">Reset to preset</button></div></div><div class="card"><div class="spread"><b>Validation result</b><span id="yamlStatus" class="chip">Not checked</span></div><div id="yamlErrors">Choose a preset or enter YAML, then Validate.</div><div></div><b>Object preview</b><div id="yamlPreview">Object summary appears here.</div></div></div></div>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../../shared/study.js"></script>
+<script src="../labs.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

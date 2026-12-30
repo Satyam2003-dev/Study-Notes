@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>Linux Fundamentals</title>
+<link rel="stylesheet" href="../../shared/library.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="home" data-group="" data-title="Overview" data-kind="guide">
+<header class="page-head">
+<p class="where">Linux</p>
+<h1>Linux Fundamentals, 3rd Edition</h1>
+<p class="lead">Every lesson and every command, explained in simple words with copy-ready examples, real use cases and memory tricks. From the course by Sander van Vugt (Pearson / O’Reilly).</p>
+<div class="stats"><div><b>24</b><span>lessons</span></div><div><b>312</b><span>command entries</span></div><div><b>4</b><span>modules</span></div><div><b>292</b><span>indexed names</span></div></div>
+<div class="page-tools"><a class="btn primary" href="01-installing-linux/index.html">Start studying</a><a class="btn" href="#flashcards">Flashcards</a></div>
+</header>
+<figure class="code" aria-hidden="true"><figcaption><span>learner@linux:~</span></figcaption><pre><code id="typer"><span class="su">$</span> <span class="b">w</span></code></pre></figure>
+<h2>Course map</h2>
+<div data-map></div>
+<h2>How to study</h2>
+<ol class="numbered">
+<li><b>Understand.</b> Read the big idea and key concepts.</li>
+<li><b>Practise.</b> Type each example in a VM or WSL. Press Copy to save time.</li>
+<li><b>Recall.</b> Switch on recall mode in any lesson and try to remember before you open a command.</li>
+<li><b>Self-check.</b> Answer the questions, then mark the lesson as revised.</li>
+</ol>
+<h2>Reading the examples</h2>
+<p>Text after <code>#</code> is a comment. <code>sudo</code> means admin rights. Examples cover both families in the course: <b>RHEL / Fedora / Alma</b> (dnf, firewalld, SELinux) and <b>Ubuntu / Debian</b> (apt, ufw, AppArmor).</p>
+<h2>Source</h2>
+<p class="muted">Study notes accompanying “Linux Fundamentals, 3rd Edition” (Sander van Vugt). Always test commands in a safe VM first.</p>
+</section>
+
+<section class="page" id="index" data-group="Revise" data-title="A–Z command index" data-kind="guide">
+<header class="page-head">
+<h1>A–Z command index</h1>
+<p class="lead">Every command and the lesson that explains it.</p>
+</header>
+<ul class="command-index">
+<li><code>#!/bin/bash</code> <a class="chip" href="09-working-with-the-bash-shell/index.html">Lesson 9</a></li>
+<li><code>$( ) and $(( ))</code> <a class="chip" href="09-working-with-the-bash-shell/index.html">Lesson 9</a></li>
+<li><code>&amp;&amp; || ;</code> <a class="chip" href="09-working-with-the-bash-shell/index.html">Lesson 9</a></li>
+<li><code>--help</code> <a class="chip" href="02-using-essential-tools/index.html">Lesson 2</a></li>
+<li><code>./configure &amp;&amp; make</code> <a class="chip" href="15-managing-software/index.html">Lesson 15</a></li>
+<li><code>/etc/cron.d/</code> <a class="chip" href="19-scheduling-tasks/index.html">Lesson 19</a></li>
+<li><code>/etc/default/grub</code> <a class="chip" href="22-managing-the-kernel/index.html">Lesson 22</a></li>
+<li><code>/proc &amp; /sys</code> <a class="chip" href="23-managing-hardware/index.html">Lesson 23</a></li>
+<li><code>/proc files</code> <a class="chip" href="22-managing-the-kernel/index.html">Lesson 22</a></li>
+<li><code>&gt; &gt;&gt; &lt;</code> <a class="chip" href="09-working-with-the-bash-shell/index.html">Lesson 9</a></li>
+<li><code>aa-enforce / aa-complain / aa-disable</code> <a class="chip" href="24-linux-security/index.html">Lesson 24</a></li>
+<li><code>aa-status</code> <a class="chip" href="24-linux-security/index.html">Lesson 24</a></li>
+<li><code>alias</code> <a class="chip" href="09-working-with-the-bash-shell/index.html">Lesson 9</a></li>
+<li><code>Alt+F2</code> <a class="chip" href="03-using-gnome/index.html">Lesson 3</a></li>
+<li><code>apropos</code> <a class="chip" href="02-using-essential-tools/index.html">Lesson 2</a></li>
+<li><code>apt install / remove</code> <a class="chip" href="15-managing-software/index.html">Lesson 15</a></li>
+<li><code>apt search / show / list</code> <a class="chip" href="15-managing-software/index.html">Lesson 15</a></li>
+<li><code>apt update / upgrade</code> <a class="chip" href="15-managing-software/index.html">Lesson 15</a></li>
+<li><code>at</code> <a class="chip" href="19-scheduling-tasks/index.html">Lesson 19</a></li>
+<li><code>atq / atrm</code> <a class="chip" href="19-scheduling-tasks/index.html">Lesson 19</a></li>
+<li><code>ausearch / sealert / audit2why</code> <a class="chip" href="24-linux-security/index.html">Lesson 24</a></li>
+<li><code>awk</code> <a class="chip" href="07-advanced-text-file-processing/index.html">Lesson 7</a></li>
+<li><code>basename / dirname</code> <a class="chip" href="04-essential-file-management/index.html">Lesson 4</a></li>
+<li><code>blkid</code> <a class="chip" href="05-advanced-file-management-tools/index.html">Lesson 5</a> <a class="chip" href="12-storage-management-essentials/index.html">Lesson 12</a></li>
+<li><code>bzip2 / bunzip2</code> <a class="chip" href="05-advanced-file-management-tools/index.html">Lesson 5</a></li>
+<li><code>cal</code> <a class="chip" href="02-using-essential-tools/index.html">Lesson 2</a></li>
+<li><code>cat</code> <a class="chip" href="06-working-with-text-files/index.html">Lesson 6</a></li>
+<li><code>cat /etc/os-release</code> <a class="chip" href="01-installing-linux/index.html">Lesson 1</a></li>
+<li><code>cat /proc/cmdline</code> <a class="chip" href="22-managing-the-kernel/index.html">Lesson 22</a></li>
+<li><code>cd</code> <a class="chip" href="02-using-essential-tools/index.html">Lesson 2</a> <a class="chip" href="04-essential-file-management/index.html">Lesson 4</a></li>
+<li><code>chage</code> <a class="chip" href="10-user-and-group-management/index.html">Lesson 10</a></li>
+<li><code>chcon / semanage fcontext</code> <a class="chip" href="24-linux-security/index.html">Lesson 24</a></li>
+<li><code>chgrp</code> <a class="chip" href="11-permissions-management/index.html">Lesson 11</a></li>
+<li><code>chmod</code> <a class="chip" href="11-permissions-management/index.html">Lesson 11</a></li>
+<li><code>chmod special</code> <a class="chip" href="11-permissions-management/index.html">Lesson 11</a></li>
+<li><code>chown</code> <a class="chip" href="11-permissions-management/index.html">Lesson 11</a></li>
+<li><code>chronyc</code> <a class="chip" href="17-managing-time/index.html">Lesson 17</a></li>
+<li><code>chsh</code> <a class="chip" href="10-user-and-group-management/index.html">Lesson 10</a></li>
+<li><code>clear</code> <a class="chip" href="02-using-essential-tools/index.html">Lesson 2</a></li>
+<li><code>column</code> <a class="chip" href="07-advanced-text-file-processing/index.html">Lesson 7</a></li>
+<li><code>cp</code> <a class="chip" href="04-essential-file-management/index.html">Lesson 4</a></li>
+<li><code>cron examples</code> <a class="chip" href="19-scheduling-tasks/index.html">Lesson 19</a></li>
+<li><code>crontab -e</code> <a class="chip" href="19-scheduling-tasks/index.html">Lesson 19</a></li>
+<li><code>curl / wget</code> <a class="chip" href="13-managing-networking/index.html">Lesson 13</a></li>
+<li><code>cut</code> <a class="chip" href="07-advanced-text-file-processing/index.html">Lesson 7</a></li>
+<li><code>date</code> <a class="chip" href="02-using-essential-tools/index.html">Lesson 2</a> <a class="chip" href="17-managing-time/index.html">Lesson 17</a></li>
+<li><code>df</code> <a class="chip" href="04-essential-file-management/index.html">Lesson 4</a> <a class="chip" href="12-storage-management-essentials/index.html">Lesson 12</a></li>
+<li><code>diff</code> <a class="chip" href="06-working-with-text-files/index.html">Lesson 6</a></li>
+<li><code>dig / host / nslookup</code> <a class="chip" href="13-managing-networking/index.html">Lesson 13</a></li>
+<li><code>dmesg</code> <a class="chip" href="20-reading-log-files/index.html">Lesson 20</a> <a class="chip" href="22-managing-the-kernel/index.html">Lesson 22</a> <a class="chip" href="23-managing-hardware/index.html">Lesson 23</a></li>
+<li><code>dmidecode</code> <a class="chip" href="23-managing-hardware/index.html">Lesson 23</a></li>
+<li><code>dnf config-manager</code> <a class="chip" href="15-managing-software/index.html">Lesson 15</a></li>
+<li><code>dnf install</code> <a class="chip" href="15-managing-software/index.html">Lesson 15</a></li>
+<li><code>dnf remove / update</code> <a class="chip" href="15-managing-software/index.html">Lesson 15</a></li>
+<li><code>dnf search / info / provides</code> <a class="chip" href="15-managing-software/index.html">Lesson 15</a></li>
+<li><code>docker (if installed)</code> <a class="chip" href="21-containers-and-linux/index.html">Lesson 21</a></li>
+<li><code>dpkg</code> <a class="chip" href="15-managing-software/index.html">Lesson 15</a></li>
+<li><code>du</code> <a class="chip" href="04-essential-file-management/index.html">Lesson 4</a> <a class="chip" href="12-storage-management-essentials/index.html">Lesson 12</a></li>
+<li><code>echo</code> <a class="chip" href="02-using-essential-tools/index.html">Lesson 2</a></li>
+<li><code>echo $XDG_SESSION_TYPE</code> <a class="chip" href="03-using-gnome/index.html">Lesson 3</a></li>
+<li><code>echo &gt;&gt; / &gt;</code> <a class="chip" href="06-working-with-text-files/index.html">Lesson 6</a></li>
+<li><code>env / printenv / set</code> <a class="chip" href="09-working-with-the-bash-shell/index.html">Lesson 9</a></li>
+<li><code>exit</code> <a class="chip" href="08-connecting-to-a-server/index.html">Lesson 8</a></li>
+<li><code>export</code> <a class="chip" href="09-working-with-the-bash-shell/index.html">Lesson 9</a></li>
+<li><code>fdisk</code> <a class="chip" href="12-storage-management-essentials/index.html">Lesson 12</a></li>
+<li><code>file</code> <a class="chip" href="04-essential-file-management/index.html">Lesson 4</a></li>
+<li><code>find</code> <a class="chip" href="05-advanced-file-management-tools/index.html">Lesson 5</a></li>
+<li><code>find -exec</code> <a class="chip" href="05-advanced-file-management-tools/index.html">Lesson 5</a></li>
+<li><code>findmnt</code> <a class="chip" href="05-advanced-file-management-tools/index.html">Lesson 5</a> <a class="chip" href="12-storage-management-essentials/index.html">Lesson 12</a></li>
+<li><code>firefox &amp; / nautilus &amp;</code> <a class="chip" href="03-using-gnome/index.html">Lesson 3</a></li>
+<li><code>firewall-cmd (adv)</code> <a class="chip" href="24-linux-security/index.html">Lesson 24</a></li>
+<li><code>firewall-cmd (close)</code> <a class="chip" href="24-linux-security/index.html">Lesson 24</a></li>
+<li><code>firewall-cmd (open)</code> <a class="chip" href="24-linux-security/index.html">Lesson 24</a></li>
+<li><code>firewall-cmd (state)</code> <a class="chip" href="24-linux-security/index.html">Lesson 24</a></li>
+<li><code>firewall-cmd / semanage</code> <a class="chip" href="16-managing-ssh/index.html">Lesson 16</a></li>
+<li><code>flatpak</code> <a class="chip" href="15-managing-software/index.html">Lesson 15</a></li>
+<li><code>free</code> <a class="chip" href="18-process-management/index.html">Lesson 18</a></li>
+<li><code>gdisk / parted</code> <a class="chip" href="12-storage-management-essentials/index.html">Lesson 12</a></li>
+<li><code>getenforce / setenforce / sestatus</code> <a class="chip" href="24-linux-security/index.html">Lesson 24</a></li>
+<li><code>getent</code> <a class="chip" href="10-user-and-group-management/index.html">Lesson 10</a></li>
+<li><code>getfacl</code> <a class="chip" href="11-permissions-management/index.html">Lesson 11</a></li>
+<li><code>getsebool / setsebool</code> <a class="chip" href="24-linux-security/index.html">Lesson 24</a></li>
+<li><code>gnome-control-center</code> <a class="chip" href="03-using-gnome/index.html">Lesson 3</a></li>
+<li><code>gnome-terminal</code> <a class="chip" href="03-using-gnome/index.html">Lesson 3</a></li>
+<li><code>gnome-tweaks</code> <a class="chip" href="03-using-gnome/index.html">Lesson 3</a></li>
+<li><code>gpasswd</code> <a class="chip" href="10-user-and-group-management/index.html">Lesson 10</a></li>
+<li><code>grep</code> <a class="chip" href="06-working-with-text-files/index.html">Lesson 6</a></li>
+<li><code>grep -E</code> <a class="chip" href="07-advanced-text-file-processing/index.html">Lesson 7</a></li>
+<li><code>grep CRON</code> <a class="chip" href="19-scheduling-tasks/index.html">Lesson 19</a></li>
+<li><code>groupadd</code> <a class="chip" href="10-user-and-group-management/index.html">Lesson 10</a></li>
+<li><code>groupmod / groupdel</code> <a class="chip" href="10-user-and-group-management/index.html">Lesson 10</a></li>
+<li><code>GRUB menu edit</code> <a class="chip" href="22-managing-the-kernel/index.html">Lesson 22</a></li>
+<li><code>grubby</code> <a class="chip" href="22-managing-the-kernel/index.html">Lesson 22</a></li>
+<li><code>gsettings</code> <a class="chip" href="03-using-gnome/index.html">Lesson 3</a></li>
+<li><code>gzip / gunzip</code> <a class="chip" href="05-advanced-file-management-tools/index.html">Lesson 5</a></li>
+<li><code>hdparm / smartctl</code> <a class="chip" href="23-managing-hardware/index.html">Lesson 23</a></li>
+<li><code>head</code> <a class="chip" href="06-working-with-text-files/index.html">Lesson 6</a></li>
+<li><code>history</code> <a class="chip" href="02-using-essential-tools/index.html">Lesson 2</a> <a class="chip" href="09-working-with-the-bash-shell/index.html">Lesson 9</a></li>
+<li><code>hostname</code> <a class="chip" href="02-using-essential-tools/index.html">Lesson 2</a></li>
+<li><code>hostnamectl</code> <a class="chip" href="01-installing-linux/index.html">Lesson 1</a> <a class="chip" href="13-managing-networking/index.html">Lesson 13</a></li>
+<li><code>htop</code> <a class="chip" href="18-process-management/index.html">Lesson 18</a></li>
+<li><code>hwclock</code> <a class="chip" href="17-managing-time/index.html">Lesson 17</a></li>
+<li><code>id</code> <a class="chip" href="02-using-essential-tools/index.html">Lesson 2</a> <a class="chip" href="10-user-and-group-management/index.html">Lesson 10</a></li>
+<li><code>info</code> <a class="chip" href="02-using-essential-tools/index.html">Lesson 2</a></li>
+<li><code>insmod / rmmod / depmod</code> <a class="chip" href="22-managing-the-kernel/index.html">Lesson 22</a></li>
+<li><code>ip addr</code> <a class="chip" href="13-managing-networking/index.html">Lesson 13</a></li>
+<li><code>ip link</code> <a class="chip" href="13-managing-networking/index.html">Lesson 13</a></li>
+<li><code>ip neigh</code> <a class="chip" href="13-managing-networking/index.html">Lesson 13</a></li>
+<li><code>ip route</code> <a class="chip" href="13-managing-networking/index.html">Lesson 13</a></li>
+<li><code>jobs / &amp; / fg / bg</code> <a class="chip" href="18-process-management/index.html">Lesson 18</a></li>
+<li><code>journalctl</code> <a class="chip" href="20-reading-log-files/index.html">Lesson 20</a></li>
+<li><code>journalctl -u</code> <a class="chip" href="14-working-with-systemd/index.html">Lesson 14</a></li>
+<li><code>journalctl filters</code> <a class="chip" href="20-reading-log-files/index.html">Lesson 20</a></li>
+<li><code>journalctl maintenance</code> <a class="chip" href="20-reading-log-files/index.html">Lesson 20</a></li>
+<li><code>Kernel update</code> <a class="chip" href="22-managing-the-kernel/index.html">Lesson 22</a></li>
+<li><code>kill</code> <a class="chip" href="18-process-management/index.html">Lesson 18</a></li>
+<li><code>killall / pkill</code> <a class="chip" href="18-process-management/index.html">Lesson 18</a></li>
+<li><code>last / lastb / lastlog</code> <a class="chip" href="20-reading-log-files/index.html">Lesson 20</a></li>
+<li><code>less</code> <a class="chip" href="06-working-with-text-files/index.html">Lesson 6</a></li>
+<li><code>ln</code> <a class="chip" href="05-advanced-file-management-tools/index.html">Lesson 5</a></li>
+<li><code>ln -s</code> <a class="chip" href="05-advanced-file-management-tools/index.html">Lesson 5</a></li>
+<li><code>locate</code> <a class="chip" href="05-advanced-file-management-tools/index.html">Lesson 5</a></li>
+<li><code>logger</code> <a class="chip" href="20-reading-log-files/index.html">Lesson 20</a></li>
+<li><code>logrotate</code> <a class="chip" href="20-reading-log-files/index.html">Lesson 20</a></li>
+<li><code>ls</code> <a class="chip" href="02-using-essential-tools/index.html">Lesson 2</a> <a class="chip" href="04-essential-file-management/index.html">Lesson 4</a></li>
+<li><code>ls -l / ls -ld</code> <a class="chip" href="11-permissions-management/index.html">Lesson 11</a></li>
+<li><code>ls -Z / ps -Z / id -Z</code> <a class="chip" href="24-linux-security/index.html">Lesson 24</a></li>
+<li><code>lsattr / chattr</code> <a class="chip" href="11-permissions-management/index.html">Lesson 11</a></li>
+<li><code>lsb_release</code> <a class="chip" href="01-installing-linux/index.html">Lesson 1</a></li>
+<li><code>lsblk</code> <a class="chip" href="05-advanced-file-management-tools/index.html">Lesson 5</a> <a class="chip" href="12-storage-management-essentials/index.html">Lesson 12</a> <a class="chip" href="23-managing-hardware/index.html">Lesson 23</a></li>
+<li><code>lscpu</code> <a class="chip" href="23-managing-hardware/index.html">Lesson 23</a></li>
+<li><code>lshw</code> <a class="chip" href="23-managing-hardware/index.html">Lesson 23</a></li>
+<li><code>lsmem / free</code> <a class="chip" href="23-managing-hardware/index.html">Lesson 23</a></li>
+<li><code>lsmod</code> <a class="chip" href="22-managing-the-kernel/index.html">Lesson 22</a></li>
+<li><code>lsmod / modprobe</code> <a class="chip" href="23-managing-hardware/index.html">Lesson 23</a></li>
+<li><code>lsof</code> <a class="chip" href="18-process-management/index.html">Lesson 18</a></li>
+<li><code>lspci</code> <a class="chip" href="23-managing-hardware/index.html">Lesson 23</a></li>
+<li><code>lsusb</code> <a class="chip" href="23-managing-hardware/index.html">Lesson 23</a></li>
+<li><code>Make journal persistent</code> <a class="chip" href="20-reading-log-files/index.html">Lesson 20</a></li>
+<li><code>man</code> <a class="chip" href="02-using-essential-tools/index.html">Lesson 2</a></li>
+<li><code>mkdir</code> <a class="chip" href="04-essential-file-management/index.html">Lesson 4</a></li>
+<li><code>mkfs</code> <a class="chip" href="12-storage-management-essentials/index.html">Lesson 12</a></li>
+<li><code>mkswap / swapon</code> <a class="chip" href="12-storage-management-essentials/index.html">Lesson 12</a></li>
+<li><code>modinfo</code> <a class="chip" href="22-managing-the-kernel/index.html">Lesson 22</a></li>
+<li><code>modprobe</code> <a class="chip" href="22-managing-the-kernel/index.html">Lesson 22</a></li>
+<li><code>modprobe.d / modules-load.d</code> <a class="chip" href="22-managing-the-kernel/index.html">Lesson 22</a></li>
+<li><code>more</code> <a class="chip" href="06-working-with-text-files/index.html">Lesson 6</a></li>
+<li><code>mount</code> <a class="chip" href="05-advanced-file-management-tools/index.html">Lesson 5</a></li>
+<li><code>mount / umount</code> <a class="chip" href="12-storage-management-essentials/index.html">Lesson 12</a></li>
+<li><code>mv</code> <a class="chip" href="04-essential-file-management/index.html">Lesson 4</a></li>
+<li><code>namei</code> <a class="chip" href="11-permissions-management/index.html">Lesson 11</a></li>
+<li><code>nano</code> <a class="chip" href="06-working-with-text-files/index.html">Lesson 6</a></li>
+<li><code>nc</code> <a class="chip" href="13-managing-networking/index.html">Lesson 13</a></li>
+<li><code>netplan</code> <a class="chip" href="13-managing-networking/index.html">Lesson 13</a></li>
+<li><code>newgrp</code> <a class="chip" href="10-user-and-group-management/index.html">Lesson 10</a></li>
+<li><code>nft / iptables</code> <a class="chip" href="24-linux-security/index.html">Lesson 24</a></li>
+<li><code>nice / renice</code> <a class="chip" href="18-process-management/index.html">Lesson 18</a></li>
+<li><code>nl</code> <a class="chip" href="06-working-with-text-files/index.html">Lesson 6</a></li>
+<li><code>nmcli</code> <a class="chip" href="13-managing-networking/index.html">Lesson 13</a></li>
+<li><code>nmtui</code> <a class="chip" href="13-managing-networking/index.html">Lesson 13</a></li>
+<li><code>nohup / disown</code> <a class="chip" href="18-process-management/index.html">Lesson 18</a></li>
+<li><code>Other hardening</code> <a class="chip" href="24-linux-security/index.html">Lesson 24</a></li>
+<li><code>partprobe</code> <a class="chip" href="12-storage-management-essentials/index.html">Lesson 12</a></li>
+<li><code>passwd</code> <a class="chip" href="08-connecting-to-a-server/index.html">Lesson 8</a> <a class="chip" href="10-user-and-group-management/index.html">Lesson 10</a></li>
+<li><code>paste</code> <a class="chip" href="07-advanced-text-file-processing/index.html">Lesson 7</a></li>
+<li><code>pgrep / pidof</code> <a class="chip" href="18-process-management/index.html">Lesson 18</a></li>
+<li><code>ping</code> <a class="chip" href="13-managing-networking/index.html">Lesson 13</a></li>
+<li><code>podman build</code> <a class="chip" href="21-containers-and-linux/index.html">Lesson 21</a></li>
+<li><code>podman cp</code> <a class="chip" href="21-containers-and-linux/index.html">Lesson 21</a></li>
+<li><code>podman exec</code> <a class="chip" href="21-containers-and-linux/index.html">Lesson 21</a></li>
+<li><code>podman inspect / stats / top</code> <a class="chip" href="21-containers-and-linux/index.html">Lesson 21</a></li>
+<li><code>podman logs</code> <a class="chip" href="21-containers-and-linux/index.html">Lesson 21</a></li>
+<li><code>podman ps</code> <a class="chip" href="21-containers-and-linux/index.html">Lesson 21</a></li>
+<li><code>podman pull / images</code> <a class="chip" href="21-containers-and-linux/index.html">Lesson 21</a></li>
+<li><code>podman rm</code> <a class="chip" href="21-containers-and-linux/index.html">Lesson 21</a></li>
+<li><code>podman run</code> <a class="chip" href="21-containers-and-linux/index.html">Lesson 21</a></li>
+<li><code>podman stop/start/restart</code> <a class="chip" href="21-containers-and-linux/index.html">Lesson 21</a></li>
+<li><code>podman system prune</code> <a class="chip" href="21-containers-and-linux/index.html">Lesson 21</a></li>
+<li><code>podman volume / network</code> <a class="chip" href="21-containers-and-linux/index.html">Lesson 21</a></li>
+<li><code>ps</code> <a class="chip" href="18-process-management/index.html">Lesson 18</a></li>
+<li><code>pstree</code> <a class="chip" href="18-process-management/index.html">Lesson 18</a></li>
+<li><code>pvcreate / vgcreate / lvcreate</code> <a class="chip" href="12-storage-management-essentials/index.html">Lesson 12</a></li>
+<li><code>pwd</code> <a class="chip" href="02-using-essential-tools/index.html">Lesson 2</a> <a class="chip" href="04-essential-file-management/index.html">Lesson 4</a></li>
+<li><code>read</code> <a class="chip" href="09-working-with-the-bash-shell/index.html">Lesson 9</a></li>
+<li><code>readlink</code> <a class="chip" href="05-advanced-file-management-tools/index.html">Lesson 5</a></li>
+<li><code>reboot / poweroff</code> <a class="chip" href="02-using-essential-tools/index.html">Lesson 2</a></li>
+<li><code>resolvectl</code> <a class="chip" href="13-managing-networking/index.html">Lesson 13</a></li>
+<li><code>restorecon</code> <a class="chip" href="24-linux-security/index.html">Lesson 24</a></li>
+<li><code>rm</code> <a class="chip" href="04-essential-file-management/index.html">Lesson 4</a></li>
+<li><code>rmdir</code> <a class="chip" href="04-essential-file-management/index.html">Lesson 4</a></li>
+<li><code>rpm</code> <a class="chip" href="15-managing-software/index.html">Lesson 15</a></li>
+<li><code>rsyslog service</code> <a class="chip" href="20-reading-log-files/index.html">Lesson 20</a></li>
+<li><code>Run as systemd service</code> <a class="chip" href="21-containers-and-linux/index.html">Lesson 21</a></li>
+<li><code>run-parts</code> <a class="chip" href="19-scheduling-tasks/index.html">Lesson 19</a></li>
+<li><code>scp</code> <a class="chip" href="08-connecting-to-a-server/index.html">Lesson 8</a></li>
+<li><code>scp / sftp / rsync</code> <a class="chip" href="16-managing-ssh/index.html">Lesson 16</a></li>
+<li><code>sed a / i</code> <a class="chip" href="07-advanced-text-file-processing/index.html">Lesson 7</a></li>
+<li><code>sed d / p</code> <a class="chip" href="07-advanced-text-file-processing/index.html">Lesson 7</a></li>
+<li><code>sed s///</code> <a class="chip" href="07-advanced-text-file-processing/index.html">Lesson 7</a></li>
+<li><code>semanage port</code> <a class="chip" href="24-linux-security/index.html">Lesson 24</a></li>
+<li><code>sensors</code> <a class="chip" href="23-managing-hardware/index.html">Lesson 23</a></li>
+<li><code>setfacl</code> <a class="chip" href="11-permissions-management/index.html">Lesson 11</a></li>
+<li><code>snap</code> <a class="chip" href="15-managing-software/index.html">Lesson 15</a></li>
+<li><code>sort</code> <a class="chip" href="07-advanced-text-file-processing/index.html">Lesson 7</a></li>
+<li><code>source / .</code> <a class="chip" href="09-working-with-the-bash-shell/index.html">Lesson 9</a></li>
+<li><code>ss</code> <a class="chip" href="13-managing-networking/index.html">Lesson 13</a></li>
+<li><code>ssh</code> <a class="chip" href="08-connecting-to-a-server/index.html">Lesson 8</a> <a class="chip" href="16-managing-ssh/index.html">Lesson 16</a></li>
+<li><code>ssh -L / -R / -D</code> <a class="chip" href="16-managing-ssh/index.html">Lesson 16</a></li>
+<li><code>ssh-agent / ssh-add</code> <a class="chip" href="16-managing-ssh/index.html">Lesson 16</a></li>
+<li><code>ssh-copy-id</code> <a class="chip" href="16-managing-ssh/index.html">Lesson 16</a></li>
+<li><code>ssh-keygen</code> <a class="chip" href="16-managing-ssh/index.html">Lesson 16</a></li>
+<li><code>ssh-keygen -R</code> <a class="chip" href="16-managing-ssh/index.html">Lesson 16</a></li>
+<li><code>sshd -t</code> <a class="chip" href="16-managing-ssh/index.html">Lesson 16</a></li>
+<li><code>stat</code> <a class="chip" href="04-essential-file-management/index.html">Lesson 4</a></li>
+<li><code>su</code> <a class="chip" href="08-connecting-to-a-server/index.html">Lesson 8</a></li>
+<li><code>sudo</code> <a class="chip" href="02-using-essential-tools/index.html">Lesson 2</a> <a class="chip" href="08-connecting-to-a-server/index.html">Lesson 8</a></li>
+<li><code>sysctl</code> <a class="chip" href="22-managing-the-kernel/index.html">Lesson 22</a></li>
+<li><code>systemctl cat / show</code> <a class="chip" href="14-working-with-systemd/index.html">Lesson 14</a></li>
+<li><code>systemctl daemon-reload</code> <a class="chip" href="14-working-with-systemd/index.html">Lesson 14</a></li>
+<li><code>systemctl edit</code> <a class="chip" href="14-working-with-systemd/index.html">Lesson 14</a></li>
+<li><code>systemctl enable/disable</code> <a class="chip" href="14-working-with-systemd/index.html">Lesson 14</a></li>
+<li><code>systemctl get-default</code> <a class="chip" href="03-using-gnome/index.html">Lesson 3</a></li>
+<li><code>systemctl get-default / set-default</code> <a class="chip" href="14-working-with-systemd/index.html">Lesson 14</a></li>
+<li><code>systemctl is-active / is-enabled</code> <a class="chip" href="14-working-with-systemd/index.html">Lesson 14</a></li>
+<li><code>systemctl list-timers</code> <a class="chip" href="19-scheduling-tasks/index.html">Lesson 19</a></li>
+<li><code>systemctl list-units</code> <a class="chip" href="14-working-with-systemd/index.html">Lesson 14</a></li>
+<li><code>systemctl mask/unmask</code> <a class="chip" href="14-working-with-systemd/index.html">Lesson 14</a></li>
+<li><code>systemctl poweroff/reboot</code> <a class="chip" href="14-working-with-systemd/index.html">Lesson 14</a></li>
+<li><code>systemctl start/stop/restart</code> <a class="chip" href="14-working-with-systemd/index.html">Lesson 14</a></li>
+<li><code>systemctl status</code> <a class="chip" href="14-working-with-systemd/index.html">Lesson 14</a></li>
+<li><code>systemctl status sshd</code> <a class="chip" href="16-managing-ssh/index.html">Lesson 16</a></li>
+<li><code>systemd-analyze</code> <a class="chip" href="14-working-with-systemd/index.html">Lesson 14</a></li>
+<li><code>systemd-analyze calendar</code> <a class="chip" href="19-scheduling-tasks/index.html">Lesson 19</a></li>
+<li><code>systemd-udevd</code> <a class="chip" href="23-managing-hardware/index.html">Lesson 23</a></li>
+<li><code>Tab completion</code> <a class="chip" href="09-working-with-the-bash-shell/index.html">Lesson 9</a></li>
+<li><code>tac</code> <a class="chip" href="06-working-with-text-files/index.html">Lesson 6</a></li>
+<li><code>tail</code> <a class="chip" href="06-working-with-text-files/index.html">Lesson 6</a></li>
+<li><code>tail / less / grep</code> <a class="chip" href="20-reading-log-files/index.html">Lesson 20</a></li>
+<li><code>tar</code> <a class="chip" href="05-advanced-file-management-tools/index.html">Lesson 5</a></li>
+<li><code>tee</code> <a class="chip" href="07-advanced-text-file-processing/index.html">Lesson 7</a> <a class="chip" href="09-working-with-the-bash-shell/index.html">Lesson 9</a></li>
+<li><code>timedatectl</code> <a class="chip" href="17-managing-time/index.html">Lesson 17</a></li>
+<li><code>timedatectl timesync-status</code> <a class="chip" href="17-managing-time/index.html">Lesson 17</a></li>
+<li><code>tmux / screen</code> <a class="chip" href="18-process-management/index.html">Lesson 18</a></li>
+<li><code>top</code> <a class="chip" href="18-process-management/index.html">Lesson 18</a></li>
+<li><code>touch</code> <a class="chip" href="04-essential-file-management/index.html">Lesson 4</a></li>
+<li><code>tr</code> <a class="chip" href="07-advanced-text-file-processing/index.html">Lesson 7</a></li>
+<li><code>traceroute / tracepath</code> <a class="chip" href="13-managing-networking/index.html">Lesson 13</a></li>
+<li><code>tree</code> <a class="chip" href="04-essential-file-management/index.html">Lesson 4</a></li>
+<li><code>tune2fs / xfs_admin</code> <a class="chip" href="12-storage-management-essentials/index.html">Lesson 12</a></li>
+<li><code>type / command -v</code> <a class="chip" href="09-working-with-the-bash-shell/index.html">Lesson 9</a></li>
+<li><code>type / which</code> <a class="chip" href="02-using-essential-tools/index.html">Lesson 2</a></li>
+<li><code>TZ variable</code> <a class="chip" href="17-managing-time/index.html">Lesson 17</a></li>
+<li><code>udevadm info</code> <a class="chip" href="23-managing-hardware/index.html">Lesson 23</a></li>
+<li><code>udevadm monitor</code> <a class="chip" href="23-managing-hardware/index.html">Lesson 23</a></li>
+<li><code>udevadm trigger / control</code> <a class="chip" href="23-managing-hardware/index.html">Lesson 23</a></li>
+<li><code>ufw</code> <a class="chip" href="16-managing-ssh/index.html">Lesson 16</a> <a class="chip" href="24-linux-security/index.html">Lesson 24</a></li>
+<li><code>umask</code> <a class="chip" href="11-permissions-management/index.html">Lesson 11</a></li>
+<li><code>umount</code> <a class="chip" href="05-advanced-file-management-tools/index.html">Lesson 5</a></li>
+<li><code>uname</code> <a class="chip" href="01-installing-linux/index.html">Lesson 1</a></li>
+<li><code>uname -r</code> <a class="chip" href="22-managing-the-kernel/index.html">Lesson 22</a></li>
+<li><code>uniq</code> <a class="chip" href="07-advanced-text-file-processing/index.html">Lesson 7</a></li>
+<li><code>uptime</code> <a class="chip" href="01-installing-linux/index.html">Lesson 1</a></li>
+<li><code>uptime / nproc</code> <a class="chip" href="18-process-management/index.html">Lesson 18</a></li>
+<li><code>uptime / who -b</code> <a class="chip" href="17-managing-time/index.html">Lesson 17</a></li>
+<li><code>useradd</code> <a class="chip" href="10-user-and-group-management/index.html">Lesson 10</a></li>
+<li><code>userdel</code> <a class="chip" href="10-user-and-group-management/index.html">Lesson 10</a></li>
+<li><code>usermod</code> <a class="chip" href="10-user-and-group-management/index.html">Lesson 10</a></li>
+<li><code>usermod -aG</code> <a class="chip" href="08-connecting-to-a-server/index.html">Lesson 8</a></li>
+<li><code>VAR=value</code> <a class="chip" href="09-working-with-the-bash-shell/index.html">Lesson 9</a></li>
+<li><code>vim / vi</code> <a class="chip" href="06-working-with-text-files/index.html">Lesson 6</a></li>
+<li><code>vipw / vigr</code> <a class="chip" href="10-user-and-group-management/index.html">Lesson 10</a></li>
+<li><code>visudo</code> <a class="chip" href="08-connecting-to-a-server/index.html">Lesson 8</a></li>
+<li><code>vmstat / iostat</code> <a class="chip" href="18-process-management/index.html">Lesson 18</a></li>
+<li><code>watch</code> <a class="chip" href="18-process-management/index.html">Lesson 18</a></li>
+<li><code>wc</code> <a class="chip" href="06-working-with-text-files/index.html">Lesson 6</a></li>
+<li><code>whereis</code> <a class="chip" href="05-advanced-file-management-tools/index.html">Lesson 5</a></li>
+<li><code>which</code> <a class="chip" href="05-advanced-file-management-tools/index.html">Lesson 5</a></li>
+<li><code>who / w</code> <a class="chip" href="02-using-essential-tools/index.html">Lesson 2</a></li>
+<li><code>who / w / last / lastlog</code> <a class="chip" href="10-user-and-group-management/index.html">Lesson 10</a></li>
+<li><code>who am i / logname</code> <a class="chip" href="08-connecting-to-a-server/index.html">Lesson 8</a></li>
+<li><code>whoami</code> <a class="chip" href="02-using-essential-tools/index.html">Lesson 2</a></li>
+<li><code>whoami / groups</code> <a class="chip" href="10-user-and-group-management/index.html">Lesson 10</a></li>
+<li><code>wsl --install</code> <a class="chip" href="01-installing-linux/index.html">Lesson 1</a></li>
+<li><code>wsl --list</code> <a class="chip" href="01-installing-linux/index.html">Lesson 1</a></li>
+<li><code>wsl --shutdown</code> <a class="chip" href="01-installing-linux/index.html">Lesson 1</a></li>
+<li><code>xargs</code> <a class="chip" href="05-advanced-file-management-tools/index.html">Lesson 5</a></li>
+<li><code>xfs_repair / fsck</code> <a class="chip" href="12-storage-management-essentials/index.html">Lesson 12</a></li>
+<li><code>xz / unxz</code> <a class="chip" href="05-advanced-file-management-tools/index.html">Lesson 5</a></li>
+<li><code>zip / unzip</code> <a class="chip" href="05-advanced-file-management-tools/index.html">Lesson 5</a></li>
+<li><code>{ } brace expansion</code> <a class="chip" href="09-working-with-the-bash-shell/index.html">Lesson 9</a></li>
+<li><code>|</code> <a class="chip" href="09-working-with-the-bash-shell/index.html">Lesson 9</a></li>
+<li><code>~/.ssh/config</code> <a class="chip" href="16-managing-ssh/index.html">Lesson 16</a></li>
+</ul>
+</section>
+
+<section class="page" id="memory" data-group="Revise" data-title="All memory tricks" data-kind="guide">
+<header class="page-head">
+<h1>All memory tricks</h1>
+<p class="lead">The whole course in its shortest form, for last-night revision.</p>
+</header>
+<h2><a href="01-installing-linux/index.html">1. Installing Linux</a></h2>
+<ul><li><b>Family = tools</b>: <i>Red Hat → dnf + firewalld + SELinux</i>; <i>Debian/Ubuntu → apt + ufw + AppArmor</i>.</li><li>Kernel = engine, distro = car.</li><li><code>os-release</code> answers "which Linux?", <code>uname -r</code> answers "which kernel?".</li></ul>
+<h2><a href="02-using-essential-tools/index.html">2. Using Essential Tools</a></h2>
+<ul><li><b>Keyboard magic</b>: <code>Ctrl+C</code> stop • <code>Ctrl+D</code> exit/EOF • <code>Ctrl+L</code> clear • <code>Ctrl+A</code> line start • <code>Ctrl+E</code> line end • <code>Ctrl+U</code> cut to start • <code>Ctrl+K</code> cut to end • <code>Ctrl+W</code> delete word • <code>Ctrl+R</code> search history • <code>Tab</code> complete.</li><li>Man sections: <b>1 user, 5 files, 8 admin</b>.</li><li><code>$</code> = human, <code>#</code> = root.</li></ul>
+<h2><a href="03-using-gnome/index.html">3. Using GNOME</a></h2>
+<ul><li>Terminal copy/paste = <b>Ctrl+Shift+C/V</b>.</li><li>Super key = search everything.</li><li>Servers usually have <b>no GUI</b> — GNOME is for your workstation/VM.</li></ul>
+<h2><a href="04-essential-file-management/index.html">4. Essential File Management</a></h2>
+<ul><li><b>Test before you delete</b>: run <code>ls pattern</code> first, then change <code>ls</code> to <code>rm</code>.</li><li><code>mv</code> = rename too. <code>cp -a</code> = perfect copy.</li><li>Wildcards: <code>*</code> many, <code>?</code> one, <code>[]</code> choose.</li><li>Path map: <b>etc = settings, var = changing stuff, home = people, usr = programs, tmp = trash-ish</b>.</li></ul>
+<h2><a href="05-advanced-file-management-tools/index.html">5. Advanced File Management Tools</a></h2>
+<ul><li><b>tar = c/x/t + v + f</b> ("<b>c</b>reate <b>x</b>tract <b>t</b>est"). Think "<b>x</b>tract <b>z</b>ip <b>v</b>ery <b>f</b>ast" → <code>tar -xzvf</code>.</li><li>Hard link = second <i>name</i>; soft link = <i>shortcut</i>.</li><li><code>ln -s TARGET LINK</code> — target first, like <code>cp source dest</code>.</li><li>find = real-time, locate = cached.</li></ul>
+<h2><a href="06-working-with-text-files/index.html">6. Working with Text Files</a></h2>
+<ul><li><b>vim survival kit</b>:<br><code>i</code> insert • <code>Esc</code> back to normal • <code>:w</code> save • <code>:q</code> quit • <code>:wq</code> or <code>ZZ</code> save+quit • <code>:q!</code> quit without saving • <code>dd</code> delete line • <code>yy</code> copy line • <code>p</code> paste • <code>u</code> undo • <code>Ctrl+R</code> redo • <code>/word</code> search • <code>n</code> next • <code>gg</code> top • <code>G</code> bottom • <code>0</code> line start • <code>$</code> line end • <code>:set number</code> line numbers • <code>:%s/old/new/g</code> replace all.</li><li><b>less &gt; more</b>. <code>tail -f</code> = live. <code>grep -v</code> = invert.</li><li>Stuck in vim? Press <code>Esc</code>, then type <code>:q!</code> Enter.</li></ul>
+<h2><a href="07-advanced-text-file-processing/index.html">7. Advanced Text File Processing</a></h2>
+<ul><li><b>Pipeline recipe</b>: <code>grep</code> (filter) → <code>cut/awk</code> (pick column) → <code>sort</code> → <code>uniq -c</code> (count) → <code>sort -nr</code> (rank) → <code>head</code> (top).</li><li>awk = <b>A</b>rrange columns &amp; <b>W</b>ork out maths. sed = <b>S</b>earch-<b>E</b>dit <b>D</b>ocument (<code>s/old/new/g</code>).</li><li><code>uniq</code> only sees neighbours → sort first.</li></ul>
+<h2><a href="08-connecting-to-a-server/index.html">8. Connecting to a Server</a></h2>
+<ul><li><b>su - vs sudo -i</b>: both give root; <code>sudo</code> uses <i>your</i> password and leaves a log.</li><li>RHEL = <b>wheel</b>, Ubuntu = <b>sudo</b> group.</li><li>SSH = "user @ host", port with capital <b>-p</b>, scp uses capital <b>-P</b>!</li></ul>
+<h2><a href="09-working-with-the-bash-shell/index.html">9. Working with the Bash Shell</a></h2>
+<ul><li><b>Streams</b>: 0 in, 1 out, 2 err. <code>2&gt;&amp;1</code> = "errors follow output".</li><li><code>&gt;</code> is a bulldozer, <code>&gt;&gt;</code> is a stapler (appends).</li><li><b>Double quotes allow $, single quotes are literal.</b></li><li><code>.bash_profile</code> = once at login; <code>.bashrc</code> = every new terminal. (Many distros make <code>.bash_profile</code> call <code>.bashrc</code>.)</li><li><code>&amp;&amp;</code> = "and then if OK", <code>||</code> = "or else".</li></ul>
+<h2><a href="10-user-and-group-management/index.html">10. User and Group Management</a></h2>
+<ul><li>passwd file fields: <b>"Name Password UID GID Comment Home Shell"</b> → <i>N-P-U-G-C-H-S</i>.</li><li><code>usermod -aG</code> — <b>always -a</b> or you wipe the other groups.</li><li>UID: 0 root, &lt;1000 system, ≥1000 humans.</li><li>New-user defaults = <code>/etc/login.defs</code>, <code>/etc/default/useradd</code>, <code>/etc/skel</code>.</li></ul>
+<h2><a href="11-permissions-management/index.html">11. Permissions Management</a></h2>
+<ul><li><b>r4 w2 x1</b> — add them up. 7=all, 6=rw, 5=rx, 4=r.</li><li>Common: <b>644</b> file, <b>755</b> dir/script, <b>600</b> secret, <b>700</b> private dir, <b>777</b> = never.</li><li>Special bits: <b>4 SUID, 2 SGID, 1 sticky</b> — <i>"S-S-S: User, Group, Sticky"</i> → 4-2-1.</li><li>umask = <b>subtract</b> from 666/777 (022 → 644/755).</li><li>Directory <code>w</code> + <code>x</code> lets you delete files inside — even other people's (unless sticky).</li></ul>
+<h2><a href="12-storage-management-essentials/index.html">12. Storage Management Essentials</a></h2>
+<ul><li><b>Storage chain</b>: <i>Disk → Partition → Filesystem → Mount → fstab</i>.</li><li>Always use <b>UUID</b> in fstab. Test with <code>mount -a</code> BEFORE rebooting.</li><li>fdisk: <b>n</b>ew, <b>p</b>rint, <b>w</b>rite. Nothing happens until <code>w</code>.</li><li>xfs = RHEL default (can grow, not shrink). ext4 = Ubuntu default.</li><li>Add <code>nofail</code> for removable/optional disks so a missing disk doesn't stop boot.</li></ul>
+<h2><a href="13-managing-networking/index.html">13. Managing Networking</a></h2>
+<ul><li><b>Troubleshooting ladder (bottom-up)</b>: link → IP → gateway → internet IP → DNS name → port/service.</li><li><code>ip</code> = <b>a</b>ddress, <b>l</b>ink, <b>r</b>oute (<code>ip a</code>, <code>ip l</code>, <code>ip r</code>).</li><li><code>ss -tulpn</code> — <b>T</b>CP <b>U</b>DP <b>L</b>istening <b>P</b>rocess <b>N</b>umeric.</li><li><code>ip</code> changes = temporary. <code>nmcli</code>/netplan = permanent.</li></ul>
+<h2><a href="14-working-with-systemd/index.html">14. Working with Systemd</a></h2>
+<ul><li><b>status → logs → fix → restart</b> is the loop.</li><li><b>start/stop = now, enable/disable = boot.</b> <code>--now</code> joins them.</li><li><code>reload</code> keeps connections alive; <code>restart</code> does not.</li><li>Edited a unit? <b>daemon-reload</b>.</li><li>Service name RHEL <code>sshd</code>, Ubuntu <code>ssh</code>.</li></ul>
+<h2><a href="15-managing-software/index.html">15. Managing Software</a></h2>
+<ul><li><b>Same job, two families</b>: install = <code>dnf install</code> / <code>apt install</code> • remove = <code>dnf remove</code> / <code>apt remove</code> • search = <code>dnf search</code> / <code>apt search</code> • list installed = <code>rpm -qa</code> / <code>dpkg -l</code> • owner of file = <code>rpm -qf</code> / <code>dpkg -S</code>.</li><li>apt: <b>update (list) then upgrade (software)</b>.</li><li>rpm query letters: <b>q a i l f</b> → "<b>q</b>uery <b>a</b>ll <b>i</b>nfo <b>l</b>ist <b>f</b>ile".</li></ul>
+<h2><a href="16-managing-ssh/index.html">16. Managing SSH</a></h2>
+<ul><li><b>Public key = padlock</b> (give it to everyone/servers), <b>private key = key</b> (never share).</li><li><b>700 / 600 / 600</b> for <code>.ssh</code> / <code>authorized_keys</code> / private key.</li><li>Test config with <code>sshd -t</code>, apply with <code>reload</code>, <b>keep one session open</b> until you've tested a new login.</li><li><code>ssh -p</code> lowercase, <code>scp -P</code> uppercase.</li></ul>
+<h2><a href="17-managing-time/index.html">17. Managing Time</a></h2>
+<ul><li><b>timedatectl = one stop shop</b>: status, zone, ntp.</li><li>RHEL → <b>chrony</b>; Ubuntu → <b>timesyncd</b> (look at <code>timedatectl</code> either way).</li><li>You cannot manually <code>set-time</code> while NTP is on — turn it off first.</li></ul>
+<h2><a href="18-process-management/index.html">18. Process Management</a></h2>
+<ul><li><b>ps aux = who/what/CPU/MEM; ps -ef = who/PID/PPID.</b></li><li><b>kill escalation</b>: <code>kill PID</code> (15) → wait → <code>kill -9 PID</code>.</li><li><b>nice</b>: "<b>nice</b> people let others go first" → high nice = low priority. Range −20…19.</li><li>Job control: <b>Ctrl+Z → bg → fg → jobs</b>.</li><li>Zombie (Z) processes can't be killed; fix/kill their parent.</li></ul>
+<h2><a href="19-scheduling-tasks/index.html">19. Scheduling Tasks</a></h2>
+<ul><li><b>"Minute Hour Day Month Weekday"</b> → <i>"My Hamster Dances Merrily Wednesdays"</i>.</li><li><code>*/5</code> = every 5. <code>1-5</code> in the weekday field = Mon–Fri.</li><li>Always <b>full paths + <code>&gt;&gt; log 2&gt;&amp;1</code></b> in cron.</li><li>Missed run while server was off? systemd timer <code>Persistent=true</code> catches up; plain cron does not (anacron does for daily/weekly).</li></ul>
+<h2><a href="20-reading-log-files/index.html">20. Reading Log Files</a></h2>
+<ul><li><b>Journal cheat</b>: <code>-u</code> unit • <code>-p</code> priority • <code>-b</code> boot • <code>-f</code> follow • <code>-n</code> lines • <code>-r</code> reverse • <code>-k</code> kernel • <code>--since</code>.</li><li>Severity mnemonic: <b>E</b>very <b>A</b>wful <b>C</b>ow <b>E</b>ats <b>W</b>ild <b>N</b>ettles <b>I</b>n <b>D</b>ay — emerg alert crit err warning notice info debug.</li><li>RHEL: <b>messages/secure</b> • Ubuntu: <b>syslog/auth.log</b>.</li></ul>
+<h2><a href="21-containers-and-linux/index.html">21. Containers and Linux</a></h2>
+<ul><li><b>Image = class / recipe; Container = object / cake.</b></li><li><code>run</code> flags: <b>d</b>etach, <b>i</b>nteractive <b>t</b>ty, <b>p</b>ort, <b>v</b>olume, <b>e</b>nv, <code>--rm</code>, <code>--name</code>.</li><li>Container data disappears with the container → <b>use volumes</b>.</li><li>Can't reach it? Check <code>-p</code> mapping, firewall, and <code>podman logs</code>.</li></ul>
+<h2><a href="22-managing-the-kernel/index.html">22. Managing the Kernel</a></h2>
+<ul><li><b>Boot chain</b>: <i>"F-B-K-I-S-T"</i> → <b>F</b>irmware → <b>B</b>ootloader → <b>K</b>ernel(+<b>I</b>nitramfs) → <b>S</b>ystemd → <b>T</b>arget.</li><li><code>sysctl -w</code> = now only; file in <code>/etc/sysctl.d/</code> = forever.</li><li><code>modprobe</code> &gt; <code>insmod</code> (resolves dependencies).</li><li><b>/proc = running info</b>, <b>/sys = hardware tree</b>, <code>/etc/default/grub</code> = permanent boot options.</li></ul>
+<h2><a href="23-managing-hardware/index.html">23. Managing Hardware</a></h2>
+<ul><li><b>List commands</b>: <code>lscpu</code> CPU • <code>lspci</code> PCI • <code>lsusb</code> USB • <code>lsblk</code> block • <code>lsmod</code> modules • <code>lshw</code> all.</li><li><code>lspci -k</code> = which <b>k</b>ernel driver is bound.</li><li>udev rule loop: <b>edit → reload-rules → trigger → test</b>.</li><li>Use <code>/dev/disk/by-uuid</code> for stable disk names.</li></ul>
+<h2><a href="24-linux-security/index.html">24. Linux Security</a></h2>
+<ul><li><b>SELinux troubleshooting order ("L-B-P")</b>: <b>L</b>abel (<code>ls -Z</code>, <code>restorecon</code>) → <b>B</b>oolean (<code>getsebool</code>) → <b>P</b>ort (<code>semanage port</code>) → then policy.</li><li><b>firewalld</b>: permanent + reload. <code>--runtime-to-permanent</code> saves what works.</li><li><b>Never <code>setenforce 0</code> as a permanent fix</b>: test with it, then fix properly and set back to 1.</li><li>SELinux = <b>labels</b>, AppArmor = <b>paths</b>.</li><li>Firewall has NO effect if the service isn't listening — also check <code>ss -tulpn</code>.</li></ul>
+</section>
+</main>
+<script src="topic.js"></script>
+<script src="../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

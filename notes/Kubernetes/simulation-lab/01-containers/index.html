@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>1. Containers | Kubernetes simulation lab</title>
+<link rel="stylesheet" href="../../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../../shared/common.js"></script>
+</head>
+<body class="wide">
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Shuruaat</p>
+<h1>Containers: study notes</h1>
+</header>
+<p><b>Image</b> ek packed recipe hai: app, libraries aur settings. <b>Container</b> us image ki chalti hui copy hai. Ek image se jitne chaho utne containers bana sakte ho.</p>
+<p>Container alag computer nahi hai. Woh host ke Linux par ek process hai, jise kernel do cheezon se alag rakhta hai: <i>namespaces</i> (kya dikhega) aur <i>cgroups</i> (kitna CPU aur memory milega). Isliye woh jaldi start hota hai.</p>
+<p>Container ke andar likha data container ke saath chala jata hai. Bachana hai to volume mein rakho.</p>
+<p>Image ka tag pakka rakho, jaise <code>nginx:1.27</code>. <code>latest</code> se pata nahi chalta ki kaun sa version chal raha hai.</p>
+<h2>Khud socho</h2>
+<ol class="numbered tasks">
+<li><p>Container aur VM mein sabse bada farq ek line mein batao.</p>
+<details class="answer-box"><summary>Jawab dekho</summary><p>VM apna poora operating system aur kernel laata hai, container host ka kernel share karta hai.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="containers" data-title="Simulation">
+<header class="page-head">
+<p class="where">Shuruaat</p>
+<h1>Containers: Kubernetes se pehle ka pehla kadam</h1>
+</header>
+<div class="grid"><div class="card"><h3>Ek line mein</h3><p>Container ek normal Linux process hai jise apni alag duniya dikhti hai aur jiska resource budget fix hai.</p></div><div class="card"><h3>Roz ki zindagi mein</h3><p>Tiffin box: khana (app) aur chammach-namak (libraries) sab ek dabbe mein. Office, ghar, train, kahin bhi kholo, wahi khana.</p></div><div class="card"><h3>Kyun zaroori</h3><p>Kubernetes ka har Pod containers hi chalata hai. Container samjhe bina OOMKilled, PID 1, image tag jaisi cheezein samajh nahi aayengi.</p></div></div>
+<div id="cont-scene"></div>
+<h2>Chhoti magar zaroori baatein</h2>
+<div class="grid">
+  <div class="card"><h3>ENTRYPOINT vs CMD</h3><p><code>ENTRYPOINT</code> = kya chalega, <code>CMD</code> = default arguments. Kubernetes mein <code>command</code> ENTRYPOINT ko aur <code>args</code> CMD ko override karta hai.</p></div>
+  <div class="card"><h3>PID 1 ki problem</h3><p>Container mein pehla process PID 1 hai. Shell form <code>CMD npm start</code> mein PID 1 = <code>/bin/sh</code>, jo SIGTERM aage nahi bhejta, to graceful shutdown nahi hota aur 30s baad SIGKILL. Exec form <code>CMD ["node","app.js"]</code> use karo, ya <code>tini</code>.</p></div>
+  <div class="card"><h3>Image chhoti rakho</h3><p>Multi-stage build (build tools ek stage mein, final image mein sirf output), <code>-slim</code>/<code>alpine</code>/<code>distroless</code> base, <code>.dockerignore</code>. Chhoti image = tez pull, kam security holes.</p></div>
+  <div class="card"><h3>Root mat bano</h3><p>Dockerfile mein <code>USER</code>, Kubernetes mein <code>securityContext.runAsNonRoot: true</code>. Container ka root, host ka root ban sakta hai agar galti ho.</p></div>
+  <div class="card"><h3>Logs stdout par</h3><p>App logs file mein nahi, <b>stdout/stderr</b> par likho. Tabhi <code>kubectl logs</code> dikhayega aur log agents (DaemonSet) utha payenge.</p></div>
+  <div class="card"><h3>Ek container, ek kaam</h3><p>Ek container mein nginx + app + cron mat thoonso. Alag containers (ya alag Pods) mein rakho.</p></div>
+</div>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../../shared/study.js"></script>
+<script src="../engine.js"></script>
+<script src="../scenes.js"></script>
+<script src="../glossary.js"></script>
+<script src="../mount.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

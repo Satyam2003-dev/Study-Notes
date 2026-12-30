@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>2. Kubernetes Overview | Kubernetes for beginners</title>
+<link rel="stylesheet" href="../../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="ch-1" data-title="Study notes">
+<header class="page-head">
+<p class="where">Chapter 2: The problem Kubernetes solves</p>
+<h1>Kubernetes overview</h1>
+<p class="lead">Software must run reliably on machines that may differ, fail or become busy. Kubernetes helps coordinate that work.</p>
+</header>
+<h2>2.1 The “works on my machine” problem</h2><div class="grid"><div><p>A developer's laptop may have a specific operating system, library version, environment variable and configuration. A test server may differ. The app works on one machine and fails on another.</p><p>Containers package the application and much of its user-space environment in a consistent image. The host still supplies the kernel, CPU, memory and other shared resources.</p></div><div class="card"><div class="spread"><div><b>Laptop</b><div class="muted">Library v1</div></div><div>≠</div><div><b>Server</b><div class="muted">Library v2</div></div><div>→</div><div><b>Image</b><div class="muted">Repeatable app</div></div></div><p class="muted">Analogy: ship a standard travel kit instead of hoping every hotel has the same toiletries.</p></div></div>
+<h2>2.2 OS kernel vs software layer</h2><div class="grid"><div class="card"><b>Kernel</b><p>The operating system core. It manages CPU scheduling, memory, devices, processes and networking. Linux containers share the host Linux kernel.</p><div class="card">Analogy: the building's shared electricity, water and lifts.</div></div><div class="card"><b>User-space software</b><p>Applications, libraries, shells and tools that run using kernel services. Container images package app files and user-space dependencies.</p><div class="card">Analogy: tenants' furniture and appliances inside the building.</div></div></div><div class="callout"><strong>Important</strong><div> A standard Linux container is not a full VM. It isolates processes while sharing the host kernel. Windows/Linux container compatibility has additional OS and VM considerations.</div></div>
+<h2>2.3 Virtual Machines vs Containers</h2><div class="toggle" aria-label="VM/container view"><button class="active" data-action="vm-toggle" data-value="vm">Virtual machines</button><button data-action="vm-toggle" data-value="container">Containers</button></div><div class="card"><div id="vmDiagram" class="grid"><div class="card"><b>App A + libraries</b><div class="layer">Guest OS A</div><small class="muted">Virtual hardware</small></div><div class="card"><b>App B + libraries</b><div class="layer">Guest OS B</div><small class="muted">Virtual hardware</small></div><div class="card"><b>App C + libraries</b><div class="layer">Guest OS C</div><small class="muted">Virtual hardware</small></div><div class="layer whole">Hypervisor → Physical hardware</div></div><div id="containerDiagram" class="grid hide"><div class="card"><b>App A</b><div class="layer">Libraries + bins</div><small class="muted">Container isolation</small></div><div class="card"><b>App B</b><div class="layer">Libraries + bins</div><small class="muted">Container isolation</small></div><div class="card"><b>App C</b><div class="layer">Libraries + bins</div><small class="muted">Container isolation</small></div><div class="layer whole">Shared host OS kernel → Physical hardware</div></div><p id="vmExplain">Each VM normally has its own guest OS on virtual hardware. This is a machine-level boundary but uses more resources.</p></div><div class="table-wrap"><table><thead><tr><th>Aspect</th><th>Virtual machine</th><th>Container</th></tr></thead><tbody><tr><td>Operating system</td><td>Usually includes a guest OS kernel.</td><td>Shares host kernel in common container model.</td></tr><tr><td>Size</td><td>Often larger due to guest OS and disk.</td><td>Often smaller; depends on image and workload.</td></tr><tr><td>Startup</td><td>Boots an operating system.</td><td>Usually starts an isolated process.</td></tr><tr><td>Isolation</td><td>Virtual hardware / hypervisor boundary.</td><td>Namespaces, cgroups and runtime isolation.</td></tr><tr><td>Best fit</td><td>Different OS kernels, legacy workloads, strong VM boundary.</td><td>Portable app packaging and dense deployments.</td></tr></tbody></table></div>
+<h2>2.4 Image vs Container</h2><div class="grid"><div class="card"><b>Image = blueprint</b><p>A read-only template containing app files, libraries and metadata. One image can create many containers.</p></div><div class="card"><b>Container = running instance</b><p>An isolated process created from an image, with runtime state and a writable layer.</p></div></div><div class="callout"><strong>Analogy</strong><div> The cake recipe and mould are the image; each baked cake is a container.</div></div>
+<h2>2.5 First Docker commands</h2><p>Docker is popular for building and running containers. Kubernetes normally talks to runtimes such as containerd or CRI-O through CRI; Docker remains useful for building images.</p>
+<figure><figcaption><span>Run nginx</span></figcaption><pre><code>docker run nginx</code></pre></figure><p>Downloads nginx if needed, creates a container and runs it in the foreground.</p>
+<figure><figcaption><span>Run detached</span></figcaption><pre><code>docker run -d --name web nginx</code></pre></figure><p><code>-d</code> means detached/background mode. <code>--name web</code> gives the container a readable name.</p>
+<figure><figcaption><span>List running containers</span></figcaption><pre><code>docker ps
+CONTAINER ID   IMAGE   COMMAND   STATUS         NAMES
+9ab12cd34ef0   nginx   ...       Up 10 seconds  web</code></pre></figure><p><code>docker ps</code> lists running containers. <code>docker ps -a</code> also lists stopped containers.</p>
+<figure><figcaption><span>Stop a container</span></figcaption><pre><code>docker stop web</code></pre></figure><p>Requests a graceful stop, waits for a grace period and may force-stop if the process does not exit.</p>
+<h2>2.6 Container orchestration</h2><p>Hundreds of containers across multiple machines create scheduling, replacement, scaling, discovery and networking work. An orchestrator coordinates it.</p><div class="grid"><div class="card"><b>Docker Swarm</b><p>Docker's native cluster orchestration mode. Relatively simple, with a smaller ecosystem than Kubernetes.</p></div><div class="card"><b>Apache Mesos</b><p>A general cluster resource manager that can run different workload frameworks.</p></div><div class="card"><b>Kubernetes</b><p>An extensible platform with declarative APIs, controllers, ecosystem and broad cloud support.</p></div></div>
+<h2>2.7 Four pillars of orchestration</h2><div class="grid"><div class="card"><b>High Availability</b><p>Keep the service usable when an instance or machine fails. Run multiple replicas and reduce single points of failure.</p><small class="muted">Analogy: several checkout counters.</small></div><div class="card"><b>Auto-Scaling</b><p>Adjust capacity based on demand or a configured target. Horizontal scaling adds/removes Pods.</p><small class="muted">Analogy: open more counters at rush hour.</small></div><div class="card"><b>Load Balancing</b><p>Distribute traffic across healthy backends so one replica does not take every request.</p><small class="muted">Analogy: receptionist directs visitors to available desks.</small></div><div class="card"><b>Self-Healing</b><p>Controllers and kubelet help restart containers or create replacement Pods when observed state differs from desired state.</p><small class="muted">Analogy: a supervisor replaces a worker who left a shift.</small></div></div>
+<h2>2.8 Traffic spike and capacity</h2><div class="card"><div class="spread"><div><b>Illustrative requests vs Pod replicas</b><p class="muted">Simplified teaching chart; real scaling uses metrics, targets and time windows.</p></div><button class="btn primary" data-action="spike">▶ Simulate traffic spike</button></div><div class="chartbox"><canvas id="trafficChart"></canvas></div></div>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../../shared/study.js"></script>
+<script src="../chart.umd.js"></script>
+<script src="../labs.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

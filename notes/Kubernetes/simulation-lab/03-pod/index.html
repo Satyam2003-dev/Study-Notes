@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>3. Pod | Kubernetes simulation lab</title>
+<link rel="stylesheet" href="../../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../../shared/common.js"></script>
+</head>
+<body class="wide">
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Cluster aur Pods</p>
+<h1>Pod: study notes</h1>
+</header>
+<p>Pod ke containers ek ghar mein rehte hain: ek IP, ek <code>localhost</code> aur chaho to shared volumes. Isliye sidecar, jaise log bhejne wala helper, usi Pod mein aata hai. Alag se scale hone wali cheez alag Pod mein rakho.</p>
+<p>Debug karne ka order:</p>
+<ol>
+<li><code>kubectl get pod</code> se status dekho.</li>
+<li><code>kubectl describe pod NAME</code> ke end mein Events padho.</li>
+<li><code>kubectl logs NAME</code>, aur crash ke baad <code>kubectl logs NAME --previous</code>.</li>
+<li><code>kubectl exec -it NAME -- sh</code> se andar jao.</li>
+</ol>
+<div class="table-wrap"><table><thead><tr><th>Status</th><th>Aam wajah</th></tr></thead>
+<tbody><tr><td><code>Pending</code></td><td>Resources kam, taint, ya volume taiyaar nahi</td></tr>
+<tr><td><code>ImagePullBackOff</code></td><td>Image ka naam galat ya login chahiye</td></tr>
+<tr><td><code>CrashLoopBackOff</code></td><td>App start hokar band ho raha hai</td></tr>
+<tr><td><code>OOMKilled</code></td><td>Memory limit se zyada use</td></tr></tbody></table></div>
+<h2>Khud socho</h2>
+<ol class="numbered tasks">
+<li><p>Pod baar baar restart ho raha hai aur <code>logs</code> khaali hai. Kya karoge?</p>
+<details class="answer-box"><summary>Jawab dekho</summary><p><code>kubectl logs NAME --previous</code> se purane container ke logs dekho, aur <code>describe</code> mein exit code. 137 ka matlab aksar memory limit ya force kill.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="pod" data-title="Simulation">
+<header class="page-head">
+<p class="where">Cluster aur Pods</p>
+<h1>Pod: sabse chhoti deployable cheez</h1>
+</header>
+<div class="grid"><div class="card"><h3>Ek line mein</h3><p>Pod = containers ka chhota ghar: ek IP, shared storage, ek hi node par.</p></div><div class="card"><h3>Roz ki zindagi mein</h3><p>Ek kamra jisme ek employee (app) aur kabhi ek assistant (sidecar) baithte hain. Phone line (IP) ek hi hai.</p></div><div class="card"><h3>Kyun zaroori</h3><p>Kubernetes containers ko seedha nahi, Pods ko schedule karta hai. Har error Pod ke STATUS mein dikhta hai.</p></div></div>
+<p>Pod = ek ya zyada containers jo <b>ek IP, ek network namespace (localhost), aur shared volumes</b> share karte hain, aur hamesha ek hi node par saath chalte hain. Aam taur par ek Pod = ek app container (+ kabhi sidecar: log shipper, proxy). Pod <b>mortal</b> hai: mar gaya to naya Pod, naya IP, naya naam banta hai. Isliye Pod ko seedha kabhi nahi chalate, Deployment jaisa controller use karte hain.</p>
+<div id="pod-scene"></div>
+
+<h2>CrashLoopBackOff: restart delay ka graph</h2>
+<p>Container baar-baar crash kare to kubelet har restart se pehle zyada ruka-ta hai: 10s, 20s, 40s... max 5 minute. 10 minute tak theek chala to delay reset ho jata hai.</p>
+<div class="card"><div id="bo-list" class="bo"></div><button class="btn primary" id="bo-play">Crash simulate karo</button></div>
+
+<h2>Failure lab: STATUS dekh kar samjho kya hua</h2>
+<p>Sabse zyada kaam aane wala hissa. <code>kubectl get pods</code> ka STATUS dekho, phir yahan matching entry kholo.</p>
+<details open="" class="topic"><summary>Pending <span class="chip warn">scheduling</span></summary><div class="inside"><p><b>Matlab:</b> Pod ko koi node nahi mili (ya PVC bind nahi hua).</p><p><b>Check:</b> <code>kubectl describe pod X</code> → Events: <code>0/3 nodes are available: 3 Insufficient memory</code>.</p><p><b>Fix:</b> requests kam karo, node jodo/bada karo, taint tolerate karo, nodeSelector/affinity theek karo, PVC/StorageClass dekho.</p></div></details>
+<details class="topic"><summary>ImagePullBackOff / ErrImagePull <span class="chip bad">image</span></summary><div class="inside"><p><b>Matlab:</b> Image download nahi ho rahi: galat naam/tag, private registry mein login nahi, rate limit.</p><p><b>Check:</b> describe → <code>Failed to pull image ... not found / unauthorized</code>.</p><p><b>Fix:</b> naam/tag sahi karo; <code>imagePullSecrets</code> lagao; registry reachable hai?</p></div></details>
+<details class="topic"><summary>CrashLoopBackOff <span class="chip bad">app crash</span></summary><div class="inside"><p><b>Matlab:</b> Container start hota hai aur turant mar jata hai; kubelet backoff ke saath dobara try kar raha hai.</p><p><b>Check:</b> <code>kubectl logs X --previous</code> (pichhli crash ka log), describe → Last State: Exit Code.</p><p><b>Fix:</b> app ka error (env/config missing, DB connect fail, galat command/args), ya liveness probe bahut tez/galat hai.</p></div></details>
+<details class="topic"><summary>OOMKilled (exit 137) <span class="chip bad">memory</span></summary><div class="inside"><p><b>Matlab:</b> Container ne memory <b>limit</b> paar ki, kernel ne maar diya.</p><p><b>Check:</b> describe → <code>Reason: OOMKilled</code>.</p><p><b>Fix:</b> limit badhao ya memory leak theek karo. (CPU limit par sirf throttling hoti hai, kill nahi.)</p></div></details>
+<details class="topic"><summary>CreateContainerConfigError <span class="chip bad">config</span></summary><div class="inside"><p><b>Matlab:</b> Pod jo ConfigMap/Secret maanga raha hai wo exist nahi karta ya key galat hai.</p><p><b>Check:</b> describe → <code>configmap "x" not found</code>.</p><p><b>Fix:</b> object banao ya naam/key theek karo.</p></div></details>
+<details class="topic"><summary>0/1 Running (Ready nahi) <span class="chip warn">readiness</span></summary><div class="inside"><p><b>Matlab:</b> Container chal raha hai par readiness probe fail: traffic nahi aayega.</p><p><b>Check:</b> describe → <code>Readiness probe failed</code>; <code>kubectl get endpointslices</code>.</p><p><b>Fix:</b> probe ka path/port, <code>initialDelaySeconds</code> ya startupProbe.</p></div></details>
+<details class="topic"><summary>ContainerCreating (der tak) <span class="chip warn">volume / CNI</span></summary><div class="inside"><p><b>Matlab:</b> Sandbox, network ya volume mount mein atka.</p><p><b>Check:</b> Events: <code>FailedMount</code>, <code>FailedAttachVolume</code>, CNI errors.</p><p><b>Fix:</b> PVC/disk status, Secret/ConfigMap maujood hai?, CNI Pods healthy?</p></div></details>
+<details class="topic"><summary>Evicted <span class="chip warn">node pressure</span></summary><div class="inside"><p><b>Matlab:</b> Node par memory/disk kam padi, kubelet ne Pods nikale (pehle BestEffort, phir Burstable).</p><p><b>Fix:</b> sahi requests/limits, node bada karo, disk saaf karo.</p></div></details>
+<details class="topic"><summary>Terminating (atka hua) <span class="chip warn">finalizer / node</span></summary><div class="inside"><p><b>Matlab:</b> Finalizer ruka hua hai, ya node unreachable hai, ya app SIGTERM ignore kar rahi hai.</p><p><b>Check:</b> <code>kubectl get pod X -o yaml | grep -A3 finalizers</code>, node Ready hai?</p><p><b>Aakhri hal:</b> <code>kubectl delete pod X --force --grace-period=0</code> (data ke risk ke saath).</p></div></details>
+<details class="topic"><summary>Init:0/1, Init:Error <span class="chip warn">init container</span></summary><div class="inside"><p><b>Matlab:</b> Init container pehle step par atka ya fail.</p><p><b>Check:</b> <code>kubectl logs X -c init-container-name</code>.</p></div></details>
+
+<h2>Exit codes jo yaad rakhne layak hain</h2>
+<div class="table-wrap"><table><tbody><tr><th>Code</th><th>Matlab</th></tr>
+  <tr><td>0</td><td>Success (Job complete)</td></tr><tr><td>1</td><td>App ka general error</td></tr>
+  <tr><td>126 / 127</td><td>Command execute nahi hua / command mili nahi (galat <code>command</code>/<code>args</code>)</td></tr>
+  <tr><td>137</td><td>128 + 9 = SIGKILL (OOMKilled ya grace period ke baad force kill)</td></tr>
+  <tr><td>139</td><td>128 + 11 = SIGSEGV (segfault)</td></tr>
+  <tr><td>143</td><td>128 + 15 = SIGTERM (graceful shutdown)</td></tr></tbody></table></div>
+
+<h2>Pod YAML ka naksha</h2>
+<figure class="code"><pre><code>apiVersion: v1                 <span class="cm"># API group/version</span>
+kind: Pod                      <span class="cm"># object ka type</span>
+metadata:
+name: web                    <span class="cm"># namespace ke andar unique</span>
+labels: {app: web}           <span class="cm"># Services/Deployments isi se Pod dhoondte hain</span>
+spec:
+restartPolicy: Always
+terminationGracePeriodSeconds: 30
+initContainers:
+- name: wait-db
+  image: busybox:1.36
+  command: ["sh","-c","until nc -z db 5432; do sleep 2; done"]
+containers:
+- name: app
+  image: nginx:1.27          <span class="cm"># :latest se bacho, version pin karo</span>
+  ports: [{containerPort: 8080}]
+  resources:
+    requests: {cpu: 250m, memory: 256Mi}   <span class="cm"># scheduler isi ko dekhta hai</span>
+    limits:   {memory: 512Mi}              <span class="cm"># paar kiya to OOMKilled</span>
+  readinessProbe: {httpGet: {path: /ready,   port: 8080}}
+  livenessProbe:  {httpGet: {path: /healthz, port: 8080}, periodSeconds: 10}</code></pre></figure>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../../shared/study.js"></script>
+<script src="../engine.js"></script>
+<script src="../scenes.js"></script>
+<script src="../glossary.js"></script>
+<script src="../mount.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

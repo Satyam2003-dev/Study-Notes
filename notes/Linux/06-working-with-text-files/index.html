@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>6. Working with Text Files | Linux Fundamentals</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Module 1: Essentials, lesson 6</p>
+<h1>Working with Text Files</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Linux config = text. You need one editor you can survive in (<b>nano</b> easy, <b>vim</b> powerful), viewers (<code>less</code>, <code>head</code>, <code>tail</code>), and <b>grep</b> to search.</p></div>
+<h2>After this lesson you can</h2>
+<ul>
+<li>Choose the right tool to view a file of any size</li>
+<li>Edit a configuration file in vim without panic</li>
+<li>Search text with grep and simple patterns</li>
+</ul>
+<h2>Pick the viewer by the question</h2>
+<p>Use <code>cat</code> for a short file, <code>less</code> for anything longer than a screen, <code>head</code> to see the format, and <code>tail -f</code> to watch new lines arrive. <code>less</code> does not load the whole file first, so it opens a multi-gigabyte log at once.</p>
+<p>Inside <code>less</code>: Space moves forward, <code>b</code> back, <code>G</code> to the end, <code>g</code> to the start, <code>/word</code> searches and <code>q</code> leaves.</p>
+<h2>The vim mental model</h2>
+<p>Vim has modes because most of editing is moving and changing, not typing. You start in normal mode, where keys are commands. <code>i</code> enters insert mode, where keys are text. Esc always brings you back.</p>
+<div class="table-wrap"><table><thead><tr><th>Need</th><th>Keys</th></tr></thead>
+<tbody><tr><td>Save and leave</td><td><code>:wq</code></td></tr>
+<tr><td>Leave without saving</td><td><code>:q!</code></td></tr>
+<tr><td>Delete a line, undo</td><td><code>dd</code>, <code>u</code></td></tr>
+<tr><td>Copy a line, paste it</td><td><code>yy</code>, <code>p</code></td></tr>
+<tr><td>Find, next match</td><td><code>/word</code>, <code>n</code></td></tr>
+<tr><td>Replace everywhere</td><td><code>:%s/old/new/g</code></td></tr></tbody></table></div>
+<p>When anything looks wrong, press Esc twice, then type <code>:q!</code>.</p>
+<h2>Patterns for grep</h2>
+<p><code>^</code> is the start of a line, <code>$</code> is the end, <code>.</code> is any one character and <code>*</code> repeats the previous character. This is different from the shell, where <code>*</code> alone means any text. Quote patterns so the shell leaves them alone.</p>
+<figure class="code"><pre><code>grep -v '^#' /etc/ssh/sshd_config | grep -v '^$'   <span class="cm"># only the active settings</span>
+grep -rn 'PermitRootLogin' /etc/ssh/                <span class="cm"># file name and line number</span></code></pre></figure>
+<h2>Edit configuration files safely</h2>
+<ol>
+<li>Copy it first: <code>sudo cp file file.bak</code>.</li>
+<li>Change one thing.</li>
+<li>Compare with <code>diff file.bak file</code>.</li>
+<li>Run the service's own check, such as <code>sshd -t</code>, before you restart it.</li>
+</ol>
+<h2 id="l6-concepts">Key terms and facts</h2><ul><li><b>nano</b>: friendly editor; shortcuts shown at the bottom (<code>^</code> = Ctrl). Save <code>Ctrl+O</code>, exit <code>Ctrl+X</code>.</li><li><b>vim</b> has <b>modes</b>: <i>Normal</i> (commands, default), <i>Insert</i> (typing), <i>Command-line</i> (<code>:</code> commands), <i>Visual</i> (select).</li><li><b>Pagers</b>: <code>less</code> (best: scroll up/down, search) vs <code>more</code> (older, forward only).</li><li><b>head / tail</b>: first / last lines. <code>tail -f</code> follows a log live.</li><li><b>cat</b> prints a file; <b>tac</b> prints it backwards (last line first).</li><li><b>grep</b> = search lines matching a pattern (Global Regular Expression Print).</li><li>Remember: stdout is what you see; pipe <code>|</code> sends it to the next command.</li></ul>
+</section>
+
+<section class="page" id="commands" data-title="Commands">
+<header class="page-head">
+<p class="where">Module 1: Essentials, lesson 6</p>
+<h1>Working with Text Files: commands</h1>
+</header>
+<div id="l6-cmds"></div><div>
+<details class="topic command" open=""><summary><code>nano</code><span class="what">Simple editor</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">nano</span> file.txt
+<span class="cm"># Ctrl+O save | Ctrl+X exit | Ctrl+W search | Ctrl+K cut line | Ctrl+U paste</span></code></pre></figure><div class="callout tip"><strong>Tip</strong>Best beginner choice.</div></div></details>
+<details class="topic command" open=""><summary><code>vim / vi</code><span class="what">Powerful editor</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">vim</span> file.txt
+<span class="b">vimtutor</span>      <span class="cm"># 30-minute interactive tutorial</span></code></pre></figure><div class="callout tip"><strong>Tip</strong>Cheat sheet below ↓</div></div></details>
+<details class="topic command" open=""><summary><code>cat</code><span class="what">Print file(s)</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">cat</span> file.txt
+<span class="b">cat</span> <span class="f">-n</span> file.txt      <span class="cm"># number lines</span>
+<span class="b">cat</span> a.txt b.txt <span class="o">&gt;</span> all.txt
+<span class="b">cat</span> <span class="o">&gt;</span> new.txt        <span class="cm"># type, finish with Ctrl+D</span></code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>tac</code><span class="what">Print file reversed</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">tac</span> file.txt</code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>less</code><span class="what">Scrollable viewer (use this for big files)</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">less</span> /var/log/messages
+<span class="cm"># Space next page | b back | /text search | n next match | N previous | g top | G bottom | q quit | F follow</span></code></pre></figure><div class="callout tip"><strong>Tip</strong>Remember: <i>less is more</i>.</div></div></details>
+<details class="topic command" open=""><summary><code>more</code><span class="what">Basic pager</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">more</span> file.txt</code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>head</code><span class="what">First lines (default 10)</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">head</span> file.txt
+<span class="b">head</span> <span class="f">-n</span> 3 file.txt
+<span class="b">head</span> <span class="f">-c</span> 100 file.txt   <span class="cm"># first 100 bytes</span></code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>tail</code><span class="what">Last lines (default 10)</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">tail</span> <span class="f">-n</span> 20 /var/log/messages
+<span class="b">tail</span> <span class="f">-f</span> /var/log/messages   <span class="cm"># live follow</span>
+<span class="b">tail</span> <span class="f">-n</span> +2 data.csv          <span class="cm"># skip header line</span></code></pre></figure><div class="callout tip"><strong>Tip</strong><code>tail -f</code> + Ctrl+C is the log-watching classic.</div></div></details>
+<details class="topic command" open=""><summary><code>wc</code><span class="what">Count lines, words, bytes</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">wc</span> <span class="f">-l</span> file.txt
+<span class="b">wc</span> <span class="f">-w</span> file.txt
+<span class="b">ls</span> <span class="o">|</span> <span class="b">wc</span> <span class="f">-l</span>      <span class="cm"># count files</span></code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>nl</code><span class="what">Number lines</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">nl</span> file.txt</code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>grep</code><span class="what">Search for text in files</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">grep</span> root /etc/passwd
+<span class="b">grep</span> <span class="f">-i</span> error log.txt        <span class="cm"># ignore case</span>
+<span class="b">grep</span> <span class="f">-v</span> <span class="s">'^#'</span> file.conf        <span class="cm"># NOT matching (hide comments)</span>
+<span class="b">grep</span> <span class="f">-n</span> pattern file          <span class="cm"># line numbers</span>
+<span class="b">grep</span> <span class="f">-c</span> pattern file          <span class="cm"># just count</span>
+<span class="b">grep</span> <span class="f">-r</span> <span class="s">"password"</span> /etc/      <span class="cm"># recursive</span>
+<span class="b">grep</span> <span class="f">-rl</span> <span class="s">"TODO"</span> .             <span class="cm"># only filenames</span>
+<span class="b">grep</span> <span class="f">-w</span> cat file              <span class="cm"># whole word</span>
+<span class="b">grep</span> <span class="f">-A2</span> <span class="f">-B2</span> error log        <span class="cm"># 2 lines after/before</span>
+<span class="b">grep</span> <span class="f">-C3</span> error log            <span class="cm"># 3 around</span>
+<span class="b">grep</span> <span class="f">-E</span> <span class="s">'cat|dog'</span> file        <span class="cm"># extended regex (OR)</span>
+<span class="b">grep</span> <span class="f">-o</span> <span class="s">'[0-9]\+'</span> file        <span class="cm"># print only match</span></code></pre></figure><div class="callout tip"><strong>Tip</strong><code>grep -v '^#' | grep -v '^$'</code> = show config without comments/blank lines.</div></div></details>
+<details class="topic command" open=""><summary><code>diff</code><span class="what">Compare two files</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">diff</span> a.txt b.txt
+<span class="b">diff</span> <span class="f">-u</span> old new      <span class="cm"># unified (patch style)</span></code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>echo &gt;&gt; / &gt;</code><span class="what">Quick write to a file</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">echo</span> <span class="s">"hello"</span> <span class="o">&gt;</span> f.txt     <span class="cm"># overwrite</span>
+<span class="b">echo</span> <span class="s">"more"</span> <span class="o">&gt;&gt;</span> f.txt     <span class="cm"># append</span></code></pre></figure><div class="callout tip"><strong>Tip</strong>&gt; destroys existing content!</div></div></details>
+</div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Module 1: Essentials, lesson 6</p>
+<h1>Working with Text Files: practice</h1>
+<p class="lead">Try each task in a virtual machine first. Then open the solution.</p>
+</header>
+<h2>Tasks</h2>
+<ol class="numbered tasks">
+<li><p>Count how many users have <code>/bin/bash</code> as their shell.</p>
+<details class="answer-box"><summary>Show a solution</summary><p><code>grep -c '/bin/bash$' /etc/passwd</code></p></details></li>
+<li><p>Show lines 20 to 25 of a file.</p>
+<details class="answer-box"><summary>Show a solution</summary><p><code>head -25 file | tail -6</code>, or <code>sed -n '20,25p' file</code></p></details></li>
+</ol>
+<h2 id="l6-use">Where you will use this</h2>
+<ul><li>Watch an application log in real time: <code>tail -f /var/log/app.log</code>.</li><li>See only active settings: <code>grep -v '^#' /etc/ssh/sshd_config | grep -v '^$'</code>.</li><li>Find who has bash as login shell: <code>grep bash /etc/passwd</code>.</li><li>Count how many users exist: <code>wc -l /etc/passwd</code>.</li><li>Find the config setting somewhere in /etc: <code>grep -ri "PermitRootLogin" /etc/ssh/</code>.</li></ul>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Module 1: Essentials, lesson 6</p>
+<h1>Working with Text Files: quick revision</h1>
+</header>
+<div class="callout memory" id="l6-mem"><strong>Memory tricks</strong><ul><li><b>vim survival kit</b>:<br><code>i</code> insert • <code>Esc</code> back to normal • <code>:w</code> save • <code>:q</code> quit • <code>:wq</code> or <code>ZZ</code> save+quit • <code>:q!</code> quit without saving • <code>dd</code> delete line • <code>yy</code> copy line • <code>p</code> paste • <code>u</code> undo • <code>Ctrl+R</code> redo • <code>/word</code> search • <code>n</code> next • <code>gg</code> top • <code>G</code> bottom • <code>0</code> line start • <code>$</code> line end • <code>:set number</code> line numbers • <code>:%s/old/new/g</code> replace all.</li><li><b>less &gt; more</b>. <code>tail -f</code> = live. <code>grep -v</code> = invert.</li><li>Stuck in vim? Press <code>Esc</code>, then type <code>:q!</code> Enter.</li></ul></div>
+<div class="callout trap"><strong>Common mistakes</strong><ul><li>Typing in vim without pressing <code>i</code> first.</li><li>Using <code>&gt;</code> when you wanted <code>&gt;&gt;</code>.</li><li>Forgetting that grep is case-sensitive (use <code>-i</code>).</li></ul></div>
+<h2 id="l6-quiz">Self-check</h2>
+<details class="qa"><summary>How do you quit vim without saving?</summary><div class="inside"><code>Esc</code> then <code>:q!</code></div></details>
+<details class="qa"><summary>Show the last 20 lines and keep following?</summary><div class="inside"><code>tail -n 20 -f file</code></div></details>
+<details class="qa"><summary>Show a config without comment lines?</summary><div class="inside"><code>grep -v '^#' file</code></div></details>
+<details class="qa"><summary>Which pager lets you scroll back?</summary><div class="inside"><code>less</code></div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="../recall.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

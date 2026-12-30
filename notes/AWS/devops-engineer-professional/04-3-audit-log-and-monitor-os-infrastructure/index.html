@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>4.3 Audit, log and monitor OS, infrastructure and apps | AWS DevOps Engineer Professional</title>
+<link rel="stylesheet" href="../../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="t4-3" data-title="Study notes">
+<header class="page-head">
+<p class="where">Lesson 4, video 4.3, 4m 30s</p>
+<h1>Audit, log and monitor OS, infrastructure and apps</h1>
+</header>
+<div class="callout key"><strong>In short</strong><p>CloudTrail is the first stop for auditing: every API call by user, group, role and service. CloudTrail Insights spots unusual bursts of activity.</p></div>
+<h2>Key points</h2>
+<ul>
+<li>If asked to set up auditing, <strong>start with CloudTrail</strong> and do not design your own.</li>
+<li>You are building <strong>governance</strong>, especially <strong>data governance</strong>: who accessed data, when it was encrypted or decrypted, and which API calls happened.</li>
+<li><strong>CloudTrail Insights</strong> (new): automatically finds <strong>bursts of activity or unusual patterns</strong>. A service making a flood of API calls, or someone suddenly making many calls, is a sign to investigate.</li>
+<li>You can see the last events immediately: for example an <strong>unauthorised EC2 request</strong>, or data that is <strong>encrypted or decrypted when it should not be</strong>.</li>
+<li>Granularity: view by <strong>user, group, role and service</strong>.</li>
+<li>Use it as a <strong>proactive audit tool</strong> and to set alerts, not just after a problem.</li>
+<li>If you find unexpected access, review your governance policy. You may have broken <strong>least privilege</strong>, for example by giving everyone admin.</li>
+<li>Auditing + governance policy + least privilege helps prevent large breaches.</li>
+</ul>
+<h2>Understand it</h2>
+<p>Three services answer three questions, and the exam likes to mix them:</p>
+<div class="table-wrap"><table><thead><tr><th>Question</th><th>Service</th></tr></thead>
+<tbody><tr><td>Who made this API call, and when?</td><td>CloudTrail</td></tr>
+<tr><td>How was this resource configured, and does it follow the rules?</td><td>AWS Config</td></tr>
+<tr><td>How is it performing?</td><td>CloudWatch</td></tr></tbody></table></div>
+<p>CloudTrail records management events by default. Reading an S3 object is a <i>data event</i>, which must be switched on and costs extra. For a company, create one organisation trail that writes to a bucket in a separate log account, with log file validation, so that an attacker in one account can't erase the evidence.</p>
+<div class="callout memory"><strong>Memory hook</strong><p><b>Trail → who, what, when</b></p><p>CloudTrail answers: who made which API call, when, as which user, group, role or service.</p></div>
+<div class="callout "><strong>Extra context (not in the video)</strong><p>The CloudTrail console's Event history shows roughly the last 90 days of management events. For longer retention, create a trail that delivers logs to S3. For OS patch strategy, AWS Systems Manager Patch Manager is the usual tool.</p></div>
+<h2>Think it through</h2>
+<ol class="numbered tasks">
+<li><p>Someone deleted objects from a bucket, and CloudTrail event history shows nothing. Why?</p>
+<details class="answer-box"><summary>Show the answer</summary><p>Object deletes are data events, and event history shows management events only. They must be enabled on a trail beforehand.</p></details></li>
+</ol>
+<h2>Quick check</h2>
+<details class="qa"><summary>First AWS service for auditing?</summary><div class="inside">CloudTrail.</div></details>
+<details class="qa"><summary>What does CloudTrail Insights do?</summary><div class="inside">Detects unusual bursts of activity or patterns automatically.</div></details>
+<details class="qa"><summary>What can you see by filter in CloudTrail?</summary><div class="inside">Activity by user, group, role and service.</div></details>
+<details class="qa"><summary>What should you do if you find unexpected access?</summary><div class="inside">Review your governance policy and apply least privilege.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

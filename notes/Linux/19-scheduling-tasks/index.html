@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>19. Scheduling Tasks | Linux Fundamentals</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Module 3: Operating Running Systems, lesson 19</p>
+<h1>Scheduling Tasks</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Automate repeating jobs with <b>cron</b>, modern jobs with <b>systemd timers</b>, and one-time jobs with <b>at</b>.</p></div>
+<h2>After this lesson you can</h2>
+<ul>
+<li>Write and read any cron line</li>
+<li>Choose between cron, systemd timers and at</li>
+<li>Find out why a job did not run</li>
+</ul>
+<h2>Reading a cron line</h2>
+<p>The fields are minute, hour, day of month, month and day of week. Read them from left to right and ask "when is this true?".</p>
+<div class="table-wrap"><table><thead><tr><th>Line</th><th>Runs</th></tr></thead>
+<tbody><tr><td><code>*/15 * * * *</code></td><td>Every 15 minutes</td></tr>
+<tr><td><code>30 2 * * *</code></td><td>Every day at 02:30</td></tr>
+<tr><td><code>0 9 * * 1-5</code></td><td>Weekdays at 09:00</td></tr>
+<tr><td><code>0 0 1 * *</code></td><td>First day of each month at midnight</td></tr>
+<tr><td><code>* 3 * * *</code></td><td>Every minute from 03:00 to 03:59, usually a mistake</td></tr></tbody></table></div>
+<p>If you fill in both day of month and day of week, the job runs when either one matches.</p>
+<h2>Which scheduler</h2>
+<div class="table-wrap"><table><thead><tr><th>Need</th><th>Use</th></tr></thead>
+<tbody><tr><td>A simple repeated command</td><td>cron</td></tr>
+<tr><td>Logs, dependencies, or runs missed while switched off</td><td>systemd timer</td></tr>
+<tr><td>One time only</td><td><code>at</code></td></tr>
+<tr><td>A machine that is often off</td><td>anacron or a timer with <code>Persistent=true</code></td></tr></tbody></table></div>
+<h2>Why it works by hand and fails in cron</h2>
+<p>Cron starts your command with almost no environment. <code>PATH</code> is short, <code>~/.bashrc</code> is not read and there is no terminal. A <code>%</code> in the command means a new line, so write it as <code>\%</code>.</p>
+<figure class="code"><pre><code>0 2 * * * /home/alice/bin/backup.sh &gt;&gt; /home/alice/backup.log 2&gt;&amp;1</code></pre></figure>
+<p>Use full paths, collect both output streams, and try the script with an empty environment first: <code>env -i /bin/sh -c '/home/alice/bin/backup.sh'</code>.</p>
+<h2>Stop jobs from overlapping</h2>
+<p>If a job can take longer than its interval, wrap it in <code>flock</code>:</p>
+<figure class="code"><pre><code>*/5 * * * * flock -n /tmp/sync.lock /home/alice/bin/sync.sh</code></pre></figure>
+<p>When the lock is held, the new run ends at once.</p>
+<h2 id="l19-concepts">Key terms and facts</h2><ul><li><b>cron</b>: daemon <code>crond</code> (RHEL) / <code>cron</code> (Ubuntu). Each user has a <b>crontab</b>; the system has <code>/etc/crontab</code> and <code>/etc/cron.d/</code>.</li><li><b>Crontab format</b> (5 time fields + command): <code>minute hour day-of-month month day-of-week command</code>.</li><li><b>Symbols</b>: <code>*</code> every • <code>,</code> list (1,15) • <code>-</code> range (1-5) • <code>/</code> step (<code>*/10</code> = every 10).</li><li><b>Shortcuts</b>: <code>@reboot @hourly @daily @weekly @monthly @yearly</code>.</li><li><b>Drop-in folders</b>: <code>/etc/cron.hourly</code>, <code>cron.daily</code>, <code>cron.weekly</code>, <code>cron.monthly</code> — just put an executable script there (run by anacron/cron).</li><li><b>/etc/crontab and /etc/cron.d files have an extra USER field</b> before the command; user crontabs do not.</li><li><b>Access control</b>: <code>/etc/cron.allow</code> and <code>/etc/cron.deny</code>.</li><li><b>systemd timers</b>: a <code>.timer</code> file triggers a <code>.service</code> file with the same name. Pros: logs in journal, dependencies, <code>Persistent=true</code> runs missed jobs, randomised delay.</li><li><b>at</b>: run once at a given time (needs <code>atd</code> service).</li><li>cron has a tiny environment: <b>use full paths</b> and redirect output.</li></ul>
+</section>
+
+<section class="page" id="commands" data-title="Commands">
+<header class="page-head">
+<p class="where">Module 3: Operating Running Systems, lesson 19</p>
+<h1>Scheduling Tasks: commands</h1>
+</header>
+<div id="l19-cmds"></div><div>
+<details class="topic command" open=""><summary><code>crontab -e</code><span class="what">Edit your crontab</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">crontab</span> <span class="f">-e</span>
+<span class="b">crontab</span> <span class="f">-l</span>           <span class="cm"># list</span>
+<span class="b">crontab</span> <span class="f">-r</span>           <span class="cm"># remove ALL (dangerous!)</span>
+<span class="su">sudo</span> <span class="b">crontab</span> <span class="f">-u</span> alice <span class="f">-e</span>
+<span class="su">sudo</span> <span class="b">crontab</span> <span class="f">-u</span> alice <span class="f">-l</span></code></pre></figure><div class="callout tip"><strong>Tip</strong>Typing <code>crontab -r</code> instead of <code>-e</code> is a classic accident.</div></div></details>
+<details class="topic command" open=""><summary><code>cron examples</code><span class="what">Learn the pattern</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">*/5</span> * * * * /usr/local/bin/check.sh
+<span class="b">0</span> 2 * * * /usr/local/bin/backup.sh <span class="o">&gt;&gt;</span> /var/log/backup.log <span class="o">2&gt;&amp;1</span>
+<span class="b">30</span> 8 * * 1-5 /home/alice/report.sh        <span class="cm"># 08:30 Mon–Fri</span>
+<span class="b">0</span> 0 1 * * /usr/bin/monthly.sh              <span class="cm"># midnight, 1st of month</span>
+<span class="b">@reboot</span> /home/alice/start.sh
+<span class="b">0</span> */6 * * * /usr/bin/sync.sh               <span class="cm"># every 6 hours</span></code></pre></figure><div class="callout tip"><strong>Tip</strong>Check on crontab.guru.</div></div></details>
+<details class="topic command" open=""><summary><code>/etc/cron.d/</code><span class="what">System cron with user field</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="cm"># /etc/cron.d/mybackup</span>
+<span class="b">0</span> 3 * * * root /usr/local/bin/backup.sh</code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>systemctl list-timers</code><span class="what">See timers</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">systemctl</span> list-timers <span class="f">--all</span>
+<span class="su">sudo</span> <span class="b">systemctl</span> enable <span class="f">--now</span> backup.timer
+<span class="b">systemctl</span> status backup.timer</code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>systemd-analyze calendar</code><span class="what">Test a calendar expression</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">systemd-analyze</span> calendar <span class="s">"Mon..Fri 08:30"</span>
+<span class="b">systemd-analyze</span> calendar daily</code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>at</code><span class="what">One-time job</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">at</span> now + 5 minutes        <span class="cm"># then type command(s), end with Ctrl+D</span>
+<span class="b">at</span> 14:30 tomorrow
+<span class="b">echo</span> <span class="s">"/usr/bin/backup.sh"</span> <span class="o">|</span> <span class="b">at</span> 23:00
+<span class="b">at</span> <span class="f">-f</span> script.sh 10:00
+<span class="b">batch</span>                      <span class="cm"># run when load is low</span></code></pre></figure><div class="callout tip"><strong>Tip</strong>Enable: <code>sudo systemctl enable --now atd</code>.</div></div></details>
+<details class="topic command" open=""><summary><code>atq / atrm</code><span class="what">List / delete at jobs</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">atq</span>
+<span class="b">atrm</span> 3
+<span class="b">at</span> <span class="f">-c</span> 3     <span class="cm"># show job content</span></code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>run-parts</code><span class="what">Run all scripts in a directory (test)</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">run-parts</span> <span class="f">--test</span> /etc/cron.daily</code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>grep CRON</code><span class="what">See cron runs in logs</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">grep</span> CRON /var/log/syslog      <span class="cm"># Ubuntu</span>
+<span class="su">sudo</span> <span class="b">journalctl</span> <span class="f">-u</span> crond       <span class="cm"># RHEL</span>
+<span class="su">sudo</span> <span class="b">journalctl</span> <span class="f">-u</span> cron        <span class="cm"># Ubuntu</span></code></pre></figure></div></details>
+</div>
+<h2>Cron fields cheat-picture</h2>
+<figure class="code"><figcaption><span>Cron fields cheat-picture</span></figcaption><pre><code>┌───────── minute (0-59)
+│ ┌─────── hour (0-23)
+│ │ ┌───── day of month (1-31)
+│ │ │ ┌─── month (1-12)
+│ │ │ │ ┌─ day of week (0-7, 0 and 7 = Sunday)
+│ │ │ │ │
+* * * * *  command</code></pre></figure>
+<h2>systemd timer pair</h2>
+<figure class="code"><figcaption><span>systemd timer pair</span></figcaption><pre><code><span class="cm"># /etc/systemd/system/backup.service</span>
+[Unit]
+Description=Nightly backup
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/backup.sh
+
+<span class="cm"># /etc/systemd/system/backup.timer</span>
+[Unit]
+Description=Run backup nightly
+[Timer]
+OnCalendar=*-*-* 02:00:00
+Persistent=true
+[Install]
+WantedBy=timers.target
+
+<span class="cm"># sudo systemctl daemon-reload &amp;&amp; sudo systemctl enable --now backup.timer</span></code></pre></figure>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Module 3: Operating Running Systems, lesson 19</p>
+<h1>Scheduling Tasks: practice</h1>
+<p class="lead">Try each task in a virtual machine first. Then open the solution.</p>
+</header>
+<h2>Tasks</h2>
+<ol class="numbered tasks">
+<li><p>Run a script at 18:45 on the 1st and 15th of each month.</p>
+<details class="answer-box"><summary>Show a solution</summary><p><code>45 18 1,15 * * /path/to/script.sh</code></p></details></li>
+<li><p>Check when a timer with <code>OnCalendar=Mon..Fri 08:00</code> will next run, before you install it.</p>
+<details class="answer-box"><summary>Show a solution</summary><p><code>systemd-analyze calendar "Mon..Fri 08:00"</code></p></details></li>
+</ol>
+<h2 id="l19-use">Where you will use this</h2>
+<ul><li>Nightly database dump at 02:00, saved with date and logged.</li><li>Delete old temp files every Sunday: <code>0 4 * * 0 find /tmp/app -mtime +7 -delete</code>.</li><li>Reboot-time startup: <code>@reboot /home/alice/start.sh</code>.</li><li>Schedule a one-time server restart tonight: <code>echo "systemctl reboot" | sudo at 23:30</code>.</li></ul>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Module 3: Operating Running Systems, lesson 19</p>
+<h1>Scheduling Tasks: quick revision</h1>
+</header>
+<div class="callout memory" id="l19-mem"><strong>Memory tricks</strong><ul><li><b>"Minute Hour Day Month Weekday"</b> → <i>"My Hamster Dances Merrily Wednesdays"</i>.</li><li><code>*/5</code> = every 5. <code>1-5</code> in the weekday field = Mon–Fri.</li><li>Always <b>full paths + <code>&gt;&gt; log 2&gt;&amp;1</code></b> in cron.</li><li>Missed run while server was off? systemd timer <code>Persistent=true</code> catches up; plain cron does not (anacron does for daily/weekly).</li></ul></div>
+<div class="callout trap"><strong>Common mistakes</strong><ul><li>Relying on PATH inside cron (it's minimal) → use <code>/usr/bin/...</code>.</li><li>Forgetting the <b>user</b> column in <code>/etc/crontab</code>.</li><li><code>%</code> in a cron command must be escaped (<code>\%</code>) — e.g. in <code>date +\%F</code>.</li><li><code>crontab -r</code> removes everything without asking.</li></ul></div>
+<h2 id="l19-quiz">Self-check</h2>
+<details class="qa"><summary>Cron expression for every day at 03:15?</summary><div class="inside"><code>15 3 * * *</code></div></details>
+<details class="qa"><summary>Cron for every 10 minutes?</summary><div class="inside"><code>*/10 * * * *</code></div></details>
+<details class="qa"><summary>Difference between /etc/crontab and user crontab?</summary><div class="inside">/etc/crontab has an extra user field.</div></details>
+<details class="qa"><summary>Which service must run for <code>at</code> jobs?</summary><div class="inside"><code>atd</code></div></details>
+<details class="qa"><summary>List timers?</summary><div class="inside"><code>systemctl list-timers</code></div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="../recall.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>7. Services | Kubernetes for beginners</title>
+<link rel="stylesheet" href="../../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="ch-6" data-title="Study notes">
+<header class="page-head">
+<p class="where">Chapter 7: Stable access to Pods</p>
+<h1>Kubernetes Services</h1>
+<p class="lead">Pods are replaceable and their IPs can change. A Service gives clients a stable way to reach a changing group of Pods.</p>
+</header>
+<h2>7.1 Why do we need Services?</h2><div class="grid"><div><p>Imagine a client connects directly to a Pod at <code>10.244.1.5</code>. If the Pod is replaced, the new Pod may receive another IP. The client now has an old address.</p><p>A <b>Service</b> provides a stable virtual address and DNS name. Its selector finds matching Pods and sends traffic to ready endpoints.</p></div><div class="card"><div class="spread"><div><b>Client</b></div><div>→</div><div><div class="layer">Service</div><small class="muted">Stable address</small></div><div>→</div><div><b>Pods</b></div></div><p class="muted">Analogy: reception's phone number remains the same when the staff assigned to desks change.</p></div></div>
+<h2>7.2 Understand the three ports</h2><div class="grid"><div class="card"><span class="muted">Inside the Pod</span><b class="title">targetPort</b><p>The port on the selected Pod/container where the application listens.</p><small class="muted">Room's internal extension.</small></div><div class="card"><span class="muted">On the Service</span><b class="title">port</b><p>The port exposed by the Service inside the cluster. Clients call this port.</p><small class="muted">Reception's phone number.</small></div><div class="card"><span class="muted">On each node</span><b class="title">nodePort</b><p>A port opened on each node for NodePort access. Default range is normally <code>30000–32767</code>, configurable by the cluster.</p><small class="muted">Outside entrance gate.</small></div></div><div class="callout"><strong>Example</strong><div> Client → Service <code>port: 80</code> → Pod <code>targetPort: 8080</code>. With NodePort, an external client can use <code>NodeIP:30080</code>, subject to network/firewall access.</div></div>
+<h2>7.3 Interactive Service Type Explorer</h2><div class="card"><div class="toggle"><button class="active" data-action="service-type" data-value="ClusterIP">ClusterIP</button><button data-action="service-type" data-value="NodePort">NodePort</button><button data-action="service-type" data-value="LoadBalancer">LoadBalancer</button></div><div class="grid"><div><b id="serviceName">ClusterIP</b><p id="serviceDescription">Internal-only virtual IP. Other Pods in the cluster can reach the Service; it is the default type.</p><div class="card"><div class="spread"><span>Service port</span><b>80</b></div><div class="spread"><span>targetPort</span><b>8080</b></div><div id="nodePortRow" class="spread"><span>nodePort</span><b>—</b></div></div></div><svg class="diagram" viewBox="0 0 480 235" role="img" aria-label="Service packet path"><defs><marker id="svcArrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="var(--accent)"></path></marker></defs><rect x="10" y="78" width="100" height="70" rx="12" fill="var(--surface)" stroke="var(--line)"></rect><text id="svcClientLabel" x="60" y="108" text-anchor="middle" fill="var(--ink)" font-size="12" font-weight="800">Pod client</text><text x="60" y="127" text-anchor="middle" fill="var(--soft)" font-size="10">inside cluster</text><rect x="180" y="78" width="120" height="70" rx="12" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"></rect><text x="240" y="107" text-anchor="middle" fill="var(--ink)" font-size="12" font-weight="800">Service</text><text x="240" y="127" text-anchor="middle" fill="var(--soft)" font-size="10">port 80</text><rect x="370" y="78" width="100" height="70" rx="12" fill="var(--surface)" stroke="var(--line)"></rect><text x="420" y="108" text-anchor="middle" fill="var(--ink)" font-size="12" font-weight="800">Pod</text><text x="420" y="127" text-anchor="middle" fill="var(--soft)" font-size="10">target 8080</text><path class="svg-arrow" d="M110 113H180" marker-end="url(#svcArrow)"></path><path class="svg-arrow" d="M300 113H370" marker-end="url(#svcArrow)"></path><text id="svcExternalText" x="240" y="35" text-anchor="middle" fill="var(--soft)" font-size="11">Internal cluster traffic</text><circle class="flowlight" cx="145" cy="113" r="7" fill="var(--warn)"><animateMotion dur="2.2s" repeatCount="indefinite" path="M110 113H370"></animateMotion></circle><text id="svcBottomText" x="240" y="190" text-anchor="middle" fill="var(--soft)" font-size="11">ClusterIP: internal reachability only</text></svg></div></div>
+<h2>7.4 Service types in plain English</h2><div class="table-wrap"><table><thead><tr><th>Type</th><th>Reachability</th><th>Common use</th><th>Analogy</th></tr></thead><tbody><tr><td><b>ClusterIP</b></td><td>Inside the cluster.</td><td>Internal API, database, cache.</td><td>Staff-only extension.</td></tr><tr><td><b>NodePort</b></td><td>Through a port on each node, subject to routing/firewalls.</td><td>Basic external access and labs.</td><td>Numbered side entrance.</td></tr><tr><td><b>LoadBalancer</b></td><td>Usually integrates with an external load balancer in supported environments.</td><td>Public or private cloud endpoint.</td><td>Reception with a traffic director.</td></tr></tbody></table></div><p class="muted">LoadBalancer needs a cloud integration or another load-balancer implementation (such as MetalLB in some bare-metal clusters). Creating the Service alone does not guarantee a public IP in every environment.</p>
+<h2>7.5 Annotated NodePort Service YAML</h2><figure><figcaption><span>web-service.yaml</span></figcaption><pre><code>apiVersion: v1             # Services use core v1 API
+kind: Service              # Create a Service object
+metadata:
+  name: web-service        # Stable Service name / DNS identity
+spec:
+  type: NodePort            # Expose through node ports
+  selector:
+    app: web                 # Match Pods labelled app=web
+  ports:
+    - port: 80               # Service port used by clients
+      targetPort: 8080       # Port where the app listens in the Pod
+      nodePort: 30080        # Optional fixed port from allowed range</code></pre></figure><div class="callout"><strong>Shortcut</strong><div> <code>selector</code> chooses the team; <code>port</code> is reception's number; <code>targetPort</code> is the worker's desk extension; <code>nodePort</code> is the outside entrance.</div></div>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../../shared/study.js"></script>
+<script src="../labs.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

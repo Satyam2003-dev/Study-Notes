@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>14. Working with Systemd | Linux Fundamentals</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Module 3: Operating Running Systems, lesson 14</p>
+<h1>Working with Systemd</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p><b>systemd</b> is the first process (PID 1). It starts services, mounts, timers and more, all described as <b>units</b>. You control it with <code>systemctl</code>.</p></div>
+<h2>After this lesson you can</h2>
+<ul>
+<li>Explain what systemd does from boot to shutdown</li>
+<li>Start, enable and investigate a service</li>
+<li>Write a unit file for your own program</li>
+</ul>
+<h2>What systemd is responsible for</h2>
+<p>The kernel starts one program, systemd, and systemd starts the rest. It works out which units depend on each other and starts independent ones at the same time. While the system runs it watches services, restarts them when told to, and collects their output in the journal.</p>
+<p>A unit has two separate states. <i>Active</i> says whether it runs now. <i>Enabled</i> says whether it starts at boot. All four combinations are possible, and mixing them up is the most common mistake here.</p>
+<h2>Reading a unit file</h2>
+<div class="table-wrap"><table><thead><tr><th>Section</th><th>Answers</th><th>Common settings</th></tr></thead>
+<tbody><tr><td><code>[Unit]</code></td><td>What is it, and when?</td><td><code>Description</code>, <code>After</code>, <code>Wants</code>, <code>Requires</code></td></tr>
+<tr><td><code>[Service]</code></td><td>How does it run?</td><td><code>ExecStart</code>, <code>User</code>, <code>Restart</code>, <code>Environment</code></td></tr>
+<tr><td><code>[Install]</code></td><td>What does enable do?</td><td><code>WantedBy=multi-user.target</code></td></tr></tbody></table></div>
+<p><code>After</code> only sets the order. <code>Requires</code> or <code>Wants</code> pulls the other unit in. You often need both. <code>ExecStart</code> needs a full path and is not run by a shell, so pipes and <code>&gt;</code> do not work there.</p>
+<h2>The loop when a service fails</h2>
+<figure class="code"><pre><code>systemctl status myapp          <span class="cm"># exit code and last lines</span>
+journalctl -u myapp -b --no-pager | tail -50
+sudo systemctl daemon-reload    <span class="cm"># only after changing the unit file</span>
+sudo systemctl restart myapp
+systemctl is-active myapp</code></pre></figure>
+<p><code>status=203/EXEC</code> means the program could not be started: a wrong path, no execute permission, or a missing <code>#!</code> line. <code>status=217/USER</code> means the user in <code>User=</code> does not exist. After too many quick failures systemd stops trying, and <code>systemctl reset-failed myapp</code> clears that.</p>
+<h2 id="l14-concepts">Key terms and facts</h2><ul><li><b>Unit types</b>: <code>.service</code> (programs), <code>.socket</code>, <code>.timer</code> (scheduled), <code>.mount</code>, <code>.target</code> (groups = like runlevels), <code>.path</code>.</li><li><b>Unit file locations</b>: <code>/usr/lib/systemd/system/</code> (vendor — don't edit), <code>/etc/systemd/system/</code> (yours; wins), <code>/run/systemd/system/</code> (temporary).</li><li><b>start/stop</b> = now. <b>enable/disable</b> = at boot. <code>enable --now</code> does both.</li><li><b>Targets</b> replace runlevels: <code>multi-user.target</code> (text, multi-user) • <code>graphical.target</code> (GUI) • <code>rescue.target</code> • <code>emergency.target</code> • <code>poweroff.target</code> • <code>reboot.target</code>.</li><li><b>Drop-in overrides</b>: <code>systemctl edit nginx</code> creates <code>/etc/systemd/system/nginx.service.d/override.conf</code> — safer than editing the original.</li><li><b>After editing unit files</b> run <code>systemctl daemon-reload</code>.</li><li><b>Mask</b> = completely prevent a service from starting (even by dependency).</li><li><b>WSL</b>: systemd works if <code>/etc/wsl.conf</code> contains <code>[boot]</code> <code>systemd=true</code> (then <code>wsl --shutdown</code>).</li></ul>
+</section>
+
+<section class="page" id="commands" data-title="Commands">
+<header class="page-head">
+<p class="where">Module 3: Operating Running Systems, lesson 14</p>
+<h1>Working with Systemd: commands</h1>
+</header>
+<div id="l14-cmds"></div><div>
+<details class="topic command" open=""><summary><code>systemctl status</code><span class="what">See state + latest log lines</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">systemctl</span> status sshd
+<span class="b">systemctl</span> status        <span class="cm"># whole system</span></code></pre></figure><div class="callout tip"><strong>Tip</strong>Green dot = active. Look at <code>Loaded:</code> and <code>Active:</code>.</div></div></details>
+<details class="topic command" open=""><summary><code>systemctl start/stop/restart</code><span class="what">Run control NOW</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="su">sudo</span> <span class="b">systemctl</span> start nginx
+<span class="su">sudo</span> <span class="b">systemctl</span> stop nginx
+<span class="su">sudo</span> <span class="b">systemctl</span> restart nginx    <span class="cm"># full restart</span>
+<span class="su">sudo</span> <span class="b">systemctl</span> reload nginx     <span class="cm"># re-read config, no downtime</span>
+<span class="su">sudo</span> <span class="b">systemctl</span> reload-or-restart nginx</code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>systemctl enable/disable</code><span class="what">Start at boot or not</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="su">sudo</span> <span class="b">systemctl</span> enable nginx
+<span class="su">sudo</span> <span class="b">systemctl</span> enable <span class="f">--now</span> nginx   <span class="cm"># enable + start</span>
+<span class="su">sudo</span> <span class="b">systemctl</span> disable <span class="f">--now</span> nginx  <span class="cm"># disable + stop</span></code></pre></figure><div class="callout tip"><strong>Tip</strong><code>enable</code> doesn't start it now!</div></div></details>
+<details class="topic command" open=""><summary><code>systemctl is-active / is-enabled</code><span class="what">Quick yes/no (good in scripts)</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">systemctl</span> is-active sshd
+<span class="b">systemctl</span> is-enabled sshd</code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>systemctl list-units</code><span class="what">List things</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">systemctl</span> list-units <span class="f">--type=service</span>
+<span class="b">systemctl</span> list-units <span class="f">--failed</span>
+<span class="b">systemctl</span> list-unit-files <span class="f">--type=service</span>
+<span class="b">systemctl</span> list-dependencies sshd</code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>systemctl mask/unmask</code><span class="what">Block a service completely</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="su">sudo</span> <span class="b">systemctl</span> mask bluetooth
+<span class="su">sudo</span> <span class="b">systemctl</span> unmask bluetooth</code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>systemctl cat / show</code><span class="what">See the unit file / all properties</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">systemctl</span> cat sshd
+<span class="b">systemctl</span> show sshd <span class="f">-p</span> MainPID</code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>systemctl edit</code><span class="what">Override a unit safely</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="su">sudo</span> <span class="b">systemctl</span> edit nginx
+<span class="su">sudo</span> <span class="b">systemctl</span> edit <span class="f">--full</span> nginx    <span class="cm"># copy entire file</span></code></pre></figure><div class="callout tip"><strong>Tip</strong>Then <code>daemon-reload</code> + restart.</div></div></details>
+<details class="topic command" open=""><summary><code>systemctl daemon-reload</code><span class="what">Re-read unit files</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="su">sudo</span> <span class="b">systemctl</span> daemon-reload</code></pre></figure><div class="callout tip"><strong>Tip</strong>Do after creating/editing any unit.</div></div></details>
+<details class="topic command" open=""><summary><code>systemctl get-default / set-default</code><span class="what">Default boot target</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">systemctl</span> get-default
+<span class="su">sudo</span> <span class="b">systemctl</span> set-default multi-user.target
+<span class="su">sudo</span> <span class="b">systemctl</span> isolate rescue.target   <span class="cm"># switch now</span></code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>systemctl poweroff/reboot</code><span class="what">Power control</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="su">sudo</span> <span class="b">systemctl</span> reboot
+<span class="su">sudo</span> <span class="b">systemctl</span> poweroff
+<span class="b">shutdown</span> <span class="f">-h</span> +10 <span class="s">"Maintenance"</span>
+<span class="b">shutdown</span> <span class="f">-c</span>       <span class="cm"># cancel</span></code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>journalctl -u</code><span class="what">Logs of one service</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">journalctl</span> <span class="f">-u</span> nginx
+<span class="b">journalctl</span> <span class="f">-u</span> nginx <span class="f">-f</span>      <span class="cm"># follow</span>
+<span class="b">journalctl</span> <span class="f">-xeu</span> nginx       <span class="cm"># explanations, end</span></code></pre></figure><div class="callout tip"><strong>Tip</strong>Best first step when a service fails.</div></div></details>
+<details class="topic command" open=""><summary><code>systemd-analyze</code><span class="what">Boot time analysis</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">systemd-analyze</span>
+<span class="b">systemd-analyze</span> blame <span class="o">|</span> <span class="b">head</span>
+<span class="b">systemd-analyze</span> verify myapp.service</code></pre></figure></div></details>
+</div>
+<h2>Your own service: /etc/systemd/system/myapp.service</h2>
+<figure class="code"><figcaption><span>Your own service: /etc/systemd/system/myapp.service</span></figcaption><pre><code>[Unit]
+Description=My App
+After=network.target
+
+[Service]
+User=appuser
+WorkingDirectory=/opt/myapp
+ExecStart=/opt/myapp/run.sh
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
+
+<span class="cm"># then:  sudo systemctl daemon-reload</span>
+<span class="cm">#        sudo systemctl enable --now myapp</span></code></pre></figure>
+<h2>WSL: enable systemd — /etc/wsl.conf</h2>
+<figure class="code"><figcaption><span>WSL: enable systemd — /etc/wsl.conf</span></figcaption><pre><code>[boot]
+systemd=true
+<span class="cm"># PowerShell:  wsl --shutdown   then reopen the distro</span></code></pre></figure>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Module 3: Operating Running Systems, lesson 14</p>
+<h1>Working with Systemd: practice</h1>
+<p class="lead">Try each task in a virtual machine first. Then open the solution.</p>
+</header>
+<h2>Tasks</h2>
+<ol class="numbered tasks">
+<li><p>Create a service that runs <code>/usr/bin/python3 -m http.server 8080</code> as the user <code>nobody</code> from <code>/srv</code>, and starts at boot.</p>
+<details class="answer-box"><summary>Show a solution</summary><p>Write <code>/etc/systemd/system/web.service</code> with <code>User=nobody</code>, <code>WorkingDirectory=/srv</code>, <code>ExecStart=/usr/bin/python3 -m http.server 8080</code>, <code>Restart=on-failure</code> and <code>WantedBy=multi-user.target</code>. Then run <code>sudo systemctl daemon-reload</code> and <code>sudo systemctl enable --now web</code>, and test with <code>curl localhost:8080</code>.</p></details></li>
+<li><p>Kill the process and check that systemd brings it back.</p>
+<details class="answer-box"><summary>Show a solution</summary><p><code>sudo systemctl kill -s SIGKILL web</code>, wait a moment, then <code>systemctl status web</code>. The start time is new.</p></details></li>
+</ol>
+<h2 id="l14-use">Where you will use this</h2>
+<ul><li>Web server is down: <code>systemctl status nginx</code> → <code>journalctl -xeu nginx</code> → fix config → <code>systemctl restart nginx</code>.</li><li>Make your app start on boot and auto-restart: write a unit with <code>Restart=on-failure</code>, <code>enable --now</code>.</li><li>Server should boot without GUI: <code>systemctl set-default multi-user.target</code>.</li><li>Find everything that failed at boot: <code>systemctl --failed</code>.</li></ul>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Module 3: Operating Running Systems, lesson 14</p>
+<h1>Working with Systemd: quick revision</h1>
+</header>
+<div class="callout memory" id="l14-mem"><strong>Memory tricks</strong><ul><li><b>status → logs → fix → restart</b> is the loop.</li><li><b>start/stop = now, enable/disable = boot.</b> <code>--now</code> joins them.</li><li><code>reload</code> keeps connections alive; <code>restart</code> does not.</li><li>Edited a unit? <b>daemon-reload</b>.</li><li>Service name RHEL <code>sshd</code>, Ubuntu <code>ssh</code>.</li></ul></div>
+<div class="callout trap"><strong>Common mistakes</strong><ul><li>Running <code>enable</code> and expecting it to start immediately.</li><li>Editing files in /usr/lib/systemd/system (overwritten on update). Use <code>systemctl edit</code>.</li><li>Forgetting <code>daemon-reload</code>.</li></ul></div>
+<h2 id="l14-quiz">Self-check</h2>
+<details class="qa"><summary>Start now AND at boot?</summary><div class="inside"><code>systemctl enable --now name</code></div></details>
+<details class="qa"><summary>Where should custom unit files go?</summary><div class="inside"><code>/etc/systemd/system/</code></div></details>
+<details class="qa"><summary>Which command lists failed units?</summary><div class="inside"><code>systemctl --failed</code></div></details>
+<details class="qa"><summary>Switch default boot to text mode?</summary><div class="inside"><code>systemctl set-default multi-user.target</code></div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="../recall.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>7.3 Right services for business needs: RTO and RPO | AWS DevOps Engineer Professional</title>
+<link rel="stylesheet" href="../../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="t7-3" data-title="Study notes">
+<header class="page-head">
+<p class="where">Lesson 7, video 7.3, 3m 39s</p>
+<h1>Right services for business needs: RTO and RPO</h1>
+</header>
+<div class="callout key"><strong>In short</strong><p>RTO is how long recovery takes. RPO is how much data (how far back in time) you can lose. Pick backup services to meet the business need, and make sure the backup really contains everything.</p></div>
+<h2>Key points</h2>
+<ul>
+<li><strong>RTO = Recovery Time Objective:</strong> how long it takes to restore.</li>
+<li><strong>RPO = Recovery Point Objective:</strong> the point in time you can restore to, meaning how much data you can afford to lose.</li>
+<li><strong>Film studio story (Sony Image Works):</strong> editors are expensive. If restoring takes two days, it may be cheaper for editors to redo the work. So you might keep a <strong>second copy always on disk</strong> with a <strong>30-minute recovery time</strong>.</li>
+<li>Tape in a mountain taking days to fetch might <strong>put the company out of business</strong>.</li>
+<li><strong>Startup story:</strong> the backup system looked fine but kept backing up the same <strong>10%</strong> of data, so a real outage lost <strong>90%</strong> of customer data and damaged trust.</li>
+<li>Business requirements differ widely, so set RTO and RPO per business.</li>
+</ul>
+<h2>Understand it</h2>
+<p>Draw a line with the failure in the middle. RPO looks back: when was the last good copy? RTO looks forward: when do we work again? The business chooses both numbers, and they decide the design:</p>
+<div class="table-wrap"><table><thead><tr><th>Strategy</th><th>RTO</th><th>Cost</th></tr></thead>
+<tbody><tr><td>Backup and restore</td><td>Hours</td><td>Lowest</td></tr>
+<tr><td>Pilot light: data runs, servers are off</td><td>Tens of minutes</td><td>Low</td></tr>
+<tr><td>Warm standby: a small copy runs</td><td>Minutes</td><td>Medium</td></tr>
+<tr><td>Active in both regions</td><td>Near zero</td><td>Highest</td></tr></tbody></table></div>
+<p>A nightly backup gives an RPO of up to 24 hours. Point-in-time recovery in RDS brings that to about five minutes.</p>
+<h2>Compare and remember</h2>
+<div class="table-wrap"><table><caption>RTO vs RPO</caption>
+<thead><tr><th></th><th>RTO</th><th>RPO</th></tr></thead>
+<tbody>
+<tr><td>Stands for</td><td>Recovery Time Objective</td><td>Recovery Point Objective</td></tr>
+<tr><td>Question</td><td>How long until we are back?</td><td>How much data can we lose / how far back do we restore?</td></tr>
+<tr><td>Measured in</td><td>Time (minutes, hours, days)</td><td>Point in time / data age</td></tr>
+<tr><td>Example</td><td>30 minutes</td><td>Last copy of the data</td></tr>
+</tbody></table></div>
+<div class="callout memory"><strong>Memory hook</strong><p><b>RTO = Time to return · RPO = Point you return to</b></p><p>T for time (RTO), P for point (RPO).</p></div>
+<div class="callout "><strong>Extra context (not in the video)</strong><p>Typical DR approaches, from cheapest and slowest to most expensive and fastest: backup and restore, pilot light, warm standby, multi-site active-active.</p></div>
+<h2>Think it through</h2>
+<ol class="numbered tasks">
+<li><p>The business accepts 15 minutes of lost data and one hour of downtime. Which strategy?</p>
+<details class="answer-box"><summary>Show the answer</summary><p>Pilot light. Data is copied continuously, and servers are started from templates during the disaster. Backup and restore alone risks missing the hour.</p></details></li>
+</ol>
+<h2>Quick check</h2>
+<details class="qa"><summary>What is RTO?</summary><div class="inside">Recovery Time Objective: how long restoring takes.</div></details>
+<details class="qa"><summary>What is RPO?</summary><div class="inside">Recovery Point Objective: how far back in time you restore, meaning how much data you can lose.</div></details>
+<details class="qa"><summary>Why can a backup that looks fine still fail?</summary><div class="inside">It might be copying only part of the data. You only know by restoring and checking.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

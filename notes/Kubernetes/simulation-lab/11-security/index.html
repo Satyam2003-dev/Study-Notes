@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>11. Security | Kubernetes simulation lab</title>
+<link rel="stylesheet" href="../../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../../shared/common.js"></script>
+</head>
+<body class="wide">
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Network, storage aur security</p>
+<h1>Security: study notes</h1>
+</header>
+<p>API server har request par teen sawaal poochta hai: <b>Authentication</b> (tum kaun ho?), <b>Authorization</b> (kya tumhe ijazat hai?), <b>Admission</b> (kya yeh object rules follow karta hai?).</p>
+<p>RBAC mein char objects hain. <b>Role</b> ek namespace ke liye rules hai aur <b>ClusterRole</b> poore cluster ke liye. <b>RoleBinding</b> aur <b>ClusterRoleBinding</b> un rules ko user, group ya ServiceAccount se jodte hain. RBAC mein "deny" nahi hota. Jo likha nahi, woh band hai.</p>
+<figure class="code"><pre><code>kubectl auth can-i delete pods --as=system:serviceaccount:shop:web -n shop</code></pre></figure>
+<p>Pod ko mazboot banao: <code>runAsNonRoot: true</code>, <code>allowPrivilegeEscalation: false</code>, <code>readOnlyRootFilesystem: true</code> aur <code>capabilities: drop: [ALL]</code>. App ko API ki zaroorat nahi to <code>automountServiceAccountToken: false</code> lagao.</p>
+<h2>Khud socho</h2>
+<ol class="numbered tasks">
+<li><p>Developer ko sirf <code>shop</code> namespace mein Pods dekhne aur logs padhne hain. Kya banaoge?</p>
+<details class="answer-box"><summary>Jawab dekho</summary><p><code>shop</code> mein ek Role: <code>pods</code> par <code>get, list, watch</code> aur <code>pods/log</code> par <code>get</code>. Phir RoleBinding se developer ko jodo.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="security" data-title="Simulation">
+<header class="page-head">
+<p class="where">Network, storage aur security</p>
+<h1>Security: RBAC, ServiceAccount, Namespaces, Pod security</h1>
+</header>
+<div class="grid"><div class="card"><h3>Ek line mein</h3><p>Kaun aa sakta hai (authentication), kya kar sakta hai (RBAC), aur Pod kitna khatarnak ho sakta hai (Pod security).</p></div><div class="card"><h3>Roz ki zindagi mein</h3><p>Office mein ID card (kaun ho), access card sirf kuch floors ke liye (RBAC), aur niyam ki koi employee server room mein khud ka taala nahi laga sakta (Pod security).</p></div><div class="card"><h3>Kyun zaroori</h3><p>Ek galat ClusterRoleBinding poore cluster ki chaabi de deti hai.</p></div></div>
+
+<h2>Live: RBAC checker</h2>
+<p>Subject, verb, resource aur namespace chuno, phir <b>kubectl auth can-i</b> dabao. Checker ek ek binding dekhega. Try karo: ravi delete pods dev (no) vs staging (yes, ClusterRole via RoleBinding); priya get secrets (no: view mein secrets nahi); priya list nodes (yes); ServiceAccount create deployments prod (yes).</p>
+<div id="rbac-root"></div>
+<div class="grid">
+  <div class="card"><h3>Role vs ClusterRole, Binding vs ClusterRoleBinding</h3><p><b>Role</b> = ek namespace ki permissions. <b>ClusterRole</b> = cluster-scoped resources (nodes, PVs, namespaces) ya har namespace ke liye reuse.<br><b>RoleBinding</b> = sirf apne namespace mein (Role ya ClusterRole dono ko refer kar sakti hai). <b>ClusterRoleBinding</b> = poore cluster mein.</p></div>
+  <div class="card"><h3>Built-in ClusterRoles</h3><p><code>view</code> (padhna, secrets nahi), <code>edit</code> (badalna, RBAC nahi), <code>admin</code> (namespace ka maalik, RBAC bhi), <code>cluster-admin</code> (sab kuch, kahin bhi). Isko kam se kam logon ko do.</p></div>
+  <div class="card"><h3>Khatarnak permissions</h3><p><code>list secrets</code> (sab secrets padh lega), <code>create pods</code> (kisi bhi SA ke saath Pod chala ke uski permissions le lega), <code>escalate/bind</code>, <code>nodes/proxy</code>, <code>*</code> wildcard. Inhe bahut soch kar do.</p></div>
+  <div class="card"><h3>Users kahan hain?</h3><p>Kubernetes mein <b>User object nahi hota</b>. Users certificate (CN = username, O = group), OIDC (company login) ya cloud IAM se aate hain. ServiceAccounts hi asli API objects hain.</p></div>
+</div>
+<h2>Scene: Pod ke andar se API call</h2>
+<div id="sa-scene"></div>
+<h2>Namespaces</h2>
+<div class="grid">
+  <div class="card"><h3>Default namespaces</h3><p><code>default</code> (bina -n ke yahin), <code>kube-system</code> (control plane add-ons: CoreDNS, kube-proxy), <code>kube-public</code> (sabke padhne layak), <code>kube-node-lease</code> (node heartbeats).</p></div>
+  <div class="card"><h3>Namespace kya karta hai, kya nahi</h3><p><b>Karta hai:</b> naamon ka alag dayra, RBAC ki seema, ResourceQuota/LimitRange, NetworkPolicy ka target.<br><b>Nahi karta:</b> network isolation (bina NetworkPolicy ke sab baat kar sakte), node isolation. Nodes, PVs, StorageClasses, ClusterRoles namespace ke bahar hain (<code>kubectl api-resources --namespaced=false</code>).</p></div>
+</div>
+<figure class="code"><pre><code>apiVersion: v1
+kind: ResourceQuota
+metadata: {name: team-quota, namespace: dev}
+spec:
+hard:
+  requests.cpu: "4"
+  requests.memory: 8Gi
+  limits.memory: 16Gi
+  pods: "20"
+  persistentvolumeclaims: "5"</code></pre></figure>
+<h2>Pod ko surakshit banana</h2>
+<div class="grid">
+  <div class="card"><h3>Pod Security Standards</h3><p>Teen level: <b>privileged</b> (koi rok nahi), <b>baseline</b> (jaani-maani khatarnak cheezein band: privileged, hostNetwork, hostPath...), <b>restricted</b> (sakht: non-root, capabilities drop, seccomp). Namespace par label se lagta hai, modes: <code>enforce</code>, <code>audit</code>, <code>warn</code>.</p>
+<figure class="code"><pre><code>kubectl label ns prod \
+pod-security.kubernetes.io/enforce=restricted</code></pre></figure></div>
+  <div class="card"><h3>securityContext checklist</h3>
+<figure class="code"><pre><code>securityContext:
+runAsNonRoot: true
+runAsUser: 10001
+allowPrivilegeEscalation: false
+readOnlyRootFilesystem: true
+capabilities: {drop: ["ALL"]}
+seccompProfile: {type: RuntimeDefault}</code></pre></figure></div>
+  <div class="card"><h3>Supply chain</h3><p>Images version/digest se pin karo, trusted registry, image scanning (Trivy), signing (cosign), admission policy (Kyverno/Gatekeeper) se "sirf hamari registry" enforce karo.</p></div>
+  <div class="card"><h3>Cluster level</h3><p>API server public internet par mat kholo, etcd encryption at rest, audit logging chalu, nodes ko patch karte raho, Kubernetes version support mein rakho (har minor version ~14 mahine support).</p></div>
+</div>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../../shared/study.js"></script>
+<script src="../engine.js"></script>
+<script src="../scenes.js"></script>
+<script src="../glossary.js"></script>
+<script src="../mount.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

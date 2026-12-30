@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>5.3 Governance strategies | AWS DevOps Engineer Professional</title>
+<link rel="stylesheet" href="../../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="t5-3" data-title="Study notes">
+<header class="page-head">
+<p class="where">Lesson 5, video 5.3, 5m 49s</p>
+<h1>Governance strategies</h1>
+</header>
+<div class="callout key"><strong>In short</strong><p>Under the shared responsibility model AWS secures the cloud itself; you secure what you put in it (data, permissions, encryption, configuration, ports).</p></div>
+<h2>Key points</h2>
+<ul>
+<li>Breaches are a top concern. In some situations covering up a breach (for example of health records) could even bring <strong>criminal charges</strong>.</li>
+<li><strong>Shared responsibility model:</strong> AWS takes responsibility for the <strong>physical data center, disks and computers</strong>. You are responsible for <strong>data in the cloud</strong>.</li>
+<li><strong>Your tasks:</strong> <strong>least privilege</strong> with groups, roles and users; <strong>encryption in transit</strong> (HTTPS) and <strong>at rest</strong> (encrypt by default); <strong>audit</strong> who encrypts, decrypts or tries to access data.</li>
+<li><strong>Configuration is yours too.</strong> If you open an EC2 port, for example 80 or 443 for a web service, you must make sure the right people connect and it is secure. A forgotten open port (Telnet) is <strong>your</strong> mistake, not Amazon's.</li>
+<li><strong>Change management:</strong> if humans open and close ports by hand they will make mistakes. With <strong>infrastructure as code</strong>, a bad port can only be opened by code you wrote and reviewed.</li>
+<li>Handle <strong>PII and sensitive data</strong> with encryption at rest and in transit.</li>
+<li>Use <strong>monitoring</strong> so you know what is happening in your system.</li>
+</ul>
+<h2>Understand it</h2>
+<p>The dividing line moves with the service. On EC2 you patch the operating system. On RDS, AWS patches the engine in a window you choose. On S3 there is no system to patch, but permissions and data are always yours.</p>
+<p>Good governance uses three kinds of control. <i>Preventive</i>: service control policies and permission boundaries stop an action. <i>Detective</i>: AWS Config, GuardDuty and Security Hub notice a problem. <i>Corrective</i>: an automatic fix reverses it. Control Tower sets up new accounts with a basic set of these.</p>
+<h2>Compare and remember</h2>
+<div class="table-wrap"><table><caption>Who is responsible for what?</caption>
+<thead><tr><th>AWS (security OF the cloud)</th><th>You (security IN the cloud)</th></tr></thead>
+<tbody>
+<tr><td>Physical data centers, ID badges, hard drives</td><td>Your data and who can access it</td></tr>
+<tr><td>Hardware and underlying infrastructure</td><td>IAM users, groups, roles (least privilege)</td></tr>
+<tr><td></td><td>Encryption at rest and in transit</td></tr>
+<tr><td></td><td>Configuration: open ports, security settings</td></tr>
+<tr><td></td><td>Auditing and monitoring</td></tr>
+</tbody></table></div>
+<div class="callout memory"><strong>Memory hook</strong><p><b>OF vs IN</b></p><p>AWS secures the cloud OF. You secure what you put IN it.</p></div>
+<h2>Think it through</h2>
+<ol class="numbered tasks">
+<li><p>Company data must never leave the EU regions. Which control do you use?</p>
+<details class="answer-box"><summary>Show the answer</summary><p>A service control policy that denies actions outside the allowed regions, with exceptions for global services. It works for every user in the member accounts, including administrators.</p></details></li>
+</ol>
+<h2>Quick check</h2>
+<details class="qa"><summary>Who looks after the physical disks and data center?</summary><div class="inside">AWS.</div></details>
+<details class="qa"><summary>Who is responsible if you leave a Telnet port open?</summary><div class="inside">You, the customer.</div></details>
+<details class="qa"><summary>How does IaC help governance?</summary><div class="inside">Infrastructure changes come from code, so humans cannot easily open the wrong port by mistake.</div></details>
+<details class="qa"><summary>Three data governance basics?</summary><div class="inside">Least privilege, encryption (at rest and in transit), and auditing.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

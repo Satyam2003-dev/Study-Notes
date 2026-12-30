@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>4. Essential File Management | Linux Fundamentals</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Module 1: Essentials, lesson 4</p>
+<h1>Essential File Management</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Everything in Linux is a file, arranged in ONE tree starting at <code>/</code>. Learn the map (FHS), then the 6 verbs: <b>ls, cd, cp, mv, rm, mkdir</b>.</p></div>
+<h2>After this lesson you can</h2>
+<ul>
+<li>Find your way around the directory tree</li>
+<li>Create, copy, move and delete files without surprises</li>
+<li>Use wildcards safely</li>
+</ul>
+<h2>One tree for everything</h2>
+<p>Linux has no drive letters. Everything hangs below <code>/</code>, including extra disks and USB sticks.</p>
+<div class="table-wrap"><table><thead><tr><th>Directory</th><th>What lives there</th></tr></thead>
+<tbody><tr><td><code>/etc</code></td><td>System configuration, in text files</td></tr>
+<tr><td><code>/home</code></td><td>Personal directories of users</td></tr>
+<tr><td><code>/var</code></td><td>Data that keeps changing: logs, mail, databases</td></tr>
+<tr><td><code>/usr</code></td><td>Installed programs and libraries</td></tr>
+<tr><td><code>/tmp</code></td><td>Temporary files, cleaned automatically</td></tr>
+<tr><td><code>/dev</code>, <code>/proc</code>, <code>/sys</code></td><td>Devices and live kernel information, not real files on disk</td></tr>
+<tr><td><code>/root</code></td><td>Home of the root user</td></tr></tbody></table></div>
+<p>An absolute path starts at <code>/</code> and works from anywhere. A relative path starts where you are. <code>.</code> is the current directory, <code>..</code> is the one above, and <code>~</code> is your home.</p>
+<h2>What copy, move and delete really do</h2>
+<p><code>cp</code> creates a second file with its own data. <code>mv</code> inside one filesystem only changes the name, so it is instant even for a huge file. Across filesystems it copies and then deletes. <code>rm</code> removes a name, and there is no recycle bin.</p>
+<p>One detail catches everyone: if the target directory exists, <code>cp -r site backup</code> creates <code>backup/site</code>. If it does not exist, <code>backup</code> becomes the copy itself.</p>
+<h2>Wildcards</h2>
+<p>The shell expands wildcards before the command runs. <code>*</code> matches any text, <code>?</code> matches one character and <code>[abc]</code> matches one of the listed characters. Hidden files are not included in <code>*</code>.</p>
+<figure class="code"><pre><code>echo rm *.log     <span class="cm"># see exactly what would be deleted</span>
+rm -i *.log       <span class="cm"># then delete, with a question for each file</span></code></pre></figure>
+<p>Put quotes around names that contain spaces: <code>"my notes.txt"</code>.</p>
+<h2 id="l4-concepts">Key terms and facts</h2><ul><li><b>Root of the tree</b>: <code>/</code> (not C:). No drive letters.</li><li><b>Absolute path</b> starts with <code>/</code> (works from anywhere). <b>Relative path</b> starts from where you are.</li><li>Special names: <code>.</code> = here, <code>..</code> = parent, <code>~</code> = your home, <code>-</code> = previous directory.</li><li><b>Hidden files</b> start with a dot (<code>.bashrc</code>). Show with <code>ls -a</code>.</li><li><b>Wildcards (globbing)</b>: <code>*</code> any characters, <code>?</code> exactly one character, <code>[abc]</code> one of these, <code>[a-z]</code> a range, <code>{a,b}</code> brace expansion (not really a wildcard, but handy).</li><li><b>There is no recycle bin</b> for <code>rm</code>. Deleted = gone.</li><li>Directory map: <code>/etc</code> config • <code>/home</code> users • <code>/root</code> root's home • <code>/var</code> changing data (logs) • <code>/tmp</code> temp • <code>/usr</code> programs • <code>/bin</code> <code>/sbin</code> (links to /usr) • <code>/boot</code> kernel • <code>/dev</code> devices • <code>/proc</code> &amp; <code>/sys</code> kernel info • <code>/mnt</code> <code>/media</code> mounts • <code>/opt</code> extra software • <code>/srv</code> served data.</li></ul>
+</section>
+
+<section class="page" id="commands" data-title="Commands">
+<header class="page-head">
+<p class="where">Module 1: Essentials, lesson 4</p>
+<h1>Essential File Management: commands</h1>
+</header>
+<div id="l4-cmds"></div><div>
+<details class="topic command" open=""><summary><code>ls</code><span class="what">List directory contents</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">ls</span> <span class="f">-l</span>          <span class="cm"># long format</span>
+<span class="b">ls</span> <span class="f">-a</span>          <span class="cm"># hidden too</span>
+<span class="b">ls</span> <span class="f">-lh</span>         <span class="cm"># human sizes</span>
+<span class="b">ls</span> <span class="f">-lt</span>         <span class="cm"># newest first</span>
+<span class="b">ls</span> <span class="f">-ltr</span>        <span class="cm"># oldest first</span>
+<span class="b">ls</span> <span class="f">-R</span>          <span class="cm"># recursive</span>
+<span class="b">ls</span> <span class="f">-ld</span> /etc    <span class="cm"># the directory itself</span></code></pre></figure><div class="callout tip"><strong>Tip</strong>Long format columns: perms, links, owner, group, size, date, name.</div></div></details>
+<details class="topic command" open=""><summary><code>pwd</code><span class="what">Where am I</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">pwd</span> <span class="f">-P</span>     <span class="cm"># real path, resolves symlinks</span></code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>cd</code><span class="what">Change directory</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">cd</span> /var/log
+<span class="b">cd</span> ../..
+<span class="b">cd</span> ~/Documents
+<span class="b">cd</span> -</code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>mkdir</code><span class="what">Create directories</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">mkdir</span> project
+<span class="b">mkdir</span> <span class="f">-p</span> a/b/c      <span class="cm"># make parents too</span>
+<span class="b">mkdir</span> <span class="f">-m</span> 700 secret</code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>rmdir</code><span class="what">Remove an EMPTY directory</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">rmdir</span> project</code></pre></figure><div class="callout tip"><strong>Tip</strong>Fails if not empty (safe).</div></div></details>
+<details class="topic command" open=""><summary><code>touch</code><span class="what">Create empty file / update timestamp</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">touch</span> notes.txt
+<span class="b">touch</span> a b c</code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>cp</code><span class="what">Copy files/dirs</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">cp</span> a.txt b.txt
+<span class="b">cp</span> <span class="f">-r</span> dir1 dir2       <span class="cm"># directories need -r</span>
+<span class="b">cp</span> <span class="f">-a</span> src/ backup/     <span class="cm"># archive: keeps perms, links, times</span>
+<span class="b">cp</span> <span class="f">-i</span> a b              <span class="cm"># ask before overwrite</span>
+<span class="b">cp</span> <span class="f">-u</span> a b              <span class="cm"># only if newer</span>
+<span class="b">cp</span> <span class="f">-v</span> *.log /tmp       <span class="cm"># verbose</span></code></pre></figure><div class="callout tip"><strong>Tip</strong><code>-a</code> = best for backups.</div></div></details>
+<details class="topic command" open=""><summary><code>mv</code><span class="what">Move OR rename</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">mv</span> old.txt new.txt        <span class="cm"># rename</span>
+<span class="b">mv</span> file.txt ~/Documents/  <span class="cm"># move</span>
+<span class="b">mv</span> <span class="f">-i</span> a b                <span class="cm"># ask first</span>
+<span class="b">mv</span> <span class="f">-n</span> a b                <span class="cm"># never overwrite</span></code></pre></figure><div class="callout tip"><strong>Tip</strong>Rename = move to same place with a new name.</div></div></details>
+<details class="topic command" open=""><summary><code>rm</code><span class="what">Delete files/dirs (NO undo)</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">rm</span> file
+<span class="b">rm</span> <span class="f">-i</span> file        <span class="cm"># ask first</span>
+<span class="b">rm</span> <span class="f">-r</span> folder      <span class="cm"># directory + contents</span>
+<span class="b">rm</span> <span class="f">-rf</span> folder     <span class="cm"># force, no questions — DANGEROUS</span></code></pre></figure><div class="callout tip"><strong>Tip</strong>Never run <code>rm -rf /</code> or <code>rm -rf *</code> casually. Check <code>pwd</code> first.</div></div></details>
+<details class="topic command" open=""><summary><code>tree</code><span class="what">Show folder structure as a tree</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">tree</span> <span class="f">-L</span> 2 /etc</code></pre></figure><div class="callout tip"><strong>Tip</strong>Install <code>tree</code> if missing.</div></div></details>
+<details class="topic command" open=""><summary><code>file</code><span class="what">Detect real file type</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">file</span> photo.jpg
+<span class="b">file</span> /bin/ls</code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>stat</code><span class="what">Full file details (size, inode, times, perms)</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">stat</span> notes.txt</code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>du</code><span class="what">Disk usage of files/folders</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">du</span> <span class="f">-sh</span> /var/log
+<span class="b">du</span> <span class="f">-h</span> <span class="f">--max-depth=1</span> /var <span class="o">|</span> <span class="b">sort</span> <span class="f">-h</span></code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>df</code><span class="what">Free space on filesystems</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">df</span> <span class="f">-h</span>
+<span class="b">df</span> <span class="f">-hT</span>      <span class="cm"># with filesystem type</span></code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>basename / dirname</code><span class="what">Split path into file part / folder part</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">basename</span> /etc/ssh/sshd_config   <span class="cm"># sshd_config</span>
+<span class="b">dirname</span>  /etc/ssh/sshd_config   <span class="cm"># /etc/ssh</span></code></pre></figure></div></details>
+</div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Module 1: Essentials, lesson 4</p>
+<h1>Essential File Management: practice</h1>
+<p class="lead">Try each task in a virtual machine first. Then open the solution.</p>
+</header>
+<h2>Tasks</h2>
+<ol class="numbered tasks">
+<li><p>Create <code>project/docs</code> and <code>project/src</code> with one command, add three empty files in <code>src</code>, and copy the whole project with its dates and permissions kept.</p>
+<details class="answer-box"><summary>Show a solution</summary><p><code>mkdir -p project/{docs,src}</code>, then <code>touch project/src/{a,b,c}.txt</code>, then <code>cp -a project project-backup</code>.</p></details></li>
+<li><p>Find which item inside <code>/var</code> uses the most space.</p>
+<details class="answer-box"><summary>Show a solution</summary><p><code>sudo du -sh /var/* | sort -h | tail -1</code></p></details></li>
+</ol>
+<h2 id="l4-use">Where you will use this</h2>
+<ul><li>Make a project skeleton in one go: <code>mkdir -p app/{src,docs,tests}</code>.</li><li>Back up a config before editing: <code>cp -a /etc/ssh/sshd_config /etc/ssh/sshd_config.bak</code>.</li><li>Delete all <code>.log</code> files in a folder: <code>rm *.log</code> (first test with <code>ls *.log</code>).</li><li>Find what is eating disk space: <code>du -h --max-depth=1 / | sort -h</code>.</li></ul>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Module 1: Essentials, lesson 4</p>
+<h1>Essential File Management: quick revision</h1>
+</header>
+<div class="callout memory" id="l4-mem"><strong>Memory tricks</strong><ul><li><b>Test before you delete</b>: run <code>ls pattern</code> first, then change <code>ls</code> to <code>rm</code>.</li><li><code>mv</code> = rename too. <code>cp -a</code> = perfect copy.</li><li>Wildcards: <code>*</code> many, <code>?</code> one, <code>[]</code> choose.</li><li>Path map: <b>etc = settings, var = changing stuff, home = people, usr = programs, tmp = trash-ish</b>.</li></ul></div>
+<div class="callout trap"><strong>Common mistakes</strong><ul><li><code>rm -rf /some/path /</code> — a stray space can delete everything. Double-check.</li><li>Forgetting <code>-r</code> when copying directories.</li><li>Using spaces in names; if you must, quote them: <code>"my file.txt"</code>.</li></ul></div>
+<h2 id="l4-quiz">Self-check</h2>
+<details class="qa"><summary>Absolute vs relative path?</summary><div class="inside">Absolute starts at <code>/</code>; relative starts from the current directory.</div></details>
+<details class="qa"><summary>Create <code>a/b/c</code> in one command?</summary><div class="inside"><code>mkdir -p a/b/c</code></div></details>
+<details class="qa"><summary>How to rename a file?</summary><div class="inside"><code>mv old new</code></div></details>
+<details class="qa"><summary>Which wildcard matches exactly one character?</summary><div class="inside"><code>?</code></div></details>
+<details class="qa"><summary>Which dir stores configuration?</summary><div class="inside"><code>/etc</code></div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="../recall.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

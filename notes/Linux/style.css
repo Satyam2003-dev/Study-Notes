@@ -1,0 +1,11 @@
+/* Styles only this topic needs. The shared look is in shared/library.css. */
+.command>summary{align-items:center}
+.command>summary code{font-size:.93rem;font-weight:700;flex:0 1 auto}
+.command .what{font-weight:400;flex:1 1 0}
+.recalling .command:not([open]) .what{visibility:hidden}
+.command-index{list-style:none;padding:0!important;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:8px}
+.command-index li{margin:0;display:flex;gap:8px;justify-content:space-between;align-items:center;padding:7px 10px;border:1px solid var(--line);border-radius:6px}
+.command-index code{background:none;padding:0;font-weight:600}
+.command-index .chip{flex:none}
+#typer{display:block;min-height:15em}
+@media(max-width:620px){.command>summary{flex-wrap:wrap}.command .what{flex-basis:100%;order:3}}

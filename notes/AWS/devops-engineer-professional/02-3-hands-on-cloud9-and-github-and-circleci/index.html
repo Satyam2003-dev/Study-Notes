@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>2.3 Hands-on: Cloud9 + GitHub + CircleCI | AWS DevOps Engineer Professional</title>
+<link rel="stylesheet" href="../../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="t2-3" data-title="Study notes">
+<header class="page-head">
+<p class="where">Lesson 2, video 2.3, 19m 44s</p>
+<h1>Hands-on: Cloud9 + GitHub + CircleCI</h1>
+</header>
+<div class="callout key"><strong>In short</strong><p>Build the whole pipeline from scratch with only cloud tools: Cloud9, GitHub and CircleCI. Break the test on purpose and watch the badge go red.</p></div>
+<h2>Key points</h2>
+<ul>
+<li><strong>1. Create Cloud9</strong> (<code>source-control-flow</code>): large instance, Amazon Linux, 30-minute timeout.</li>
+<li><strong>2. Create a GitHub repo:</strong> README, and <code>.gitignore</code> for Python (ignores junk artifact files).</li>
+<li><strong>3. Fix SSH auth:</strong> a plain <code>git clone</code> fails. Run <code>ssh-keygen -t rsa</code>, print the <strong>public</strong> key, add it to GitHub under <em>Settings → SSH and GPG keys</em>. <strong>Keep the private key secret.</strong> This is encrypted transit between Cloud9 and GitHub.</li>
+<li><strong>4. Clone, then make a virtual environment</strong> so packages are isolated. Instructor convention: <code>~/.&lt;repo-name&gt;</code>, so each venv maps one-to-one to a repo.</li>
+<li><strong>5. Create files:</strong> <code>Makefile</code>, <code>hello.py</code>, <code>test_hello.py</code>, <code>requirements.txt</code> (pylint, pytest).</li>
+<li><strong>6. Prove each step locally:</strong> <code>make install</code>, <code>make lint</code> (aim for 10/10), <code>make test</code>. Break the assertion on purpose to prove the test can fail, then fix it.</li>
+<li><strong>7. Commit and push.</strong> Set your git name and email if asked.</li>
+<li><strong>8. CircleCI:</strong> add the project, choose Linux and Python, create <code>.circleci/config.yml</code>. Replace the sample steps with <code>make install</code>, <code>make lint</code>, <code>make test</code>.</li>
+<li><strong>9. Fix YAML errors.</strong> The demo hit mixed tabs and spaces. Edit hidden files with <code>vi</code> if the editor struggles.</li>
+<li><strong>10. Add the status badge</strong> markdown to the README. Break the test: badge turns red. Fix it: green again.</li>
+<li><strong>Big picture:</strong> no laptop needed. A browser dev environment, SaaS source control and a SaaS build server are the future of DevOps work.</li>
+</ul>
+<h2>Understand it</h2>
+<p>The point of this exercise is the shape of the loop, not the brands. You can rebuild it with GitHub and CodeBuild. The Makefile is the contract: the laptop and the build server run the same <code>make install</code>, <code>make lint</code> and <code>make test</code>, so moving to another build server changes only one small file.</p>
+<p>For CodeBuild that file is <code>buildspec.yml</code>:</p>
+<figure class="code"><pre><code>version: 0.2
+phases:
+  install:
+    commands: [make install]
+  build:
+    commands: [make lint, make test]
+artifacts:
+  files: ['**/*']</code></pre></figure>
+<p>Break a test on purpose. A pipeline you have never seen fail is one you can't trust yet.</p>
+<h2>Picture it</h2>
+<h3>Pipeline you just built</h3><div class="flow"><span>Cloud9 edit</span><span>git push</span><span>GitHub</span><span>CircleCI build</span><span>install → lint → test</span><span>Badge green / red</span></div>
+<h2>Compare and remember</h2>
+<div class="table-wrap"><table><caption>Things that go wrong (and the fix)</caption>
+<thead><tr><th>Problem</th><th>Cause</th><th>Fix</th></tr></thead>
+<tbody>
+<tr><td>git clone fails</td><td>No SSH key between Cloud9 and GitHub</td><td><code>ssh-keygen</code>, add public key to GitHub</td></tr>
+<tr><td>pylint shows config errors</td><td>Default checks too strict for a demo</td><td><code>--disable=R,C</code> (refactor, convention)</td></tr>
+<tr><td>pytest finds no tests</td><td>Wrong file passed to pytest</td><td>Point at <code>test_hello.py</code></td></tr>
+<tr><td>CircleCI build error</td><td>Tabs and spaces mixed in YAML</td><td>Use spaces only, then re-push</td></tr>
+<tr><td>Invisible file hard to edit</td><td>Browser editor and dot-folders</td><td>Open with <code>vi</code></td></tr>
+</tbody></table></div>
+<h2>Code and commands</h2>
+<figure class="code"><figcaption><span>Makefile (each recipe line starts with a TAB)</span></figcaption><pre><code>install:
+	pip install --upgrade pip &amp;&amp; pip install -r requirements.txt
+
+lint:
+	pylint --disable=R,C hello.py
+
+test:
+	python -m pytest -vv test_hello.py</code></pre></figure>
+<figure class="code"><figcaption><span>Shell steps for SSH and venv</span></figcaption><pre><code>ssh-keygen -t rsa           # create key pair
+cat ~/.ssh/id_rsa.pub       # copy PUBLIC key into GitHub
+git clone git@github.com:&lt;you&gt;/&lt;repo&gt;.git
+python3 -m venv ~/.&lt;repo&gt;
+source ~/.&lt;repo&gt;/bin/activate
+which python3               # confirm venv python</code></pre></figure>
+<figure class="code"><figcaption><span>CircleCI config shape (illustrative)</span></figcaption><pre><code>version: 2.1
+jobs:
+  build:
+    docker:
+      - image: cimg/python:3.11
+    steps:
+      - checkout
+      - run: make install
+      - run: make lint
+      - run: make test
+workflows:
+  main:
+    jobs: [build]</code></pre></figure>
+<div class="callout memory"><strong>Memory hook</strong><p><b>Key, Clone, Venv, Make, Push, Wire</b></p><p>SSH key, clone, virtual environment, Makefile and tests, push, wire up CircleCI.</p></div>
+<div class="callout trap"><strong>Exam traps</strong><ul>
+<li>Always break a test on purpose once. A test that cannot fail proves nothing.</li>
+<li>Never share the private key. Only the public key goes to GitHub.</li>
+</ul></div>
+<h2>Think it through</h2>
+<ol class="numbered tasks">
+<li><p>Where do you store a password the build needs?</p>
+<details class="answer-box"><summary>Show the answer</summary><p>In Secrets Manager or Parameter Store, referenced from the <code>env</code> part of buildspec.yml. Never in the repository or in a plain environment variable.</p></details></li>
+</ol>
+<h2>Quick check</h2>
+<details class="qa"><summary>Why did the first git clone fail?</summary><div class="inside">There was no SSH key relationship between Cloud9 and GitHub.</div></details>
+<details class="qa"><summary>Which key goes to GitHub?</summary><div class="inside">The public key. The private key stays secret.</div></details>
+<details class="qa"><summary>Why a virtual environment?</summary><div class="inside">To isolate project packages from the system Python and keep a clean setup.</div></details>
+<details class="qa"><summary>How do you show build status on GitHub?</summary><div class="inside">Paste the CircleCI status-badge markdown into the README.</div></details>
+<details class="qa"><summary>What turned the badge red in the demo?</summary><div class="inside">Changing the test's expected value so the assertion failed.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>Lesson 6: Scaling &amp; Capacity Management | AWS SAA-C03 full notes</title>
+<link rel="stylesheet" href="../../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="l6" data-title="Study notes">
+<header class="page-head">
+<p class="where">Module 3: Design Resilient Architectures (26% of the exam)</p>
+<h1>Lesson 6: Scaling &amp; Capacity Management</h1>
+<p class="lead">Reliability principles <b>3: Scale horizontally</b>, <b>4: Stop guessing capacity</b>, <b>5: Manage change in automation</b>.</p>
+</header>
+<div class="card"><h3>Goals</h3><ul><li>Explain RDS Multi-AZ behaviour, Aurora Serverless, loose coupling and "many small &gt; few big".</li><li>List services that auto-scale; S3 prefix limits; Route 53 failover; predictive scaling.</li><li>Use EventBridge &amp; Config for automated change; compare blue/green vs canary; know why immutability is good.</li></ul></div>
+
+<details class="topic" open=""><summary><span class="no">6.1</span><span>Scale horizontally — Part 1 (managed services &amp; RDS Multi-AZ)</span><span class="time">8m</span></summary>
+<div class="inside">
+<div class="callout key"><strong>Key idea</strong><div><b>Principle:</b> ① <b>Replace one large resource with multiple small ones</b> to reduce the impact of a single failure; ② <b>distribute requests</b> across smaller resources so they don't share a <b>common point of failure</b>.</div></div>
+<p>Monolithic or <b>unmanaged</b> resources can't scale horizontally (or only with great pain). Example: a DB on EC2 means <i>you</i> do backups, replication, patching, failover, restores → no time left to design scaling. Switch to <b>RDS</b> → read replicas = partial horizontal scaling; <b>Multi-AZ</b> = HA.</p>
+<h3>RDS Multi-AZ (single standby) — how a write works</h3>
+<ol class="numbered"><li>Write hits the <b>primary</b> DB engine → its <b>EBS volume</b>.</li><li>Passed <b>synchronously</b> to the <b>standby's EBS volume</b>.</li><li>Standby <b>acknowledges</b> → primary → <b>then</b> client gets success.</li></ol>
+<div class="table-wrap"><table><tbody><tr><th>Failure</th><th>What happens</th></tr>
+<tr><td>Transient standby EBS failure</td><td>Primary <b>tracks modified blocks</b>, replays later.</td></tr>
+<tr><td>Standby EBS volume lost</td><td>New volume from <b>latest snapshot</b> + queued changes synced.</td></tr>
+<tr><td>Primary instance lost</td><td>Sync halts, engine <b>starts on standby</b>, <b>DNS cutover</b> of the RDS endpoint, new resources provisioned, replication reverses.</td></tr>
+<tr><td>Resize / OS / engine updates</td><td>Done on <b>standby first</b>, then failover, then primary.</td></tr>
+<tr><td>Manual failover</td><td>Possible (e.g. move primary to a better AZ).</td></tr></tbody></table></div>
+<ul><li><b>Multi-AZ with 2 readable standbys</b> (1 writer + 2 readers): pay for 3 instances but <b>all three are usable</b> (the 2 standbys serve reads). Classic Multi-AZ: pay for 2, use 1 (standby's engine isn't running).</li></ul>
+<div class="callout memory"><strong>Memory hook</strong><div><b>Hook:</b> Multi-AZ = <b>synchronous</b> + <b>DNS failover</b> + the standby (single) is <u>not</u> readable.</div></div>
+</div></details>
+
+<details class="topic" open=""><summary><span class="no">6.2</span><span>Scale horizontally — Part 2 (managed services, Aurora, loose coupling)</span><span class="time">7m</span></summary>
+<div class="inside">
+<div class="table-wrap"><table><tbody><tr><th>Unmanaged (you do the ops)</th><th>Better (managed / horizontal)</th></tr>
+<tr><td>Docker on hand-built EC2: deploy, scale containers <i>and</i> instances, OS updates, rollbacks</td><td><b>Fargate</b> with <b>ECS or EKS</b> → serverless, horizontally scaled by default</td></tr>
+<tr><td>NFS server on EC2</td><td><b>EFS</b> — elastic + integrated with <b>AWS Backup</b></td></tr>
+<tr><td>ASG in <b>one AZ</b> (maybe for co-location/performance)</td><td>ASG across <b>multiple AZs</b> (resilience) → <b>multi-Region</b> with <b>Route 53 latency/geo routing + health checks</b> (extreme resilience)</td></tr></tbody></table></div>
+<h3>Avoid monolithic resources</h3>
+<ul><li><b>Aurora</b> (1 writer + readers): more resilient than RDS Multi-AZ (readers usable; ASG for read replicas) <u>but</u> the <b>single writer endpoint = SPOF</b>, can't scale writes horizontally.</li>
+<li><b>Aurora Serverless</b>: a <b>proxy</b> distributes traffic across <b>Aurora Compute Units (ACUs)</b> that go up/down with demand → horizontal scaling for <b>reads and writes</b>.</li></ul>
+<h3>Loose coupling example</h3>
+<p>Tight: web proxy + app + DB on one instance, Route 53 CNAME → public DNS. Loose: <b>ALB</b> (multi-AZ) → <b>EC2 Auto Scaling group</b> → <b>Aurora Serverless</b> (multi-AZ). Every tier scales on demand.</p>
+<div class="callout key"><strong>Key idea</strong><div><b>Many small &gt; few large:</b> 3 × 2xlarge → lose 1 = <b>33%</b> capacity. 27 × large → lose 1 = <b>~4%</b>. (Smaller blast radius.)</div></div>
+</div></details>
+
+<details class="topic" open=""><summary><span class="no">6.3</span><span>Question Breakdown 1 — shopping cart empties during scaling</span><span class="time">5m</span></summary>
+<div class="inside">
+<div class="card"><h3>Question breakdown</h3><p><b>Scenario:</b> A <b>stateful</b> e-commerce app on EC2 Auto Scaling behind an ALB; during scaling customers' <b>carts are empty</b>. How to retain cart data?</p>
+<div class="table-wrap"><table><tbody><tr><th>Option</th><th>Verdict</th><th>Why</th></tr>
+<tr><td>A. Fixed-size (steady-state) ASG at peak capacity</td><td>❌</td><td>Not a root-cause fix; wastes money; defeats auto-scaling; doesn't handle hardware failures.</td></tr>
+<tr><td>B. Duration-based stickiness</td><td>❌</td><td>Helps, but scale-in still destroys the instance holding the cart.</td></tr>
+<tr><td>C. Application (cookie) stickiness</td><td>❌</td><td>Same limitation as B.</td></tr>
+<tr><td><b>D. Store carts in DynamoDB</b></td><td>✅</td><td>Makes the app <b>stateless</b>; scale in/out has no user impact (+ a few ms latency). Costs engineering effort but is the true fix.</td></tr></tbody></table></div></div>
+<div class="callout memory"><strong>Memory hook</strong><div><b>Rule:</b> Scaling problems with state → <b>externalise state</b> (DynamoDB, ElastiCache, S3), don't glue users to servers.</div></div>
+</div></details>
+
+<details class="topic" open=""><summary><span class="no">6.4</span><span>Stop guessing capacity — Part 1</span><span class="time">6m</span></summary>
+<div class="inside">
+<div class="callout key"><strong>Key idea</strong><div><b>Principle:</b> On-prem failures often come from <b>resource saturation</b> (demand &gt; capacity; also the goal of <b>DoS</b> attacks). In the cloud, <b>monitor demand &amp; utilisation</b> and <b>automate adding/removing resources</b> (ideally horizontal) → never over/under-provision. <b>Quotas/limits still exist</b> (account/Region): some can be raised, others just monitored.</div></div>
+<h3>Services that scale natively</h3>
+<ul><li><b>S3</b>: per <b>prefix</b> <b>3,500 writes/s</b> and <b>5,500 reads/s</b> by default. Scale further: multiple copies under different prefixes, other buckets, <b>Transfer Acceleration</b> (long distance), <b>Multi-Region Access Points</b> (one endpoint, latency-based routing to closest replica).</li>
+<li><b>Lambda</b>: <b>concurrency</b> setting; more <b>memory</b> (also gives more CPU); switch to <b>Graviton (ARM)</b>.</li>
+<li><b>CloudFront</b>: scale with edge locations; offloads origins.</li></ul>
+<h3>Obtain resources on detecting impairment</h3>
+<ul><li><b>Route 53 health checks</b> (can check external resources). Pattern: ALB in us-east-1 + ALB in eu-central-1, each with health checks; <b>primary failover</b> records for both ALBs; <b>secondary failover</b> record → <b>S3 static "turn-away" page</b> if both fail.</li>
+<li><b>ELB</b> health checks remove failed targets. <b>CloudWatch alarms</b> on any numeric metric (also a Route 53 health check source).</li></ul>
+</div></details>
+
+<details class="topic" open=""><summary><span class="no">6.5</span><span>Stop guessing capacity — Part 2</span><span class="time">3m</span></summary>
+<div class="inside">
+<ul><li><b>AWS Auto Scaling (unified)</b> uses one engine for <b>EC2, Aurora read replicas, ECS tasks, DynamoDB read/write capacity</b>.</li>
+<li><b>Only EC2 Auto Scaling</b> offers <b>predictive scaling</b> (ML learns load patterns and scales <i>ahead</i> of demand) in addition to reactive threshold scaling.</li>
+<li><b>Load-test</b>: spin up a complete temporary environment with <b>CloudFormation</b> (or test prod if every tier scales), observe breakpoints in <b>CloudWatch</b>, learn limits → decide where to re-architect.</li></ul>
+<div class="callout memory"><strong>Memory hook</strong><div><b>Hook:</b> "Predictive scaling = EC2 only."</div></div>
+</div></details>
+
+<details class="topic" open=""><summary><span class="no">6.6</span><span>Question Breakdown 2 — throttle on backend latency</span><span class="time">4m</span></summary>
+<div class="inside">
+<div class="card"><h3>Question breakdown</h3><p><b>Scenario:</b> Throttle web requests <b>when backend latency rises above a threshold</b>. Which option meets it?</p>
+<div class="table-wrap"><table><tbody><tr><th>Option</th><th>Verdict</th><th>Why</th></tr>
+<tr><td>A. ALB listener rules</td><td>❌</td><td>Only static responses, redirects (301/302), forward — no reject/latency logic.</td></tr>
+<tr><td>B. CloudFront distribution behaviour</td><td>❌</td><td>Can't drop requests on latency (only geo-restriction); WAF can reject but not by latency.</td></tr>
+<tr><td>C. WAF <b>rate-based rule</b></td><td>❌</td><td>Needs a <b>static</b> request-rate number; ignores backend busyness.</td></tr>
+<tr><td>D. API Gateway <b>usage plans</b></td><td>❌</td><td>Also static throttling thresholds.</td></tr></tbody></table></div></div>
+<div class="callout trap"><strong>Exam trap</strong><div><b>Twist:</b> None of the 4 natively does dynamic, latency-based throttling → needs a <b>custom solution</b> (CloudWatch alarm + EventBridge + Lambda). (Be ready for "no listed option works" thinking, though it's rare.)</div></div>
+</div></details>
+
+<details class="topic" open=""><summary><span class="no">6.7</span><span>Manage change in automation — Part 1 (EventBridge &amp; Config)</span><span class="time">5m</span></summary>
+<div class="inside">
+<div class="callout key"><strong>Key idea</strong><div><b>Principle:</b> Make infrastructure changes <b>using automation</b>, and <b>track &amp; review changes to the automation itself</b>.</div></div>
+<h3>Example 1 — hardware retirement</h3>
+<p>Retirement notice → visible in <b>Personal Health Dashboard</b> <i>and</i> sent as an event to <b>EventBridge</b> → rule filters health events → <b>Lambda</b> <b>stops &amp; starts</b> the instance (moves to healthy hardware).</p>
+<p><b>EventBridge:</b> Regional <b>event bus</b>; rules filter events → targets. Features: <b>replay</b>, failed events → <b>SQS dead-letter queue</b>. Sources: all <b>CloudTrail API events</b>, <b>GuardDuty</b>, EC2, other buses, <b>scheduled (cron-like)</b>, <b>custom app events</b>.</p>
+<h3>Example 2 — RDS launched without Multi-AZ</h3>
+<p><b>AWS Config</b> rule marks non-Multi-AZ RDS as non-compliant → <b>SSM Automation document</b> enables Multi-AZ. Config is Regional; keeps a <b>recording stream</b> of changes, <b>snapshots</b> of configuration, scheduled evaluations, and rules to evaluate compliance.</p>
+<div class="callout memory"><strong>Memory hook</strong><div><b>EventBridge vs Config:</b> EventBridge = <i>"something happened"</i> (events). Config = <i>"what's the state and is it compliant?"</i></div></div>
+</div></details>
+
+<details class="topic" open=""><summary><span class="no">6.8</span><span>Manage change in automation — Part 2 (deployment strategies)</span><span class="time">5m</span></summary>
+<div class="inside">
+<p><b>Immutable infrastructure</b> = highest reliability: replace, don't update in place. Strategies: in-place, rolling, <b>blue/green</b>, <b>canary</b>, all-at-once. <b>Blue/green and canary</b> fit immutable infra and integrate with <b>CodePipeline / CodeDeploy</b>.</p>
+<div class="table-wrap"><table><tbody><tr><th>Blue/Green</th><th>Canary</th></tr>
+<tr><td>Blue = v1 (ALB + ASG, Route 53 <b>weighted</b> record 100). Build a <b>parallel green</b> stack with v2 (CloudFormation/CDK). Add green record at weight 0, then <b>shift weights gradually</b> (watch DNS TTL). When v2 takes 100% → <b>deprovision blue</b>. Next release: v2 becomes blue.</td>
+<td>In a target group behind an ALB, <b>deregister one instance</b> (don't terminate), update it to v2, <b>re-register</b> → it takes a small share of real traffic. If healthy, roll out everywhere; if not, <b>easy rollback</b>.</td></tr></tbody></table></div>
+</div></details>
+
+<details class="topic" open=""><summary><span class="no">6.9</span><span>Question Breakdown 3 — NOT a benefit of immutability</span><span class="time">4m</span></summary>
+<div class="inside">
+<div class="card"><h3>Question breakdown</h3><p><b>Scenario (inverted question):</b> Which is <b>NOT</b> a benefit of immutable infrastructure?</p>
+<div class="table-wrap"><table><tbody><tr><th>Option</th><th>Verdict</th></tr>
+<tr><td>A. Increased security</td><td>✔ benefit — compromises don't persist; redeploy known-good version.</td></tr>
+<tr><td>B. Simplified deployments</td><td>✔ benefit — no inline installs/post-install scripts to verify.</td></tr>
+<tr><td><b>C. Increased performance</b></td><td>✅ <b>Correct answer (not a benefit)</b> — no guarantee; apps with in-memory caches may get slower.</td></tr>
+<tr><td>D. Increased scalability</td><td>✔ benefit — scale by provisioning/deprovisioning.</td></tr></tbody></table></div></div>
+<div class="callout tip"><strong>Exam tip</strong><div><b>Read carefully:</b> watch for "NOT", "EXCEPT", "least". Inverted questions flip the elimination logic.</div></div>
+</div></details>
+
+<h2>Quick recall</h2>
+<details class="qa"><summary>RDS Multi-AZ standby writes are…</summary><div class="inside">Synchronous; failover = DNS cutover to standby. Classic standby isn't readable.</div></details>
+<details class="qa"><summary>Aurora Serverless unit?</summary><div class="inside">ACUs behind a proxy; scales reads &amp; writes.</div></details>
+<details class="qa"><summary>Why 27 small vs 3 big?</summary><div class="inside">Smaller blast radius (4% vs 33% loss per failure).</div></details>
+<details class="qa"><summary>Fix for shopping cart lost on scale-in?</summary><div class="inside">Make the app stateless – store cart in DynamoDB.</div></details>
+<details class="qa"><summary>S3 per-prefix performance?</summary><div class="inside">3,500 writes/s &amp; 5,500 reads/s.</div></details>
+<details class="qa"><summary>Which services share Auto Scaling engine?</summary><div class="inside">EC2, Aurora replicas, ECS, DynamoDB.</div></details>
+<details class="qa"><summary>Predictive scaling is for…</summary><div class="inside">EC2 Auto Scaling only.</div></details>
+<details class="qa"><summary>Failover pattern with S3 sorry page?</summary><div class="inside">Route 53 primary failover to ALBs, secondary failover to S3 static site.</div></details>
+<details class="qa"><summary>Blue/green vs canary?</summary><div class="inside">Blue/green: parallel full stack, shift Route 53 weights. Canary: update one instance in the existing target group first.</div></details>
+<details class="qa"><summary>Benefits of immutability?</summary><div class="inside">Security, simpler deployments, scalability, easy rollback — not guaranteed performance.</div></details>
+<details class="qa"><summary>WAF rate-based rule / API GW usage plan can throttle on latency?</summary><div class="inside">No — static thresholds only.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

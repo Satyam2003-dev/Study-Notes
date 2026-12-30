@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>2.4 Build and manage artifacts securely | AWS DevOps Engineer Professional</title>
+<link rel="stylesheet" href="../../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="t2-4" data-title="Study notes">
+<header class="page-head">
+<p class="where">Lesson 2, video 2.4, 5m 18s</p>
+<h1>Build and manage artifacts securely</h1>
+</header>
+<div class="callout key"><strong>In short</strong><p>If you do not know where to store a build output, put it in S3. Containers go to ECR. Other services then pull the artifact and run it.</p></div>
+<div class="callout plain"><strong>In plain words</strong><p>S3 is an airport terminal. Every artifact passes through it, and other services in the automation system collect what they need.</p></div>
+<h2>Key points</h2>
+<ul>
+<li><strong>S3</strong> is the general-purpose home for artifacts. It is called the <strong>data lake</strong>: stores securely, with effectively unlimited storage and disk I/O.</li>
+<li><strong>CodePipeline</strong> can put the build output into S3 as its last step. Example: <code>cluster.py</code> (a machine learning script) is stored, and later <strong>AWS Batch</strong> pulls it when a job runs.</li>
+<li>Another example: a Flask web file (<code>flask.py</code>) is stored after a build and <strong>Elastic Beanstalk</strong> picks it up and runs it.</li>
+<li><strong>Containers:</strong> CodePipeline builds a Docker image, validates it, may zip a copy into S3, then <strong>pushes to ECR</strong>.</li>
+<li><strong>EKS</strong> (Elastic Kubernetes Service) depends on ECR always having the latest container. With <strong>GitOps</strong> the Dockerfile lives in the project, so a change triggers the build.</li>
+<li>Example: a distributed GPU training job on EKS pulls its container from ECR.</li>
+<li>The big picture: <strong>source repo → build system (validation) → destination (S3 or ECR) → managed service (EKS, SageMaker, Batch, Beanstalk) pulls it and runs</strong>.</li>
+</ul>
+<h2>Understand it</h2>
+<p>An artifact needs three qualities: you can find it, you can trust it, and nobody can change it afterwards. Name it with the version or commit ID instead of <code>latest</code>. In S3, switch on versioning and encryption and block public access. In ECR, switch on immutable tags and image scanning, and add a lifecycle rule that removes old images.</p>
+<div class="table-wrap"><table><thead><tr><th>Artifact</th><th>Home</th></tr></thead>
+<tbody><tr><td>Zip files, build output</td><td>S3</td></tr>
+<tr><td>Container images</td><td>ECR</td></tr>
+<tr><td>npm, pip, Maven packages</td><td>CodeArtifact</td></tr></tbody></table></div>
+<p>For a pipeline that crosses accounts, the bucket policy and the policy of the KMS key must both allow the other account. Forgetting the key is a classic exam trap.</p>
+<h2>Picture it</h2>
+<h3>File artifacts</h3><div class="flow"><span>Source repo</span><span>CodePipeline build</span><span>S3 bucket</span><span>AWS Batch / Beanstalk / SageMaker</span></div>
+<h3>Container artifacts</h3><div class="flow"><span>Dockerfile in repo</span><span>CodePipeline builds + validates</span><span>ECR registry</span><span>EKS cluster</span></div>
+<div class="callout memory"><strong>Memory hook</strong><p><b>S3 = files · ECR = containers</b></p><p>Pick the destination by artifact type; a managed service then pulls it.</p></div>
+<div class="callout "><strong>Extra context (not in the video)</strong><p>To keep artifacts secure: block public access, turn on encryption at rest, use IAM roles with least privilege for the pipeline, and keep versioning on for traceability.</p></div>
+<h2>Think it through</h2>
+<ol class="numbered tasks">
+<li><p>Account B can list your artifact bucket but gets AccessDenied when it downloads. What do you check?</p>
+<details class="answer-box"><summary>Show the answer</summary><p>The KMS key policy. Reading an encrypted object needs <code>kms:Decrypt</code> on the key as well as <code>s3:GetObject</code>.</p></details></li>
+</ol>
+<h2>Quick check</h2>
+<details class="qa"><summary>Where do generic build artifacts go on AWS?</summary><div class="inside">S3.</div></details>
+<details class="qa"><summary>Where do container images go?</summary><div class="inside">ECR (Elastic Container Registry).</div></details>
+<details class="qa"><summary>Which services can consume stored artifacts?</summary><div class="inside">AWS Batch, Elastic Beanstalk, SageMaker, EKS and others.</div></details>
+<details class="qa"><summary>Why does GitOps help with containers?</summary><div class="inside">The Dockerfile is in the project, so every change rebuilds the container and pushes the latest version to ECR.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

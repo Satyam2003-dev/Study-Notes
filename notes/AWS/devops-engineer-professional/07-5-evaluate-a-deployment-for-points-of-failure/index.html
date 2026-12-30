@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>7.5 Evaluate a deployment for points of failure | AWS DevOps Engineer Professional</title>
+<link rel="stylesheet" href="../../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="t7-5" data-title="Study notes">
+<header class="page-head">
+<p class="where">Lesson 7, video 7.5, 4m 48s</p>
+<h1>Evaluate a deployment for points of failure</h1>
+</header>
+<div class="callout key"><strong>In short</strong><p>After deploying, verify: data health, latency, game days (chaos engineering) and load tests in a staging replica. Replace single-person risk with automation and teamwork.</p></div>
+<h2>Key points</h2>
+<ul>
+<li><strong>Story:</strong> a brilliant developer deployed at 4:35 pm to catch the bus. <strong>A third of the customer database was deleted.</strong> A safety check would have caught it.</li>
+<li><strong>Health check on data:</strong> are customer record counts <strong>increasing, not decreasing</strong> after a deploy?</li>
+<li><strong>Latency check:</strong> a schema change might slow performance by 90%. A health check lets you revert quickly.</li>
+<li><strong>Game days / chaos engineering:</strong> simulate data deletion, remove machines, and check the system recovers.</li>
+<li><strong>Load test in staging:</strong> use a replica of production and an automated process that checks performance and latency before the real deploy.</li>
+<li>This is <strong>continuous delivery</strong> done properly: every deploy validated by performance, health and data-integrity checks.</li>
+<li><strong>'Hit by a bus' risk:</strong> if one human can cause a disaster, there is hidden risk. Fix it with <strong>automation and teamwork</strong>.</li>
+</ul>
+<h2>Understand it</h2>
+<p>List every component a request passes and ask: what if this one is gone, slow or wrong? <i>Slow</i> is often worse than <i>gone</i>, because waiting requests pile up. Timeouts, a limited number of retries with growing pauses, and a simple fallback keep one slow part from stopping everything.</p>
+<p>People and processes are failure points too: one person who knows the system, one shared password, a release with no way back. AWS Fault Injection Service runs planned failures with a stop condition, so a test ends when an alarm fires.</p>
+<h2>Compare and remember</h2>
+<div class="table-wrap"><table><caption>Pre- and post-deploy checklist</caption>
+<thead><tr><th>Check</th><th>Looks for</th></tr></thead>
+<tbody>
+<tr><td>Data health check</td><td>Record counts dropping, missing data</td></tr>
+<tr><td>Latency check</td><td>Response time worse after a change</td></tr>
+<tr><td>Game day / chaos test</td><td>Whether the system survives missing machines or data</td></tr>
+<tr><td>Load test in a staging replica</td><td>Performance before it reaches production</td></tr>
+<tr><td>Automation + team process</td><td>Single person being the point of failure</td></tr>
+</tbody></table></div>
+<div class="callout "><strong>Story from the course: The 4:35 deploy</strong><p>A deploy before catching the bus deleted a third of the customer database. The fix is not a better person but a better process: automated checks, staging and teamwork.</p></div>
+<div class="callout memory"><strong>Memory hook</strong><p><b>H · L · G · L</b></p><p>Health, Latency, Game day, Load test.</p></div>
+<h2>Think it through</h2>
+<ol class="numbered tasks">
+<li><p>Find the weak points: Route 53, one load balancer in two zones, two web servers in one zone, one RDS database without Multi-AZ.</p>
+<details class="answer-box"><summary>Show the answer</summary><p>Both web servers share one zone, and the database has no standby. Spread the servers over two zones and switch on Multi-AZ. The load balancer is already managed across zones.</p></details></li>
+</ol>
+<h2>Quick check</h2>
+<details class="qa"><summary>Two checks to run after a deploy?</summary><div class="inside">Data health (record counts) and latency.</div></details>
+<details class="qa"><summary>What is a game day?</summary><div class="inside">A simulation of failures (chaos engineering) to test recovery.</div></details>
+<details class="qa"><summary>What is the 'hit by a bus' risk?</summary><div class="inside">One person being able to cause or prevent disaster alone.</div></details>
+<details class="qa"><summary>Where should you load test before deploying?</summary><div class="inside">In a staging environment that replicates production.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

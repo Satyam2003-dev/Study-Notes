@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>8. Connecting to a Server | Linux Fundamentals</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Module 1: Essentials, lesson 8</p>
+<h1>Connecting to a Server</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Servers have no screen: you connect with <b>SSH</b> and work as a normal user, using <b>sudo</b> (or <code>su</code>) only when you need admin powers.</p></div>
+<h2>After this lesson you can</h2>
+<ul>
+<li>Work as a normal user and gain administrator rights only when needed</li>
+<li>Give a person or group limited sudo rights</li>
+<li>Log in to a remote machine and copy files to it</li>
+</ul>
+<h2>Why not work as root</h2>
+<p>Root ignores nearly all permission checks, so one typing mistake can damage the system. With <code>sudo</code> you use your own password, only the one command gets extra rights, and each use is logged with your name. On a shared server that log is the difference between knowing and guessing.</p>
+<h2>su and sudo compared</h2>
+<div class="table-wrap"><table><thead><tr><th></th><th><code>su -</code></th><th><code>sudo command</code></th></tr></thead>
+<tbody><tr><td>Password asked</td><td>The other user's</td><td>Your own</td></tr>
+<tr><td>Lasts</td><td>Until you type exit</td><td>One command</td></tr>
+<tr><td>Can be limited to some commands</td><td>No</td><td>Yes</td></tr>
+<tr><td>Logged per command</td><td>No</td><td>Yes</td></tr></tbody></table></div>
+<p>The dash in <code>su -</code> starts a full login shell with the new user's <code>PATH</code> and home. Without it you keep the old environment, which causes confusing "command not found" errors.</p>
+<h2>Reading a sudoers rule</h2>
+<p><code>alice ALL=(root) /usr/bin/systemctl restart nginx</code> means: alice, on all hosts, may act as root, for exactly this command. Put rules in their own file with <code>sudo visudo -f /etc/sudoers.d/alice</code>. <code>visudo</code> checks the syntax before saving, and a broken sudoers file can lock everyone out of sudo.</p>
+<p>Be careful with editors and pagers in rules. Someone allowed to run <code>vim</code> as root can open a root shell from inside it.</p>
+<h2>What happens in an SSH login</h2>
+<p>Your client connects to port 22, checks the server's fingerprint against <code>~/.ssh/known_hosts</code>, sets up encryption, and only then proves who you are. On the first visit you are asked to accept the fingerprint. Compare it with one you got from the administrator if security matters.</p>
+<h2 id="l8-concepts">Key terms and facts</h2><ul><li><b>root</b>: user ID 0, can do anything. Its home is <code>/root</code>. Avoid logging in directly as root.</li><li><b>su</b> = switch user. <code>su -</code> loads root's full environment (login shell). Needs root's password.</li><li><b>sudo</b> = run as another user (default root) with YOUR password. Logged and controlled.</li><li><b>Who gets sudo?</b> RHEL family: members of group <b>wheel</b>. Ubuntu/Debian: group <b>sudo</b>.</li><li><b>/etc/sudoers</b> controls sudo. Edit ONLY with <code>visudo</code> (checks syntax so you don't lock yourself out). Better: drop-in files in <code>/etc/sudoers.d/</code>.</li><li><b>SSH</b> = Secure Shell, encrypted remote login on <b>port 22</b>.</li><li>From Windows: PowerShell/Windows Terminal (<code>ssh</code> is built in), PuTTY, or WSL.</li></ul>
+</section>
+
+<section class="page" id="commands" data-title="Commands">
+<header class="page-head">
+<p class="where">Module 1: Essentials, lesson 8</p>
+<h1>Connecting to a Server: commands</h1>
+</header>
+<div id="l8-cmds"></div><div>
+<details class="topic command" open=""><summary><code>su</code><span class="what">Switch user</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">su</span> - alice       <span class="cm"># login shell as alice</span>
+<span class="b">su</span> -             <span class="cm"># become root (needs root password)</span>
+<span class="b">su</span> <span class="f">-c</span> <span class="s">'whoami'</span> root</code></pre></figure><div class="callout tip"><strong>Tip</strong>The <code>-</code> is important: gives a clean environment.</div></div></details>
+<details class="topic command" open=""><summary><code>sudo</code><span class="what">Run a command with privileges</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="su">sudo</span> <span class="b">systemctl</span> restart sshd
+<span class="su">sudo</span> <span class="f">-i</span>                    <span class="cm"># root login shell</span>
+<span class="su">sudo</span> <span class="f">-u</span> <span class="b">alice</span> whoami       <span class="cm"># as another user</span>
+<span class="su">sudo</span> <span class="f">-l</span>                    <span class="cm"># what can I run?</span>
+<span class="su">sudo</span> <span class="b">!!</span>                    <span class="cm"># repeat last with sudo</span></code></pre></figure><div class="callout tip"><strong>Tip</strong>Password prompt = YOUR password.</div></div></details>
+<details class="topic command" open=""><summary><code>visudo</code><span class="what">Safely edit sudoers</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="su">sudo</span> <span class="b">visudo</span>
+<span class="su">sudo</span> <span class="b">visudo</span> <span class="f">-f</span> /etc/sudoers.d/alice</code></pre></figure><div class="callout tip"><strong>Tip</strong>Opens in vi; syntax-checked on save.</div></div></details>
+<details class="topic command" open=""><summary><code>usermod -aG</code><span class="what">Give a user sudo</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="su">sudo</span> <span class="b">usermod</span> <span class="f">-aG</span> wheel alice     <span class="cm"># RHEL</span>
+<span class="su">sudo</span> <span class="b">usermod</span> <span class="f">-aG</span> sudo alice      <span class="cm"># Ubuntu</span></code></pre></figure><div class="callout tip"><strong>Tip</strong>User must log out/in. <b>-a is vital</b> (append).</div></div></details>
+<details class="topic command" open=""><summary><code>ssh</code><span class="what">Connect to a remote server</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">ssh</span> alice@192.168.1.10
+<span class="b">ssh</span> <span class="f">-p</span> 2222 alice@server      <span class="cm"># custom port</span>
+<span class="b">ssh</span> <span class="f">-i</span> ~/.ssh/key.pem ec2-user@host
+<span class="b">ssh</span> alice@host <span class="s">'uptime'</span>       <span class="cm"># run one command</span>
+<span class="b">ssh</span> <span class="f">-v</span> alice@host             <span class="cm"># debug</span>
+<span class="b">ssh</span> <span class="f">-X</span> alice@host             <span class="cm"># forward GUI apps</span></code></pre></figure><div class="callout tip"><strong>Tip</strong>First connect asks to trust fingerprint → stored in <code>~/.ssh/known_hosts</code>.</div></div></details>
+<details class="topic command" open=""><summary><code>exit</code><span class="what">Leave the session / shell</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">exit</span>     <span class="cm"># or Ctrl+D</span></code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>scp</code><span class="what">Secure copy</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">scp</span> file.txt alice@host:/tmp/
+<span class="b">scp</span> alice@host:/etc/hosts .
+<span class="b">scp</span> <span class="f">-r</span> folder alice@host:~/</code></pre></figure><div class="callout tip"><strong>Tip</strong>Source first, destination second.</div></div></details>
+<details class="topic command" open=""><summary><code>who am i / logname</code><span class="what">Check original login name</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">who</span> am i</code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>passwd</code><span class="what">Change your password</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">passwd</span></code></pre></figure></div></details>
+</div>
+<h2>Sample sudoers rules</h2>
+<figure class="code"><figcaption><span>Sample sudoers rules</span></figcaption><pre><code><span class="cm"># /etc/sudoers.d/alice  (edit with: sudo visudo -f /etc/sudoers.d/alice)</span>
+alice ALL=(ALL) ALL                  <span class="cm"># alice can run anything, asks password</span>
+%wheel ALL=(ALL) ALL                 <span class="cm"># whole group</span>
+bob ALL=(ALL) NOPASSWD: /usr/bin/systemctl restart nginx   <span class="cm"># one command, no password</span>
+<span class="cm">#  who  host=(runas) [NOPASSWD:] commands</span></code></pre></figure>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Module 1: Essentials, lesson 8</p>
+<h1>Connecting to a Server: practice</h1>
+<p class="lead">Try each task in a virtual machine first. Then open the solution.</p>
+</header>
+<h2>Tasks</h2>
+<ol class="numbered tasks">
+<li><p>Give the user <code>dev1</code> full sudo rights on Ubuntu and on AlmaLinux, then check the result.</p>
+<details class="answer-box"><summary>Show a solution</summary><p>Ubuntu: <code>sudo usermod -aG sudo dev1</code>. AlmaLinux: <code>sudo usermod -aG wheel dev1</code>. The user logs in again and runs <code>sudo -l</code>.</p></details></li>
+<li><p>Copy the folder <code>site</code> to <code>/tmp</code> on <code>server1</code> as alice.</p>
+<details class="answer-box"><summary>Show a solution</summary><p><code>scp -r site alice@server1:/tmp/</code></p></details></li>
+</ol>
+<h2 id="l8-use">Where you will use this</h2>
+<ul><li>Log into a cloud VM: <code>ssh -i mykey.pem ubuntu@203.0.113.5</code>.</li><li>Give a new admin rights: <code>sudo usermod -aG wheel newadmin</code>.</li><li>Allow a junior to restart only one service via a sudoers.d file with that command.</li><li>Copy a backup to another server: <code>scp backup.tar.gz alice@host:/backups/</code>.</li></ul>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Module 1: Essentials, lesson 8</p>
+<h1>Connecting to a Server: quick revision</h1>
+</header>
+<div class="callout memory" id="l8-mem"><strong>Memory tricks</strong><ul><li><b>su - vs sudo -i</b>: both give root; <code>sudo</code> uses <i>your</i> password and leaves a log.</li><li>RHEL = <b>wheel</b>, Ubuntu = <b>sudo</b> group.</li><li>SSH = "user @ host", port with capital <b>-p</b>, scp uses capital <b>-P</b>!</li></ul></div>
+<div class="callout trap"><strong>Common mistakes</strong><ul><li>Editing /etc/sudoers with a normal editor → syntax error can lock out sudo. Use <code>visudo</code>.</li><li><code>usermod -G group user</code> without <code>-a</code> REMOVES the user from other groups.</li><li>Working as root all the time.</li><li>scp port flag: <code>scp -P 2222</code> (capital P).</li></ul></div>
+<h2 id="l8-quiz">Self-check</h2>
+<details class="qa"><summary>Command to edit sudoers safely?</summary><div class="inside"><code>visudo</code></div></details>
+<details class="qa"><summary>Which group gives sudo on RHEL and on Ubuntu?</summary><div class="inside">wheel / sudo</div></details>
+<details class="qa"><summary>Connect on port 2222?</summary><div class="inside"><code>ssh -p 2222 user@host</code></div></details>
+<details class="qa"><summary>Difference <code>su</code> and <code>su -</code>?</summary><div class="inside"><code>su -</code> also loads the target user's environment (login shell).</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="../recall.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

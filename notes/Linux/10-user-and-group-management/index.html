@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>10. User and Group Management | Linux Fundamentals</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Module 2: Essential Administration Tasks, lesson 10</p>
+<h1>User and Group Management</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Linux is multi-user. Each user has a <b>UID</b>, each group a <b>GID</b>. Four files hold the truth: <code>/etc/passwd</code>, <code>/etc/shadow</code>, <code>/etc/group</code>, <code>/etc/gshadow</code>. Commands just edit them safely.</p></div>
+<h2>After this lesson you can</h2>
+<ul>
+<li>Create, change and remove accounts on both families</li>
+<li>Read the files behind users and groups</li>
+<li>Set password ageing and lock an account</li>
+</ul>
+<h2>A user is a number</h2>
+<p>The kernel knows users by UID, not by name. <code>/etc/passwd</code> translates between them. Files store the number, so when you delete a user, old files show a bare number as owner. If a new user later gets that same UID, the old files become theirs. Search for leftovers with <code>sudo find / -xdev -nouser</code>.</p>
+<h2>Creating a user properly</h2>
+<p>On Red Hat systems <code>useradd alice</code> creates the home directory as well. On Debian and Ubuntu, <code>useradd</code> does not unless you add <code>-m</code>, and the friendlier <code>adduser alice</code> asks questions and does everything. Writing the options out works on both:</p>
+<figure class="code"><pre><code>sudo useradd -m -s /bin/bash -c "Alice Rao" alice
+sudo passwd alice
+sudo chage -d 0 alice     <span class="cm"># must choose a new password at first login</span></code></pre></figure>
+<h2>Primary and secondary groups</h2>
+<p>New files get your primary group. Secondary groups only give access. <code>usermod -aG docker alice</code> adds one more group. Without <code>-a</code>, the list is replaced and alice may lose sudo. Membership is read at login, so the person has to log in again.</p>
+<h2>Leaving the company: lock first, delete later</h2>
+<ol>
+<li>Lock the password with <code>sudo usermod -L alice</code>.</li>
+<li>Expire the account with <code>sudo chage -E 0 alice</code>. This matters because a locked password does not stop SSH key logins.</li>
+<li>End running sessions with <code>sudo loginctl terminate-user alice</code>.</li>
+<li>Archive the home directory, then remove the account with <code>sudo userdel -r alice</code>.</li>
+</ol>
+<h2 id="l10-concepts">Key terms and facts</h2><ul><li><b>/etc/passwd</b> fields (7, colon separated): <code>name:x:UID:GID:comment:home:shell</code> e.g. <code>alice:x:1001:1001:Alice:/home/alice:/bin/bash</code>.</li><li><b>/etc/shadow</b>: encrypted passwords + ageing info (root only). <code>!</code> or <code>*</code> in password field = locked/no password login.</li><li><b>/etc/group</b>: <code>groupname:x:GID:members</code>. <b>Primary group</b> = in passwd; <b>secondary groups</b> = listed in /etc/group.</li><li><b>UID ranges</b>: 0 = root • 1–999 = system/service accounts • 1000+ = normal users.</li><li><b>Defaults for new users</b>: <code>/etc/login.defs</code> (UID ranges, password ageing, umask), <code>/etc/default/useradd</code> (shell, home base), <b><code>/etc/skel</code></b> (files copied into every new home).</li><li><b>Password ageing</b> (chage): min/max days, warning days, expiry date.</li><li><b>User Private Group</b>: RHEL and Ubuntu create a group with the same name as the user.</li></ul>
+</section>
+
+<section class="page" id="commands" data-title="Commands">
+<header class="page-head">
+<p class="where">Module 2: Essential Administration Tasks, lesson 10</p>
+<h1>User and Group Management: commands</h1>
+</header>
+<div id="l10-cmds"></div><div>
+<details class="topic command" open=""><summary><code>id</code><span class="what">UID, GID, groups</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">id</span> alice
+<span class="b">id</span> <span class="f">-un</span> <span class="o">;</span> <span class="b">id</span> <span class="f">-gn</span> <span class="o">;</span> <span class="b">id</span> <span class="f">-Gn</span></code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>whoami / groups</code><span class="what">Current user / its groups</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">whoami</span>
+<span class="b">groups</span> alice</code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>who / w / last / lastlog</code><span class="what">Current &amp; past sessions</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">who</span> <span class="o">;</span> <span class="b">w</span>
+<span class="b">last</span> <span class="f">-n</span> 10        <span class="cm"># recent logins</span>
+<span class="b">lastlog</span>           <span class="cm"># last login of every user</span>
+<span class="b">loginctl</span> list-sessions</code></pre></figure><div class="callout tip"><strong>Tip</strong>Great for security checks.</div></div></details>
+<details class="topic command" open=""><summary><code>getent</code><span class="what">Query user/group databases (incl. LDAP)</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">getent</span> passwd alice
+<span class="b">getent</span> group wheel</code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>useradd</code><span class="what">Create a user</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="su">sudo</span> <span class="b">useradd</span> <span class="f">-m</span> alice                       <span class="cm"># -m make home</span>
+<span class="su">sudo</span> <span class="b">useradd</span> <span class="f">-m</span> <span class="f">-s</span> /bin/bash <span class="f">-G</span> wheel <span class="f">-c</span> <span class="s">"Alice Smith"</span> alice
+<span class="su">sudo</span> <span class="b">useradd</span> <span class="f">-u</span> 1500 <span class="f">-g</span> devs <span class="f">-d</span> /data/bob bob
+<span class="su">sudo</span> <span class="b">useradd</span> <span class="f">-r</span> <span class="f">-s</span> /sbin/nologin appsvc     <span class="cm"># system account</span>
+<span class="su">sudo</span> <span class="b">useradd</span> <span class="f">-e</span> 2027-01-31 temp             <span class="cm"># expires</span></code></pre></figure><div class="callout tip"><strong>Tip</strong>Ubuntu also has friendlier <code>adduser</code>. Always set a password next.</div></div></details>
+<details class="topic command" open=""><summary><code>passwd</code><span class="what">Set/change password and lock</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="su">sudo</span> <span class="b">passwd</span> alice
+<span class="su">sudo</span> <span class="b">passwd</span> <span class="f">-l</span> alice    <span class="cm"># lock</span>
+<span class="su">sudo</span> <span class="b">passwd</span> <span class="f">-u</span> alice    <span class="cm"># unlock</span>
+<span class="su">sudo</span> <span class="b">passwd</span> <span class="f">-e</span> alice    <span class="cm"># force change at next login</span>
+<span class="su">sudo</span> <span class="b">passwd</span> <span class="f">-S</span> alice    <span class="cm"># status</span>
+<span class="b">echo</span> <span class="s">'alice:Pass123'</span> <span class="o">|</span> <span class="su">sudo</span> <span class="b">chpasswd</span></code></pre></figure><div class="callout tip"><strong>Tip</strong>Never put real passwords in shell history.</div></div></details>
+<details class="topic command" open=""><summary><code>usermod</code><span class="what">Modify a user</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="su">sudo</span> <span class="b">usermod</span> <span class="f">-aG</span> docker alice        <span class="cm"># ADD to group (-a!)</span>
+<span class="su">sudo</span> <span class="b">usermod</span> <span class="f">-s</span> /bin/zsh alice
+<span class="su">sudo</span> <span class="b">usermod</span> <span class="f">-L</span> alice                <span class="cm"># lock account</span>
+<span class="su">sudo</span> <span class="b">usermod</span> <span class="f">-U</span> alice                <span class="cm"># unlock</span>
+<span class="su">sudo</span> <span class="b">usermod</span> <span class="f">-l</span> newname oldname      <span class="cm"># rename</span>
+<span class="su">sudo</span> <span class="b">usermod</span> <span class="f">-d</span> /new/home <span class="f">-m</span> alice   <span class="cm"># move home</span>
+<span class="su">sudo</span> <span class="b">usermod</span> <span class="f">-e</span> 2027-06-01 alice</code></pre></figure><div class="callout tip"><strong>Tip</strong><code>-aG</code> = <b>a</b>ppend to <b>G</b>roups.</div></div></details>
+<details class="topic command" open=""><summary><code>userdel</code><span class="what">Delete a user</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="su">sudo</span> <span class="b">userdel</span> alice
+<span class="su">sudo</span> <span class="b">userdel</span> <span class="f">-r</span> alice     <span class="cm"># also remove home + mail</span></code></pre></figure><div class="callout tip"><strong>Tip</strong>Check files first: <code>find / -user alice</code>.</div></div></details>
+<details class="topic command" open=""><summary><code>groupadd</code><span class="what">Create group</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="su">sudo</span> <span class="b">groupadd</span> devs
+<span class="su">sudo</span> <span class="b">groupadd</span> <span class="f">-g</span> 2000 ops</code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>groupmod / groupdel</code><span class="what">Rename / delete group</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="su">sudo</span> <span class="b">groupmod</span> <span class="f">-n</span> developers devs
+<span class="su">sudo</span> <span class="b">groupdel</span> developers</code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>gpasswd</code><span class="what">Manage group members</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="su">sudo</span> <span class="b">gpasswd</span> <span class="f">-a</span> alice devs     <span class="cm"># add</span>
+<span class="su">sudo</span> <span class="b">gpasswd</span> <span class="f">-d</span> alice devs     <span class="cm"># remove</span></code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>newgrp</code><span class="what">Switch current primary group</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">newgrp</span> devs</code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>chage</code><span class="what">Password ageing policy</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="su">sudo</span> <span class="b">chage</span> <span class="f">-l</span> alice            <span class="cm"># view</span>
+<span class="su">sudo</span> <span class="b">chage</span> <span class="f">-M</span> 90 alice         <span class="cm"># max 90 days</span>
+<span class="su">sudo</span> <span class="b">chage</span> <span class="f">-m</span> 7 <span class="f">-W</span> 14 alice    <span class="cm"># min 7, warn 14</span>
+<span class="su">sudo</span> <span class="b">chage</span> <span class="f">-E</span> 2027-01-01 alice <span class="cm"># account expiry</span>
+<span class="su">sudo</span> <span class="b">chage</span> <span class="f">-d</span> 0 alice          <span class="cm"># force change at next login</span></code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>chsh</code><span class="what">Change login shell</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">chsh</span> <span class="f">-s</span> /bin/zsh</code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>vipw / vigr</code><span class="what">Safely edit passwd / group files</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="su">sudo</span> <span class="b">vipw</span> <span class="o">;</span> <span class="su">sudo</span> <span class="b">vigr</span></code></pre></figure><div class="callout tip"><strong>Tip</strong>Locks files while editing.</div></div></details>
+</div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Module 2: Essential Administration Tasks, lesson 10</p>
+<h1>User and Group Management: practice</h1>
+<p class="lead">Try each task in a virtual machine first. Then open the solution.</p>
+</header>
+<h2>Tasks</h2>
+<ol class="numbered tasks">
+<li><p>Create a group <code>devs</code>, add an existing user to it, and prove it worked without logging out.</p>
+<details class="answer-box"><summary>Show a solution</summary><p><code>sudo groupadd devs</code>, <code>sudo usermod -aG devs alice</code>, then <code>id alice</code>. <code>id</code> with a name reads the database, while plain <code>id</code> shows the current session.</p></details></li>
+<li><p>Require a new password every 90 days with 7 days of warning.</p>
+<details class="answer-box"><summary>Show a solution</summary><p><code>sudo chage -M 90 -W 7 alice</code>, and check with <code>sudo chage -l alice</code>.</p></details></li>
+</ol>
+<h2 id="l10-use">Where you will use this</h2>
+<ul><li>Onboard a developer: <code>useradd -m -G wheel,devs -s /bin/bash alice</code> → <code>passwd alice</code> → <code>chage -d 0 alice</code>.</li><li>Offboard: <code>usermod -L alice</code> (lock first), later <code>userdel -r alice</code>.</li><li>Service account with no login: <code>useradd -r -s /sbin/nologin myapp</code>.</li><li>Shared project folder: create group <code>devs</code>, add members with <code>gpasswd -a</code>, set directory group + SGID (Lesson 11).</li><li>Enforce 90-day password rotation for everyone via <code>PASS_MAX_DAYS 90</code> in <code>/etc/login.defs</code> (new users) and <code>chage</code> (existing).</li></ul>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Module 2: Essential Administration Tasks, lesson 10</p>
+<h1>User and Group Management: quick revision</h1>
+</header>
+<div class="callout memory" id="l10-mem"><strong>Memory tricks</strong><ul><li>passwd file fields: <b>"Name Password UID GID Comment Home Shell"</b> → <i>N-P-U-G-C-H-S</i>.</li><li><code>usermod -aG</code> — <b>always -a</b> or you wipe the other groups.</li><li>UID: 0 root, &lt;1000 system, ≥1000 humans.</li><li>New-user defaults = <code>/etc/login.defs</code>, <code>/etc/default/useradd</code>, <code>/etc/skel</code>.</li></ul></div>
+<div class="callout trap"><strong>Common mistakes</strong><ul><li>Forgetting <code>-m</code> so no home directory is created (on some distros).</li><li><code>usermod -G</code> without <code>-a</code>.</li><li>Deleting a user without checking running processes/files they own.</li><li>Editing /etc/passwd by hand with a typo → can break logins. Use the commands or <code>vipw</code>.</li></ul></div>
+<h2 id="l10-quiz">Self-check</h2>
+<details class="qa"><summary>What are the 7 fields of /etc/passwd?</summary><div class="inside">name, password(x), UID, GID, comment, home, shell</div></details>
+<details class="qa"><summary>Add alice to group devs without removing others?</summary><div class="inside"><code>usermod -aG devs alice</code></div></details>
+<details class="qa"><summary>Lock an account two ways?</summary><div class="inside"><code>passwd -l alice</code> or <code>usermod -L alice</code></div></details>
+<details class="qa"><summary>Where are default files for new home directories?</summary><div class="inside"><code>/etc/skel</code></div></details>
+<details class="qa"><summary>Force password change at next login?</summary><div class="inside"><code>chage -d 0 user</code> or <code>passwd -e user</code></div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="../recall.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

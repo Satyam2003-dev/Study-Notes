@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>9. Autoscaling | Kubernetes simulation lab</title>
+<link rel="stylesheet" href="../../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../../shared/common.js"></script>
+</head>
+<body class="wide">
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Network, storage aur security</p>
+<h1>Autoscaling: study notes</h1>
+</header>
+<p>HPA ka formula seedha hai: <code>desired = ceil(current replicas x current value / target value)</code>. 4 Pods 90% par hain aur target 60% hai, to <code>ceil(4 x 90 / 60) = 6</code>.</p>
+<p>CPU percent <i>request</i> ka percent hota hai. Request nahi likhi to HPA CPU percent nikal hi nahi sakta. Metrics Server bhi chahiye.</p>
+<div class="table-wrap"><table><thead><tr><th>Scaler</th><th>Kya badalta hai</th></tr></thead>
+<tbody><tr><td>HPA</td><td>Pods ki ginti</td></tr>
+<tr><td>VPA</td><td>Pod ki CPU aur memory request</td></tr>
+<tr><td>Cluster Autoscaler, Karpenter</td><td>Nodes ki ginti</td></tr></tbody></table></div>
+<p>Upar jaldi, neeche dheere: default mein HPA scale-down se pehle 5 minute dekhta hai. HPA aur VPA ko ek hi CPU metric par saath mat chalao.</p>
+<h2>Khud socho</h2>
+<ol class="numbered tasks">
+<li><p>3 Pods 100% par hain, target 50%, <code>maxReplicas</code> 5. Kitne Pods banenge?</p>
+<details class="answer-box"><summary>Jawab dekho</summary><p>Formula 6 deta hai, lekin max 5 hai, isliye 5.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="autoscale" data-title="Simulation">
+<header class="page-head">
+<p class="where">Network, storage aur security</p>
+<h1>Autoscaling: HPA live</h1>
+</header>
+<div class="grid"><div class="card"><h3>Ek line mein</h3><p>HPA load dekh kar Pods ki ginti apne aap badhata-ghatata hai.</p></div><div class="card"><h3>Roz ki zindagi mein</h3><p>Sale ke din dukaan mein zyada cashier, raat ko kam. Par naye cashier ko aane mein waqt lagta hai, aur jaldi se ghar nahi bhejte.</p></div><div class="card"><h3>Kyun zaroori</h3><p>Paisa bachta hai (raat ko kam Pods) aur spike mein app girti nahi.</p></div></div>
+<p>Har Pod 50 requests/sec tak sambhalta hai (yaani 100% CPU of request). Load slider badlo ya <b>Spike</b> dabao. Dekho: replicas turant badhte hain par naye Pods ko Ready hone mein 2 tick (~30s) lagte hain, aur load kam hone par replicas <b>5 minute ke baad</b> hi ghatte hain (stabilization window).</p>
+<div id="hpa-root"></div>
+<div class="grid">
+  <div class="card"><h3>HPA ka formula</h3><p><code>desired = ceil( currentReplicas x currentMetric / targetMetric )</code></p><p>Ratio 0.9 se 1.1 ke beech ho (tolerance 10%) to kuch nahi badalta. Metric ka sync period <b>15s</b>. Scale-up mein koi stabilization nahi (default policy: har 15s mein max(100% ya 4 Pods)). Scale-down mein <b>300s window</b>: pichhle 5 min ki sabse badi recommendation li jati hai.</p></div>
+  <div class="card"><h3>Zaroori shartein</h3><p><b>metrics-server</b> install ho (<code>kubectl top pods</code> chalta ho). Container mein <b>cpu request</b> set ho, kyunki utilization request ka percent hai. Min/max replicas set karo. Custom metrics (queue length, RPS) ke liye Prometheus adapter ya KEDA.</p></div>
+  <div class="card"><h3>3 alag autoscalers</h3><p><b>HPA</b>: Pods ki ginti badhata/ghatata hai.<br><b>VPA</b>: ek Pod ke requests/limits badalta hai.<br><b>Cluster Autoscaler / Karpenter</b>: nodes jodta/hatata hai jab Pods Pending ho jayein.</p><p>Chain: load badha → HPA Pods badhata → node full → Pending → Cluster Autoscaler nayi node.</p></div>
+  <div class="card"><h3>HPA YAML</h3>
+<figure class="code"><pre><code>apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata: {name: web}
+spec:
+scaleTargetRef: {apiVersion: apps/v1, kind: Deployment, name: web}
+minReplicas: 2
+maxReplicas: 10
+metrics:
+- type: Resource
+  resource:
+    name: cpu
+    target: {type: Utilization, averageUtilization: 60}</code></pre></figure></div>
+</div>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../../shared/study.js"></script>
+<script src="../engine.js"></script>
+<script src="../mount.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

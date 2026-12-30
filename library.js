@@ -1,5 +1,11 @@
-// The catalogue. One line per topic: the name of its folder inside topics/.
-// Topics appear on the home page in this order, grouped by subject.
+// The catalogue. One line per book: its folder inside notes/.
+// Books appear on the home page in this order, grouped by subject.
 window.library = [
-  "binary-search",
+  "AWS/saa-c03-full-notes",
+  "AWS/saa-c03-topic-by-topic",
+  "AWS/devops-engineer-professional",
+  "Kubernetes/absolute-beginners",
+  "Kubernetes/simulation-lab",
+  "Linux",
+  "SY0-801",
 ];

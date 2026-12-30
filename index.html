@@ -5,30 +5,33 @@
 <meta name="viewport" content="width=device-width">
 <title>My notes library</title>
 <link rel="stylesheet" href="shared/library.css">
+<script src="shared/common.js"></script>
 </head>
 <body class="home">
 <header class="band top">
   <h1>My notes library</h1>
-  <div class="find">
-    <label for="search">Search topics, notes and books</label>
-    <input id="search" type="search" autocomplete="off">
-  </div>
+  <form role="search">
+    <div class="find">
+      <label for="search">Search topics and lessons</label>
+      <input id="search" type="search" autocomplete="off">
+    </div>
+    <button id="theme" type="button" aria-label="Switch between light and dark"></button>
+  </form>
 </header>
 <main>
   <div id="problems" class="band" role="alert" hidden></div>
   <div id="shelves"></div>
-  <p id="none" class="band" hidden>Nothing matches that search.</p>
+  <p id="none" class="band" hidden>Nothing matches. Open a topic to search the full text of its notes.</p>
 </main>
 <footer class="band">
-  <h2>Add a topic</h2>
-  <ol>
-    <li>Copy the folder <code>topics/_template</code> and rename the copy, for example <code>topics/linear-algebra</code>.</li>
-    <li>Put your files in its <code>notes</code>, <code>images</code> and <code>books</code> folders, and list them in its <code>topic.js</code>.</li>
-    <li>Add the folder name to <code>library.js</code>, then reload this page.</li>
+  <h2>Add a subject</h2>
+  <ol class="numbered">
+    <li>Copy the folder <code>notes/_template</code> and rename the copy, for example <code>notes/Docker</code>.</li>
+    <li>Fill in its <code>topic.js</code> and write your notes in its topic folders.</li>
+    <li>Add the folder name to <code>library.js</code>.</li>
   </ol>
 </footer>
 <script src="library.js"></script>
-<script src="shared/common.js"></script>
 <script src="shared/home.js"></script>
 </body>
 </html>

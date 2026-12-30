@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>3.1 Deployment services vs deployment needs | AWS DevOps Engineer Professional</title>
+<link rel="stylesheet" href="../../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="t3-1" data-title="Study notes">
+<header class="page-head">
+<p class="where">Lesson 3, video 3.1, 3m 12s</p>
+<h1>Deployment services vs deployment needs</h1>
+</header>
+<div class="callout key"><strong>In short</strong><p>Four cloud models (Metal, IaaS, PaaS, FaaS) trade control for effort. Pick by how much you want to manage versus lean on AWS.</p></div>
+<h2>Key points</h2>
+<ul>
+<li><strong>Infrastructure as a Service (IaaS):</strong> EC2. You provision a server, bid on it, install the software. Low level.</li>
+<li><strong>Platform as a Service (PaaS):</strong> Elastic Beanstalk. You deploy software on an abstraction and do not deal with infrastructure.</li>
+<li><strong>Function as a Service (FaaS):</strong> Lambda. You write a function, deploy it, and it responds to an event.</li>
+<li><strong>Metal as a Service:</strong> the raw physical server.</li>
+<li><strong>Metal:</strong> needed for all the horsepower and disk I/O (no virtual machine taking a share), for example a very high-end computer vision model. You configure the OS and may manage image baking. <strong>Highest touch, highest expertise.</strong></li>
+<li><strong>FaaS:</strong> very little DevOps work. Map the function to a microservice (API Gateway, Cognito). AWS manages the OS and even the container.</li>
+<li><strong>PaaS:</strong> the sweet spot. Some control, but you focus on business logic.</li>
+<li>Key question: <strong>how much do you want to do yourself, and how much do you want to use the AWS ecosystem?</strong> There is no single right answer.</li>
+</ul>
+<h2>Understand it</h2>
+<p>Ask who patches the operating system. With EC2 you do. With Elastic Beanstalk, AWS supplies the platform and can apply managed updates, though the instances are still in your account. With Fargate and Lambda there is no server for you to patch. Every step up removes work and also removes choices.</p>
+<p>Lambda has limits that decide many questions: a function runs for at most 15 minutes and keeps no state between calls. Longer work fits Fargate, Batch or EC2.</p>
+<h2>Compare and remember</h2>
+<div class="table-wrap"><table><caption>Cloud service models</caption>
+<thead><tr><th>Model</th><th>AWS example</th><th>You manage</th><th>Choose it when</th></tr></thead>
+<tbody>
+<tr><td>Metal as a Service</td><td>Physical server</td><td>OS, image baking, everything</td><td>You need maximum power and I/O, no VM overhead</td></tr>
+<tr><td>IaaS</td><td>EC2</td><td>Servers, OS, software</td><td>You want low-level control</td></tr>
+<tr><td>PaaS</td><td>Elastic Beanstalk</td><td>Application and business logic</td><td>You want some control and less ops</td></tr>
+<tr><td>FaaS</td><td>Lambda</td><td>Just the function and its config</td><td>Event-driven, minimal ops</td></tr>
+</tbody></table></div>
+<div class="callout memory"><strong>Memory hook</strong><p><b>More abstraction = less to manage</b></p><p>Metal → IaaS → PaaS → FaaS: each step hands more work to AWS.</p></div>
+<div class="callout "><strong>Extra context (not in the video)</strong><p>On AWS, bare-metal EC2 instance types (<code>.metal</code>) are the way to get a physical server without a hypervisor.</p></div>
+<h2>Think it through</h2>
+<ol class="numbered tasks">
+<li><p>A nightly job takes 40 minutes and needs no server for the rest of the day. What do you choose?</p>
+<details class="answer-box"><summary>Show the answer</summary><p>A Fargate task or AWS Batch started by a schedule. Lambda stops at 15 minutes, and an EC2 server would be idle most of the day.</p></details></li>
+</ol>
+<h2>Quick check</h2>
+<details class="qa"><summary>Give an AWS example for each: IaaS, PaaS, FaaS.</summary><div class="inside">EC2, Elastic Beanstalk, Lambda.</div></details>
+<details class="qa"><summary>Why would anyone pick Metal?</summary><div class="inside">To get all the CPU and disk I/O with no virtual machine overhead, e.g. a heavy computer vision model.</div></details>
+<details class="qa"><summary>Which model needs the least DevOps effort?</summary><div class="inside">FaaS (Lambda).</div></details>
+<details class="qa"><summary>Which model is the sweet spot for some control and low ops?</summary><div class="inside">PaaS (Elastic Beanstalk).</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

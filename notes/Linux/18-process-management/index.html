@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>18. Process Management | Linux Fundamentals</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Module 3: Operating Running Systems, lesson 18</p>
+<h1>Process Management</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>A <b>process</b> is a running program with a <b>PID</b>. Learn to <i>list</i> (<code>ps</code>, <code>top</code>), <i>background/foreground</i> (jobs), <i>prioritise</i> (<code>nice</code>) and <i>stop</i> (<code>kill</code>) them.</p></div>
+<h2>After this lesson you can</h2>
+<ul>
+<li>See what is running and what it costs</li>
+<li>Control jobs in your own terminal</li>
+<li>End a process without losing data</li>
+</ul>
+<h2>Where processes come from</h2>
+<p>Every process is started by another one, its parent. When you type a command, the shell makes a copy of itself and that copy turns into the program. When a child ends, the parent collects its exit code. Until it does, the child is a zombie. A zombie uses no memory or CPU and cannot be killed, because it is already dead. Many zombies point to a faulty parent.</p>
+<h2>Reading load and memory correctly</h2>
+<p>Load counts processes that want the CPU plus those waiting for disk. Compare it with <code>nproc</code>. A load of 4 is fine on 8 cores and heavy on 2. High load with an idle CPU means the disk is the problem.</p>
+<p>Linux uses spare memory as a disk cache, so "free" is always low. Look at the <code>available</code> column of <code>free -h</code>. Memory is short when that is small and <code>vmstat 1</code> shows steady activity under <code>si</code> and <code>so</code>.</p>
+<h2>Ending a process politely</h2>
+<ol>
+<li><code>kill PID</code> sends SIGTERM. The program can save its work and clean up.</li>
+<li>Wait a few seconds.</li>
+<li><code>kill -9 PID</code> only if it ignores you. The kernel removes it at once, so temporary files and locks stay behind.</li>
+</ol>
+<p>A process in state D waits for hardware and ignores even signal 9 until the disk or network share answers.</p>
+<h2>Jobs and disconnects</h2>
+<p>Ctrl+Z pauses a program, <code>bg</code> continues it in the background and <code>fg</code> brings it back. Closing the terminal sends SIGHUP and usually ends your jobs. For a long task on a server, start <code>tmux</code> first. If the connection drops, log in again and run <code>tmux attach</code>.</p>
+<h2 id="l18-concepts">Key terms and facts</h2><ul><li><b>PID</b> = process ID; <b>PPID</b> = parent. PID 1 = systemd (init).</li><li><b>Process states</b> (STAT): <code>R</code> running • <code>S</code> sleeping • <code>D</code> waiting on disk (uninterruptible) • <code>T</code> stopped • <code>Z</code> zombie (dead, waiting for parent).</li><li><b>Foreground</b> job holds the terminal. <b>Background</b> job runs with <code>&amp;</code>. A <b>job</b> is a shell-level process (<code>jobs</code>).</li><li><b>Signals</b>: messages to a process. <code>SIGTERM</code>(15) polite stop (default) • <code>SIGKILL</code>(9) force • <code>SIGHUP</code>(1) reload/hangup • <code>SIGINT</code>(2) = Ctrl+C • <code>SIGSTOP</code>(19)/<code>SIGCONT</code>(18) pause/resume • <code>SIGTSTP</code>(20) = Ctrl+Z.</li><li><b>Priority</b>: <b>nice</b> value −20 (highest priority) … +19 (lowest). Normal user can only make processes nicer (increase). Default 0.</li><li><b>Load average</b> (uptime): runnable tasks avg over 1/5/15 min. Compare with CPU core count (<code>nproc</code>).</li><li><b>/proc/PID/</b> has live info about each process.</li></ul>
+</section>
+
+<section class="page" id="commands" data-title="Commands">
+<header class="page-head">
+<p class="where">Module 3: Operating Running Systems, lesson 18</p>
+<h1>Process Management: commands</h1>
+</header>
+<div id="l18-cmds"></div><div>
+<details class="topic command" open=""><summary><code>ps</code><span class="what">Snapshot of processes</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">ps</span>                 <span class="cm"># just this shell</span>
+<span class="b">ps</span> aux             <span class="cm"># all, BSD style</span>
+<span class="b">ps</span> <span class="f">-ef</span>             <span class="cm"># all, full format</span>
+<span class="b">ps</span> <span class="f">-u</span> alice
+<span class="b">ps</span> <span class="f">-fC</span> nginx       <span class="cm"># by command name</span>
+<span class="b">ps</span> aux <span class="f">--sort=-</span>%mem <span class="o">|</span> <span class="b">head</span>     <span class="cm"># top memory users</span>
+<span class="b">ps</span> aux <span class="f">--sort=-</span>%cpu <span class="o">|</span> <span class="b">head</span>
+<span class="b">ps</span> <span class="f">-eo</span> pid,ppid,user,%cpu,%mem,cmd
+<span class="b">ps</span> <span class="f">--forest</span></code></pre></figure><div class="callout tip"><strong>Tip</strong><code>ps aux | grep -v grep | grep name</code>.</div></div></details>
+<details class="topic command" open=""><summary><code>pgrep / pidof</code><span class="what">Find PIDs by name</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">pgrep</span> nginx
+<span class="b">pgrep</span> <span class="f">-u</span> alice <span class="f">-l</span>
+<span class="b">pidof</span> sshd</code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>pstree</code><span class="what">Parent/child tree</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">pstree</span> <span class="f">-p</span></code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>top</code><span class="what">Live monitor</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">top</span>
+<span class="cm"># keys:  q quit | h help | k kill | r renice | M sort memory | P sort CPU | 1 per-CPU | u filter user | c full command | Space refresh</span></code></pre></figure><div class="callout tip"><strong>Tip</strong><code>htop</code> is the friendlier version.</div></div></details>
+<details class="topic command" open=""><summary><code>htop</code><span class="what">Friendlier live monitor</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="su">sudo</span> <span class="b">dnf</span> install htop    <span class="cm"># or apt</span>
+<span class="b">htop</span></code></pre></figure><div class="callout tip"><strong>Tip</strong>F9 kill, F6 sort.</div></div></details>
+<details class="topic command" open=""><summary><code>jobs / &amp; / fg / bg</code><span class="what">Shell job control</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">sleep</span> 300 &amp;       <span class="cm"># start in background</span>
+<span class="b">jobs</span>              <span class="cm"># list jobs</span>
+<span class="b">fg</span> %1             <span class="cm"># bring job 1 to foreground</span>
+<span class="cm"># Ctrl+Z          # suspend current</span>
+<span class="b">bg</span> %1             <span class="cm"># continue it in background</span></code></pre></figure><div class="callout tip"><strong>Tip</strong>Workflow: run → <code>Ctrl+Z</code> → <code>bg</code>.</div></div></details>
+<details class="topic command" open=""><summary><code>nohup / disown</code><span class="what">Keep running after logout</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">nohup</span> ./long.sh <span class="o">&gt;</span> out.log <span class="o">2&gt;&amp;1</span> &amp;
+<span class="b">disown</span> %1</code></pre></figure><div class="callout tip"><strong>Tip</strong>Or use <code>tmux</code>/<code>screen</code> (even better).</div></div></details>
+<details class="topic command" open=""><summary><code>nice / renice</code><span class="what">Priority</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">nice</span> <span class="f">-n</span> 10 ./heavy.sh        <span class="cm"># start low priority</span>
+<span class="su">sudo</span> <span class="b">nice</span> <span class="f">-n</span> <span class="f">-5</span> ./important.sh
+<span class="b">renice</span> <span class="f">-n</span> 15 <span class="f">-p</span> 1234
+<span class="su">sudo</span> <span class="b">renice</span> <span class="f">-n</span> <span class="f">-5</span> <span class="f">-p</span> 1234</code></pre></figure><div class="callout tip"><strong>Tip</strong>Higher number = more polite = less CPU.</div></div></details>
+<details class="topic command" open=""><summary><code>kill</code><span class="what">Send a signal to a PID</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">kill</span> 1234               <span class="cm"># SIGTERM (15)</span>
+<span class="b">kill</span> <span class="f">-9</span> 1234            <span class="cm"># SIGKILL — last resort</span>
+<span class="b">kill</span> <span class="f">-HUP</span> 1234          <span class="cm"># reload config</span>
+<span class="b">kill</span> <span class="f">-STOP</span> 1234 <span class="o">;</span> <span class="b">kill</span> <span class="f">-CONT</span> 1234
+<span class="b">kill</span> <span class="f">-l</span>                 <span class="cm"># list signals</span></code></pre></figure><div class="callout tip"><strong>Tip</strong>Try 15 first, then 9.</div></div></details>
+<details class="topic command" open=""><summary><code>killall / pkill</code><span class="what">Kill by name</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">killall</span> firefox
+<span class="b">pkill</span> <span class="f">-f</span> <span class="s">"python app.py"</span>
+<span class="b">pkill</span> <span class="f">-u</span> alice
+<span class="b">killall</span> <span class="f">-9</span> hungapp</code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>free</code><span class="what">Memory</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">free</span> <span class="f">-h</span></code></pre></figure><div class="callout tip"><strong>Tip</strong>Look at <i>available</i>, not <i>free</i>.</div></div></details>
+<details class="topic command" open=""><summary><code>uptime / nproc</code><span class="what">Load &amp; CPU count</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">uptime</span>
+<span class="b">nproc</span></code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>vmstat / iostat</code><span class="what">CPU, memory, I/O stats</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">vmstat</span> 2 5
+<span class="b">iostat</span> <span class="f">-x</span> 2</code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>lsof</code><span class="what">Open files / who uses a port</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="su">sudo</span> <span class="b">lsof</span> <span class="f">-i</span> :80
+<span class="b">lsof</span> <span class="f">-u</span> alice
+<span class="b">lsof</span> /var/log/messages</code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>watch</code><span class="what">Repeat a command</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">watch</span> <span class="f">-n</span> 2 <span class="s">'df -h'</span>
+<span class="b">watch</span> free <span class="f">-h</span></code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>tmux / screen</code><span class="what">Sessions that survive disconnect</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">tmux</span> new <span class="f">-s</span> work
+<span class="cm"># Ctrl+b d  (detach)</span>
+<span class="b">tmux</span> attach <span class="f">-t</span> work</code></pre></figure></div></details>
+</div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Module 3: Operating Running Systems, lesson 18</p>
+<h1>Process Management: practice</h1>
+<p class="lead">Try each task in a virtual machine first. Then open the solution.</p>
+</header>
+<h2>Tasks</h2>
+<ol class="numbered tasks">
+<li><p>Start <code>sleep 500</code> in the background, find its PID, lower its priority and end it.</p>
+<details class="answer-box"><summary>Show a solution</summary><p><code>sleep 500 &amp;</code>, <code>pgrep -f "sleep 500"</code>, <code>renice 10 -p PID</code>, <code>kill PID</code></p></details></li>
+<li><p>Show the five processes using the most memory.</p>
+<details class="answer-box"><summary>Show a solution</summary><p><code>ps aux --sort=-%mem | head -6</code>. The first line is the header.</p></details></li>
+</ol>
+<h2 id="l18-use">Where you will use this</h2>
+<ul><li>Server is slow: <code>uptime</code> (load) → <code>top</code> / <code>ps aux --sort=-%cpu | head</code> → find culprit.</li><li>A script hangs: <code>pgrep -f script</code> → <code>kill PID</code> → still alive → <code>kill -9 PID</code>.</li><li>Long task over SSH: <code>tmux</code>, or <code>nohup cmd &amp;</code>.</li><li>Run a backup without disturbing users: <code>nice -n 19 tar czf ...</code>.</li><li>Who is using port 8080? <code>sudo lsof -i :8080</code> or <code>ss -tulpn</code>.</li></ul>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Module 3: Operating Running Systems, lesson 18</p>
+<h1>Process Management: quick revision</h1>
+</header>
+<div class="callout memory" id="l18-mem"><strong>Memory tricks</strong><ul><li><b>ps aux = who/what/CPU/MEM; ps -ef = who/PID/PPID.</b></li><li><b>kill escalation</b>: <code>kill PID</code> (15) → wait → <code>kill -9 PID</code>.</li><li><b>nice</b>: "<b>nice</b> people let others go first" → high nice = low priority. Range −20…19.</li><li>Job control: <b>Ctrl+Z → bg → fg → jobs</b>.</li><li>Zombie (Z) processes can't be killed; fix/kill their parent.</li></ul></div>
+<div class="callout trap"><strong>Common mistakes</strong><ul><li>Jumping straight to <code>kill -9</code> (no cleanup).</li><li><code>killall</code> on a server running many unrelated processes with that name.</li><li>Reading <code>free</code> wrongly — Linux uses spare RAM for cache, which is good.</li></ul></div>
+<h2 id="l18-quiz">Self-check</h2>
+<details class="qa"><summary>Signal numbers for TERM and KILL?</summary><div class="inside">15 and 9.</div></details>
+<details class="qa"><summary>Run a job in background and bring it back?</summary><div class="inside"><code>cmd &amp;</code> then <code>fg %1</code> (or Ctrl+Z, <code>bg</code>).</div></details>
+<details class="qa"><summary>Lowest CPU priority nice value?</summary><div class="inside">+19</div></details>
+<details class="qa"><summary>Show the 5 biggest memory users?</summary><div class="inside"><code>ps aux --sort=-%mem | head -6</code></div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="../recall.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

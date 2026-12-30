@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>2.1 Automate a CI/CD pipeline | AWS DevOps Engineer Professional</title>
+<link rel="stylesheet" href="../../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="t2-1" data-title="Study notes">
+<header class="page-head">
+<p class="where">Lesson 2, video 2.1, 4m 42s</p>
+<h1>Automate a CI/CD pipeline</h1>
+</header>
+<div class="callout key"><strong>In short</strong><p>Developer environment + source control + build server. A commit triggers the build, which follows the same Makefile steps you ran locally.</p></div>
+<h2>Key points</h2>
+<ul>
+<li>Source control strategy is hooking up a <strong>build system</strong> (Jenkins, CircleCI or another) to your <strong>source code</strong> and automating it.</li>
+<li>Three pieces: <strong>Cloud9</strong> (dev environment), <strong>GitHub</strong> (source control) and the <strong>build server</strong> (CircleCI in the demo). Any build server works.</li>
+<li>Cloud9 and GitHub talk <strong>both ways</strong>: check out and check in.</li>
+<li>Start with a <strong>project skeleton</strong>: <code>hello.py</code>, a test file and a <strong>Makefile</strong> with <code>install</code>, <code>lint</code> and <code>test</code> steps.</li>
+<li>Because the Makefile commands work locally and on the build server, <strong>another person can check out, build and get the same state</strong> you checked in.</li>
+<li>Add a <strong>README</strong> and a <strong>status badge</strong> so everyone can see whether the build is working or broken.</li>
+<li>A <strong>commit or push</strong> to GitHub is the event that triggers the build server.</li>
+<li>The build server reads a <strong>YAML file</strong> of instructions: install, test, deploy. It can map 1:1 to the Makefile (<code>make install</code>, <code>make lint</code>, <code>make test</code>, <code>make deploy</code>).</li>
+<li>The YAML can also do server-only things, such as swapping in secrets through environment variables.</li>
+</ul>
+<h2>Understand it</h2>
+<p>A pipeline has stages, and each one must pass before the next begins. <i>Source</i> notices the commit. <i>Build</i> compiles and runs quick tests. <i>Test</i> deploys to a test environment and runs slower checks. <i>Deploy</i> releases. Put the fastest checks first, so developers hear about a mistake in minutes.</p>
+<p>Build the artifact once and move that same artifact through every environment. If you rebuild for production, you release something nobody tested. Only configuration should differ, and secrets come from Secrets Manager or Parameter Store.</p>
+<h2>Picture it</h2>
+<h3>Phase 1: local to GitHub</h3><div class="flow"><span>Cloud9 (dev)</span><span>git push</span><span>GitHub (source)</span></div>
+<h3>Phase 2: add the SaaS build server</h3><div class="flow"><span>Commit / push event</span><span>CircleCI reads YAML</span><span>make install</span><span>make lint</span><span>make test</span><span>(make deploy)</span></div>
+<div class="callout memory"><strong>Memory hook</strong><p><b>Dev env · Source · Build</b></p><p>Cloud9 → GitHub → build server. Phase 1 is continuous integration.</p></div>
+<div class="callout "><strong>Extra context (not in the video)</strong><p>On AWS-native tooling the same idea is CodeCommit (source) + CodeBuild (build, configured with a buildspec file) + CodePipeline (orchestrates the stages).</p></div>
+<h2>Think it through</h2>
+<ol class="numbered tasks">
+<li><p>A build passes locally and fails on the build server. Give three likely causes.</p>
+<details class="answer-box"><summary>Show the answer</summary><p>Different versions of a tool or library, a file that was never committed, or an environment variable that exists only on the laptop.</p></details></li>
+</ol>
+<h2>Quick check</h2>
+<details class="qa"><summary>What triggers the build server?</summary><div class="inside">A commit or push event from GitHub.</div></details>
+<details class="qa"><summary>Why use a Makefile?</summary><div class="inside">The same commands run locally and on the build server, so the result is reproducible.</div></details>
+<details class="qa"><summary>What is the YAML file for?</summary><div class="inside">It tells the build server what to do: install, lint, test, deploy.</div></details>
+<details class="qa"><summary>What is the badge for?</summary><div class="inside">It shows at a glance whether the latest build passes or fails.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

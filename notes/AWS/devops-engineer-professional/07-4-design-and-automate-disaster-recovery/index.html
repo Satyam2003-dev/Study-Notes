@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>7.4 Design and automate disaster recovery | AWS DevOps Engineer Professional</title>
+<link rel="stylesheet" href="../../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="t7-4" data-title="Study notes">
+<header class="page-head">
+<p class="where">Lesson 7, video 7.4, 3m 47s</p>
+<h1>Design and automate disaster recovery</h1>
+</header>
+<div class="callout key"><strong>In short</strong><p>Do not hand backups to the most junior person. Consider time and point, audit restores regularly, and automate with lifecycle rules.</p></div>
+<h2>Key points</h2>
+<ul>
+<li>Backups are often given to the <strong>junior</strong> person because they are unglamorous. That is a <strong>bad strategy</strong>: it can put a company out of business.</li>
+<li>DR strategy should involve <strong>your most experienced people</strong>.</li>
+<li>Consider <strong>time</strong> (how long to bring backups online) and <strong>point</strong> (how far back).</li>
+<li><strong>Audit the restore process</strong>: regularly restore from backup and check the data. The earlier 10% backup story could only be found by restoring and checking.</li>
+<li>Make it a <strong>process</strong>, not trust in one person: automatically restore, check and validate.</li>
+<li><strong>Automation:</strong> S3 <strong>lifecycle rules</strong> can move data to <strong>Glacier</strong> (archive) automatically. A monthly calendar reminder to do it by hand adds human failure.</li>
+<li>Key lesson: <strong>humans are fallible, automation is consistent.</strong></li>
+</ul>
+<h2>Understand it</h2>
+<p>A plan needs four things: a copy in another place, a separate permission boundary, automation and a rehearsal. AWS Backup can cover the first two. One plan backs up many services by tag and copies to another region and another account. A vault lock stops anyone, including an administrator, from deleting backups early. This matters against ransomware.</p>
+<p>Keep the infrastructure as code in the second region too, along with images, secrets and service quotas. A restore often fails on those forgotten parts, not on the data.</p>
+<h2>Picture it</h2>
+<h3>A trustworthy DR loop</h3><div class="flow"><span>Automated backup</span><span>Lifecycle rule to Glacier</span><span>Automated test restore</span><span>Validate data</span><span>Alert on mismatch</span></div>
+<div class="callout memory"><strong>Memory hook</strong><p><b>A backup is not done until it is restored</b></p><p>Back up, restore, validate, repeat, automatically.</p></div>
+<div class="callout trap"><strong>Exam traps</strong><ul>
+<li>Backing up is easy to claim and hard to prove. The exam favours answers that include automation and restore testing.</li>
+</ul></div>
+<h2>Think it through</h2>
+<ol class="numbered tasks">
+<li><p>Write a monthly restore test.</p>
+<details class="answer-box"><summary>Show the answer</summary><p>Automatically restore the latest backup into an isolated account, count records and compare them with production, run a small application test, record how long it took against the RTO, then delete it.</p></details></li>
+</ol>
+<h2>Quick check</h2>
+<details class="qa"><summary>Who should own DR?</summary><div class="inside">Experienced people, not only the most junior.</div></details>
+<details class="qa"><summary>How do you know a backup works?</summary><div class="inside">Restore it and validate the data, regularly and automatically.</div></details>
+<details class="qa"><summary>Which S3 feature automates archiving?</summary><div class="inside">Lifecycle rules, for example move data to Glacier.</div></details>
+<details class="qa"><summary>Why automate DR?</summary><div class="inside">Humans make mistakes and forget; automation repeats reliably.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

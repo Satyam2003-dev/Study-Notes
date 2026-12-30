@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>5. Deployment + Labels | Kubernetes simulation lab</title>
+<link rel="stylesheet" href="../../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../../shared/common.js"></script>
+</head>
+<body class="wide">
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Workloads</p>
+<h1>Deployment + Labels: study notes</h1>
+</header>
+<p>Teen level yaad rakho: <b>Deployment</b> version sambhalta hai, <b>ReplicaSet</b> ginti sambhalta hai, <b>Pod</b> kaam karta hai. Naya image dene par Deployment naya ReplicaSet banata hai aur purane ko dheere dheere chhota karta hai.</p>
+<p><code>maxSurge</code> batata hai kitne extra Pods ban sakte hain. <code>maxUnavailable</code> batata hai kitne kam ho sakte hain. Zero downtime ke liye <code>maxUnavailable: 0</code>, <code>maxSurge: 1</code> aur sahi readiness probe rakho.</p>
+<figure class="code"><pre><code>kubectl set image deployment/web web=nginx:1.27
+kubectl rollout status deployment/web
+kubectl rollout history deployment/web
+kubectl rollout undo deployment/web</code></pre></figure>
+<p>Labels jodne wala glue hain. Deployment ka <code>selector</code>, Pod template ke <code>labels</code> aur Service ka <code>selector</code> match hone chahiye.</p>
+<h2>Khud socho</h2>
+<ol class="numbered tasks">
+<li><p>Naya version kharab hai aur rollout beech mein atka hai. Users ko kya dikhta hai aur tum kya karoge?</p>
+<details class="answer-box"><summary>Jawab dekho</summary><p>Readiness fail hone se naye Pods ko traffic nahi milta, purane chalte rehte hain. <code>kubectl rollout undo</code> se wapas jao.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="deployment" data-title="Simulation">
+<header class="page-head">
+<p class="where">Workloads</p>
+<h1>Deployment: replicas, self-healing, rolling update</h1>
+</header>
+<div class="grid"><div class="card"><h3>Ek line mein</h3><p>Deployment kehta hai "itne Pods, is version ke, hamesha" aur update dheere dheere karta hai.</p></div><div class="card"><h3>Roz ki zindagi mein</h3><p>HR manager: "hamesha 4 cashier counter par". Koi chala gaya to naya; nayi training wale cashier ek ek karke aate hain, purane tab jaate hain.</p></div><div class="card"><h3>Kyun zaroori</h3><p>Production ke 90% stateless apps Deployment se chalte hain.</p></div></div>
+<p>Yeh <b>live simulation</b> hai: neeche ke buttons se sach mein cluster ki tarah kaam hota hai. Kuch cheezein try karo: (1) <b>Ek Pod maaro</b> aur dekho naya kaise aata hai. (2) <b>Naya version deploy karo</b> aur graph mein surge/unavailable ki seema dekho. (3) <b>Kharab image</b> deploy karo, rollout atkega par purane Pods chalte rahenge. (4) <b>Rollback</b> dabao.</p>
+<div id="dep-root"></div>
+
+<div class="grid">
+  <div class="card"><h3>maxSurge aur maxUnavailable</h3>
+    <p><b>maxSurge</b>: desired se <i>kitne extra</i> Pods ek saath ban sakte hain (upar ki seema = replicas + surge).</p>
+    <p><b>maxUnavailable</b>: kitne Pods Ready na hon to chalega (neeche ki seema = replicas - unavailable).</p>
+    <p>Percent ho to surge <b>upar round</b>, unavailable <b>neeche round</b>. Dono 0 nahi ho sakte (update aage badh hi nahi paayega).</p>
+    <p><code>surge=0, unavailable=1</code>: kam resource, thoda slow. <code>surge=1, unavailable=0</code>: zero capacity loss, par ek extra Pod ki jagah chahiye.</p></div>
+  <div class="card"><h3>Strategy: do hi hain</h3>
+    <p><b>RollingUpdate</b> (default): dheere dheere badalta hai, downtime nahi.</p>
+    <p><b>Recreate</b>: sab purane band, phir sab naye. Downtime hota hai; tab use karo jab do versions ek saath nahi chal sakte (jaise DB schema).</p>
+    <p>Rollout tab hota hai jab <b>Pod template</b> (image, env, labels...) badle. Sirf <code>replicas</code> badalne par naya rollout nahi hota.</p></div>
+  <div class="card"><h3>Rollout ke commands</h3>
+<figure class="code"><pre><code>kubectl set image deploy/web app=nginx:1.28
+kubectl rollout status deploy/web
+kubectl rollout history deploy/web
+kubectl rollout undo deploy/web
+kubectl rollout undo deploy/web --to-revision=2
+kubectl rollout pause deploy/web   <span class="cm"># canary jaisa test</span>
+kubectl scale deploy/web --replicas=5</code></pre></figure></div>
+  <div class="card"><h3>Hidden details</h3>
+    <p><code>progressDeadlineSeconds</code> default <b>600</b>: itni der mein progress na ho to condition <code>ProgressDeadlineExceeded</code> (Kubernetes khud rollback nahi karta).</p>
+    <p><code>revisionHistoryLimit</code> default <b>10</b> purane ReplicaSets (0 replicas ke saath) rakhta hai, rollback ke liye.</p>
+    <p><code>minReadySeconds</code>: Pod Ready hone ke baad itni der stable dikhe tab "available".</p></div>
+</div>
+
+<h2>Workload controllers: kaun kab</h2>
+<div class="table-wrap"><table><tbody><tr><th>Object</th><th>Kab use karein</th><th>Khaas baat</th></tr>
+  <tr><td>Deployment</td><td>Stateless apps (web, API)</td><td>ReplicaSet + rolling update + rollback</td></tr>
+  <tr><td>StatefulSet</td><td>Database, Kafka, jahan har replica ki identity chahiye</td><td>Stable naam (db-0, db-1), ordered start/stop, har ka apna PVC</td></tr>
+  <tr><td>DaemonSet</td><td>Har node par ek: log agent, monitoring, CNI</td><td>Nayi node judte hi apne aap Pod</td></tr>
+  <tr><td>Job</td><td>Ek baar chalke khatam hone wala kaam</td><td>completions, parallelism, backoffLimit (default 6)</td></tr>
+  <tr><td>CronJob</td><td>Schedule par Job</td><td>cron syntax, concurrencyPolicy</td></tr>
+  <tr><td>ReplicaSet</td><td>Seedha kam hi use karte hain</td><td>Deployment ke andar</td></tr>
+</tbody></table></div>
+
+<h2>Live: Labels aur selectors playground</h2>
+<p>Kubernetes mein cheezein ek doosre ko <b>naam se nahi, labels se</b> dhoondti hain. Deployment apne Pods, Service apne endpoints, NetworkPolicy apne target: sab selector se. Neeche selector likho ya button dabao aur dekho kaun se Pods match hote hain.</p>
+<div id="lbl-root"></div>
+<div class="callout memory"><strong>Sabse common bug</strong><div>Deployment ke <code>spec.selector.matchLabels</code> aur <code>template.metadata.labels</code> match hone chahiye, warna API reject karta hai. Aur Deployment ka selector baad mein <b>badla nahi ja sakta</b> (immutable). Service ke selector mein typo = Service ke endpoints khali = "connection refused".</div></div>
+<div class="table-wrap"><table><tbody><tr><th>Recommended label</th><th>Matlab</th></tr>
+  <tr><td><code>app.kubernetes.io/name</code></td><td>App ka naam (mysql)</td></tr>
+  <tr><td><code>app.kubernetes.io/instance</code></td><td>Is installation ka naam (mysql-prod)</td></tr>
+  <tr><td><code>app.kubernetes.io/version</code></td><td>Version (5.7.21)</td></tr>
+  <tr><td><code>app.kubernetes.io/component</code></td><td>Hissa (database, frontend)</td></tr>
+  <tr><td><code>app.kubernetes.io/part-of</code></td><td>Bada system (wordpress)</td></tr>
+  <tr><td><code>app.kubernetes.io/managed-by</code></td><td>Kaun manage karta hai (helm)</td></tr>
+</tbody></table></div>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../../shared/study.js"></script>
+<script src="../engine.js"></script>
+<script src="../mount.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>8. Network | Kubernetes simulation lab</title>
+<link rel="stylesheet" href="../../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../../shared/common.js"></script>
+</head>
+<body class="wide">
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Network, storage aur security</p>
+<h1>Network: study notes</h1>
+</header>
+<p>Pod ka IP badalta rehta hai, isliye uska IP kabhi save mat karo. <b>Service</b> ek pakka naam aur IP deti hai aur label se ready Pods dhoondti hai.</p>
+<div class="table-wrap"><table><thead><tr><th>Type</th><th>Kahan se khulta hai</th></tr></thead>
+<tbody><tr><td>ClusterIP</td><td>Sirf cluster ke andar</td></tr>
+<tr><td>NodePort</td><td>Har node ke IP par 30000-32767 port</td></tr>
+<tr><td>LoadBalancer</td><td>Cloud ka bahari address</td></tr>
+<tr><td>Ingress ya Gateway</td><td>HTTP host aur path se kai Services</td></tr></tbody></table></div>
+<p>Poora naam <code>web.shop.svc.cluster.local</code> hai. Usi namespace mein sirf <code>web</code> kaafi hai.</p>
+<p>Service kaam nahi kar rahi to yeh order:</p>
+<ol>
+<li><code>kubectl get endpointslices -l kubernetes.io/service-name=web</code>. Khaali hai to selector galat hai ya Pods ready nahi.</li>
+<li><code>targetPort</code> dekho. Woh app ke asli port se match hona chahiye.</li>
+<li>Cluster ke andar se <code>curl http://web</code> karo.</li>
+<li>NetworkPolicy check karo.</li>
+</ol>
+<p>NetworkPolicy ka asar tabhi hota hai jab network plugin use support kare. Jab ek policy kisi Pod ko chunti hai, us direction mein baaki sab band ho jata hai.</p>
+<h2>Khud socho</h2>
+<ol class="numbered tasks">
+<li><p>Egress band karne ke baad app ko koi bhi naam nahi milta. Kyun?</p>
+<details class="answer-box"><summary>Jawab dekho</summary><p>DNS bhi egress hai. <code>kube-system</code> ke DNS Pods ke liye UDP aur TCP port 53 kholo.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="network" data-title="Simulation">
+<header class="page-head">
+<p class="where">Network, storage aur security</p>
+<h1>Network: Service, DNS, Ingress</h1>
+</header>
+<div class="grid"><div class="card"><h3>Ek line mein</h3><p>Har Pod ka apna IP; Service unhe ek pakka naam deti hai; Ingress bahar ki duniya ko andar laata hai.</p></div><div class="card"><h3>Roz ki zindagi mein</h3><p>Company ka helpline number (Service) wahi rehta hai, call kisi bhi free agent (Pod) ko lagti hai. Main gate guard (Ingress) visitor ko sahi department bhejta hai.</p></div><div class="card"><h3>Kyun zaroori</h3><p>"App chal rahi hai par khul nahi rahi" wali sabse zyada problems networking ki hoti hain.</p></div></div>
+<p>Pehle <b>live Service</b> mein dekho traffic Pods mein kaise baantta hai. Fir do scenes: bahar se request ka raasta, aur andar DNS + Pod-to-Pod.</p>
+<h2>Live: Service load balancing</h2>
+<p>Kuch karke dekho: <b>Pod maaro</b> (requests baaki Pods par), <b>Readiness fail karo</b> (Pod Running hai par endpoints se hat jata hai), <b>Label typo karo</b> (selector match nahi hoga, Pod hamesha ke liye bahar), sab Pods khatam karo (failed requests).</p>
+<div id="svc-root"></div>
+<h2>Scenes</h2>
+<div id="net-scenes"></div>
+<h2>Live: NetworkPolicy (Pods ka firewall)</h2>
+<p>Default mein har Pod har Pod se baat kar sakta hai, debug-pod bhi seedha database tak. Policies on/off karo: hari line = allowed, laal = blocked. Dhyan do: sirf <code>backend-allow-frontend</code> on karne se hi backend "isolated" ho jata hai aur prometheus bhi block ho jata hai.</p>
+<div id="np-root"></div>
+<div class="grid">
+  <div class="card"><h3>4 niyam yaad rakho</h3><p>1. Koi policy Pod ko select na kare = sab allow.<br>2. Ek bhi policy select kare = Pod <b>isolated</b>; sirf allow rules wala traffic.<br>3. Policies <b>jodti</b> hain (union), deny rule hota hi nahi.<br>4. Jawab wala traffic (reply) apne aap allowed.</p></div>
+  <div class="card"><h3>Egress ka jaal</h3><p><code>policyTypes: [Egress]</code> wali default-deny lagai to Pod <b>DNS (CoreDNS, port 53 UDP/TCP)</b> tak bhi nahi pahunchega aur sab naam resolve hona band. Egress deny ke saath DNS allow rule zaroor do. Aur policy tabhi kaam karti hai jab CNI support kare (Calico, Cilium haan).</p></div>
+</div>
+<figure class="code"><pre><code>apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: backend-allow-frontend, namespace: shop}
+spec:
+podSelector: {matchLabels: {app: backend}}   <span class="cm"># kisko bachana hai</span>
+policyTypes: [Ingress]
+ingress:
+- from:
+  - podSelector: {matchLabels: {app: frontend}}   <span class="cm"># kaun aa sakta hai</span>
+  ports: [{protocol: TCP, port: 8080}]</code></pre></figure>
+<h2>Service types</h2>
+<div class="table-wrap"><table><tbody><tr><th>Type</th><th>Kaun pahunch sakta hai</th><th>Kaise</th></tr>
+  <tr><td>ClusterIP (default)</td><td>Sirf cluster ke andar</td><td>Virtual IP + DNS naam</td></tr>
+  <tr><td>NodePort</td><td>Node IP se bahar</td><td>Har node par port 30000-32767, aage ClusterIP</td></tr>
+  <tr><td>LoadBalancer</td><td>Internet</td><td>Cloud LB banta hai (cloud-controller-manager), NodePort ke upar</td></tr>
+  <tr><td>ExternalName</td><td>Andar se</td><td>DNS CNAME, koi proxy nahi</td></tr>
+  <tr><td>Headless (clusterIP: None)</td><td>Andar se</td><td>DNS seedha Pod IPs deta hai (StatefulSet ke liye)</td></tr>
+</tbody></table></div>
+<div class="callout memory"><strong>Service "kaam nahi kar rahi" ka checklist</strong><div>1) <code>kubectl get endpointslices</code> khali? → selector label se match nahi karta ya Pods Ready nahi. 2) <code>targetPort</code> container ke asli port se match karta hai? 3) Pod ke andar se <code>curl service-name</code> chalta hai? (DNS check: <code>nslookup</code>) 4) NetworkPolicy to nahi rok rahi?</div></div>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../../shared/study.js"></script>
+<script src="../engine.js"></script>
+<script src="../scenes.js"></script>
+<script src="../glossary.js"></script>
+<script src="../mount.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

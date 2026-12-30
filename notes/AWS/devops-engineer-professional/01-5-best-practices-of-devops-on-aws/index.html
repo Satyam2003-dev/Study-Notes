@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>1.5 Best practices of DevOps on AWS | AWS DevOps Engineer Professional</title>
+<link rel="stylesheet" href="../../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="t1-5" data-title="Study notes">
+<header class="page-head">
+<p class="where">Lesson 1, video 1.5, 7m 20s</p>
+<h1>Best practices of DevOps on AWS</h1>
+</header>
+<div class="callout key"><strong>In short</strong><p>Six best practices: continuous integration, continuous delivery, microservices, infrastructure as code, monitoring and logging, and communication and collaboration.</p></div>
+<div class="callout plain"><strong>In plain words</strong><p>A monolith is one giant machine with 100 gears: when it jams you check every gear. A microservice is a single gear: when it jams you know exactly which one.</p></div>
+<h2>Key points</h2>
+<ul>
+<li><strong>Continuous Integration (CI):</strong> build the software, run tests and linting, and have a build server do it automatically. Jenkins is a popular open-source server; CodePipeline is the AWS option.</li>
+<li><strong>Continuous Delivery (CD):</strong> goes beyond CI. The software can always be deployed to any environment (dev, staging, production, one-off) without extra work, and you can scale to any number of environments.</li>
+<li><strong>Microservices:</strong> encapsulate business logic in a small function or service. A monolith that does 100 things is hard to debug; a microservice does one thing so you go straight to the problem.</li>
+<li><strong>Infrastructure as Code (IaC):</strong> define infrastructure, check it into the project, and it is provisioned automatically when deployed.</li>
+<li><strong>Monitoring and logging:</strong> visibility into a distributed system. Without it you cannot know why something fails. It also helps with load testing so you can verify performance before production.</li>
+<li><strong>Communication and collaboration:</strong> DevOps is not a job title. It is a <strong>shared responsibility</strong> of everyone in the organisation.</li>
+</ul>
+<h2>Understand it</h2>
+<p>The six practices depend on each other. Small services are only manageable when each one has its own pipeline. Pipelines are only trustworthy when environments are identical, which needs infrastructure as code. Fast releases are only safe when monitoring tells you within minutes that something is wrong. If you introduce them in a company, start with source control and CI, because every other practice builds on those.</p>
+<h2>Compare and remember</h2>
+<div class="table-wrap"><table><caption>Practice → what it means → AWS tools</caption>
+<thead><tr><th>Practice</th><th>What it means</th><th>AWS tools</th></tr></thead>
+<tbody>
+<tr><td>Continuous integration</td><td>Auto build, test and lint on each change</td><td>CodePipeline, CodeBuild, CodeStar (Jenkins also works)</td></tr>
+<tr><td>Continuous delivery</td><td>Always deployable to any environment</td><td>CodePipeline, CodeStar</td></tr>
+<tr><td>Microservices</td><td>Small single-purpose services</td><td>Lambda, API Gateway, Cognito (logins)</td></tr>
+<tr><td>Infrastructure as code</td><td>Infra defined in files with the project</td><td>CloudFormation (Terraform is the popular third-party tool)</td></tr>
+<tr><td>Monitoring and logging</td><td>Dashboards, log search, load tests</td><td>CloudWatch</td></tr>
+<tr><td>Collaboration</td><td>Everyone owns production</td><td>Team culture, not a service</td></tr>
+</tbody></table></div>
+<div class="callout "><strong>Story from the course: Lambda + S3 in one sentence</strong><p>Upload a video file to S3 and a small Python Lambda automatically transcodes it. That one piece of business logic is a microservice: easy to understand, easy to debug.</p></div>
+<div class="callout memory"><strong>Memory hook</strong><p><b>Build · Ship · Split · Script · Watch · Share</b></p><p>CI builds it, CD ships it, microservices split it, IaC scripts it, monitoring watches it, collaboration shares the job.</p></div>
+<div class="callout trap"><strong>Exam traps</strong><ul>
+<li>CI is about the source: tests work and the compile is effective. CD is about always being deployable anywhere.</li>
+<li>'That part is not my job' is called the worst possible mentality. Quality needs the whole team to own production.</li>
+</ul></div>
+<h2>Think it through</h2>
+<ol class="numbered tasks">
+<li><p>A company has microservices but releases them all together once a month. Which practice is missing?</p>
+<details class="answer-box"><summary>Show the answer</summary><p>Independent continuous delivery. Each service needs its own pipeline and tests, so it can be released alone.</p></details></li>
+</ol>
+<h2>Quick check</h2>
+<details class="qa"><summary>CI vs CD in one line each?</summary><div class="inside">CI: automatically build, test and lint the source. CD: the software is always deployable to any environment.</div></details>
+<details class="qa"><summary>Why are microservices easier to debug?</summary><div class="inside">Each does one thing, so a failure points straight to the small service, unlike a monolith doing 100 things.</div></details>
+<details class="qa"><summary>Which tools are named for IaC?</summary><div class="inside">CloudFormation on AWS and Terraform as the popular third-party tool.</div></details>
+<details class="qa"><summary>Which service handles monitoring dashboards and log search?</summary><div class="inside">CloudWatch (Lambda output printed to standard out lands in CloudWatch).</div></details>
+<details class="qa"><summary>Is DevOps a job?</summary><div class="inside">No. It is a shared responsibility of the whole organisation.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

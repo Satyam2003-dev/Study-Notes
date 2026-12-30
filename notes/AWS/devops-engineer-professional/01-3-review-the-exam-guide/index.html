@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>1.3 Review the exam guide | AWS DevOps Engineer Professional</title>
+<link rel="stylesheet" href="../../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="t1-3" data-title="Study notes">
+<header class="page-head">
+<p class="where">Lesson 1, video 1.3, 13m 30s</p>
+<h1>Review the exam guide</h1>
+</header>
+<div class="callout key"><strong>In short</strong><p>The exam is pass/fail with a 750 minimum score and two question types. Six domains follow the life of an app: build, provision, monitor, govern, respond, survive.</p></div>
+<h2>Key points</h2>
+<ul>
+<li>Validates expertise in <strong>provisioning, operating and managing distributed applications on AWS</strong>, for people already in a DevOps role.</li>
+<li><strong>Continuous delivery is not the same as continuous deployment or continuous integration.</strong> Delivery means your software is <em>always in a state where it can be deployed</em> (dev, staging, production, even a one-off environment). It does not mean it is already deployed.</li>
+<li>Also tested: <strong>security controls, governance and compliance validation</strong> (encryption, IAM, roles), <strong>monitoring and logging</strong> (ELK stack, CloudWatch), <strong>HA / scalable / self-healing systems</strong>, and <strong>tools that automate operational processes</strong>.</li>
+<li>Cloud Practitioner or Solutions Architect certificates are <strong>not required</strong>, but their material (HA, scalability, fault tolerance) is tested. If unsure, review it.</li>
+<li><strong>White papers</strong> (container services, microservices on AWS, infrastructure as code, deployment) are where exam writers get their questions. Read them.</li>
+<li><strong>Cost control</strong> appears in every AWS exam. Pick the cheapest resource that effectively solves the problem, for example spot instances when you do not care when a job runs.</li>
+<li>Governance means: data at rest, data in transit, who has access, and logs showing who encrypted or decrypted data.</li>
+<li>Business-case questions exist too: sometimes a managed AI service (such as Comprehend) beats training your own natural-language model.</li>
+<li>Backups matter: know S3 lifecycle policies to Glacier and how to bring data back.</li>
+</ul>
+<h2>Understand it</h2>
+<p><b>This course follows an earlier version of the exam.</b> AWS's current guide is <a href="https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02.html" target="_blank" rel="noopener">DOP-C02</a>. It has six domains with different names and weights from the ones on this page:</p>
+<div class="table-wrap"><table><thead><tr><th>Current domain</th><th>Weight</th></tr></thead>
+<tbody><tr><td>SDLC automation</td><td>22%</td></tr>
+<tr><td>Configuration management and infrastructure as code</td><td>17%</td></tr>
+<tr><td>Resilient cloud solutions</td><td>15%</td></tr>
+<tr><td>Monitoring and logging</td><td>15%</td></tr>
+<tr><td>Incident and event response</td><td>14%</td></tr>
+<tr><td>Security and compliance</td><td>17%</td></tr></tbody></table></div>
+<p>Use the lessons here to learn the ideas, and the official guide as your checklist for what to study.</p>
+<h2>Compare and remember</h2>
+<div class="table-wrap"><table><caption>Question types and scoring</caption>
+<thead><tr><th>Item</th><th>What to know</th></tr></thead>
+<tbody>
+<tr><td>Multiple choice</td><td>One correct answer. Easier to eliminate wrong options.</td></tr>
+<tr><td>Multiple response</td><td>Two or more correct answers out of five. This is where weak terminology hurts most.</td></tr>
+<tr><td>Result</td><td>Pass or fail.</td></tr>
+<tr><td>Passing score</td><td>At least <strong>750</strong>.</td></tr>
+</tbody></table></div>
+<div class="table-wrap"><table><caption>The six domains as taught in this course</caption>
+<thead><tr><th>#</th><th>Domain</th><th>Inside it</th><th>Know these</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>SDLC / source code automation (about 22%)</td><td>CI/CD pipelines, source control strategy, automated testing, secure artifacts, deployment and delivery strategies</td><td>CodePipeline, CodeStar, CodeCommit, CodeBuild, deployment white paper</td></tr>
+<tr><td>2</td><td>Configuration management and infrastructure as code (about a fifth)</td><td>Pick deployment services, deployment models for business needs, security in provisioning, lifecycle hooks, config management tools</td><td>CloudFormation, lifecycle hooks, GitOps</td></tr>
+<tr><td>3</td><td>Monitoring and logging</td><td>Aggregate, store and analyse logs and metrics; automate monitoring and events; audit OS, infra and apps; tagging and metadata</td><td>CloudWatch (logs, metrics, dashboards), ELK stack, Lambda output goes to CloudWatch</td></tr>
+<tr><td>4</td><td>Policies and standards automation</td><td>Enforce standards for logging, metrics, monitoring, testing and security; optimise cost by automation; governance</td><td>Roles, encryption at rest and in transit, spot instances</td></tr>
+<tr><td>5</td><td>Incident and event response</td><td>Troubleshoot and restore; automate events and alerting; automated healing; event-driven actions</td><td>CloudWatch alarms and events, Auto Scaling, runbooks, Lambda</td></tr>
+<tr><td>6</td><td>High availability, fault tolerance, disaster recovery</td><td>Multi-AZ vs multi-region, HA / scalability / FT, right services, DR, find points of failure</td><td>Multi-AZ databases, S3 lifecycle to Glacier, backups</td></tr>
+</tbody></table></div>
+<div class="callout memory"><strong>Memory hook</strong><p><b>Ship · Provision · Watch · Govern · Fix · Protect</b></p><p>The six domains in order: 1 SDLC, 2 config/IaC, 3 monitoring, 4 policies, 5 incidents, 6 HA and DR.</p></div>
+<div class="callout trap"><strong>Exam traps</strong><ul>
+<li>Multiple-response questions punish shortcuts. You must know every service well.</li>
+<li>When timing does not matter and the question asks for lowest cost, think <strong>spot instances</strong>.</li>
+<li>'Why multi-AZ for a database?' Answer: highly available across both AZs, which gives a fault-tolerant design.</li>
+</ul></div>
+<div class="callout "><strong>Extra context (not in the video)</strong><p>This course follows the older six-domain outline. The current exam version groups domains differently, so check the live exam guide for today's domain weights. The 750 pass mark is the same scale.</p></div>
+<h2>Think it through</h2>
+<ol class="numbered tasks">
+<li><p>Which two current domains need the most study time if you go by weight?</p>
+<details class="answer-box"><summary>Show the answer</summary><p>SDLC automation (22%), then a tie at 17% between configuration management with infrastructure as code, and security and compliance.</p></details></li>
+</ol>
+<h2>Quick check</h2>
+<details class="qa"><summary>What is the passing score?</summary><div class="inside">750. The result is simply pass or fail.</div></details>
+<details class="qa"><summary>What does 'multiple response' mean?</summary><div class="inside">Two or more correct answers out of five.</div></details>
+<details class="qa"><summary>Continuous delivery in one line?</summary><div class="inside">Software is always in a deployable state, so you can spin up dev, staging, production or one-off environments at will.</div></details>
+<details class="qa"><summary>Which domain is about 22% and what does it cover?</summary><div class="inside">Domain 1, SDLC / source code automation: CodePipeline, CodeStar, CodeCommit and friends.</div></details>
+<details class="qa"><summary>Which tool family in the guide covers logging and monitoring?</summary><div class="inside">CloudWatch (logs, metrics, dashboards) plus the ELK stack.</div></details>
+<details class="qa"><summary>Lowest-cost answer when job timing is flexible?</summary><div class="inside">Spot instances.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>1.1 Overview of the certification | AWS DevOps Engineer Professional</title>
+<link rel="stylesheet" href="../../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="t1-1" data-title="Study notes">
+<header class="page-head">
+<p class="where">Lesson 1, video 1.1, 2m 36s</p>
+<h1>Overview of the certification</h1>
+</header>
+<div class="callout key"><strong>In short</strong><p>The exam proves you can ship, secure, watch and heal distributed apps on AWS. It is meant for people who already work in DevOps.</p></div>
+<div class="callout plain"><strong>In plain words</strong><p>Think of the exam as five jobs in one person: you ship code safely, lock the doors, watch the dashboards, keep the app alive when something breaks, and automate anything you would otherwise do twice.</p></div>
+<h2>Key points</h2>
+<ul>
+<li>Aimed at a <strong>DevOps engineer with 2+ years</strong> of experience provisioning, operating and managing AWS environments.</li>
+<li>Validates you can <strong>implement and manage continuous delivery</strong> systems and methodologies on AWS.</li>
+<li>Validates you can <strong>implement and automate security controls, governance processes and compliance validation</strong>. Governance is a big deal because of data breaches, so expect questions on data security and controlling your environment.</li>
+<li>Validates you can <strong>define and deploy monitoring, metrics and logging</strong> systems.</li>
+<li>Validates you can build systems that are <strong>highly available, scalable and self-healing</strong>: designed for failure, so they survive an outage or an Availability Zone going down.</li>
+<li>You also need to <strong>code in one high-level language</strong> (Python is the best bet), have built <strong>highly automated infrastructure</strong> (infrastructure as code) and know how to <strong>administer an operating system</strong>.</li>
+<li>Know modern processes: source control, GitHub, infrastructure as code and <strong>GitOps</strong>.</li>
+<li>Best preparation = <strong>studying + doing</strong>. You cannot pass on one alone.</li>
+</ul>
+<h2>Understand it</h2>
+<p>Think of the certificate as proof that you can run a full loop: change something, release it, watch it, and recover when it breaks. Most questions describe a company with a problem and offer four answers that would all work. You are asked for the one that is most automated, most secure or cheapest, so read the last sentence of the question first.</p>
+<h2>Compare and remember</h2>
+<div class="table-wrap"><table><caption>OS commands you should recognise</caption>
+<thead><tr><th>Operating system</th><th>Family</th><th>Update command</th></tr></thead>
+<tbody>
+<tr><td>Amazon Linux</td><td>Red Hat / CentOS family (the official AWS platform)</td><td><code>yum update</code></td></tr>
+<tr><td>Ubuntu</td><td>Debian family (not an official Amazon platform)</td><td><code>apt-get update</code> / <code>apt-get upgrade</code></td></tr>
+</tbody></table></div>
+<div class="callout memory"><strong>Memory hook</strong><p><b>SHIP · SECURE · SEE · SURVIVE · SCRIPT</b></p><p>The five skills. Ship = continuous delivery. Secure = security and governance. See = monitoring and logging. Survive = HA and self-healing. Script = automate operations.</p></div>
+<div class="callout trap"><strong>Exam traps</strong><ul>
+<li>This is a professional-level exam. If you are not in a DevOps role you must close the gap with extra hands-on work.</li>
+<li>Theory alone is not enough: questions use AWS-specific terms you only learn by clicking through services.</li>
+</ul></div>
+<h2>Think it through</h2>
+<ol class="numbered tasks">
+<li><p>A team releases by hand every Friday and often breaks production. Which part of the job is this, and what is the first improvement?</p>
+<details class="answer-box"><summary>Show the answer</summary><p>SDLC automation. Put the code in source control and let a pipeline build, test and deploy it the same way each time, with a way to roll back.</p></details></li>
+</ol>
+<h2>Quick check</h2>
+<details class="qa"><summary>How much experience does the exam assume?</summary><div class="inside">2+ years provisioning, operating and managing AWS environments.</div></details>
+<details class="qa"><summary>Which language does the instructor recommend?</summary><div class="inside">Python. Any one high-level language is needed, but Python is the best bet.</div></details>
+<details class="qa"><summary>Which update tool does Amazon Linux use, and which does Ubuntu use?</summary><div class="inside">Amazon Linux: <code>yum</code>. Ubuntu: <code>apt-get</code>.</div></details>
+<details class="qa"><summary>Why does the exam stress governance?</summary><div class="inside">Data breaches are rising, so you must show you can secure data and control your environment.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

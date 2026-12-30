@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>6. StatefulSet / DaemonSet / Job | Kubernetes simulation lab</title>
+<link rel="stylesheet" href="../../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../../shared/common.js"></script>
+</head>
+<body class="wide">
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Workloads</p>
+<h1>StatefulSet / DaemonSet / Job: study notes</h1>
+</header>
+<div class="table-wrap"><table><thead><tr><th>Zaroorat</th><th>Object</th></tr></thead>
+<tbody><tr><td>Web app, koi bhi copy barabar</td><td>Deployment</td></tr>
+<tr><td>Database, har copy ka apna naam aur disk</td><td>StatefulSet</td></tr>
+<tr><td>Har node par ek agent, jaise logs</td><td>DaemonSet</td></tr>
+<tr><td>Ek baar ka kaam</td><td>Job</td></tr>
+<tr><td>Time par chalne wala kaam</td><td>CronJob</td></tr></tbody></table></div>
+<p>StatefulSet Pods ko <code>db-0</code>, <code>db-1</code> jaise pakke naam deta hai aur order se banata hai. Pod dobara bane to wahi naam aur wahi disk milti hai. Iske saath headless Service (<code>clusterIP: None</code>) chahiye, taaki <code>db-0.db</code> jaisa address kaam kare. StatefulSet khud data copy nahi karta, woh kaam database ka hai.</p>
+<p>CronJob mein <code>concurrencyPolicy: Forbid</code> lagao agar do runs ek saath nahi chalne chahiye.</p>
+<h2>Khud socho</h2>
+<ol class="numbered tasks">
+<li><p>Har node ke logs collect karne hain. Deployment kyun nahi?</p>
+<details class="answer-box"><summary>Jawab dekho</summary><p>Deployment kisi node par do Pods aur kisi par zero de sakta hai. DaemonSet har node par ek deta hai, naye node par bhi.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="workloads" data-title="Simulation">
+<header class="page-head">
+<p class="where">Workloads</p>
+<h1>StatefulSet, DaemonSet, Job, CronJob</h1>
+</header>
+<div class="grid"><div class="card"><h3>Ek line mein</h3><p>Har tarah ke kaam ke liye alag controller: hamesha chalne wala, naam wala, har machine par ek, ya ek baar khatam hone wala.</p></div><div class="card"><h3>Roz ki zindagi mein</h3><p>Kursiyan (Deployment), naam wali seats (StatefulSet), har floor ka chowkidar (DaemonSet), ek-baar ka kaam (Job), har raat ka kaam (CronJob).</p></div><div class="card"><h3>Kyun zaroori</h3><p>Galat controller chuna to data kho sakta hai (DB ko Deployment mein) ya kaam kabhi khatam nahi hoga.</p></div></div>
+
+<div id="wl-scenes"></div>
+<h2>Live: DaemonSet</h2>
+<p>DaemonSet mein <code>replicas</code> nahi hota: jitni eligible nodes, utne Pods. Node jodo/hatao, taint toleration aur nodeSelector on/off karke dekho.</p>
+<div id="ds-root"></div>
+<div class="grid">
+  <div class="card"><h3>DaemonSet kahan dikhte hain</h3><p><code>kube-proxy</code>, CNI agents (calico-node, cilium), log collectors (fluent-bit), monitoring (node-exporter), storage drivers (CSI node plugin). <code>kubectl get ds -n kube-system</code> chalakar dekho.</p></div>
+  <div class="card"><h3>DaemonSet update</h3><p><code>updateStrategy: RollingUpdate</code> (default, <code>maxUnavailable: 1</code>: ek node par ek waqt) ya <code>OnDelete</code> (purana Pod khud delete karoge tab naya).</p></div>
+</div>
+<div class="table-wrap"><table><tbody><tr><th>Sawal</th><th>Jawab</th></tr>
+  <tr><td>Web app / API, koi local data nahi</td><td>Deployment</td></tr>
+  <tr><td>Database, queue, har replica ki pehchaan + disk</td><td>StatefulSet (ya Operator)</td></tr>
+  <tr><td>Har node par ek agent</td><td>DaemonSet</td></tr>
+  <tr><td>Migration, ek baar ka script</td><td>Job</td></tr>
+  <tr><td>Har ghante/roz ka kaam</td><td>CronJob</td></tr>
+</tbody></table></div>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../../shared/study.js"></script>
+<script src="../engine.js"></script>
+<script src="../scenes.js"></script>
+<script src="../glossary.js"></script>
+<script src="../mount.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

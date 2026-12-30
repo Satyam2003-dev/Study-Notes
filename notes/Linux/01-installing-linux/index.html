@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>1. Installing Linux | Linux Fundamentals</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Module 1: Essentials, lesson 1</p>
+<h1>Installing Linux</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Linux is only the <b>kernel</b>. A <b>distribution</b> (distro) = kernel + tools + package manager + defaults. Pick one family, learn it well, and the others feel familiar.</p></div>
+<h2>After this lesson you can</h2>
+<ul>
+<li>Explain the difference between the kernel, a distribution and a virtual machine</li>
+<li>Choose a distribution and a safe way to run it for practice</li>
+<li>Identify any Linux system you land on in under a minute</li>
+</ul>
+<h2>What a distribution adds to the kernel</h2>
+<p>The kernel does four jobs: it shares the CPU between programs, hands out memory, talks to hardware through drivers, and controls who may touch which file. On its own it gives you nothing to type into. A distribution adds the shell, the command-line tools, a package manager, an installer and a set of defaults, then tests that all of it works together.</p>
+<p>This is why commands such as <code>ls</code> and <code>grep</code> are the same almost everywhere, while installing software or opening a firewall port differs. The first group comes from shared projects such as GNU. The second group is each distribution's own choice.</p>
+<h2>How to choose</h2>
+<div class="table-wrap"><table><thead><tr><th>Your goal</th><th>Good choice</th><th>Why</th></tr></thead>
+<tbody><tr><td>Red Hat exams or enterprise servers</td><td>AlmaLinux or Rocky Linux</td><td>Built to be compatible with RHEL, free to use</td></tr>
+<tr><td>Cloud servers and general learning</td><td>Ubuntu Server LTS</td><td>Large community, long support</td></tr>
+<tr><td>Newest features on a desktop</td><td>Fedora Workstation</td><td>Fast releases, clean GNOME</td></tr>
+<tr><td>Linux beside Windows</td><td>Ubuntu on WSL 2</td><td>No separate machine to manage</td></tr></tbody></table></div>
+<p>An LTS release is supported for years, so it suits servers. A short-lived release gives newer software but must be upgraded more often.</p>
+<h2>Installing in a virtual machine</h2>
+<ol>
+<li>Download the ISO from the distribution's own site and compare its checksum with <code>sha256sum file.iso</code>.</li>
+<li>Create a VM with 2 CPUs, 2 to 4 GB of memory and a 20 GB disk.</li>
+<li>Attach the ISO, start the VM and follow the installer. Automatic partitioning is fine while learning.</li>
+<li>Create a normal user with administrator rights. On Red Hat systems this means ticking the administrator box, which puts the user in the <code>wheel</code> group.</li>
+<li>After the first boot, install updates and take a snapshot. The snapshot is your undo button.</li>
+</ol>
+<h2 id="l1-concepts">Key terms and facts</h2><ul><li><b>Kernel vs distro</b>: the kernel talks to hardware; the distro packages it with software (like an engine vs a whole car).</li><li><b>Open source (GPL)</b>: you can read, change and share the code. This is why Linux runs on phones (Android), servers, cloud, routers and supercomputers.</li><li><b>Red Hat family</b>: RHEL (paid), Fedora (latest/testing), CentOS Stream, AlmaLinux, Rocky Linux. Package tool: <code>dnf</code> / <code>rpm</code>. Firewall: <code>firewalld</code>. Security: SELinux.</li><li><b>Debian family</b>: Debian, <b>Ubuntu</b>, Linux Mint. Package tool: <code>apt</code> / <code>dpkg</code>. Firewall: <code>ufw</code>. Security: AppArmor.</li><li><b>SUSE family</b>: openSUSE, SLES. Package tool: <code>zypper</code>.</li><li><b>WSL</b> (Windows Subsystem for Linux): run real Linux inside Windows without a VM window. WSL 2 uses a real Linux kernel.</li><li><b>Cloud</b>: AWS, Azure, Google Cloud give you ready Linux images. You log in with <b>SSH keys</b>, not a screen.</li><li><b>Virtual machine (VM)</b>: safest way to practise. Use VirtualBox, VMware, KVM or UTM and install any distro from an ISO.</li></ul>
+</section>
+
+<section class="page" id="commands" data-title="Commands">
+<header class="page-head">
+<p class="where">Module 1: Essentials, lesson 1</p>
+<h1>Installing Linux: commands</h1>
+</header>
+<div id="l1-cmds"></div><div>
+<details class="topic command" open=""><summary><code>uname</code><span class="what">Show kernel/system info</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">uname</span> <span class="f">-a</span>      <span class="cm"># everything</span>
+<span class="b">uname</span> <span class="f">-r</span>      <span class="cm"># kernel version only</span>
+<span class="b">uname</span> <span class="f">-m</span>      <span class="cm"># CPU architecture (x86_64, aarch64)</span></code></pre></figure><div class="callout tip"><strong>Tip</strong>-r is the one you use most.</div></div></details>
+<details class="topic command" open=""><summary><code>cat /etc/os-release</code><span class="what">Tell which distro and version you are on</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">cat</span> /etc/os-release</code></pre></figure><div class="callout tip"><strong>Tip</strong>Works on almost every modern distro. Look at NAME= and VERSION_ID=.</div></div></details>
+<details class="topic command" open=""><summary><code>hostnamectl</code><span class="what">Show hostname, OS, kernel, virtualization</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">hostnamectl</span></code></pre></figure><div class="callout tip"><strong>Tip</strong>Also shows if you are inside a VM or container.</div></div></details>
+<details class="topic command" open=""><summary><code>lsb_release</code><span class="what">Distro info (Ubuntu/Debian style)</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">lsb_release</span> <span class="f">-a</span></code></pre></figure><div class="callout tip"><strong>Tip</strong>May need package <code>lsb-release</code>.</div></div></details>
+<details class="topic command" open=""><summary><code>wsl --install</code><span class="what">Install WSL on Windows (run in PowerShell as admin)</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">wsl</span> <span class="f">--install</span>
+<span class="b">wsl</span> <span class="f">--install</span> <span class="f">-d</span> Ubuntu</code></pre></figure><div class="callout tip"><strong>Tip</strong>Reboot after first install.</div></div></details>
+<details class="topic command" open=""><summary><code>wsl --list</code><span class="what">List WSL distros and their state</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">wsl</span> <span class="f">--list</span> <span class="f">--online</span>   <span class="cm"># what you can install</span>
+<span class="b">wsl</span> <span class="f">-l</span> <span class="f">-v</span>             <span class="cm"># installed + version + running?</span></code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>wsl --shutdown</code><span class="what">Stop all WSL distros (also restarts WSL)</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">wsl</span> <span class="f">--shutdown</span></code></pre></figure><div class="callout tip"><strong>Tip</strong>Use this after editing /etc/wsl.conf.</div></div></details>
+<details class="topic command" open=""><summary><code>uptime</code><span class="what">How long system is running + load</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">uptime</span></code></pre></figure><div class="callout tip"><strong>Tip</strong>Load numbers are 1, 5, 15 min averages.</div></div></details>
+</div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Module 1: Essentials, lesson 1</p>
+<h1>Installing Linux: practice</h1>
+<p class="lead">Try each task in a virtual machine first. Then open the solution.</p>
+</header>
+<h2>Tasks</h2>
+<ol class="numbered tasks">
+<li><p>Write down the distribution, version, kernel, CPU type and uptime of your machine using four commands.</p>
+<details class="answer-box"><summary>Show a solution</summary><p><code>cat /etc/os-release</code> gives the distribution and version, <code>uname -r</code> the kernel, <code>uname -m</code> the CPU type and <code>uptime</code> the running time.</p></details></li>
+<li><p>Decide which package manager to use on a server where <code>ID_LIKE</code> in <code>/etc/os-release</code> contains <code>rhel fedora</code>.</p>
+<details class="answer-box"><summary>Show a solution</summary><p>It belongs to the Red Hat family, so use <code>dnf</code>.</p></details></li>
+</ol>
+<h2 id="l1-use">Where you will use this</h2>
+<ul><li>You SSH into an unknown server and first need to know what it is → <code>cat /etc/os-release</code> then <code>uname -r</code>.</li><li>Your company runs RHEL/Alma → learn <code>dnf</code>, <code>firewalld</code>, SELinux. Company runs Ubuntu → learn <code>apt</code>, <code>ufw</code>, AppArmor.</li><li>Practise safely on your laptop with a VM or WSL so you can break things without fear.</li></ul>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Module 1: Essentials, lesson 1</p>
+<h1>Installing Linux: quick revision</h1>
+</header>
+<div class="callout memory" id="l1-mem"><strong>Memory tricks</strong><ul><li><b>Family = tools</b>: <i>Red Hat → dnf + firewalld + SELinux</i>; <i>Debian/Ubuntu → apt + ufw + AppArmor</i>.</li><li>Kernel = engine, distro = car.</li><li><code>os-release</code> answers "which Linux?", <code>uname -r</code> answers "which kernel?".</li></ul></div>
+<div class="callout trap"><strong>Common mistakes</strong><ul><li>Thinking Linux = Ubuntu. Ubuntu is just one distro.</li><li>Following a tutorial for the wrong family (using <code>apt</code> on Alma will fail).</li><li>Installing on your real disk when a VM would be safer for learning.</li></ul></div>
+<h2 id="l1-quiz">Self-check</h2>
+<details class="qa"><summary>What is the difference between kernel and distribution?</summary><div class="inside">Kernel = core that controls hardware. Distribution = kernel + software + package manager + defaults.</div></details>
+<details class="qa"><summary>Which command shows the distro name?</summary><div class="inside"><code>cat /etc/os-release</code></div></details>
+<details class="qa"><summary>Which package managers belong to Red Hat and Debian families?</summary><div class="inside">Red Hat: dnf/rpm. Debian/Ubuntu: apt/dpkg.</div></details>
+<details class="qa"><summary>How do you install WSL?</summary><div class="inside"><code>wsl --install</code> in PowerShell (admin).</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="../recall.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

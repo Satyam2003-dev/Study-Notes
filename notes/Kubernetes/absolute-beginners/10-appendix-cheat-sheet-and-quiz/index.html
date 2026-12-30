@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>10. Appendix, Cheat Sheet &amp; Quiz | Kubernetes for beginners</title>
+<link rel="stylesheet" href="../../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="ch-9" data-title="Study notes">
+<header class="page-head">
+<p class="where">Chapter 10: Review and practice</p>
+<h1>Appendix, cheat sheet &amp; quiz</h1>
+<p class="lead">Revise API versions, practise kubectl commands, plan your next learning step and test your understanding.</p>
+</header>
+<h2>10.1 Quick apiVersion reference</h2><div class="table-wrap"><table><thead><tr><th>Resource</th><th>Typical apiVersion</th><th>Why</th></tr></thead><tbody><tr><td>Pod</td><td><code>v1</code></td><td>Core API group.</td></tr><tr><td>Service</td><td><code>v1</code></td><td>Core API group.</td></tr><tr><td>ConfigMap / Secret</td><td><code>v1</code></td><td>Core API group.</td></tr><tr><td>Namespace</td><td><code>v1</code></td><td>Core API group.</td></tr><tr><td>ReplicationController</td><td><code>v1</code></td><td>Core API group; legacy workload controller.</td></tr><tr><td>ReplicaSet</td><td><code>apps/v1</code></td><td>Workloads API group.</td></tr><tr><td>Deployment</td><td><code>apps/v1</code></td><td>Workloads API group.</td></tr><tr><td>DaemonSet / StatefulSet</td><td><code>apps/v1</code></td><td>Workloads API group.</td></tr><tr><td>Job / CronJob</td><td><code>batch/v1</code></td><td>Batch API group.</td></tr><tr><td>Ingress</td><td><code>networking.k8s.io/v1</code></td><td>Networking API group.</td></tr></tbody></table></div><p class="muted">API versions evolve. Ask the cluster what it serves with <code>kubectl api-resources</code> and <code>kubectl explain deployment</code>.</p>
+<h2>10.2 Searchable kubectl cheat sheet</h2><div class="card"><input id="cheatSearch" placeholder="Search: pods, logs, apply, namespace…" aria-label="Search kubectl commands"><div id="cheatList" class="grid"></div><p class="muted">Each Copy button copies the full command.</p></div>
+<h2>10.3 Certification roadmap</h2><div class="grid"><div class="card"><span class="chip">Foundation</span><b class="title">KCNA</b><p class="muted">Kubernetes and Cloud Native Associate. Foundation-level cloud-native and Kubernetes knowledge.</p></div><div class="card"><span class="chip">Developer</span><b class="title">CKAD</b><p class="muted">Certified Kubernetes Application Developer. Application design, build and deployment tasks.</p></div><div class="card"><span class="chip">Administrator</span><b class="title">CKA</b><p class="muted">Certified Kubernetes Administrator. Cluster administration and troubleshooting.</p></div><div class="card"><span class="chip">Security</span><b class="title">CKS</b><p class="muted">Certified Kubernetes Security Specialist. Securing clusters and workloads; CKA is a prerequisite.</p></div></div><div class="callout"><strong>Suggested order</strong><div> Learn the basics → choose application or administration focus → gain hands-on CKA-level cluster experience → pursue CKS if Kubernetes security is your goal. This is guidance, not a requirement that everyone must take every exam.</div></div>
+<h2>10.4 Eight-question beginner quiz</h2><div class="card" id="quizPanel"><div class="spread"><div><div class="muted" id="quizCounter">QUESTION 1 OF 8</div><b id="quizScore" class="title">Score: 0 / 8</b></div><div class="track"><div id="quizProgress" class="fill" style="width:0%"></div></div></div><div id="quizQuestion">Loading question…</div><div id="quizOptions"></div><div id="quizFeedback" class="card muted hide"></div><div class="spread"><button class="btn" data-action="quiz-restart">Restart</button><button class="btn primary" data-action="quiz-next" disabled="">Next question →</button></div><div id="quizResult" class="card hide"><b id="quizFinalTitle" class="title">Quiz complete</b><div id="quizFinalScore" class="metric">0 / 8</div><p id="quizFinalMessage"></p></div></div>
+<h2>10.5 Compact kubectl workflow</h2><figure><figcaption><span>Inspect → apply → verify → debug</span></figcaption><pre><code># Inspect cluster
+kubectl get nodes
+kubectl get pods -A
+
+# Apply a declarative manifest
+kubectl apply -f deployment.yaml
+
+# Verify resources
+kubectl get deployments,services,pods
+
+# Investigate a problem
+kubectl describe pod nginx-pod
+kubectl logs nginx-pod</code></pre></figure>
+<h2>10.6 Final mental model</h2><div class="grid"><div class="card"><b>Desired state</b><p>YAML says what you want.</p></div><div class="card"><b>Control plane</b><p>Kubernetes decides where and how.</p></div><div class="card"><b>Worker nodes</b><p>Containers run inside Pods.</p></div><div class="card"><b>ReplicaSets</b><p>Keep the requested Pod count.</p></div><div class="card"><b>Services</b><p>Give clients a stable network path.</p></div><div class="card"><b>Observability</b><p>Commands, logs and events help you debug.</p></div></div>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../../shared/study.js"></script>
+<script src="../labs.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

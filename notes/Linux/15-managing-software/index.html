@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>15. Managing Software | Linux Fundamentals</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Module 3: Operating Running Systems, lesson 15</p>
+<h1>Managing Software</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Never download random installers. Use the <b>package manager</b>: it finds, verifies, installs, updates and removes software AND its <b>dependencies</b> from trusted <b>repositories</b>.</p></div>
+<h2>After this lesson you can</h2>
+<ul>
+<li>Install, update and remove software on both families</li>
+<li>Find which package owns a file or provides a command</li>
+<li>Choose between a repository, Snap, Flatpak and source</li>
+</ul>
+<h2>What a package manager solves</h2>
+<p>A program needs libraries, and those need others. The package manager reads this list, downloads everything from signed repositories, checks the signatures and records each file. Because of that record it can update everything with one command and remove software cleanly. Files you copy into place by hand are invisible to it.</p>
+<h2>The same task on both families</h2>
+<div class="table-wrap"><table><thead><tr><th>Task</th><th>Red Hat</th><th>Debian and Ubuntu</th></tr></thead>
+<tbody><tr><td>Refresh the package list</td><td>automatic</td><td><code>apt update</code></td></tr>
+<tr><td>Install updates</td><td><code>dnf upgrade</code></td><td><code>apt upgrade</code></td></tr>
+<tr><td>Install a local file</td><td><code>dnf install ./x.rpm</code></td><td><code>apt install ./x.deb</code></td></tr>
+<tr><td>Which package owns this file?</td><td><code>rpm -qf /path</code></td><td><code>dpkg -S /path</code></td></tr>
+<tr><td>Files inside a package</td><td><code>rpm -ql name</code></td><td><code>dpkg -L name</code></td></tr>
+<tr><td>Which package has this command?</td><td><code>dnf provides '*/dig'</code></td><td><code>apt-file search bin/dig</code></td></tr>
+<tr><td>Undo</td><td><code>dnf history undo last</code></td><td>no direct equivalent</td></tr></tbody></table></div>
+<p><code>apt update</code> only refreshes the list. It upgrades nothing. Skipping it is the usual cause of "Unable to locate package". <code>apt-file</code> is a separate package that needs <code>sudo apt-file update</code> first.</p>
+<h2>Where to install from</h2>
+<ol>
+<li>The distribution's own repository. It is tested and gets security fixes.</li>
+<li>The vendor's repository, when you need a newer version.</li>
+<li>Snap or Flatpak, mainly for desktop applications.</li>
+<li>Source code, when nothing else exists. Install it below <code>/usr/local</code> and write down what you did.</li>
+</ol>
+<p>Adding a repository means trusting its owner with root access to your machine, because package scripts run as root.</p>
+<h2 id="l15-concepts">Key terms and facts</h2><ul><li><b>Package</b> = archive with files + metadata (version, dependencies). <code>.rpm</code> (Red Hat) or <code>.deb</code> (Debian/Ubuntu).</li><li><b>Low-level tools</b> (<code>rpm</code>, <code>dpkg</code>) install a single file and do NOT fetch dependencies. <b>High-level tools</b> (<code>dnf</code>, <code>apt</code>) resolve dependencies from repos.</li><li><b>Repositories</b>: RHEL <code>/etc/yum.repos.d/*.repo</code>; Ubuntu <code>/etc/apt/sources.list</code> and <code>/etc/apt/sources.list.d/</code>.</li><li><b>Universal formats</b>: <b>Snap</b> (Canonical, auto-update, sandbox) and <b>Flatpak</b> (desktop apps, Flathub) — same app on any distro.</li><li><b>Installing from source</b>: download tarball → <code>./configure</code> → <code>make</code> → <code>sudo make install</code>. Last resort (no updates, hard to remove).</li><li><b>GPG keys</b> sign packages/repos so you know they weren't tampered with.</li><li><code>yum</code> is now an alias to <code>dnf</code> on modern RHEL.</li></ul>
+</section>
+
+<section class="page" id="commands" data-title="Commands">
+<header class="page-head">
+<p class="where">Module 3: Operating Running Systems, lesson 15</p>
+<h1>Managing Software: commands</h1>
+</header>
+<div id="l15-cmds"></div><div>
+<details class="topic command" open=""><summary><code>dnf install</code><span class="what">Install packages (RHEL/Fedora/Alma/Rocky)</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="su">sudo</span> <span class="b">dnf</span> install httpd
+<span class="su">sudo</span> <span class="b">dnf</span> install <span class="f">-y</span> nano vim
+<span class="su">sudo</span> <span class="b">dnf</span> install ./local.rpm
+<span class="su">sudo</span> <span class="b">dnf</span> groupinstall <span class="s">"Development Tools"</span></code></pre></figure><div class="callout tip"><strong>Tip</strong><code>-y</code> = auto yes.</div></div></details>
+<details class="topic command" open=""><summary><code>dnf remove / update</code><span class="what">Remove / update</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="su">sudo</span> <span class="b">dnf</span> remove httpd
+<span class="su">sudo</span> <span class="b">dnf</span> check-update
+<span class="su">sudo</span> <span class="b">dnf</span> update               <span class="cm"># all</span>
+<span class="su">sudo</span> <span class="b">dnf</span> update kernel
+<span class="su">sudo</span> <span class="b">dnf</span> autoremove</code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>dnf search / info / provides</code><span class="what">Find packages</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">dnf</span> search nginx
+<span class="b">dnf</span> info nginx
+<span class="b">dnf</span> provides /usr/bin/dig       <span class="cm"># which package owns a file</span>
+<span class="b">dnf</span> provides <span class="s">"*/dig"</span>
+<span class="b">dnf</span> list installed <span class="o">|</span> <span class="b">grep</span> ssh
+<span class="b">dnf</span> repolist
+<span class="b">dnf</span> history <span class="o">;</span> <span class="su">sudo</span> <span class="b">dnf</span> history undo 12</code></pre></figure><div class="callout tip"><strong>Tip</strong><code>provides</code> is gold: <b>file → package</b>.</div></div></details>
+<details class="topic command" open=""><summary><code>dnf config-manager</code><span class="what">Add repo / enable</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="su">sudo</span> <span class="b">dnf</span> config-manager <span class="f">--add-repo</span> URL
+<span class="su">sudo</span> <span class="b">dnf</span> clean all</code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>rpm</code><span class="what">Query/install single RPM</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">rpm</span> <span class="f">-qa</span> <span class="o">|</span> <span class="b">grep</span> ssh        <span class="cm"># installed</span>
+<span class="b">rpm</span> <span class="f">-qi</span> openssh-server      <span class="cm"># info</span>
+<span class="b">rpm</span> <span class="f">-ql</span> openssh-server      <span class="cm"># files in package</span>
+<span class="b">rpm</span> <span class="f">-qf</span> /etc/ssh/sshd_config  <span class="cm"># which package owns</span>
+<span class="b">rpm</span> <span class="f">-qc</span> openssh-server      <span class="cm"># config files</span>
+<span class="su">sudo</span> <span class="b">rpm</span> <span class="f">-ivh</span> pkg.rpm       <span class="cm"># install</span>
+<span class="su">sudo</span> <span class="b">rpm</span> <span class="f">-Uvh</span> pkg.rpm       <span class="cm"># upgrade</span>
+<span class="su">sudo</span> <span class="b">rpm</span> <span class="f">-e</span> pkgname         <span class="cm"># erase</span></code></pre></figure><div class="callout tip"><strong>Tip</strong><b>q</b>uery <b>a</b>ll/<b>i</b>nfo/<b>l</b>ist/<b>f</b>ile.</div></div></details>
+<details class="topic command" open=""><summary><code>apt update / upgrade</code><span class="what">Ubuntu/Debian refresh &amp; upgrade</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="su">sudo</span> <span class="b">apt</span> update              <span class="cm"># refresh package LIST</span>
+<span class="su">sudo</span> <span class="b">apt</span> upgrade             <span class="cm"># upgrade packages</span>
+<span class="su">sudo</span> <span class="b">apt</span> full-upgrade        <span class="cm"># may remove/add as needed</span>
+<span class="su">sudo</span> <span class="b">apt</span> update <span class="o">&amp;&amp;</span> <span class="su">sudo</span> <span class="b">apt</span> upgrade <span class="f">-y</span></code></pre></figure><div class="callout tip"><strong>Tip</strong><b>update ≠ upgrade</b>: update refreshes the catalogue.</div></div></details>
+<details class="topic command" open=""><summary><code>apt install / remove</code><span class="what">Install / remove</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="su">sudo</span> <span class="b">apt</span> install nginx
+<span class="su">sudo</span> <span class="b">apt</span> install <span class="f">-y</span> curl wget
+<span class="su">sudo</span> <span class="b">apt</span> remove nginx        <span class="cm"># keep config</span>
+<span class="su">sudo</span> <span class="b">apt</span> purge nginx         <span class="cm"># remove config too</span>
+<span class="su">sudo</span> <span class="b">apt</span> autoremove          <span class="cm"># unused deps</span></code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>apt search / show / list</code><span class="what">Find packages</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">apt</span> search nginx
+<span class="b">apt</span> show nginx
+<span class="b">apt</span> list <span class="f">--installed</span> <span class="o">|</span> <span class="b">grep</span> ssh
+<span class="b">apt-cache</span> policy nginx     <span class="cm"># versions &amp; repo</span>
+<span class="b">apt-file</span> search dig</code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>dpkg</code><span class="what">Low-level .deb tool</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="su">sudo</span> <span class="b">dpkg</span> <span class="f">-i</span> pkg.deb
+<span class="b">dpkg</span> <span class="f">-l</span> <span class="o">|</span> <span class="b">grep</span> ssh
+<span class="b">dpkg</span> <span class="f">-L</span> openssh-server     <span class="cm"># files</span>
+<span class="b">dpkg</span> <span class="f">-S</span> /bin/ls            <span class="cm"># who owns file</span>
+<span class="su">sudo</span> <span class="b">dpkg</span> <span class="f">-r</span> pkg
+<span class="su">sudo</span> <span class="b">apt</span> <span class="f">-f</span> install        <span class="cm"># fix broken deps</span></code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>snap</code><span class="what">Snap packages</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">snap</span> find vlc
+<span class="su">sudo</span> <span class="b">snap</span> install vlc
+<span class="b">snap</span> list
+<span class="su">sudo</span> <span class="b">snap</span> refresh
+<span class="su">sudo</span> <span class="b">snap</span> remove vlc
+<span class="su">sudo</span> <span class="b">snap</span> install code <span class="f">--classic</span></code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>flatpak</code><span class="what">Flatpak apps</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">flatpak</span> remote-add <span class="f">--if-not-exists</span> flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+<span class="b">flatpak</span> search gimp
+<span class="b">flatpak</span> install flathub org.gimp.GIMP
+<span class="b">flatpak</span> run org.gimp.GIMP
+<span class="b">flatpak</span> list
+<span class="b">flatpak</span> update
+<span class="b">flatpak</span> uninstall org.gimp.GIMP</code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>./configure &amp;&amp; make</code><span class="what">Build from source</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">tar</span> <span class="f">-xzf</span> app-1.0.tar.gz <span class="o">&amp;&amp;</span> <span class="b">cd</span> app-1.0
+<span class="b">./configure</span> <span class="f">--prefix=/usr/local</span>
+<span class="b">make</span>
+<span class="su">sudo</span> <span class="b">make</span> install</code></pre></figure><div class="callout tip"><strong>Tip</strong>Needs compilers (<code>gcc</code>, <code>make</code>). Prefer packages!</div></div></details>
+</div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Module 3: Operating Running Systems, lesson 15</p>
+<h1>Managing Software: practice</h1>
+<p class="lead">Try each task in a virtual machine first. Then open the solution.</p>
+</header>
+<h2>Tasks</h2>
+<ol class="numbered tasks">
+<li><p>Find which package <code>/usr/bin/passwd</code> came from.</p>
+<details class="answer-box"><summary>Show a solution</summary><p><code>rpm -qf /usr/bin/passwd</code> or <code>dpkg -S /usr/bin/passwd</code>.</p></details></li>
+<li><p>Install <code>tree</code>, list its files, then remove it together with its configuration.</p>
+<details class="answer-box"><summary>Show a solution</summary><p>Red Hat: <code>sudo dnf install tree</code>, <code>rpm -ql tree</code>, <code>sudo dnf remove tree</code>. Ubuntu: <code>sudo apt install tree</code>, <code>dpkg -L tree</code>, <code>sudo apt purge tree</code>.</p></details></li>
+</ol>
+<h2 id="l15-use">Where you will use this</h2>
+<ul><li>Which package gives me the <code>dig</code> command? → RHEL: <code>dnf provides */dig</code>; Ubuntu: <code>apt-file search bin/dig</code>.</li><li>Patch a server: Ubuntu <code>apt update &amp;&amp; apt upgrade -y</code>; RHEL <code>dnf update -y</code>.</li><li>Is a file corrupted/changed? <code>rpm -V openssh-server</code>.</li><li>Clean disk after many installs: <code>dnf autoremove</code> / <code>apt autoremove</code>.</li></ul>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Module 3: Operating Running Systems, lesson 15</p>
+<h1>Managing Software: quick revision</h1>
+</header>
+<div class="callout memory" id="l15-mem"><strong>Memory tricks</strong><ul><li><b>Same job, two families</b>: install = <code>dnf install</code> / <code>apt install</code> • remove = <code>dnf remove</code> / <code>apt remove</code> • search = <code>dnf search</code> / <code>apt search</code> • list installed = <code>rpm -qa</code> / <code>dpkg -l</code> • owner of file = <code>rpm -qf</code> / <code>dpkg -S</code>.</li><li>apt: <b>update (list) then upgrade (software)</b>.</li><li>rpm query letters: <b>q a i l f</b> → "<b>q</b>uery <b>a</b>ll <b>i</b>nfo <b>l</b>ist <b>f</b>ile".</li></ul></div>
+<div class="callout trap"><strong>Common mistakes</strong><ul><li>Using <code>rpm -ivh</code> / <code>dpkg -i</code> for things with dependencies (use dnf/apt).</li><li>Forgetting <code>apt update</code> → "package not found".</li><li>Adding unknown third-party repos without checking the GPG key.</li><li>Mixing <code>pip</code>/source installs into system paths and breaking the package manager.</li></ul></div>
+<h2 id="l15-quiz">Self-check</h2>
+<details class="qa"><summary>rpm vs dnf?</summary><div class="inside">rpm = low-level single package; dnf = resolves dependencies and uses repos.</div></details>
+<details class="qa"><summary>Which package owns /etc/ssh/sshd_config on RHEL?</summary><div class="inside"><code>rpm -qf /etc/ssh/sshd_config</code></div></details>
+<details class="qa"><summary><code>apt update</code> vs <code>apt upgrade</code>?</summary><div class="inside">update = refresh package index; upgrade = install newer versions.</div></details>
+<details class="qa"><summary>Remove a package and its config on Ubuntu?</summary><div class="inside"><code>apt purge pkg</code></div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="../recall.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

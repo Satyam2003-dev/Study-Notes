@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>22. Managing the Kernel | Linux Fundamentals</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Module 4: Advanced Topics, lesson 22</p>
+<h1>Managing the Kernel</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>The <b>kernel</b> manages CPU, memory, devices and processes. Know how the machine <b>boots</b>, how to pass <b>kernel parameters</b>, how to <b>load/unload modules (drivers)</b>, and where to <b>tune</b> it (<code>sysctl</code>, <code>/proc</code>).</p></div>
+<h2>After this lesson you can</h2>
+<ul>
+<li>Describe the boot process and where each step can fail</li>
+<li>Load, inspect and block a kernel module</li>
+<li>Change a kernel setting now and for good</li>
+</ul>
+<h2>Boot, step by step</h2>
+<div class="table-wrap"><table><thead><tr><th>Step</th><th>Job</th><th>Typical failure</th></tr></thead>
+<tbody><tr><td>UEFI or BIOS</td><td>Tests hardware, finds a boot disk</td><td>No boot device</td></tr>
+<tr><td>GRUB2</td><td>Loads the kernel you choose</td><td>GRUB prompt instead of a menu</td></tr>
+<tr><td>Kernel and initramfs</td><td>Finds drivers and the root filesystem</td><td>"Unable to mount root fs"</td></tr>
+<tr><td>systemd</td><td>Starts services up to the target</td><td>Emergency mode, often a bad fstab line</td></tr></tbody></table></div>
+<p>The initramfs solves a circular problem. The kernel needs a disk driver to read the disk that holds the drivers. So a small temporary system with those drivers is loaded together with the kernel.</p>
+<h2>Try a kernel option once, then keep it</h2>
+<p>At the GRUB menu press <code>e</code>, add the option to the line that starts with <code>linux</code>, and press Ctrl+X. The change lasts for one boot, which makes it the safe way to test. To keep it:</p>
+<figure class="code"><pre><code>sudo grubby --update-kernel=ALL --args="nomodeset"     <span class="cm"># Red Hat family</span>
+sudo nano /etc/default/grub &amp;&amp; sudo update-grub        <span class="cm"># Ubuntu</span></code></pre></figure>
+<h2>Modules</h2>
+<p>A module is a driver the kernel can load while running. <code>lsmod</code> shows what is loaded, <code>modinfo</code> describes one, and <code>modprobe</code> loads it together with everything it needs. <code>insmod</code> does not resolve those needs, so prefer <code>modprobe</code>.</p>
+<p>A module listed in <code>/etc/modules-load.d/</code> is loaded at boot. <code>blacklist name</code> in <code>/etc/modprobe.d/</code> stops automatic loading. If the module is part of the initramfs, rebuild it with <code>dracut -f</code> or <code>update-initramfs -u</code>.</p>
+<h2>Kernel settings</h2>
+<p>The files below <code>/proc/sys</code> are live settings. The name <code>net.ipv4.ip_forward</code> is the file <code>/proc/sys/net/ipv4/ip_forward</code>. Setting it with <code>sysctl -w</code> lasts until reboot. A line in <code>/etc/sysctl.d/90-custom.conf</code> makes it permanent, and <code>sudo sysctl --system</code> loads it now.</p>
+<h2 id="l22-concepts">Key terms and facts</h2><ul><li><b>Boot sequence</b>: Firmware (BIOS/UEFI) → Bootloader (<b>GRUB2</b>) → Kernel + <b>initramfs</b> → <b>systemd</b> (PID 1) → default <b>target</b> → login.</li><li><b>Files in /boot</b>: <code>vmlinuz-&lt;ver&gt;</code> (kernel), <code>initramfs-&lt;ver&gt;.img</code> (early drivers), <code>grub2/</code> (RHEL) or <code>grub/</code> (Ubuntu).</li><li><b>Kernel parameters</b> are options passed at boot (see <code>cat /proc/cmdline</code>). Examples: <code>quiet</code>, <code>systemd.unit=rescue.target</code>, <code>rd.break</code> (root password recovery on RHEL), <code>nomodeset</code>, <code>selinux=0</code>.</li><li><b>Kernel modules</b> = loadable drivers (<code>.ko</code> files in <code>/lib/modules/$(uname -r)/</code>). Auto-loaded when hardware appears.</li><li><b>/proc</b> = live view of kernel &amp; processes (virtual). <b>/sys</b> = devices/driver tree. <b>/proc/sys</b> = tunable kernel settings.</li><li><b>sysctl</b> changes kernel settings: temporary with <code>-w</code>, permanent in <code>/etc/sysctl.d/*.conf</code>.</li><li>Multiple kernels are kept so you can pick an older one in the GRUB menu if a new one fails.</li></ul>
+</section>
+
+<section class="page" id="commands" data-title="Commands">
+<header class="page-head">
+<p class="where">Module 4: Advanced Topics, lesson 22</p>
+<h1>Managing the Kernel: commands</h1>
+</header>
+<div id="l22-cmds"></div><div>
+<details class="topic command" open=""><summary><code>uname -r</code><span class="what">Running kernel version</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">uname</span> <span class="f">-r</span>
+<span class="b">uname</span> <span class="f">-a</span></code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>cat /proc/cmdline</code><span class="what">Parameters used at this boot</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">cat</span> /proc/cmdline</code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>GRUB menu edit</code><span class="what">Temporary parameter change at boot</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="cm"># At the GRUB menu: press 'e', move to the line starting with linux,</span>
+<span class="cm"># add parameter at the end (e.g. systemd.unit=rescue.target), then Ctrl+X to boot</span></code></pre></figure><div class="callout tip"><strong>Tip</strong>One-time only, not saved.</div></div></details>
+<details class="topic command" open=""><summary><code>/etc/default/grub</code><span class="what">Permanent GRUB parameters</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="su">sudo</span> <span class="b">nano</span> /etc/default/grub     <span class="cm"># edit GRUB_CMDLINE_LINUX="..."</span>
+<span class="su">sudo</span> <span class="b">grub2-mkconfig</span> <span class="f">-o</span> /boot/grub2/grub.cfg    <span class="cm"># RHEL (BIOS)</span>
+<span class="su">sudo</span> <span class="b">grub2-mkconfig</span> <span class="f">-o</span> /boot/efi/EFI/redhat/grub.cfg   <span class="cm"># RHEL older UEFI</span>
+<span class="su">sudo</span> <span class="b">update-grub</span>                               <span class="cm"># Ubuntu</span></code></pre></figure><div class="callout tip"><strong>Tip</strong>Newer RHEL: <code>sudo grubby --update-kernel=ALL --args="quiet"</code>.</div></div></details>
+<details class="topic command" open=""><summary><code>grubby</code><span class="what">RHEL kernel boot entries</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="su">sudo</span> <span class="b">grubby</span> <span class="f">--default-kernel</span>
+<span class="su">sudo</span> <span class="b">grubby</span> <span class="f">--info=ALL</span>
+<span class="su">sudo</span> <span class="b">grubby</span> <span class="f">--set-default</span> /boot/vmlinuz-5.14.0-xxx
+<span class="su">sudo</span> <span class="b">grubby</span> <span class="f">--update-kernel=ALL</span> <span class="f">--args=</span><span class="s">"console=ttyS0"</span>
+<span class="su">sudo</span> <span class="b">grubby</span> <span class="f">--update-kernel=ALL</span> <span class="f">--remove-args=</span><span class="s">"quiet"</span></code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>lsmod</code><span class="what">List loaded modules</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">lsmod</span>
+<span class="b">lsmod</span> <span class="o">|</span> <span class="b">grep</span> virtio</code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>modinfo</code><span class="what">Info about a module</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">modinfo</span> e1000e
+<span class="b">modinfo</span> <span class="f">-p</span> e1000e      <span class="cm"># parameters</span></code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>modprobe</code><span class="what">Load/unload a module (handles dependencies)</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="su">sudo</span> <span class="b">modprobe</span> loop
+<span class="su">sudo</span> <span class="b">modprobe</span> <span class="f">-r</span> loop       <span class="cm"># remove</span>
+<span class="su">sudo</span> <span class="b">modprobe</span> e1000e debug=1</code></pre></figure><div class="callout tip"><strong>Tip</strong>Prefer over <code>insmod</code>/<code>rmmod</code>.</div></div></details>
+<details class="topic command" open=""><summary><code>insmod / rmmod / depmod</code><span class="what">Low-level module tools</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="su">sudo</span> <span class="b">insmod</span> ./mod.ko
+<span class="su">sudo</span> <span class="b">rmmod</span> mod
+<span class="su">sudo</span> <span class="b">depmod</span> <span class="f">-a</span></code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>modprobe.d / modules-load.d</code><span class="what">Persistent module settings</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">echo</span> <span class="s">"blacklist nouveau"</span> <span class="o">|</span> <span class="su">sudo</span> <span class="b">tee</span> /etc/modprobe.d/blacklist-nouveau.conf
+<span class="b">echo</span> <span class="s">"br_netfilter"</span> <span class="o">|</span> <span class="su">sudo</span> <span class="b">tee</span> /etc/modules-load.d/k8s.conf
+<span class="su">sudo</span> <span class="b">dracut</span> <span class="f">-f</span>        <span class="cm"># rebuild initramfs (RHEL)</span>
+<span class="su">sudo</span> <span class="b">update-initramfs</span> <span class="f">-u</span>   <span class="cm"># Ubuntu</span></code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>sysctl</code><span class="what">Kernel tunables</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">sysctl</span> <span class="f">-a</span> <span class="o">|</span> <span class="b">less</span>
+<span class="b">sysctl</span> net.ipv4.ip_forward
+<span class="su">sudo</span> <span class="b">sysctl</span> <span class="f">-w</span> net.ipv4.ip_forward=1       <span class="cm"># temporary</span>
+<span class="b">echo</span> <span class="s">"net.ipv4.ip_forward=1"</span> <span class="o">|</span> <span class="su">sudo</span> <span class="b">tee</span> /etc/sysctl.d/99-forward.conf
+<span class="su">sudo</span> <span class="b">sysctl</span> <span class="f">--system</span>                       <span class="cm"># reload all files</span>
+<span class="su">sudo</span> <span class="b">sysctl</span> <span class="f">-w</span> vm.swappiness=10</code></pre></figure><div class="callout tip"><strong>Tip</strong><code>-w</code> is lost on reboot.</div></div></details>
+<details class="topic command" open=""><summary><code>/proc files</code><span class="what">Quick facts</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">cat</span> /proc/cpuinfo
+<span class="b">cat</span> /proc/meminfo
+<span class="b">cat</span> /proc/version
+<span class="b">cat</span> /proc/loadavg
+<span class="b">cat</span> /proc/uptime
+<span class="b">ls</span> /proc/1234/              <span class="cm"># process info</span>
+<span class="b">cat</span> /proc/sys/net/ipv4/ip_forward</code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>dmesg</code><span class="what">Kernel messages</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">dmesg</span> <span class="f">-T</span> <span class="o">|</span> <span class="b">less</span>
+<span class="b">dmesg</span> <span class="f">-w</span>          <span class="cm"># follow</span></code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>Kernel update</code><span class="what">Install newer kernel</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="su">sudo</span> <span class="b">dnf</span> upgrade kernel
+<span class="su">sudo</span> <span class="b">apt</span> install linux-image-generic
+<span class="su">sudo</span> <span class="b">reboot</span>
+<span class="b">rpm</span> <span class="f">-q</span> kernel        <span class="cm"># list installed kernels</span></code></pre></figure><div class="callout tip"><strong>Tip</strong>Old kernel stays selectable in GRUB.</div></div></details>
+</div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Module 4: Advanced Topics, lesson 22</p>
+<h1>Managing the Kernel: practice</h1>
+<p class="lead">Try each task in a virtual machine first. Then open the solution.</p>
+</header>
+<h2>Tasks</h2>
+<ol class="numbered tasks">
+<li><p>Check whether IP forwarding is on, switch it on for now, then permanently.</p>
+<details class="answer-box"><summary>Show a solution</summary><p><code>sysctl net.ipv4.ip_forward</code>, <code>sudo sysctl -w net.ipv4.ip_forward=1</code>, then put <code>net.ipv4.ip_forward = 1</code> in <code>/etc/sysctl.d/90-forward.conf</code>.</p></details></li>
+<li><p>A new kernel does not boot. What do you do?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>Choose the previous kernel in the GRUB menu, boot, then read the errors with <code>journalctl -b -1 -p err</code>.</p></details></li>
+</ol>
+<h2 id="l22-use">Where you will use this</h2>
+<ul><li>Boot fails after update → pick the previous kernel in the GRUB menu.</li><li>Forgot root password (RHEL) → GRUB edit, add <code>rd.break</code>, remount, <code>passwd</code>, <code>touch /.autorelabel</code>.</li><li>Turn the box into a router → <code>sysctl -w net.ipv4.ip_forward=1</code> (+ persistent file).</li><li>Block a faulty driver → <code>blacklist</code> file in <code>/etc/modprobe.d/</code> + rebuild initramfs.</li><li>Boot into text mode just once → add <code>systemd.unit=multi-user.target</code> in GRUB editor.</li></ul>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Module 4: Advanced Topics, lesson 22</p>
+<h1>Managing the Kernel: quick revision</h1>
+</header>
+<div class="callout memory" id="l22-mem"><strong>Memory tricks</strong><ul><li><b>Boot chain</b>: <i>"F-B-K-I-S-T"</i> → <b>F</b>irmware → <b>B</b>ootloader → <b>K</b>ernel(+<b>I</b>nitramfs) → <b>S</b>ystemd → <b>T</b>arget.</li><li><code>sysctl -w</code> = now only; file in <code>/etc/sysctl.d/</code> = forever.</li><li><code>modprobe</code> &gt; <code>insmod</code> (resolves dependencies).</li><li><b>/proc = running info</b>, <b>/sys = hardware tree</b>, <code>/etc/default/grub</code> = permanent boot options.</li></ul></div>
+<div class="callout trap"><strong>Common mistakes</strong><ul><li>Editing grub.cfg directly (it's regenerated). Edit <code>/etc/default/grub</code> then rebuild.</li><li>Forgetting to rebuild initramfs after blacklisting a driver.</li><li>Removing the running kernel.</li></ul></div>
+<h2 id="l22-quiz">Self-check</h2>
+<details class="qa"><summary>Order of boot stages?</summary><div class="inside">Firmware → GRUB → kernel+initramfs → systemd → target.</div></details>
+<details class="qa"><summary>Which command loads a module with dependencies?</summary><div class="inside"><code>modprobe</code></div></details>
+<details class="qa"><summary>Make <code>ip_forward=1</code> permanent?</summary><div class="inside">Put it in <code>/etc/sysctl.d/*.conf</code> and run <code>sysctl --system</code>.</div></details>
+<details class="qa"><summary>Where to see parameters used at boot?</summary><div class="inside"><code>/proc/cmdline</code></div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="../recall.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

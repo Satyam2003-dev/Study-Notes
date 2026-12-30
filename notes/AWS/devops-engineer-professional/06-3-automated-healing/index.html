@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>6.3 Automated healing | AWS DevOps Engineer Professional</title>
+<link rel="stylesheet" href="../../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="t6-3" data-title="Study notes">
+<header class="page-head">
+<p class="where">Lesson 6, video 6.3, 2m 58s</p>
+<h1>Automated healing</h1>
+</header>
+<div class="callout key"><strong>In short</strong><p>Auto-healing means the system fixes itself. The goal of DevOps is to automate yourself out of a job so your time goes to higher-value work.</p></div>
+<h2>Key points</h2>
+<ul>
+<li>Auto-heal was a <strong>dream scenario before the cloud</strong>.</li>
+<li><strong>Story (Disney):</strong> every Saturday the instructor ran a CD to defragment and debug expensive editing machines. He hacked the machines to mount a network drive and <strong>rebuild from a pristine image</strong> in about <strong>three minutes</strong>, then added a nightly <strong>cron job</strong>. The machines healed themselves.</li>
+<li>A union worker warned him he would automate himself out of a job. His answer: the aim is to automate <strong>tasks</strong> so you can do more valuable work.</li>
+<li><strong>DevOps principle:</strong> if you do the same corrective action by hand, <strong>automate it</strong>.</li>
+<li>In AWS terms: an <strong>Auto Scaling group</strong> (the 'load balance group' in the lesson) can automatically spin up a new resource when something fails.</li>
+</ul>
+<h2>Understand it</h2>
+<p>Healing works at several levels, and each needs a truthful health check:</p>
+<div class="table-wrap"><table><thead><tr><th>Level</th><th>What repairs it</th></tr></thead>
+<tbody><tr><td>Hardware under an instance</td><td>EC2 automatic recovery</td></tr>
+<tr><td>A broken server</td><td>Auto Scaling group replaces it</td></tr>
+<tr><td>A crashed container</td><td>ECS or EKS starts a new one</td></tr>
+<tr><td>A failed database server</td><td>RDS Multi-AZ fails over</td></tr>
+<tr><td>A wrong configuration</td><td>AWS Config with automatic remediation</td></tr></tbody></table></div>
+<p>An Auto Scaling group checks only the EC2 status by default. If the web server crashes while the machine runs, it notices nothing. Switch on load balancer health checks for the group. Healing also requires that servers keep no unique data, because they can be replaced at any time.</p>
+<div class="callout memory"><strong>Memory hook</strong><p><b>Automate yourself out of a job</b></p><p>If you repeat a fix, build a machine to do it.</p></div>
+<div class="callout "><strong>Extra context (not in the video)</strong><p>On AWS: Auto Scaling groups replace unhealthy instances (EC2 and ELB health checks), CloudWatch alarm actions can recover an instance, and Route 53 health checks can fail traffic over.</p></div>
+<h2>Think it through</h2>
+<ol class="numbered tasks">
+<li><p>A server returns error 500 to everyone, but Auto Scaling does not replace it. Why?</p>
+<details class="answer-box"><summary>Show the answer</summary><p>The group uses EC2 status checks only. Change its health check type to ELB and point the check at a page that tests the application.</p></details></li>
+</ol>
+<h2>Quick check</h2>
+<details class="qa"><summary>What is auto-healing?</summary><div class="inside">Systems that detect and fix problems automatically without a human.</div></details>
+<details class="qa"><summary>What was the Disney trick?</summary><div class="inside">Rebuild machines from a pristine network image, automatically each night with cron.</div></details>
+<details class="qa"><summary>Highest level of DevOps in this lesson?</summary><div class="inside">Automating the corrective actions people do by hand.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

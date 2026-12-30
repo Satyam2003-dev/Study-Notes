@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>Lesson 3: Permissions and Best Practices | AWS SAA-C03 topic by topic</title>
+<link rel="stylesheet" href="../../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="m2-l0" data-title="Study notes">
+<header class="page-head">
+<p class="where">Module 2: Design Secure Architectures (Domain 1 · Secure)</p>
+<h1>Lesson 3: Permissions and Best Practices</h1>
+</header>
+<details class="topic" id="v3-1"><summary><span class="no">3.1</span><span>Implement a strong identity foundation</span><span class="time">8m 10s</span></summary>
+<div class="inside">
+<h3>Key points</h3>
+<ul>
+<li>Principle of least privilege plus separation of duties for every interaction with AWS resources.</li>
+<li>RBAC gets close to least privilege with low operational overhead.</li>
+<li>ABAC (attribute-based access control) decides using attributes of the request, principal and resource via policy conditions. It gets closer to least privilege but with higher complexity and overhead.</li>
+<li>Shared responsibility: AWS secures the underlying cloud; the customer secures their workloads; some shared controls are done by both.</li>
+</ul>
+<h3>More detail from the lesson</h3>
+<ul>
+<li>Temporary credentials and permissions are an easy way to improve security posture.</li>
+<li>RBAC relies on the identity of the principal; ABAC relies on attributes of principal, resource and request.</li>
+<li>AWS secures the cloud itself (infrastructure, API endpoints, faithful execution); the customer owns controls on their resources; some controls are shared; some are customer-only.</li>
+<li>Overall the workload is jointly owned.</li>
+</ul>
+<div class="callout plain"><strong>In plain words</strong><p>Give each person or service only what it needs, use roles for temporary access, know who owns which control.</p></div>
+<div class="callout memory"><strong>Remember</strong><p>RBAC = who you are. ABAC = what you carry (tags/attributes).</p></div>
+<div class="callout trap"><strong>Exam trap</strong><p>Long-lived IAM user keys where a role would do.</p></div>
+<h3>Test yourself</h3>
+<details class="qa"><summary>RBAC vs ABAC?</summary><div class="inside">RBAC: simple, based on role. ABAC: attribute conditions, closer to least privilege, more overhead.</div></details>
+<details class="qa"><summary>Who secures what in shared responsibility?</summary><div class="inside">AWS: the cloud. Customer: what they build in it.</div></details>
+</div></details>
+<details class="topic" id="v3-2"><summary><span class="no">3.2</span><span>Authentication and Federation</span><span class="time">18m 5s</span></summary>
+<div class="inside">
+<h3>Key points</h3>
+<ul>
+<li>Static identities have long-lived credentials (IAM users). Temporary identities use IAM roles or federated external identities.</li>
+<li>All policy types are JSON but used differently: identity-based, resource-based, permission boundaries, Organizations SCPs (maximum permissions across accounts), session policies; managed policies can be AWS-managed or customer-managed.</li>
+<li>Evaluation order covered: SCP in the organization first (if account is in one), then identity policy needs an explicit allow (no allow = implicit deny), then a session policy (when supplied on role assumption) also needs an explicit allow.</li>
+<li>Federation: SAML and OpenID Connect providers are supported, for accounts and for specific services.</li>
+</ul>
+<h3>More detail from the lesson</h3>
+<ul>
+<li>Walk the policy evaluation in order: Organizations SCP, identity-based policy, permissions boundary, then session policy. Each needs an explicit allow or the result is implicit deny.</li>
+<li>If a permission boundary exists an allow must also exist in it.</li>
+<li>AWS Organizations centralizes SCPs, tag policies and backup policies.</li>
+<li>SAML federation is one of the most popular patterns; AWS SSO needs accounts in the same organization and supports many external identity providers.</li>
+</ul>
+<div class="callout plain"><strong>In plain words</strong><p>A request passes a series of gates. Every gate must say "allow" somewhere. No allow means no access.</p></div>
+<div class="callout memory"><strong>Remember</strong><p>SCP → Identity → Boundary → Session: all must allow. (Explicit deny always wins.)</p></div>
+<div class="callout trap"><strong>Exam trap</strong><p>Thinking an SCP grants permission. It only limits the maximum.</p></div>
+<h3>Test yourself</h3>
+<details class="qa"><summary>What is the default outcome without an explicit allow?</summary><div class="inside">Implicit deny.</div></details>
+<details class="qa"><summary>What does an SCP do?</summary><div class="inside">Sets the maximum permissions for accounts; it never grants.</div></details>
+</div></details>
+<details class="topic" id="v3-3"><summary><span class="no">3.3</span><span>Question Breakdown 1</span><span class="chip">Question</span><span class="time">5m 56s</span></summary>
+<div class="inside">
+<h3>Key points</h3>
+<ul>
+<li>Scenario: minimize risk of partners accessing inappropriate data. Most options were functional; the task is to choose the closest to least privilege.</li>
+<li>Correct: A, an S3 bucket policy per bucket with cross-account permissions. Putting each customer's data in its own bucket up front goes a long way toward least privilege.</li>
+<li>The partner can only reach its own bucket, not other customers' data. The cross-account IAM role in the company account was considered and judged less tight.</li>
+<li>Lesson: on this exam most answers are plausible in AWS. Pick the one that best fits the stated requirement.</li>
+</ul>
+<div class="callout plain"><strong>In plain words</strong><p>The "least privilege" answer is usually the most specific, narrowest-scoped one.</p></div>
+<div class="callout trap"><strong>Exam trap</strong><p>Picking a role-based design when a per-customer bucket with a tight cross-account policy is narrower.</p></div>
+<h3>Test yourself</h3>
+<details class="qa"><summary>What made answer A closest to least privilege?</summary><div class="inside">One bucket per customer plus a cross-account bucket policy for only that partner.</div></details>
+<details class="qa"><summary>Why do wrong answers still look plausible?</summary><div class="inside">Most options work in AWS; only one best fits the requirement.</div></details>
+<p class="muted">Practice: cover the notes, re-attempt the question and say why each wrong option fails the requirement.</p>
+</div></details>
+<details class="topic" id="v3-4"><summary><span class="no">3.4</span><span>Enable traceability</span><span class="time">4m 26s</span></summary>
+<div class="inside">
+<h3>Key points</h3>
+<ul>
+<li>GuardDuty ingests CloudTrail and VPC Flow Logs (even if you have not enabled flow logs yourself) and other sources, learns a baseline of normal behavior and raises findings for abnormal activity.</li>
+<li>Findings can go to EventBridge or be viewed in Security Hub, the central place for findings from many services.</li>
+<li>AWS Config, Inspector (CVEs on EC2 and ECR images) and Macie (S3 access/behaviors) also send findings to Security Hub.</li>
+</ul>
+<h3>More detail from the lesson</h3>
+<ul>
+<li>GuardDuty uses an ML model seeded with known threats and known bad behavior, then learns your normal.</li>
+<li>It ingests CloudTrail, VPC Flow Logs and VPC DNS logs.</li>
+<li>Anything outside the learned model becomes a finding.</li>
+<li>Config rule compliance results are forwarded to Security Hub.</li>
+</ul>
+<div class="callout plain"><strong>In plain words</strong><p>GuardDuty watches logs and tells you what looks odd; Security Hub collects everyone's findings in one place.</p></div>
+<div class="callout memory"><strong>Remember</strong><p>GuardDuty = detect. Security Hub = collect. Config = compliance. Inspector = CVEs. Macie = S3 data.</p></div>
+<div class="callout trap"><strong>Exam trap</strong><p>Using Security Hub to detect threats itself. It aggregates.</p></div>
+<h3>Test yourself</h3>
+<details class="qa"><summary>What feeds GuardDuty?</summary><div class="inside">CloudTrail, VPC Flow Logs, DNS logs.</div></details>
+<details class="qa"><summary>Where do findings from many services appear together?</summary><div class="inside">Security Hub.</div></details>
+</div></details>
+<details class="topic" id="v3-5"><summary><span class="no">3.5</span><span>Audit, Alert, and Remediate Security Events</span><span class="time">3m 35s</span></summary>
+<div class="inside">
+<h3>Key points</h3>
+<ul>
+<li>Security Hub is the consolidated location for findings and alarms.</li>
+<li>Manual route: view CloudWatch alarms/Security Hub findings in the console, or send alarms to an SNS topic for email.</li>
+<li>Automated route: deliver Security Hub findings to EventBridge as events and trigger mitigation, in line with the framework's preference for automation.</li>
+<li>AWS Config rules flag out-of-compliance resources and remediate automatically with Systems Manager Automation documents.</li>
+</ul>
+<h3>More detail from the lesson</h3>
+<ul>
+<li>Viewing findings is not enough; the point is to take action.</li>
+<li>EventBridge rules filter events and deliver them to targets such as Lambda.</li>
+<li>CloudWatch alarms can be viewed in the console or sent to SNS for email.</li>
+</ul>
+<div class="callout plain"><strong>In plain words</strong><p>Detect → send an event → run automation to fix it.</p></div>
+<div class="callout memory"><strong>Remember</strong><p>Finding → EventBridge → Lambda/SSM.</p></div>
+<div class="callout trap"><strong>Exam trap</strong><p>Choosing manual console review when automation is available.</p></div>
+<h3>Test yourself</h3>
+<details class="qa"><summary>How do you auto-remediate a non-compliant resource?</summary><div class="inside">Config rule plus an SSM Automation document.</div></details>
+<details class="qa"><summary>How do you turn a Security Hub finding into action?</summary><div class="inside">Deliver it to EventBridge and trigger a target.</div></details>
+</div></details>
+<details class="topic" id="v3-6"><summary><span class="no">3.6</span><span>Question Breakdown 2</span><span class="chip">Question</span><span class="time">5m 54s</span></summary>
+<div class="inside">
+<h3>Key points</h3>
+<ul>
+<li>Multiple-response question (two answers). You must get both right or score nothing.</li>
+<li>Requirement: evaluate compliance against controls. Security Hub fits, and it uses AWS Config rules under the hood.</li>
+<li>Correct: C and E, found by eliminating A, B and D.</li>
+<li>Strategy: if you can eliminate three of five, the remaining ones are likely right even when you are unsure what they are.</li>
+</ul>
+<div class="callout plain"><strong>In plain words</strong><p>In multiple response, eliminate wrong choices first; the survivors are your answers.</p></div>
+<div class="callout trap"><strong>Exam trap</strong><p>Choosing only one answer in a pick-two question: you score zero.</p></div>
+<h3>Test yourself</h3>
+<details class="qa"><summary>Which service evaluates compliance against controls?</summary><div class="inside">Security Hub, using Config rules underneath.</div></details>
+<details class="qa"><summary>How many right answers did you need?</summary><div class="inside">Both of two: all or nothing.</div></details>
+<p class="muted">Practice: cover the notes, re-attempt the question and say why each wrong option fails the requirement.</p>
+</div></details>
+<details class="topic" id="v3-7"><summary><span class="no">3.7</span><span>Apply security at all layers, case study – Part 1</span><span class="time">6m 26s</span></summary>
+<div class="inside">
+<h3>Key points</h3>
+<ul>
+<li>Defense in depth: multiple controls at the network edge, VPC, load balancing, each instance/compute service, OS, application and code.</li>
+<li>Because many AWS services are not in a network, other features must secure them.</li>
+<li>Start at the network: app in a private subnet (outbound-only internet, no inbound), ALB in its own dedicated security group, and instance security group allowing inbound only from the ALB security group.</li>
+</ul>
+<h3>More detail from the lesson</h3>
+<ul>
+<li>Defense in depth means security features everywhere appropriate, not just at the network.</li>
+<li>A public subnet has direct inbound and outbound internet access; a private subnet may have outbound only.</li>
+<li>The ALB acts as a reverse proxy, decoupling the app from the internet.</li>
+<li>A WAF web ACL on the front end rejects improper requests.</li>
+</ul>
+<div class="callout plain"><strong>In plain words</strong><p>Layer controls from the edge down to the code; each layer assumes the one outside it failed.</p></div>
+<div class="callout memory"><strong>Remember</strong><p>Edge → WAF → ALB → SG → private subnet → instance → data.</p></div>
+<div class="callout trap"><strong>Exam trap</strong><p>Putting the app in a public subnet with a public IP "just in case".</p></div>
+<h3>Test yourself</h3>
+<details class="qa"><summary>Where should the app tier live?</summary><div class="inside">A private subnet, behind the ALB.</div></details>
+<details class="qa"><summary>What should the app security group allow inbound?</summary><div class="inside">Only the ALB security group.</div></details>
+</div></details>
+<details class="topic" id="v3-8"><summary><span class="no">3.8</span><span>Apply security at all layers, case study – Part 2</span><span class="time">5m 58s</span></summary>
+<div class="inside">
+<h3>Key points</h3>
+<ul>
+<li>Outbound security-group rules should be specific (for example to DynamoDB). Remove the default allow-all outbound rule.</li>
+<li>Gateway VPC endpoint to DynamoDB: traffic skips the internet gateway and stays private end to end.</li>
+<li>Layer more controls: IAM role policy condition limiting to the VPC ID; endpoint policy limiting to the app's private subnet; an SCP denying the table except via the endpoint; KMS key policy making the IAM role the only key user.</li>
+</ul>
+<h3>More detail from the lesson</h3>
+<ul>
+<li>Attach an instance profile with an IAM role to the app instances.</li>
+<li>Route-table entry sends DynamoDB traffic to the gateway endpoint within the Region.</li>
+<li>Zoom out to the account and Organizations level for the SCP.</li>
+<li>Finally encrypt the table at rest with a customer-managed KMS key.</li>
+</ul>
+<div class="callout plain"><strong>In plain words</strong><p>Stack small controls: SG, role, endpoint, endpoint policy, SCP, KMS.</p></div>
+<div class="callout memory"><strong>Remember</strong><p>Network + identity + org + key = layered.</p></div>
+<div class="callout trap"><strong>Exam trap</strong><p>Leaving the default allow-all outbound rule in place.</p></div>
+<h3>Test yourself</h3>
+<details class="qa"><summary>Why use a gateway endpoint for DynamoDB?</summary><div class="inside">Traffic stays private and skips the internet gateway.</div></details>
+<details class="qa"><summary>Who should be the only KMS key user?</summary><div class="inside">The app's IAM role, via key policy.</div></details>
+</div></details>
+<details class="topic" id="v3-9"><summary><span class="no">3.9</span><span>Question Breakdown 3</span><span class="chip">Question</span><span class="time">4m 57s</span></summary>
+<div class="inside">
+<h3>Key points</h3>
+<ul>
+<li>Scenario: app in us-west-2 must reach S3 buckets in ap-southeast-1 privately. Pick three answers.</li>
+<li>Gateway endpoints (and interface endpoints in the usual setup) only serve the same Region as the VPC, so a us-west-2 gateway endpoint cannot carry ap-southeast-1 traffic.</li>
+<li>Working design: a VPC in ap-southeast-1 with an S3 interface endpoint, private connectivity between Regions, and the app configured to use that interface endpoint DNS. Interface endpoints create a network interface and override DNS.</li>
+<li>Correct: B, D and F.</li>
+</ul>
+<div class="callout plain"><strong>In plain words</strong><p>Endpoints only help within their own Region; cross-Region private access needs an interface endpoint in the target Region.</p></div>
+<div class="callout trap"><strong>Exam trap</strong><p>Deploying a gateway endpoint in the source Region and assuming it reaches another Region.</p></div>
+<h3>Test yourself</h3>
+<details class="qa"><summary>Why does a us-west-2 gateway endpoint not help for ap-southeast-1 buckets?</summary><div class="inside">It only serves its own Region.</div></details>
+<details class="qa"><summary>What overrides DNS to steer traffic?</summary><div class="inside">Interface endpoints.</div></details>
+<p class="muted">Practice: cover the notes, re-attempt the question and say why each wrong option fails the requirement.</p>
+</div></details>
+<details class="topic" id="v3-10"><summary><span class="no">3.10</span><span>Automate security best practices</span><span class="time">6m 59s</span></summary>
+<div class="inside">
+<h3>Key points</h3>
+<ul>
+<li>Security automation must scale across Regions and accounts.</li>
+<li>Reduce the network attack surface: compute in private subnets, least-privilege security groups and network ACLs.</li>
+<li>Scan regularly for vulnerabilities (Inspector or third party) on running EC2 operating systems and on AMIs.</li>
+<li>Pattern: Config stream captures changes; a rule finds non-compliant resources; an SSM Automation document remediates (example: turn on WAF web ACL logging).</li>
+<li>Conformance packs deploy as CloudFormation stacks to one or many Regions/accounts.</li>
+</ul>
+<h3>More detail from the lesson</h3>
+<ul>
+<li>Solutions architecture here needs operations and automation understanding, not only service recommendations.</li>
+<li>Compute is a common target: deploy into a VPC, private subnets, least-privilege SGs and NACLs.</li>
+<li>A conformance pack can be written in a text editor and deployed from the CLI.</li>
+<li>Think about scale: multiple Regions and accounts, maybe hundreds of deployments.</li>
+</ul>
+<div class="callout plain"><strong>In plain words</strong><p>Write the secure setup once as code and let AWS keep it enforced everywhere.</p></div>
+<div class="callout memory"><strong>Remember</strong><p>Scan, Rule, Remediate, Pack.</p></div>
+<div class="callout trap"><strong>Exam trap</strong><p>Hand-fixing each account/Region.</p></div>
+<h3>Test yourself</h3>
+<details class="qa"><summary>What deploys Config rules at scale?</summary><div class="inside">Conformance packs via CloudFormation.</div></details>
+<details class="qa"><summary>What scans EC2 and AMIs?</summary><div class="inside">Amazon Inspector.</div></details>
+</div></details>
+<details class="topic" id="v3-11"><summary><span class="no">3.11</span><span>Automate security best practices in AWS Organizations</span><span class="time">5m 23s</span></summary>
+<div class="inside">
+<h3>Key points</h3>
+<ul>
+<li>Enable Organizations from one account; the management account creates policies (SCP, tag, backup).</li>
+<li>Organizational units can contain OUs or accounts. A policy at the root is inherited by every OU and account.</li>
+<li>You can delegate administration to other member accounts (for example a security audit OU/account).</li>
+<li>An organization trail in the management account centralizes CloudTrail logs from all Regions and accounts.</li>
+</ul>
+<h3>More detail from the lesson</h3>
+<ul>
+<li>Think of OUs as folders: an inverted tree from the root down to member accounts.</li>
+<li>A policy attached to an OU is inherited by every account and OU beneath it.</li>
+<li>Member accounts can be created by CLI or console, or invited.</li>
+<li>An account can belong to only one organization at a time.</li>
+</ul>
+<div class="callout plain"><strong>In plain words</strong><p>Organizations lets one set of rules cover every account.</p></div>
+<div class="callout memory"><strong>Remember</strong><p>Root → OU → Account, policies flow downhill.</p></div>
+<div class="callout trap"><strong>Exam trap</strong><p>Forgetting that SCPs only restrict.</p></div>
+<h3>Test yourself</h3>
+<details class="qa"><summary>How do policies reach member accounts?</summary><div class="inside">Inheritance from root/OUs.</div></details>
+<details class="qa"><summary>How can you centralize all CloudTrail logs?</summary><div class="inside">An organization trail from the management account.</div></details>
+</div></details>
+<details class="topic" id="v3-12"><summary><span class="no">3.12</span><span>Question Breakdown 4</span><span class="chip">Question</span><span class="time">5m 45s</span></summary>
+<div class="inside">
+<h3>Key points</h3>
+<ul>
+<li>Scenario: OS security updates with low operational overhead.</li>
+<li>SSM Patch Manager with patch groups works but must be deployed and maintained in every account and Region. Centralized patching software also works but depends on that software being reliable and reachable.</li>
+<li>Correct: C, containerized apps on EC2 in Auto Scaling groups, refreshed regularly from updated AMIs. No per-instance OS patching is needed. Manually provisioned instances defeat the purpose.</li>
+<li>All four options technically met the requirement; only one minimized operational overhead.</li>
+</ul>
+<div class="callout plain"><strong>In plain words</strong><p>The right answer is the one that cuts ongoing effort, not just one that works.</p></div>
+<div class="callout trap"><strong>Exam trap</strong><p>Picking an answer that works but needs per-instance or per-account upkeep.</p></div>
+<h3>Test yourself</h3>
+<details class="qa"><summary>Why was C best?</summary><div class="inside">Containers on ASG instances refreshed from updated AMIs: no OS patching on each instance.</div></details>
+<details class="qa"><summary>What was the weakness of Patch Manager here?</summary><div class="inside">Must be deployed and maintained in every account and Region.</div></details>
+<p class="muted">Practice: cover the notes, re-attempt the question and say why each wrong option fails the requirement.</p>
+</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

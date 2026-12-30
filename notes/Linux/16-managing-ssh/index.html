@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>16. Managing SSH | Linux Fundamentals</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Module 3: Operating Running Systems, lesson 16</p>
+<h1>Managing SSH</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>SSH is the front door to every server. Secure it: run <code>sshd</code>, log in with <b>key pairs</b> instead of passwords, and harden <code>sshd_config</code>.</p></div>
+<h2>After this lesson you can</h2>
+<ul>
+<li>Set up key-based login and explain why it is safer</li>
+<li>Harden an SSH server without locking yourself out</li>
+<li>Reach an internal service through a tunnel</li>
+</ul>
+<h2>How key login works</h2>
+<p>You create a pair of keys. The public key goes to the server and acts like a padlock. The private key stays with you. At login your client signs a message that belongs to this one session, and the server checks the signature with the public key. The private key never leaves your machine, so a hacked server cannot steal it.</p>
+<p>A passphrase encrypts the private key on disk. The agent keeps it unlocked for your session so you type it only once.</p>
+<figure class="code"><pre><code>ssh-keygen -t ed25519 -C "laptop"
+ssh-copy-id alice@server1
+ssh alice@server1</code></pre></figure>
+<h2>When the key is refused</h2>
+<p>Run <code>ssh -v alice@server1</code> and look for the line that offers your key. Then check the server's log with <code>sudo journalctl -u sshd -e</code>, or <code>-u ssh</code> on Ubuntu. The usual cause is permissions: the server ignores keys when the home directory or <code>.ssh</code> can be written by others.</p>
+<figure class="code"><pre><code>chmod go-w ~
+chmod 700 ~/.ssh
+chmod 600 ~/.ssh/authorized_keys</code></pre></figure>
+<p>On SELinux systems also run <code>restorecon -Rv ~/.ssh</code>.</p>
+<h2>Harden in a safe order</h2>
+<ol>
+<li>Prove that key login works in a new window.</li>
+<li>Keep one session open as your way back.</li>
+<li>Set <code>PermitRootLogin no</code> and <code>PasswordAuthentication no</code>.</li>
+<li>Check with <code>sudo sshd -t</code>, then reload the service.</li>
+<li>Log in from another window before you close the first one.</li>
+</ol>
+<p>Files in <code>/etc/ssh/sshd_config.d/</code> are read too, and the first value found wins. <code>sudo sshd -T | grep -i passwordauth</code> shows the value in use.</p>
+<h2>Tunnels</h2>
+<p><code>ssh -L 5433:localhost:5432 alice@db1</code> opens port 5433 on your machine and carries it to port 5432 on db1. The name <code>localhost</code> is seen from the server. The database never has to be open to the network.</p>
+<h2 id="l16-concepts">Key terms and facts</h2><ul><li><b>Server</b> daemon = <code>sshd</code> (service name <code>sshd</code> on RHEL, <code>ssh</code> on Ubuntu). <b>Client</b> = <code>ssh</code>.</li><li><b>Key pair</b>: <b>private key</b> (stays secret on YOUR machine) + <b>public key</b> (copied to server's <code>~/.ssh/authorized_keys</code>).</li><li><b>Permissions are strict</b>: <code>~/.ssh</code> = 700, <code>authorized_keys</code> = 600, private key = 600.</li><li><b>known_hosts</b>: remembers server fingerprints. A changed fingerprint warning = server rebuilt OR a possible attack.</li><li><b>sshd_config</b> (<code>/etc/ssh/sshd_config</code>): server settings. Client settings: <code>/etc/ssh/ssh_config</code> and <code>~/.ssh/config</code>.</li><li><b>Hardening</b>: <code>PermitRootLogin no</code>, <code>PasswordAuthentication no</code> (after keys work!), <code>AllowUsers alice bob</code>, optional change of <code>Port</code>.</li><li><b>If you change the port</b> you must also allow it in the firewall and (RHEL) SELinux.</li><li><b>Port forwarding (tunnels)</b>: <code>-L</code> local, <code>-R</code> remote, <code>-D</code> SOCKS proxy.</li></ul>
+</section>
+
+<section class="page" id="commands" data-title="Commands">
+<header class="page-head">
+<p class="where">Module 3: Operating Running Systems, lesson 16</p>
+<h1>Managing SSH: commands</h1>
+</header>
+<div id="l16-cmds"></div><div>
+<details class="topic command" open=""><summary><code>systemctl status sshd</code><span class="what">Is the SSH server running?</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="su">sudo</span> <span class="b">systemctl</span> status sshd     <span class="cm"># RHEL</span>
+<span class="su">sudo</span> <span class="b">systemctl</span> status ssh      <span class="cm"># Ubuntu</span>
+<span class="su">sudo</span> <span class="b">systemctl</span> enable <span class="f">--now</span> sshd
+<span class="su">sudo</span> <span class="b">apt</span> install openssh-server   <span class="cm"># if missing</span></code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>ssh-keygen</code><span class="what">Create a key pair</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">ssh-keygen</span> <span class="f">-t</span> ed25519 <span class="f">-C</span> <span class="s">"alice@laptop"</span>
+<span class="b">ssh-keygen</span> <span class="f">-t</span> rsa <span class="f">-b</span> 4096
+<span class="cm"># creates ~/.ssh/id_ed25519 (private) and id_ed25519.pub (public)</span></code></pre></figure><div class="callout tip"><strong>Tip</strong>Set a passphrase!</div></div></details>
+<details class="topic command" open=""><summary><code>ssh-copy-id</code><span class="what">Install your public key on a server</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">ssh-copy-id</span> alice@192.168.1.10
+<span class="b">ssh-copy-id</span> <span class="f">-i</span> ~/.ssh/id_ed25519.pub <span class="f">-p</span> 2222 alice@host</code></pre></figure><div class="callout tip"><strong>Tip</strong>Then <code>ssh alice@host</code> needs no password.</div></div></details>
+<details class="topic command" open=""><summary><code>ssh-agent / ssh-add</code><span class="what">Type passphrase once</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">eval</span> <span class="s">"$(ssh-agent)"</span>
+<span class="b">ssh-add</span> ~/.ssh/id_ed25519
+<span class="b">ssh-add</span> <span class="f">-l</span></code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>ssh</code><span class="what">Connect</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">ssh</span> alice@host
+<span class="b">ssh</span> <span class="f">-i</span> key.pem user@host
+<span class="b">ssh</span> <span class="f">-p</span> 2222 user@host
+<span class="b">ssh</span> <span class="f">-v</span> user@host       <span class="cm"># debug (-vvv more)</span>
+<span class="b">ssh</span> user@host <span class="s">'df -h'</span></code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>scp / sftp / rsync</code><span class="what">Copy files over SSH</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">scp</span> file user@host:/tmp/
+<span class="b">scp</span> <span class="f">-r</span> dir user@host:~/
+<span class="b">sftp</span> user@host
+<span class="b">rsync</span> <span class="f">-avz</span> <span class="f">--progress</span> dir/ user@host:/backup/
+<span class="b">rsync</span> <span class="f">-avz</span> <span class="f">-e</span> <span class="s">'ssh -p 2222'</span> dir/ user@host:/b/</code></pre></figure><div class="callout tip"><strong>Tip</strong><code>rsync</code> only sends differences → best for backups.</div></div></details>
+<details class="topic command" open=""><summary><code>ssh -L / -R / -D</code><span class="what">Tunnels</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">ssh</span> <span class="f">-L</span> 8080:localhost:80 user@host    <span class="cm"># my:8080 → host's port 80</span>
+<span class="b">ssh</span> <span class="f">-R</span> 9000:localhost:3000 user@host  <span class="cm"># expose my local 3000 on host</span>
+<span class="b">ssh</span> <span class="f">-D</span> 1080 user@host                 <span class="cm"># SOCKS proxy</span></code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>~/.ssh/config</code><span class="what">Shortcuts for hosts</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="cm"># see sample below</span>
+<span class="b">ssh</span> web1</code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>ssh-keygen -R</code><span class="what">Remove an old fingerprint</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">ssh-keygen</span> <span class="f">-R</span> 192.168.1.10</code></pre></figure><div class="callout tip"><strong>Tip</strong>Use when a rebuilt server triggers the warning.</div></div></details>
+<details class="topic command" open=""><summary><code>sshd -t</code><span class="what">Test sshd_config syntax</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="su">sudo</span> <span class="b">sshd</span> <span class="f">-t</span></code></pre></figure><div class="callout tip"><strong>Tip</strong>Do this BEFORE reloading!</div></div></details>
+<details class="topic command" open=""><summary><code>firewall-cmd / semanage</code><span class="what">Allow a non-standard port (RHEL)</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="su">sudo</span> <span class="b">semanage</span> port <span class="f">-a</span> <span class="f">-t</span> ssh_port_t <span class="f">-p</span> tcp 2222
+<span class="su">sudo</span> <span class="b">firewall-cmd</span> <span class="f">--permanent</span> <span class="f">--add-port=2222/tcp</span>
+<span class="su">sudo</span> <span class="b">firewall-cmd</span> <span class="f">--reload</span></code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>ufw</code><span class="what">Allow SSH (Ubuntu)</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="su">sudo</span> <span class="b">ufw</span> allow 22/tcp
+<span class="su">sudo</span> <span class="b">ufw</span> allow OpenSSH</code></pre></figure></div></details>
+</div>
+<h2>~/.ssh/config (client shortcuts)</h2>
+<figure class="code"><figcaption><span>~/.ssh/config (client shortcuts)</span></figcaption><pre><code>Host web1
+    HostName 192.168.1.10
+    User alice
+    Port 22
+    IdentityFile ~/.ssh/id_ed25519
+
+<span class="cm"># now simply: ssh web1</span></code></pre></figure>
+<h2>/etc/ssh/sshd_config (server hardening)</h2>
+<figure class="code"><figcaption><span>/etc/ssh/sshd_config (server hardening)</span></figcaption><pre><code>Port 22
+PermitRootLogin no
+PasswordAuthentication no
+PubkeyAuthentication yes
+AllowUsers alice bob
+MaxAuthTries 3
+
+<span class="cm"># test:   sudo sshd -t</span>
+<span class="cm"># apply:  sudo systemctl reload sshd</span></code></pre></figure>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Module 3: Operating Running Systems, lesson 16</p>
+<h1>Managing SSH: practice</h1>
+<p class="lead">Try each task in a virtual machine first. Then open the solution.</p>
+</header>
+<h2>Tasks</h2>
+<ol class="numbered tasks">
+<li><p>Make <code>ssh web</code> connect to 192.168.1.50 as alice with a specific key.</p>
+<details class="answer-box"><summary>Show a solution</summary><p>Add to <code>~/.ssh/config</code>: <code>Host web</code>, <code>HostName 192.168.1.50</code>, <code>User alice</code>, <code>IdentityFile ~/.ssh/id_ed25519</code>.</p></details></li>
+<li><p>You see "REMOTE HOST IDENTIFICATION HAS CHANGED". What do you do?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>First find out whether the server was rebuilt or got a new address. If so, run <code>ssh-keygen -R hostname</code> and check the new fingerprint. If not, do not connect.</p></details></li>
+</ol>
+<h2 id="l16-use">Where you will use this</h2>
+<ul><li>Passwordless login to 50 servers: <code>ssh-keygen</code> once → <code>ssh-copy-id</code> to each.</li><li>Harden a public server: disable root login &amp; passwords after verifying key login works <b>in a second terminal</b>.</li><li>Reach a database that's only open on the server: <code>ssh -L 5433:localhost:5432 user@dbhost</code>.</li><li>Nightly backup: <code>rsync -az /data/ backup@host:/backups/</code> from cron.</li></ul>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Module 3: Operating Running Systems, lesson 16</p>
+<h1>Managing SSH: quick revision</h1>
+</header>
+<div class="callout memory" id="l16-mem"><strong>Memory tricks</strong><ul><li><b>Public key = padlock</b> (give it to everyone/servers), <b>private key = key</b> (never share).</li><li><b>700 / 600 / 600</b> for <code>.ssh</code> / <code>authorized_keys</code> / private key.</li><li>Test config with <code>sshd -t</code>, apply with <code>reload</code>, <b>keep one session open</b> until you've tested a new login.</li><li><code>ssh -p</code> lowercase, <code>scp -P</code> uppercase.</li></ul></div>
+<div class="callout trap"><strong>Common mistakes</strong><ul><li>Disabling password auth before confirming key login works → locked out.</li><li>Wrong permissions on <code>~/.ssh</code> → key silently ignored (<code>ssh -v</code> shows why).</li><li>Changing port without opening firewall/SELinux.</li><li>Sharing/leaking the private key.</li></ul></div>
+<h2 id="l16-quiz">Self-check</h2>
+<details class="qa"><summary>Which file on the server stores allowed public keys?</summary><div class="inside"><code>~/.ssh/authorized_keys</code></div></details>
+<details class="qa"><summary>Command to copy your key to a server?</summary><div class="inside"><code>ssh-copy-id user@host</code></div></details>
+<details class="qa"><summary>Safe way to apply sshd_config changes?</summary><div class="inside"><code>sshd -t</code> then <code>systemctl reload sshd</code>, keeping a session open.</div></details>
+<details class="qa"><summary>Correct permission for private key?</summary><div class="inside">600</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="../recall.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

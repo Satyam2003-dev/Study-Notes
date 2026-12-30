@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>13. Managing Networking | Linux Fundamentals</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Module 3: Operating Running Systems, lesson 13</p>
+<h1>Managing Networking</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>For a machine to talk: it needs an <b>IP address</b>, a <b>netmask</b>, a <b>gateway</b> (way out), and <b>DNS</b> (names → IPs). Learn to <i>see</i> it (<code>ip</code>, <code>ss</code>), <i>test</i> it (<code>ping</code>, <code>dig</code>), and <i>set</i> it (<code>nmcli</code>).</p></div>
+<h2>After this lesson you can</h2>
+<ul>
+<li>Read the network settings of any machine</li>
+<li>Set a fixed address that survives a reboot</li>
+<li>Find a network fault one layer at a time</li>
+</ul>
+<h2>Four things a machine needs</h2>
+<p>To reach a website, a machine needs an IP address, a prefix that says which neighbours are local, a gateway for everything else, and a DNS server to turn names into addresses. If one is missing you get a typical symptom: without a gateway you reach only the local network, and without DNS addresses work but names don't.</p>
+<p>The prefix is the number of fixed bits. In <code>192.168.1.10/24</code> the first 24 bits name the network, so 192.168.1.1 to 192.168.1.254 are neighbours.</p>
+<h2>Live settings and saved settings</h2>
+<p><code>ip</code> changes the running system and is forgotten at reboot, which makes it good for tests. NetworkManager or netplan stores settings in files. On a machine with NetworkManager:</p>
+<figure class="code"><pre><code>nmcli con show
+sudo nmcli con mod "Wired connection 1" ipv4.method manual \
+  ipv4.addresses 192.168.1.50/24 ipv4.gateway 192.168.1.1 ipv4.dns 1.1.1.1
+sudo nmcli con up "Wired connection 1"</code></pre></figure>
+<p>On a remote Ubuntu server use <code>sudo netplan try</code>. It goes back to the old settings after two minutes unless you confirm, so a mistake does not lock you out.</p>
+<h2>Troubleshoot from the bottom up</h2>
+<div class="table-wrap"><table><thead><tr><th>Step</th><th>Command</th><th>If it fails</th></tr></thead>
+<tbody><tr><td>Is the link up?</td><td><code>ip link</code></td><td>Cable, virtual switch or interface down</td></tr>
+<tr><td>Do I have an address?</td><td><code>ip addr</code></td><td>DHCP or configuration</td></tr>
+<tr><td>Can I reach the gateway?</td><td><code>ping -c3 192.168.1.1</code></td><td>Local network or wrong prefix</td></tr>
+<tr><td>Can I reach the internet?</td><td><code>ping -c3 1.1.1.1</code></td><td>Gateway or routing</td></tr>
+<tr><td>Do names work?</td><td><code>dig example.com</code></td><td>DNS</td></tr>
+<tr><td>Does the service answer?</td><td><code>nc -zv host 443</code></td><td>Service or firewall</td></tr></tbody></table></div>
+<p>Some hosts block ping, so a silent ping alone proves nothing. "Connection refused" means the machine answered but nothing listens on that port. A timeout usually points to a firewall or a wrong address.</p>
+<h2 id="l13-concepts">Key terms and facts</h2><ul><li><b>IPv4</b>: 4 numbers 0–255 (<code>192.168.1.10</code>). <b>CIDR</b> <code>/24</code> = netmask 255.255.255.0 = 254 hosts. <code>/16</code> = 65,534 hosts. <code>/32</code> = one host.</li><li><b>Private ranges</b>: <code>10.0.0.0/8</code>, <code>172.16.0.0/12</code>, <code>192.168.0.0/16</code>. <code>127.0.0.1</code> = localhost (this machine).</li><li><b>IPv6</b>: 128-bit, written in hex (<code>2001:db8::1</code>). <code>::1</code> = localhost. <code>fe80::</code> = link-local (auto).</li><li><b>Gateway</b>: the router that leads to other networks. <b>DNS server</b>: translates names.</li><li><b>Interface names (predictable)</b>: <code>enp0s3</code> (Ethernet), <code>wlp2s0</code> (Wi-Fi), <code>ens33</code>; <code>lo</code> = loopback; older <code>eth0</code>.</li><li><b>Non-persistent</b> (<code>ip</code> command) changes vanish at reboot. <b>Persistent</b> via NetworkManager (<code>nmcli</code>, RHEL/Ubuntu desktop) or <b>netplan</b> (Ubuntu server).</li><li><b>Name resolution order</b> (/etc/nsswitch.conf): <code>/etc/hosts</code> first, then DNS (<code>/etc/resolv.conf</code>, or systemd-resolved).</li><li><b>Ports</b>: 22 SSH • 80 HTTP • 443 HTTPS • 53 DNS • 25 SMTP • 3306 MySQL.</li></ul>
+</section>
+
+<section class="page" id="commands" data-title="Commands">
+<header class="page-head">
+<p class="where">Module 3: Operating Running Systems, lesson 13</p>
+<h1>Managing Networking: commands</h1>
+</header>
+<div id="l13-cmds"></div><div>
+<details class="topic command" open=""><summary><code>ip addr</code><span class="what">Show/set IP addresses</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">ip</span> a
+<span class="b">ip</span> <span class="f">-4</span> a              <span class="cm"># IPv4 only</span>
+<span class="b">ip</span> <span class="f">-br</span> a             <span class="cm"># brief table</span>
+<span class="su">sudo</span> <span class="b">ip</span> addr add 192.168.1.50/24 dev enp0s3   <span class="cm"># temporary</span>
+<span class="su">sudo</span> <span class="b">ip</span> addr del 192.168.1.50/24 dev enp0s3</code></pre></figure><div class="callout tip"><strong>Tip</strong>Old <code>ifconfig</code> is deprecated.</div></div></details>
+<details class="topic command" open=""><summary><code>ip link</code><span class="what">Interface up/down</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">ip</span> link
+<span class="su">sudo</span> <span class="b">ip</span> link set enp0s3 up
+<span class="su">sudo</span> <span class="b">ip</span> link set enp0s3 down</code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>ip route</code><span class="what">Routing table</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">ip</span> route
+<span class="b">ip</span> r get 8.8.8.8
+<span class="su">sudo</span> <span class="b">ip</span> route add default via 192.168.1.1
+<span class="su">sudo</span> <span class="b">ip</span> route add 10.5.0.0/16 via 192.168.1.254</code></pre></figure><div class="callout tip"><strong>Tip</strong><code>default via</code> = your gateway.</div></div></details>
+<details class="topic command" open=""><summary><code>nmcli</code><span class="what">NetworkManager CLI (persistent!)</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">nmcli</span> device status
+<span class="b">nmcli</span> connection show
+<span class="b">nmcli</span> con show enp0s3
+<span class="su">sudo</span> <span class="b">nmcli</span> con mod enp0s3 ipv4.method manual ipv4.addresses 192.168.1.50/24 ipv4.gateway 192.168.1.1 ipv4.dns 8.8.8.8
+<span class="su">sudo</span> <span class="b">nmcli</span> con mod enp0s3 ipv4.method auto     <span class="cm"># back to DHCP</span>
+<span class="su">sudo</span> <span class="b">nmcli</span> con up enp0s3                       <span class="cm"># apply</span>
+<span class="b">nmcli</span> device wifi list</code></pre></figure><div class="callout tip"><strong>Tip</strong>After <code>mod</code> you must <code>up</code> to apply.</div></div></details>
+<details class="topic command" open=""><summary><code>nmtui</code><span class="what">Text menu for NetworkManager</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="su">sudo</span> <span class="b">nmtui</span></code></pre></figure><div class="callout tip"><strong>Tip</strong>Easiest for beginners.</div></div></details>
+<details class="topic command" open=""><summary><code>hostnamectl</code><span class="what">Show/set hostname</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">hostnamectl</span>
+<span class="su">sudo</span> <span class="b">hostnamectl</span> set-hostname web01.example.com</code></pre></figure><div class="callout tip"><strong>Tip</strong>Stored in /etc/hostname.</div></div></details>
+<details class="topic command" open=""><summary><code>ping</code><span class="what">Test reachability</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">ping</span> <span class="f">-c</span> 4 8.8.8.8
+<span class="b">ping</span> <span class="f">-c</span> 4 google.com
+<span class="b">ping6</span> ::1</code></pre></figure><div class="callout tip"><strong>Tip</strong><code>-c</code> count, else runs forever. Ctrl+C stops.</div></div></details>
+<details class="topic command" open=""><summary><code>traceroute / tracepath</code><span class="what">Path to destination</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">traceroute</span> google.com
+<span class="b">tracepath</span> google.com</code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>ss</code><span class="what">Sockets / listening ports (modern netstat)</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">ss</span> <span class="f">-tulpn</span>          <span class="cm"># TCP UDP Listening Process Numeric</span>
+<span class="b">ss</span> <span class="f">-tn</span> state established
+<span class="b">ss</span> <span class="f">-tlnp</span> <span class="o">|</span> <span class="b">grep</span> :80</code></pre></figure><div class="callout tip"><strong>Tip</strong>Memory: <b>t u l p n</b> → "<b>tulpn</b>".</div></div></details>
+<details class="topic command" open=""><summary><code>dig / host / nslookup</code><span class="what">DNS lookups</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">dig</span> example.com
+<span class="b">dig</span> +short example.com
+<span class="b">dig</span> MX example.com
+<span class="b">dig</span> @8.8.8.8 example.com
+<span class="b">host</span> example.com
+<span class="b">nslookup</span> example.com</code></pre></figure><div class="callout tip"><strong>Tip</strong>If ping IP works but name fails → DNS problem.</div></div></details>
+<details class="topic command" open=""><summary><code>resolvectl</code><span class="what">systemd-resolved status</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">resolvectl</span> status
+<span class="b">resolvectl</span> query example.com</code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>curl / wget</code><span class="what">HTTP test / download</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">curl</span> <span class="f">-I</span> https://example.com     <span class="cm"># headers only</span>
+<span class="b">curl</span> <span class="f">-s</span> ifconfig.me             <span class="cm"># my public IP</span>
+<span class="b">curl</span> <span class="f">-O</span> https://site/file.zip
+<span class="b">wget</span> https://site/file.zip</code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>nc</code><span class="what">Test if a port is open</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">nc</span> <span class="f">-zv</span> server 22</code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>ip neigh</code><span class="what">ARP table (neighbours)</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">ip</span> neigh</code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>netplan</code><span class="what">Ubuntu network config</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="su">sudo</span> <span class="b">nano</span> /etc/netplan/01-netcfg.yaml
+<span class="su">sudo</span> <span class="b">netplan</span> try      <span class="cm"># safe test</span>
+<span class="su">sudo</span> <span class="b">netplan</span> apply</code></pre></figure><div class="callout tip"><strong>Tip</strong>YAML: indentation with spaces only!</div></div></details>
+</div>
+<h2>Static IP with netplan (Ubuntu)</h2>
+<figure class="code"><figcaption><span>Static IP with netplan (Ubuntu)</span></figcaption><pre><code>network:
+  version: 2
+  ethernets:
+    enp0s3:
+      dhcp4: no
+      addresses: [192.168.1.50/24]
+      routes:
+        - to: default
+          via: 192.168.1.1
+      nameservers:
+        addresses: [8.8.8.8, 1.1.1.1]</code></pre></figure>
+<h2>/etc/hosts</h2>
+<figure class="code"><figcaption><span>/etc/hosts</span></figcaption><pre><code>127.0.0.1   localhost
+192.168.1.20 db01.example.com db01   <span class="cm"># IP  FQDN  alias</span></code></pre></figure>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Module 3: Operating Running Systems, lesson 13</p>
+<h1>Managing Networking: practice</h1>
+<p class="lead">Try each task in a virtual machine first. Then open the solution.</p>
+</header>
+<h2>Tasks</h2>
+<ol class="numbered tasks">
+<li><p>List every TCP port your machine listens on, with the program behind each.</p>
+<details class="answer-box"><summary>Show a solution</summary><p><code>sudo ss -tlnp</code>. An address of 127.0.0.1 means only the machine itself can connect, while 0.0.0.0 means every interface.</p></details></li>
+<li><p><code>ping 1.1.1.1</code> works and <code>ping example.com</code> fails. What is broken and what do you check?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>DNS. Check <code>resolvectl status</code> or <code>/etc/resolv.conf</code>, then ask a server directly with <code>dig @1.1.1.1 example.com</code>.</p></details></li>
+</ol>
+<h2 id="l13-use">Where you will use this</h2>
+<ul><li>"Internet is down" checklist: <code>ip a</code> (have IP?) → <code>ip r</code> (gateway?) → <code>ping 192.168.1.1</code> → <code>ping 8.8.8.8</code> (internet?) → <code>ping google.com</code> (DNS?).</li><li>Which program owns port 80? <code>sudo ss -tulpn | grep :80</code>.</li><li>Give a server a fixed IP permanently: <code>nmcli con mod ... ipv4.method manual ...</code> then <code>nmcli con up</code>.</li><li>Quick name override for testing: add a line in <code>/etc/hosts</code>.</li><li>Is the remote database port reachable? <code>nc -zv db01 5432</code>.</li></ul>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Module 3: Operating Running Systems, lesson 13</p>
+<h1>Managing Networking: quick revision</h1>
+</header>
+<div class="callout memory" id="l13-mem"><strong>Memory tricks</strong><ul><li><b>Troubleshooting ladder (bottom-up)</b>: link → IP → gateway → internet IP → DNS name → port/service.</li><li><code>ip</code> = <b>a</b>ddress, <b>l</b>ink, <b>r</b>oute (<code>ip a</code>, <code>ip l</code>, <code>ip r</code>).</li><li><code>ss -tulpn</code> — <b>T</b>CP <b>U</b>DP <b>L</b>istening <b>P</b>rocess <b>N</b>umeric.</li><li><code>ip</code> changes = temporary. <code>nmcli</code>/netplan = permanent.</li></ul></div>
+<div class="callout trap"><strong>Common mistakes</strong><ul><li>Changing IP over SSH and cutting yourself off. Use console, or <code>netplan try</code>.</li><li>Editing /etc/resolv.conf directly when NetworkManager/systemd-resolved overwrites it.</li><li>Forgetting <code>nmcli con up</code> after <code>con mod</code>.</li><li>Using <code>ifconfig</code>/<code>netstat</code> — not installed on modern minimal systems.</li></ul></div>
+<h2 id="l13-quiz">Self-check</h2>
+<details class="qa"><summary>How many usable hosts in a /24?</summary><div class="inside">254</div></details>
+<details class="qa"><summary>Command to list listening ports with process?</summary><div class="inside"><code>ss -tulpn</code></div></details>
+<details class="qa"><summary>Are <code>ip addr add</code> changes permanent?</summary><div class="inside">No — lost at reboot. Use nmcli/netplan.</div></details>
+<details class="qa"><summary>Which file is read first for name lookups?</summary><div class="inside"><code>/etc/hosts</code> (per nsswitch.conf), then DNS.</div></details>
+<details class="qa"><summary>Test only DNS?</summary><div class="inside"><code>dig example.com</code> / <code>host example.com</code></div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="../recall.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

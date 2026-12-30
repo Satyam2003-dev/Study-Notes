@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>2. Architecture | Kubernetes simulation lab</title>
+<link rel="stylesheet" href="../../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../../shared/common.js"></script>
+</head>
+<body class="wide">
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Cluster aur Pods</p>
+<h1>Architecture: study notes</h1>
+</header>
+<div class="table-wrap"><table><thead><tr><th>Part</th><th>Kaam</th><th>Band ho jaye to</th></tr></thead>
+<tbody><tr><td>kube-apiserver</td><td>Har request ka ek hi darwaza</td><td>Naye changes ruk jate hain, chalte Pods chalte rehte hain</td></tr>
+<tr><td>etcd</td><td>Poore cluster ki yaaddasht</td><td>Cluster apna state kho sakta hai, isliye backup zaroori</td></tr>
+<tr><td>scheduler</td><td>Naye Pod ke liye node chunta hai</td><td>Naye Pods <code>Pending</code> rehte hain</td></tr>
+<tr><td>controller-manager</td><td>Desired aur actual ko milata hai</td><td>Toote Pods wapas nahi bante</td></tr>
+<tr><td>kubelet</td><td>Node par containers chalata hai</td><td>Node <code>NotReady</code> ho jata hai</td></tr>
+<tr><td>kube-proxy</td><td>Service ka traffic rasta</td><td>Us node par naye Service badlav nahi pahunchte</td></tr></tbody></table></div>
+<p>Yaad rakho: components aapas mein seedhe baat nahi karte. Sab API server ke through dekhte aur likhte hain, aur sirf API server etcd se baat karta hai.</p>
+<p>etcd ko majority chahiye. 3 members mein 1 ka failure chalta hai, 5 mein 2 ka. 4 members se koi fayda nahi, kyunki tab bhi sirf 1 ka failure chalta hai.</p>
+<h2>Khud socho</h2>
+<ol class="numbered tasks">
+<li><p><code>kubectl apply</code> ke baad Pod <code>Pending</code> par atka hai. Kaun se part par shak karoge?</p>
+<details class="answer-box"><summary>Jawab dekho</summary><p>Scheduler par, ya uske liye jagah nahi mil rahi. <code>kubectl describe pod</code> ke Events mein wajah likhi hoti hai.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="architecture" data-title="Simulation">
+<header class="page-head">
+<p class="where">Cluster aur Pods</p>
+<h1>Architecture: cluster ke andar kaun kya karta hai</h1>
+</header>
+<div class="grid"><div class="card"><h3>Ek line mein</h3><p>Control plane faisle karta hai, worker nodes kaam karte hain, aur sab API server ke through baat karte hain.</p></div><div class="card"><h3>Roz ki zindagi mein</h3><p>Restaurant: manager (API server) order leta hai, register (etcd) mein likhta hai, head chef (scheduler) batata hai kaun sa chef banayega, chef (kubelet) khana banata hai.</p></div><div class="card"><h3>Kyun zaroori</h3><p>Error aaye to pata hona chahiye kis component ka kaam atka hai. Debugging yahin se shuru hoti hai.</p></div></div>
+<p>Chaar scenes: (1) ek Deployment banane ka poora safar, (2) node mar jaye to kya hota hai, (3) har request ke 5 gate, (4) etcd ke andar leader aur quorum. Har scene mein <b>Auto-play</b>, <b>Pichla/Agla</b> ya neeche ke step buttons se kahin bhi jao. Terminal box mein us step ka asli command output dikhta hai.</p>
+<div id="arch-scenes"></div>
+<h2>Components ek nazar mein</h2>
+<div class="table-wrap"><table><tbody><tr><th>Component</th><th>Kahan</th><th>Kaam</th><th>Port</th></tr>
+  <tr><td>kube-apiserver</td><td>Control plane</td><td>Sabka darwaza; authn/authz/admission; etcd se akela baat karta hai</td><td>6443</td></tr>
+  <tr><td>etcd</td><td>Control plane</td><td>Distributed key-value store, Raft consensus</td><td>2379 (client), 2380 (peer)</td></tr>
+  <tr><td>kube-scheduler</td><td>Control plane</td><td>Pod ko node: Filter + Score + Bind</td><td>10259</td></tr>
+  <tr><td>kube-controller-manager</td><td>Control plane</td><td>Deployment, ReplicaSet, Node, Job, EndpointSlice... controllers</td><td>10257</td></tr>
+  <tr><td>cloud-controller-manager</td><td>Control plane (cloud)</td><td>Cloud LB, node lifecycle, routes</td><td>-</td></tr>
+  <tr><td>kubelet</td><td>Har node</td><td>Pod ko chalana, probes, status report, Lease heartbeat</td><td>10250</td></tr>
+  <tr><td>kube-proxy</td><td>Har node</td><td>Service ke iptables/IPVS rules</td><td>10256 (health)</td></tr>
+  <tr><td>Container runtime</td><td>Har node</td><td>containerd / CRI-O; CRI se kubelet ke order par containers</td><td>-</td></tr>
+  <tr><td>CoreDNS</td><td>Cluster add-on (Pods)</td><td>Cluster DNS</td><td>53</td></tr>
+</tbody></table></div>
+<div class="callout memory"><strong>Ek rule jo sab kuch samjha deta hai</strong><div>Koi component doosre ko seedha command nahi deta. Sab sirf <b>API server mein state likhte aur padhte (watch) hain</b>. Isiliye system loosely-coupled hai aur ek component mare to baaki chalte rehte hain.</div></div>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../../shared/study.js"></script>
+<script src="../engine.js"></script>
+<script src="../scenes.js"></script>
+<script src="../glossary.js"></script>
+<script src="../mount.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

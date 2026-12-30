@@ -1,0 +1,52 @@
+/* The labs in this topic. Page layout, buttons, cards and tables come from shared/library.css. */
+.spread{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;margin:8px 0}
+.title{display:block;margin:6px 0 4px;font-size:1.05rem}
+.metric{font-size:1.7rem;font-weight:700;line-height:1.2}
+.hide{display:none!important}
+.goodtxt{color:var(--ok)}.warntxt{color:var(--warn)}.danger{color:var(--bad)}
+.analogy{color:var(--soft)}
+p.muted{font-size:.93rem}
+.card .grid{margin:8px 0}
+.diagram{display:block;width:100%;height:auto}
+.svg-node{cursor:pointer}
+.svg-node rect{fill:var(--raised);stroke:var(--line);stroke-width:1.5}
+.svg-node text{fill:var(--ink);font-size:12.5px;font-weight:600;pointer-events:none}
+.svg-node:hover rect:first-child,.svg-node.selected rect:first-child{stroke:var(--accent);stroke-width:2.5;fill:var(--accent-bg)}
+.svg-arrow{fill:none;stroke:var(--accent);stroke-width:2;stroke-dasharray:6 6;animation:dash 1.4s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-24}}
+.flowlight{animation:pulse 1s ease-in-out infinite alternate}
+@keyframes pulse{to{opacity:.45}}
+.layer{border-radius:6px;padding:12px;margin-top:10px;font-weight:600;background:var(--accent-bg);color:var(--accent)}
+.layer.whole{grid-column:1/-1;background:var(--code-bg)!important;color:var(--code-ink)}
+#vmDiagram,#containerDiagram,.pipeline{text-align:center}
+#containerDiagram .layer:not(.whole){background:var(--ok-bg);color:var(--ok)}
+#vmDiagram,#containerDiagram{grid-template-columns:repeat(3,minmax(0,1fr))}
+.toggle{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:6px;overflow:hidden;margin:6px 0}
+.toggle button{font:600 .92rem var(--sans);min-height:40px;padding:8px 16px;border:0;background:var(--raised);color:var(--ink);cursor:pointer}
+.toggle button.active{background:var(--accent);color:var(--on-accent)}
+.flowstep{font:.92rem/1.4 var(--sans);text-align:left;padding:12px;border:1px solid var(--line);border-radius:6px;background:var(--raised);color:var(--ink);cursor:pointer}
+.flowstep.active{border-color:var(--accent);background:var(--accent-bg)}
+textarea{width:100%;min-height:330px;font:.86rem/1.55 var(--mono);resize:vertical}
+.slider,#cheatSearch{width:100%}
+.chartbox{height:250px;position:relative}
+.mini-bars{height:160px;display:flex;align-items:end;gap:12px;padding:22px 8px 0;margin-bottom:28px;border-bottom:1px solid var(--line)}
+.mini-bar{flex:1;position:relative;border-radius:4px 4px 0 0;background:var(--accent)}
+.mini-bar b{position:absolute;top:-22px;inset-inline:0;text-align:center;font-size:.8rem}
+.mini-bar span{position:absolute;bottom:-24px;inset-inline:-8px;text-align:center;font-size:.8rem;color:var(--soft)}
+.track,.track+*{min-width:0}
+.track{height:8px;width:160px;border-radius:4px;background:var(--line);overflow:hidden}
+.fill{height:100%;background:var(--accent);transition:width .25s}
+.traffic{height:12px;border-radius:6px;background:var(--line);overflow:hidden}.traffic div{height:100%}
+.pod{text-align:center;display:grid;padding:10px}
+#replicaPods{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pipeline{grid-template-columns:repeat(5,minmax(0,1fr))}
+.pipeline>*{transition:background .2s,border-color .2s;padding:12px 6px}
+.pipeline .active{border-color:var(--accent);background:var(--accent-bg)}
+.quiz-option{display:block;width:100%;text-align:left;font:inherit;color:inherit;margin:8px 0;padding:12px 14px;border:1px solid var(--line);border-radius:6px;background:var(--raised);cursor:pointer}
+.quiz-option:hover:not(:disabled){border-color:var(--accent)}
+.quiz-option.correct{border-color:var(--ok);background:var(--ok-bg)}.quiz-option.wrong{border-color:var(--bad);background:var(--bad-bg)}
+#quizQuestion{font-size:1.15rem;font-weight:700;margin:16px 0 10px}
+.toasts{position:fixed;right:16px;bottom:16px;z-index:60;display:grid;gap:8px}
+.toast{background:var(--code-bg);color:var(--code-ink);padding:11px 15px;border-radius:6px;box-shadow:0 8px 24px #0005;max-width:350px;font-size:.92rem}
+#cheatList .code{margin:0}
+@media(max-width:620px){.pipeline{grid-template-columns:repeat(2,minmax(0,1fr))}#vmDiagram,#containerDiagram{grid-template-columns:1fr}}

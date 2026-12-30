@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>Lesson 9: Cloud Financial Management &amp; Efficiency | AWS SAA-C03 full notes</title>
+<link rel="stylesheet" href="../../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="l9" data-title="Study notes">
+<header class="page-head">
+<p class="where">Module 5: Design Cost-Optimized Architectures (20% of the exam)</p>
+<h1>Lesson 9: Cloud Financial Management &amp; Efficiency</h1>
+<p class="lead">Cost Optimization principles <b>1: Implement cloud financial management</b>, <b>2: Adopt a consumption model</b>, <b>3: Measure overall efficiency</b> (incl. data-transfer costs).</p>
+</header>
+<div class="card"><h3>Goals</h3><ul><li>Explain CapEx vs OpEx, Pay-as-you-go, save-when-you-commit, pay-less-by-using-more.</li><li>Choose commitment options (Reservations vs EC2 vs Compute Savings Plans).</li><li>Scale-to-zero designs, lifecycle cost controls, and data-transfer pricing rules.</li></ul></div>
+
+<details class="topic" open=""><summary><span class="no">9.1</span><span>Implement cloud financial management — Part 1</span><span class="time">6m</span></summary>
+<div class="inside">
+<div class="callout key"><strong>Key idea</strong><div><b>Principle:</b> invest in <b>Cloud Financial Management</b> to achieve financial success and realise business value faster. The org must <b>dedicate time &amp; resources</b> to build this capability (knowledge, programs, resources, processes) — like security or operations. <b>Cost optimization is NOT a project — it's ongoing, forever.</b></div></div>
+<h3>3 pricing ideas</h3>
+<div class="table-wrap"><table><tbody><tr><th>Concept</th><th>Meaning</th></tr>
+<tr><td><b>Pay as you go</b></td><td>Add/remove resources as business changes; stop forecasting; provisioning is fast so don't over-provision.</td></tr>
+<tr><td><b>Save when you commit</b></td><td><b>Reservations / Savings Plans</b> for <b>1 or 3 years</b> → discount; blurs CapEx/OpEx line.</td></tr>
+<tr><td><b>Pay less by using more</b></td><td><b>Volume/tiered pricing</b> (mainly <b>storage &amp; network traffic</b>); aggregate across accounts via <b>AWS Organizations</b>.</td></tr></tbody></table></div>
+<h3>CapEx vs OpEx</h3>
+<div class="table-wrap"><table><tbody><tr><th>CapEx</th><th>OpEx</th></tr>
+<tr><td>Pay <b>upfront</b>; own it; maintenance contracts; <b>amortise</b> over time; <b>predictable, easily budgeted</b></td><td><b>Subscription / pay-as-you-go</b>; cost rises/falls with resources; <b>variable and less predictable</b> (finance teams must understand it); ops work itself also costs.</td></tr></tbody></table></div>
+<h3>Tools</h3>
+<ul><li><b>Cost Explorer</b>: view current &amp; historical charges; <b>forecast up to 12 months</b> from history.</li>
+<li><b>AWS Budgets</b>: thresholds; can use <b>machine learning</b> so the monthly budget adjusts to past spend.</li></ul>
+</div></details>
+
+<details class="topic" open=""><summary><span class="no">9.2</span><span>Implement cloud financial management — Part 2 (strategy &amp; culture)</span><span class="time">5m</span></summary>
+<div class="inside">
+<p>No services here — <b>six elements of a CFM strategy</b>:</p>
+<ol class="numbered">
+<li><b>Functional ownership</b> — <b>executive ownership</b> down; defined behaviours, tasks, processes.</li>
+<li><b>Finance + Technology partnership</b> — finance people reading AWS bills need cloud-economics literacy; <b>all</b> tech disciplines (ops, security, networking) must understand pricing.</li>
+<li><b>Budgets &amp; forecasts</b> — <b>no sticker shock</b>; many eyes on Cost Explorer / billing dashboard spot spikes and drill down.</li>
+<li><b>Cost-aware processes</b> — in provisioning <i>and</i> change management (deployments, data movement also cost money — predict it).</li>
+<li><b>Cost-aware culture</b> — whatever works: e.g. <b>gamify &amp; reward</b> cost efficiency, small bonuses for big savings.</li>
+<li><b>Quantify business value delivered through cost optimisation</b> — easy if attribution is correct.</li></ol>
+<div class="callout memory"><strong>Memory hook</strong><div><b>Hook:</b> <b>O-P-B-P-C-Q</b> = Owner, Partnership, Budgets, Processes, Culture, Quantify.</div></div>
+</div></details>
+
+<details class="topic" open=""><summary><span class="no">9.3</span><span>Implement cloud financial management — Part 3 (service-level cost optimisation)</span><span class="time">5m</span></summary>
+<div class="inside">
+<div class="table-wrap"><table><tbody><tr><th>Domain</th><th>Optimised for…</th><th>Services</th></tr>
+<tr><td rowspan="3"><b>Storage</b></td><td>Low/zero <b>access cost</b></td><td>EBS, EFS, FSx</td></tr>
+<tr><td>Low <b>ongoing storage cost</b></td><td>S3, Glacier</td></tr>
+<tr><td><b>Elasticity</b> (lower TCO via less ops)</td><td>EFS, S3</td></tr>
+<tr><td rowspan="2"><b>Compute</b></td><td><b>Predictable</b> usage (1/3-yr commitment)</td><td>Reservations, Compute Savings Plans, EC2 Instance Savings Plans</td></tr>
+<tr><td><b>Temporary</b> / flexibility</td><td><b>On-Demand</b>, <b>Spot</b> (if workload tolerates)</td></tr>
+<tr><td rowspan="3"><b>Database</b></td><td>Predictable</td><td>RDS Reservations, DynamoDB reserved capacity, Redshift Reserved Nodes</td></tr>
+<tr><td>Temporary</td><td>DynamoDB On-Demand, <b>Aurora Serverless</b>, Redshift Concurrency Scaling</td></tr>
+<tr><td>Storage elasticity</td><td>DynamoDB, Redshift Spectrum</td></tr>
+<tr><td><b>Network</b></td><td>Same-Region: keep traffic in <b>same AZ</b>, use <b>IGW instead of NAT</b>, <b>VPC peering</b>. Cross-Region: peering or <b>Transit Gateway</b> (slightly higher cost). On-prem: <b>Direct Connect</b>, <b>Storage Gateway</b>.</td><td>—</td></tr></tbody></table></div>
+</div></details>
+
+<details class="topic" open=""><summary><span class="no">9.4</span><span>Question Breakdown 1 — which commitment?</span><span class="time">4m</span></summary>
+<div class="inside">
+<div class="card"><h3>Question breakdown</h3><p><b>Scenario:</b> Migration goals: <b>evolve technology</b>, start with familiar tech, <b>reduce KTLO</b>; <b>agility is #1</b>, cost optimisation #2.</p>
+<div class="table-wrap"><table><tbody><tr><th>Option</th><th>Verdict</th><th>Why</th></tr>
+<tr><td>A. 1-year EC2 Reservation</td><td>❌</td><td>Locked to one instance type → no agility.</td></tr>
+<tr><td>B. 3-year EC2 Reservation</td><td>❌</td><td>Up to ~<b>75%</b> off (all upfront) but worst for agility.</td></tr>
+<tr><td>C. 1-year <b>EC2 Instance</b> Savings Plan</td><td>❌ (better)</td><td>Covers an <b>instance family</b>, not a single type — but still EC2 only.</td></tr>
+<tr><td><b>D. 1-year <b>Compute</b> Savings Plan</b></td><td>✅</td><td>Applies to <b>EC2, Fargate and Lambda</b> → switch families <u>and</u> services (EC2 → containers → Lambda) and keep the discount.</td></tr></tbody></table></div></div>
+<div class="callout memory"><strong>Memory hook</strong><div><b>Flexibility ladder:</b> Reservation (one type) &lt; EC2 Instance Savings Plan (family) &lt; <b>Compute Savings Plan</b> (any EC2 + Fargate + Lambda).</div></div>
+</div></details>
+
+<details class="topic" open=""><summary><span class="no">9.5</span><span>Adopt a consumption model — Part 1 (plan &amp; provision)</span><span class="time">5m</span></summary>
+<div class="inside">
+<div class="callout key"><strong>Key idea</strong><div><b>Principle:</b> Pay only for what you consume; scale usage up/down with business need. e.g. dev/test used 8 h/day on weekdays → stop when idle for savings of <b>up to ~75%</b>. <b>Treat servers like crops (harvested), not pets/family.</b></div></div>
+<h3>Workload lifecycle with cost in mind</h3>
+<p><b>① PLAN</b> — business + technical requirements, infrastructure, implementation plan, timelines, and <b>cost estimates</b>: <b>AWS Budgets</b> (forecast up to 12 months), <b>Cost Explorer</b> (past + future), <b>Pricing Calculator</b> (new services). Plan <b>partial/full shutdown</b> after hours/weekends/holidays; design to <b>scale to zero</b>.</p>
+<p><b>② PROVISION</b> — order of operations, prerequisites, automation tech, validation/testing and <b>proactive cost controls</b>:</p>
+<ul><li><b>AWS Budgets actions</b> on breach: apply stricter <b>IAM policy</b>, attach an <b>SCP</b> to org root/OU, or <b>stop EC2/RDS</b> instances.</li>
+<li><b>Auto Scaling max values</b> cap spend for EC2, <b>Spot Fleets</b>, ECS, DynamoDB, Aurora read replicas.</li></ul>
+</div></details>
+
+<details class="topic" open=""><summary><span class="no">9.6</span><span>Adopt a consumption model — Part 2 (adjust &amp; destroy)</span><span class="time">7m</span></summary>
+<div class="inside">
+<p><b>③ ADJUST</b> — vertical/horizontal scaling; swap technology/service; fix missed requirements. Use <b>concurrency limits</b> to control cost:</p>
+<ul><li><b>AWS WAF rate-based rule</b>: static ceiling of requests (on CloudFront, ALB, API Gateway) → protects backend &amp; cost.</li>
+<li><b>Lambda reserved concurrency</b> limits: prevents runaway cost (e.g. <b>DDoS</b> triggering invocations).</li>
+<li><b>API Gateway throttling</b>: per <b>method</b> and per <b>client/IP</b> (requests/sec).</li></ul>
+<p><b>④ DESTROY</b> — plan decommissioning <b>from the planning stage</b>: what/when, end-of-life thresholds, partial decommission options, <b>data to back up first</b>. Tools: <b>CDK, CLI/shell/PowerShell, CloudFormation, SDKs</b>.</p>
+<ol class="numbered"><li><b>Back up first</b> (e.g. RDS snapshot).</li><li>Remove from the <b>front end backwards</b>: delete <b>ALB</b> first (no traffic can reach app).</li><li>Destroy <b>Auto Scaling group</b>.</li><li>Decide on DB: keep, drop Multi-AZ → single-AZ, or <b>Aurora Serverless → 0 ACUs</b>.</li></ol>
+<p><i>Partial option:</i> keep ALB (cheap), scale app to 0–1, shrink RDS.</p>
+</div></details>
+
+<details class="topic" open=""><summary><span class="no">9.7</span><span>Question Breakdown 2 — scale to zero (select three)</span><span class="time">5m</span></summary>
+<div class="inside">
+<div class="card"><h3>Question breakdown</h3><p><b>Scenario:</b> Non-prod multi-tier app must <b>automatically scale to zero</b> when not in use (after hours, weekends, holidays). Tiers: web proxy, app runtime, database. Pick three.</p>
+<div class="table-wrap"><table><tbody><tr><th>Option</th><th>Verdict</th><th>Why</th></tr>
+<tr><td>A. Application Load Balancer</td><td>❌</td><td><b>Minimum hourly cost</b> even with zero traffic.</td></tr>
+<tr><td><b>B. EC2 + nginx in an Auto Scaling group</b></td><td>✅</td><td>ASG minimum can be <b>0</b>.</td></tr>
+<tr><td>C. App on a single EC2 deployed via Jenkins</td><td>❌</td><td>Manual single instance; no managed scale-to-zero.</td></tr>
+<tr><td><b>D. App on EC2 in an Auto Scaling group (baked AMI)</b></td><td>✅</td><td>ASG min = 0.</td></tr>
+<tr><td>E. RDS instance</td><td>❌</td><td>No automatic scale to zero (manual stop only, auto-restarts after ~7 days).</td></tr>
+<tr><td><b>F. Aurora Serverless</b></td><td>✅</td><td>Pause/drop ACUs to <b>0</b> after idle time.</td></tr></tbody></table></div></div>
+</div></details>
+
+<details class="topic" open=""><summary><span class="no">9.8</span><span>Measure overall efficiency — Part 1</span><span class="time">3m</span></summary>
+<div class="inside">
+<div class="callout key"><strong>Key idea</strong><div><b>Principle:</b> <b>Measure the business output of the workload and the costs associated with delivering it</b>; use it to find gains from increasing output, adding functionality, or reducing cost (cutting cost doesn't always raise output). Not CPU/latency — think <b>revenue per resource/transaction</b>.</div></div>
+<ol class="numbered"><li>Size initially (e.g. <b>C4</b> family).</li><li>Performance test → baseline → compute revenue per instance type.</li><li><b>AWS Compute Optimizer</b> recommends if over/under-provisioned.</li><li>Try <b>C7g</b> (<b>g = Graviton</b>, ARM) — may need recompile/redeploy.</li><li>Re-test, resize again → pick best <b>revenue per transaction/resource</b>.</li></ol>
+</div></details>
+
+<details class="topic" open=""><summary><span class="no">9.9</span><span>Measure overall efficiency — Part 2 (data transfer costs)</span><span class="time">6m</span></summary>
+<div class="inside">
+<div class="callout key"><strong>Key idea</strong><div>Data transfer is among the hardest costs to estimate and causes bill spikes.</div></div>
+<div class="table-wrap"><table><tbody><tr><th>Path</th><th>Cost rule</th></tr>
+<tr><td><b>Same AZ</b> in a VPC (private IP / private DNS / public DNS)</td><td><b>Free</b> — <i>as long as you don't use the destination's public IP</i></td></tr>
+<tr><td>Same-AZ via <b>VPC peering</b> / <b>Transit Gateway</b></td><td><b>Free</b> (same caveat)</td></tr>
+<tr><td>Via <b>Internet Gateway</b></td><td><b>Inbound is free</b>; charged on the <b>source</b> instance</td></tr>
+<tr><td><b>VPC peering</b> across AZs</td><td>Charged on <b>both sides</b> of the peering (source ENI when crossing AZs)</td></tr>
+<tr><td><b>Transit Gateway</b></td><td>Charged <b>once</b> for traffic through the TGW (not per attachment); source ENI may also be charged</td></tr>
+<tr><td>VPC → S3 / DynamoDB (same Region)</td><td>Mostly <b>free</b>; via <b>NAT gateway</b> → always charged, significant. ➜ Use a <b>Gateway VPC endpoint</b> to make it free.</td></tr>
+<tr><td><b>Cross-Region</b> outbound</td><td>Charged from the <b>source Region</b></td></tr>
+<tr><td><b>Internet outbound</b></td><td>Significant (plus NAT fees if via NAT)</td></tr>
+<tr><td><b>Site-to-Site VPN</b> (hybrid)</td><td>Inbound free; outbound charged at the virtual private gateway at <b>internet outbound rates</b></td></tr>
+<tr><td><b>Direct Connect</b></td><td>Inbound free; outbound similar to <b>cross-Region rates</b> (much cheaper than VPN)</td></tr></tbody></table></div>
+<div class="callout memory"><strong>Memory hook</strong><div><b>Hook:</b> "<b>Inbound is free; outbound is the toll.</b>" Same AZ + private path = free.</div></div>
+</div></details>
+
+<details class="topic" open=""><summary><span class="no">9.10</span><span>Question Breakdown 3 — memory metrics for right-sizing</span><span class="time">4m</span></summary>
+<div class="inside">
+<div class="card"><h3>Question breakdown</h3><p><b>Scenario:</b> Memory-bound app; baseline tests must include <b>OS memory usage</b> to choose a cost-efficient instance size.</p>
+<div class="table-wrap"><table><tbody><tr><th>Option</th><th>Verdict</th><th>Why</th></tr>
+<tr><td>A. Default EC2 CloudWatch metrics</td><td>❌</td><td>Come from the <b>hypervisor/host</b>; no visibility inside the guest OS → no memory.</td></tr>
+<tr><td>B. Detailed monitoring</td><td>❌</td><td>Only changes polling 5 min → 1 min; same metrics.</td></tr>
+<tr><td><b>C. Install/configure the <b>CloudWatch agent</b></b></td><td>✅</td><td>Collects memory (and more) with polling as low as ~1 s.</td></tr>
+<tr><td>D. CloudWatch <i>Logs</i> agent</td><td>❌</td><td>Legacy; logs only, no numeric metrics. The new agent replaces it.</td></tr></tbody></table></div></div>
+</div></details>
+
+<h2>Quick recall</h2>
+<details class="qa"><summary>Is cost optimisation a project?</summary><div class="inside">No — it's ongoing and never ends.</div></details>
+<details class="qa"><summary>CapEx vs OpEx?</summary><div class="inside">CapEx = upfront, predictable, amortised. OpEx = pay-as-you-go, variable.</div></details>
+<details class="qa"><summary>Cost Explorer forecast range?</summary><div class="inside">Up to 12 months ahead.</div></details>
+<details class="qa"><summary>Where do volume discounts apply mostly?</summary><div class="inside">Storage and network traffic; combine across accounts with Organizations.</div></details>
+<details class="qa"><summary>Most flexible commitment?</summary><div class="inside">Compute Savings Plan (EC2, Fargate, Lambda).</div></details>
+<details class="qa"><summary>Max saving with 3-year all-upfront EC2 RI?</summary><div class="inside">~75% vs On-Demand.</div></details>
+<details class="qa"><summary>Budgets actions on breach?</summary><div class="inside">Apply IAM policy/SCP or stop EC2/RDS instances.</div></details>
+<details class="qa"><summary>What can scale to zero?</summary><div class="inside">ASG (min 0), Aurora Serverless (0 ACU). Not ALB (min cost) or RDS.</div></details>
+<details class="qa"><summary>Destroy order for 3-tier?</summary><div class="inside">Backup → ALB → ASG → DB decision.</div></details>
+<details class="qa"><summary>Free data-transfer rule?</summary><div class="inside">Inbound free; same AZ (no public IP) free; S3/DynamoDB via gateway endpoint free.</div></details>
+<details class="qa"><summary>Why do NAT gateways bite?</summary><div class="inside">Per-GB processing charges on S3/internet traffic — use gateway endpoints.</div></details>
+<details class="qa"><summary>How get memory metrics on EC2?</summary><div class="inside">CloudWatch agent (not default or detailed monitoring).</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>12. Cheat sheet | Kubernetes simulation lab</title>
+<link rel="stylesheet" href="../../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../../shared/common.js"></script>
+</head>
+<body class="wide">
+<main>
+<section class="page" id="cheatsheet" data-title="12. Cheat sheet">
+<header class="page-head">
+<p class="where">Revise</p>
+<h1>Cheat sheet: ek jagah sab kuch</h1>
+<p class="lead">Yeh page print ya screenshot karke rakh sakte ho.</p>
+</header>
+<h2>YAML ka dhancha (har object)</h2>
+<figure class="code"><pre><code>apiVersion: apps/v1          <span class="cm"># 1. kaun sa API group/version</span>
+kind: Deployment             <span class="cm"># 2. kya banana hai</span>
+metadata:                    <span class="cm"># 3. pehchan</span>
+name: web
+namespace: default
+labels: {app: web}         <span class="cm"># dhoondne/jodne ke liye</span>
+annotations: {note: "info, filter ke liye nahi"}
+spec:                        <span class="cm"># 4. DESIRED state (tum likhte ho)</span>
+replicas: 3
+selector: {matchLabels: {app: web}}     <span class="cm"># Pods kaun se mere hain</span>
+template:                               <span class="cm"># Pod ka blueprint</span>
+  metadata: {labels: {app: web}}        <span class="cm"># selector se match zaroori</span>
+  spec:
+    containers:
+    - {name: app, image: "nginx:1.27", ports: [{containerPort: 80}]}
+<span class="cm"># status:  5. ACTUAL state (Kubernetes likhta hai, tum nahi)</span></code></pre></figure>
+
+<h2>kubectl: roz ke commands</h2>
+<div class="grid">
+  <div class="card"><h3>Dekho</h3><figure class="code"><pre><code>kubectl get pods -o wide -A
+kubectl get deploy,svc,ing
+kubectl describe pod X       <span class="cm"># Events yahin!</span>
+kubectl logs X [-c ctr] [-f] [--previous]
+kubectl get events --sort-by=.lastTimestamp
+kubectl top pods / nodes
+kubectl explain pod.spec.containers</code></pre></figure></div>
+  <div class="card"><h3>Banao / badlo</h3><figure class="code"><pre><code>kubectl apply -f file.yaml
+kubectl create deploy web --image=nginx
+kubectl scale deploy web --replicas=5
+kubectl set image deploy/web app=nginx:1.28
+kubectl edit deploy web
+kubectl delete -f file.yaml
+kubectl label pod X env=prod
+kubectl apply -f x.yaml --dry-run=server</code></pre></figure></div>
+  <div class="card"><h3>Andar ghuso / test karo</h3><figure class="code"><pre><code>kubectl exec -it X -- sh
+kubectl port-forward svc/web 8080:80
+kubectl run tmp --rm -it --image=busybox -- sh
+kubectl cp X:/path ./local
+kubectl auth can-i create deploy --as ravi</code></pre></figure></div>
+  <div class="card"><h3>Context / namespace</h3><figure class="code"><pre><code>kubectl config get-contexts
+kubectl config use-context NAME
+kubectl config set-context --current --namespace=prod
+kubectl get pods -n prod
+kubectl api-resources
+kubectl cordon|drain|uncordon NODE</code></pre></figure></div>
+</div>
+
+<h2>Debug ka rasta (8 step)</h2>
+<div class="card"><ol style="margin:0;padding-left:20px"><li><code>kubectl get pods</code>: STATUS kya hai? (Failure lab dekho)</li><li><code>kubectl describe pod X</code>: neeche <b>Events</b> padho</li><li><code>kubectl logs X --previous</code>: crash se pehle ka log</li><li><code>kubectl get events</code>: namespace ka poora kahani-kram</li><li><code>kubectl exec -it X -- sh</code>: andar se curl/nslookup</li><li><code>kubectl get endpointslices</code>: Service ko Pods mile?</li><li><code>kubectl describe node</code>: node pressure, allocatable, taints</li><li><code>kubectl get pod X -o yaml</code>: asli spec + status</li></ol></div>
+
+<h2>Defaults aur numbers jo yaad rakhne chahiye</h2>
+<div class="table-wrap"><table><tbody><tr><th>Cheez</th><th>Default</th></tr>
+  <tr><td>terminationGracePeriodSeconds</td><td>30 s</td></tr>
+  <tr><td>Probe: period / timeout / failureThreshold / successThreshold</td><td>10 s / 1 s / 3 / 1</td></tr>
+  <tr><td>restartPolicy</td><td>Always</td></tr>
+  <tr><td>CrashLoopBackOff delay</td><td>10 s, 20 s, 40 s ... max 300 s; 10 min theek chale to reset</td></tr>
+  <tr><td>imagePullPolicy</td><td>IfNotPresent (tag :latest ya bina tag ho to Always)</td></tr>
+  <tr><td>RollingUpdate maxSurge / maxUnavailable</td><td>25% / 25%</td></tr>
+  <tr><td>progressDeadlineSeconds / revisionHistoryLimit</td><td>600 s / 10</td></tr>
+  <tr><td>Node Lease heartbeat</td><td>~10 s; NotReady ~40-50 s baad</td></tr>
+  <tr><td>Pod eviction (node down): tolerationSeconds</td><td>300 s</td></tr>
+  <tr><td>HPA sync / scale-down window / tolerance</td><td>15 s / 300 s / 10%</td></tr>
+  <tr><td>NodePort range</td><td>30000-32767</td></tr>
+  <tr><td>ConfigMap / Secret max size</td><td>1 MiB</td></tr>
+  <tr><td>Job backoffLimit</td><td>6</td></tr>
+  <tr><td>CronJob history (successful / failed)</td><td>3 / 1</td></tr>
+  <tr><td>startupProbe budget</td><td>failureThreshold x periodSeconds</td></tr>
+  <tr><td>Service account token lifetime (projected)</td><td>~1 ghanta, kubelet rotate karta hai</td></tr>
+  <tr><td>etcd heartbeat / election timeout</td><td>100 ms / 1000 ms</td></tr>
+  <tr><td>DaemonSet rolling update maxUnavailable</td><td>1</td></tr>
+  <tr><td>Label value max / object name max</td><td>63 chars / 253 chars (DNS subdomain; kuch objects ke liye 63)</td></tr>
+</tbody></table></div>
+
+<h2>RBAC ek nazar mein</h2>
+<figure class="code"><pre><code>kind: Role                          <span class="cm"># namespace ke andar permissions</span>
+metadata: {name: pod-reader, namespace: dev}
+rules:
+- apiGroups: [""]
+resources: ["pods"]
+verbs: ["get","list","watch"]
+---
+kind: RoleBinding                   <span class="cm"># kisko do</span>
+metadata: {name: ravi-reads, namespace: dev}
+subjects: [{kind: User, name: ravi, apiGroup: rbac.authorization.k8s.io}]
+roleRef: {kind: Role, name: pod-reader, apiGroup: rbac.authorization.k8s.io}</code></pre></figure>
+
+<h2>Yaad rakhne ke formule</h2>
+<div class="grid">
+  <div class="card"><h3>Teen probes</h3><p><b>Startup</b> boot ho gaya? <b>Liveness</b> zinda? (restart) <b>Readiness</b> kaam ke liye taiyar? (traffic)</p></div>
+  <div class="card"><h3>Request ka raasta</h3><p>DNS → LB → Ingress → Service → Pod</p></div>
+  <div class="card"><h3>Create ka raasta</h3><p>kubectl → API → etcd → controller → scheduler → kubelet → runtime</p></div>
+  <div class="card"><h3>Owner chain</h3><p>Deployment → ReplicaSet → Pod</p></div>
+  <div class="card"><h3>Storage chain</h3><p>Pod → PVC → PV → disk (StorageClass banata hai)</p></div>
+  <div class="card"><h3>Pending / Running / Ready</h3><p>Pending = jagah nahi mili, Running = chal raha, Ready = traffic le sakta</p></div>
+</div>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

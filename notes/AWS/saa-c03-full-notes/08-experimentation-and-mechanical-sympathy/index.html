@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>Lesson 8: Experimentation &amp; Mechanical Sympathy | AWS SAA-C03 full notes</title>
+<link rel="stylesheet" href="../../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="l8" data-title="Study notes">
+<header class="page-head">
+<p class="where">Module 4: Design High-Performing Architectures (24% of the exam)</p>
+<h1>Lesson 8: Experimentation &amp; Mechanical Sympathy</h1>
+<p class="lead">Last two Performance Efficiency principles: <b>4: Experiment more often</b> and <b>5: Consider mechanical sympathy</b> (use each tool the way it works best — including the database decision tree).</p>
+</header>
+<div class="card"><h3>Goals</h3><ul><li>Build automated, repeatable performance experiments (Image Builder + CloudFormation + SSM + CloudWatch).</li><li>Explain mechanical sympathy; know EMR HDFS vs S3 tips; walk the <b>database decision tree</b>.</li><li>Know storage/NLB listener details for performance questions.</li></ul></div>
+
+<details class="topic" open=""><summary><span class="no">8.1</span><span>Experiment more often — Part 1 (EC2 Image Builder + baseline testing)</span><span class="time">6m</span></summary>
+<div class="inside">
+<div class="callout key"><strong>Key idea</strong><div><b>Principle:</b> With <b>virtual, automatable</b> resources you can quickly run <b>comparative tests</b> across instance types, storage and configurations — in a way that is <b>repeatable</b> and gives <b>collectable results</b>.</div></div>
+<h3>EC2 Image Builder (bake test-ready AMIs)</h3>
+<ul><li><b>Recipe</b> = <b>source image</b> (community/vendor base OS) → <b>build components</b> (install AWS CLI v2, change kernel var…) → <b>test components</b> (validate packages, smoke tests, even <b>reboot</b> to prove it boots).</li>
+<li><b>Pipeline</b> = schedule (on-demand, event or timed) → runs the recipe → produces AMI.</li>
+<li>Optional <b>infrastructure configuration</b> (temporary VPC for the build) and <b>distribution settings</b> (share/copy AMIs to other accounts/Regions).</li></ul>
+<h3>Example: compare instance types &amp; CPU architectures (x86 vs ARM64)</h3>
+<ol class="numbered"><li>Image Builder produces two AMIs (x86 and ARM64).</li><li><b>CloudFormation</b> template: mappings for AMIs + list of instance types.</li><li><b>CLI script</b> loops over types and launches stacks.</li><li><b>SSM Run Command</b> runs the baseline test at launch.</li><li>Results: <b>CloudWatch</b> metrics (default + agent custom); text results to <b>S3</b>.</li><li>Delete the stacks afterwards → nothing left but the base images.</li></ol>
+</div></details>
+
+<details class="topic" open=""><summary><span class="no">8.2</span><span>Experiment more often — Part 2 (EBS performance challenge)</span><span class="time">5m</span></summary>
+<div class="inside">
+<p><b>Challenge:</b> baseline <b>throughput &amp; IOPS</b> on candidate <b>EBS volume types</b>; bonus: run in <b>parallel</b>; extra credit: view results <b>near real-time</b>.</p>
+<ol class="numbered"><li><b>CLI shell script</b> launches several identical EC2 instances from an AMI with the <b>CloudWatch agent</b> (to see OS-level metrics + disk space; default EBS metrics are hypervisor-side).</li><li>Same script creates volumes of different types/sizes and <b>attaches</b> them.</li><li><b>Volume attach</b> → CloudTrail log → <b>EventBridge rule</b>.</li><li>Rule target = <b>Lambda</b> (Python) → parses attachment, checks it's a test instance (tags/name).</li><li>Lambda runs <b>SSM Run Command</b> document with the performance test commands on those instances.</li><li>Run Command output → <b>CloudWatch Logs</b> (live view) + metrics in CloudWatch → decide.</li></ol>
+<div class="callout memory"><strong>Memory hook</strong><div><b>Pattern:</b> CLI → CloudTrail → EventBridge → Lambda → SSM Run Command → CloudWatch.</div></div>
+</div></details>
+
+<details class="topic" open=""><summary><span class="no">8.3</span><span>Question Breakdown 1 — NOT appropriate for 4 KB-file IOPS test</span><span class="time">5m</span></summary>
+<div class="inside">
+<div class="card"><h3>Question breakdown</h3><p><b>Scenario (inverted):</b> High IOPS for <b>parallel reads/writes of many ~4 KB files</b>. Which storage is <b>NOT</b> appropriate for a direct performance test?</p>
+<div class="table-wrap"><table><tbody><tr><th>Option</th><th>Verdict</th><th>Why</th></tr>
+<tr><td><b>A. FSx for Lustre, default config</b></td><td>✅ <b>(not appropriate)</b></td><td>Default config <b>stripes files under 1 GB onto the same stripe</b> → kills parallelism for small files.</td></tr>
+<tr><td>B. EBS <b>io2 Block Express</b></td><td>suitable</td><td>Up to <b>256,000 provisioned IOPS</b> (16 KB blocks).</td></tr>
+<tr><td>C. <b>NVMe SSD instance store</b></td><td>suitable</td><td>Very high IOPS at <b>4 KB writes</b>, no latency (size tied to instance; data lost on resize).</td></tr>
+<tr><td>D. EFS <b>General Purpose</b> mode</td><td>suitable</td><td>GP = low latency per operation; Max I/O = highest aggregate throughput.</td></tr></tbody></table></div></div>
+<div class="callout tip"><strong>Exam tip</strong><div><b>Depth matters:</b> The exam expects service-level details (defaults, modes), not just service names. Object stores (S3) were ruled out upfront for many small parallel files.</div></div>
+</div></details>
+
+<details class="topic" open=""><summary><span class="no">8.4</span><span>Mechanical sympathy — Part 1 (the concept + EMR example)</span><span class="time">5m</span></summary>
+<div class="inside">
+<div class="callout key"><strong>Key idea</strong><div><b>Principle:</b> Use the technology approach that <b>aligns best with your goals</b> (e.g. consider <b>data access patterns</b> when choosing database/storage). <b>Definition:</b> using a tool or system <b>with an understanding of how it operates best</b>.</div></div>
+<p>On-prem forces compromises (few options). AWS has <b>200+ services</b> → there's usually an exact fit.</p>
+<h3>EMR (Spark) example</h3>
+<ul><li>❌ Naïve: read/write <b>S3 directly via S3FS</b> during the job → cluster nodes burn CPU/memory on S3 I/O.</li>
+<li>✅ Sympathetic: copy input to <b>HDFS</b> (temporary storage partitioned/replicated across the cluster), process there, then write results back using <b>S3-DistCp</b> (dedicated copy tool, no data processing) → job time drops significantly.</li>
+<li>If instance-store HDFS is too small (data decompresses): use <b>larger instance types</b>, add <b>EBS volumes</b>, <b>increase cluster size</b>, increase <b>Spark partitions</b> / reduce <b>max partition size</b>.</li></ul>
+</div></details>
+
+<details class="topic" open=""><summary><span class="no">8.5</span><span>Mechanical sympathy — Part 2 (database decision tree)</span><span class="time">10m</span></summary>
+<div class="inside">
+<h3>Data properties that drive choice</h3>
+<ol class="numbered"><li><b>Shape</b>: relational vs NoSQL; key-value / document / graph…(unstructured → EBS/EFS/FSx/S3, not a DB).</li><li><b>Size</b>: number of records <i>and</i> size per record (limits!).</li><li><b>Access patterns</b>: read/write ratio and amounts (e.g. <b>Redshift</b> = few writes, many reads; <b>RDS</b> = many of both on smaller data).</li></ol>
+<h3>Decision tree (prune with mechanical sympathy, the popular default comes <u>last</u>)</h3>
+<div class="table-wrap"><table><tbody><tr><th>Question (in order)</th><th>If YES →</th></tr>
+<tr><td colspan="2"><b>START: Predefined schema?</b> YES = relational branch · NO = NoSQL branch</td></tr>
+<tr><td><b>Relational 1.</b> OLAP (analytics, not transactional)?</td><td><b>Redshift</b> (columnar data warehouse)</td></tr>
+<tr><td><b>Relational 2.</b> Need immutable change history?</td><td><b>QLDB</b> (ledger)</td></tr>
+<tr><td><b>Relational 3.</b> Very large transactional data?</td><td><b>Aurora</b> (higher capacity)</td></tr>
+<tr><td><b>Relational 4.</b> Need OS/software customisation?</td><td><b>EC2</b> — or <b>RDS Custom</b> for Oracle / SQL Server</td></tr>
+<tr><td><b>Relational 5. otherwise</b></td><td><b>RDS</b> (last choice, though most popular!)</td></tr>
+<tr><td><b>NoSQL 1.</b> In-memory for performance?</td><td><b>ElastiCache</b> or <b>MemoryDB for Redis</b> (durable)</td></tr>
+<tr><td><b>NoSQL 2.</b> Documents?</td><td><b>DocumentDB</b> (MongoDB compatible)</td></tr>
+<tr><td><b>NoSQL 3.</b> Graph (nodes/edges)?</td><td><b>Neptune</b></td></tr>
+<tr><td><b>NoSQL 4.</b> Time series / event streams?</td><td><b>Timestream</b></td></tr>
+<tr><td><b>NoSQL 5.</b> Wide-column?</td><td><b>Keyspaces</b> (Apache Cassandra)</td></tr>
+<tr><td><b>NoSQL 6. otherwise</b></td><td><b>DynamoDB</b> (plain key-value, last choice)</td></tr></tbody></table></div>
+<div class="callout memory"><strong>Memory hook</strong><div><b>Hook (relational):</b> "<b>R</b>edshift, <b>Q</b>LDB, <b>A</b>urora, <b>E</b>C2/Custom, <b>R</b>DS" · <b>(NoSQL):</b> "<b>E</b>lastiCache, <b>D</b>ocumentDB, <b>N</b>eptune, <b>T</b>imestream, <b>K</b>eyspaces, <b>D</b>ynamoDB".</div></div>
+<div class="callout key"><strong>Key idea</strong><div><b>OLAP</b> = Analytical · <b>OLTP</b> = Transactional.</div></div>
+</div></details>
+
+<details class="topic" open=""><summary><span class="no">8.6</span><span>Question Breakdown 2 — NLB listener for streaming PPS</span><span class="time">4m</span></summary>
+<div class="inside">
+<div class="card"><h3>Question breakdown</h3><p><b>Scenario:</b> New streaming app needs <b>low latency and high PPS</b>; <b>NLB</b> front end + EC2 in a <b>cluster placement group</b>. Which NLB setting optimises network performance?</p>
+<div class="table-wrap"><table><tbody><tr><th>Option</th><th>Verdict</th><th>Why</th></tr>
+<tr><td>A. TCP listener</td><td>❌</td><td>Handshake latency; slow clients hold sockets open.</td></tr>
+<tr><td><b>B. UDP listener</b></td><td>✅</td><td>No handshake; optimised for streaming/performance (retries OK).</td></tr>
+<tr><td>C. TLS listener</td><td>❌</td><td>Adds encryption overhead — about security not performance.</td></tr>
+<tr><td>D. TCP_UDP (combo) listener</td><td>❌</td><td>Same as UDP if only UDP used, but supporting TCP sockets lowers the performance ceiling.</td></tr></tbody></table></div></div>
+</div></details>
+
+<h2>Quick recall</h2>
+<details class="qa"><summary>Image Builder recipe parts?</summary><div class="inside">Source image + build components + test components (pipeline adds schedule, infra config, distribution).</div></details>
+<details class="qa"><summary>Why CloudWatch agent for EBS tests?</summary><div class="inside">Default EBS metrics are hypervisor-side; agent adds OS-level + disk space.</div></details>
+<details class="qa"><summary>Run commands on matching instances automatically?</summary><div class="inside">EventBridge rule → Lambda → SSM Run Command.</div></details>
+<details class="qa"><summary>io2 Block Express max IOPS?</summary><div class="inside">256,000 provisioned IOPS.</div></details>
+<details class="qa"><summary>EFS modes?</summary><div class="inside">General Purpose (low latency/op) vs Max I/O (max aggregate throughput).</div></details>
+<details class="qa"><summary>Why not default FSx Lustre for small files?</summary><div class="inside">Files &lt;1 GB go in the same stripe, reducing parallel performance.</div></details>
+<details class="qa"><summary>EMR best practice?</summary><div class="inside">Process on HDFS; copy back to S3 with S3-DistCp.</div></details>
+<details class="qa"><summary>OLAP → ?</summary><div class="inside">Redshift. Immutable history → QLDB. Very large OLTP → Aurora.</div></details>
+<details class="qa"><summary>Document / Graph / Time series / Wide-column?</summary><div class="inside">DocumentDB / Neptune / Timestream / Keyspaces.</div></details>
+<details class="qa"><summary>In-memory DB options?</summary><div class="inside">ElastiCache, MemoryDB for Redis.</div></details>
+<details class="qa"><summary>Best NLB listener for streaming performance?</summary><div class="inside">UDP.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

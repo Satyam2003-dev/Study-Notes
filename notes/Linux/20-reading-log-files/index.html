@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>20. Reading Log Files | Linux Fundamentals</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Module 3: Operating Running Systems, lesson 20</p>
+<h1>Reading Log Files</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>When something breaks, the answer is in the logs. Two systems work together: <b>journald</b> (binary journal, read with <code>journalctl</code>) and <b>rsyslog</b> (classic text files in <code>/var/log</code>).</p></div>
+<h2>After this lesson you can</h2>
+<ul>
+<li>Find the right log for a problem</li>
+<li>Narrow thousands of lines to the few that matter</li>
+<li>Keep logs across reboots without filling the disk</li>
+</ul>
+<h2>Two systems side by side</h2>
+<p>systemd-journald receives messages from the kernel and every service and stores them in a binary format with extra fields such as unit, PID and priority. rsyslog, where it is installed, writes them as plain text below <code>/var/log</code>. The same event often appears in both. Use the journal for filtering, and text files for simple tools and for sending logs to another server.</p>
+<p>Some programs write their own files, such as <code>/var/log/nginx/</code> or <code>/var/log/httpd/</code>.</p>
+<h2>A method that works</h2>
+<ol>
+<li>Write down when it happened.</li>
+<li>Limit the time: <code>journalctl --since "10:00" --until "10:15"</code>.</li>
+<li>Limit the severity: add <code>-p err</code>.</li>
+<li>Limit the unit: add <code>-u nginx</code>.</li>
+<li>Read upwards from the first error. Later ones are often only consequences.</li>
+</ol>
+<figure class="code"><pre><code>journalctl -b -1 -p err      <span class="cm"># errors from the previous boot</span>
+journalctl -k                <span class="cm"># kernel messages only</span>
+journalctl _UID=1000 --since today</code></pre></figure>
+<p><code>-b -1</code> works only when the journal is kept on disk. If the journal is lost at reboot, create <code>/var/log/journal</code> and restart systemd-journald.</p>
+<h2>Control the size</h2>
+<p>The journal limits itself, and <code>SystemMaxUse=</code> in <code>/etc/systemd/journald.conf</code> sets the limit. Text files need logrotate. It renames the file, starts a new one, compresses old ones and deletes the oldest. A program may keep writing to the old file, so the rule tells it to reopen the log, or uses <code>copytruncate</code>.</p>
+<p>Test a rule without changing anything: <code>sudo logrotate -d /etc/logrotate.d/myapp</code>.</p>
+<h2 id="l20-concepts">Key terms and facts</h2><ul><li><b>systemd-journald</b> collects logs from kernel, services, boot. By default may be volatile (lost at reboot) unless <code>/var/log/journal</code> exists.</li><li><b>rsyslog</b> writes text logs: RHEL <code>/var/log/messages</code>, <code>/var/log/secure</code>; Ubuntu <code>/var/log/syslog</code>, <code>/var/log/auth.log</code>.</li><li><b>Facilities</b>: auth, authpriv, cron, daemon, kern, mail, user, local0–7.</li><li><b>Priorities (severity 0–7)</b>: 0 emerg, 1 alert, 2 crit, <b>3 err</b>, <b>4 warning</b>, 5 notice, 6 info, 7 debug.</li><li><b>Rule format in rsyslog</b>: <code>facility.priority  destination</code> e.g. <code>authpriv.*  /var/log/secure</code>.</li><li><b>logrotate</b> rotates and compresses old logs so disks don't fill (<code>/etc/logrotate.conf</code>, <code>/etc/logrotate.d/</code>).</li><li>Binary login logs: <code>/var/log/wtmp</code> (<code>last</code>), <code>/var/log/btmp</code> (<code>lastb</code>), <code>lastlog</code>.</li></ul>
+</section>
+
+<section class="page" id="commands" data-title="Commands">
+<header class="page-head">
+<p class="where">Module 3: Operating Running Systems, lesson 20</p>
+<h1>Reading Log Files: commands</h1>
+</header>
+<div id="l20-cmds"></div><div>
+<details class="topic command" open=""><summary><code>journalctl</code><span class="what">Read the journal</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">journalctl</span>                     <span class="cm"># everything (oldest first)</span>
+<span class="b">journalctl</span> <span class="f">-r</span>                  <span class="cm"># newest first</span>
+<span class="b">journalctl</span> <span class="f">-n</span> 50               <span class="cm"># last 50 lines</span>
+<span class="b">journalctl</span> <span class="f">-f</span>                  <span class="cm"># follow live</span>
+<span class="b">journalctl</span> <span class="f">-b</span>                  <span class="cm"># this boot</span>
+<span class="b">journalctl</span> <span class="f">-b</span> <span class="f">-1</span>               <span class="cm"># previous boot</span>
+<span class="b">journalctl</span> <span class="f">--list-boots</span></code></pre></figure><div class="callout tip"><strong>Tip</strong>Press <code>q</code> to quit, <code>/</code> to search, <code>G</code> to jump to end.</div></div></details>
+<details class="topic command" open=""><summary><code>journalctl filters</code><span class="what">Narrow down</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">journalctl</span> <span class="f">-u</span> sshd                    <span class="cm"># one service</span>
+<span class="b">journalctl</span> <span class="f">-p</span> err                     <span class="cm"># errors and worse</span>
+<span class="b">journalctl</span> <span class="f">-p</span> warning <span class="f">-b</span>
+<span class="b">journalctl</span> <span class="f">-k</span>                         <span class="cm"># kernel messages</span>
+<span class="b">journalctl</span> <span class="f">--since</span> <span class="s">"2026-12-15 09:00"</span> <span class="f">--until</span> <span class="s">"1 hour ago"</span>
+<span class="b">journalctl</span> <span class="f">--since</span> yesterday
+<span class="b">journalctl</span> _UID=1000
+<span class="b">journalctl</span> <span class="f">-o</span> verbose <span class="f">-n</span> 1
+<span class="b">journalctl</span> <span class="f">-xe</span>                        <span class="cm"># end + explanations</span>
+<span class="b">journalctl</span> <span class="f">-u</span> nginx <span class="f">-p</span> err <span class="f">-b</span> <span class="f">--no-pager</span></code></pre></figure><div class="callout tip"><strong>Tip</strong>Combine filters: <b>-u + -p + -b + --since</b>.</div></div></details>
+<details class="topic command" open=""><summary><code>journalctl maintenance</code><span class="what">Disk use &amp; cleanup</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">journalctl</span> <span class="f">--disk-usage</span>
+<span class="su">sudo</span> <span class="b">journalctl</span> <span class="f">--vacuum-time=7d</span>
+<span class="su">sudo</span> <span class="b">journalctl</span> <span class="f">--vacuum-size=500M</span></code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>Make journal persistent</code><span class="what">Keep logs after reboot</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="su">sudo</span> <span class="b">mkdir</span> <span class="f">-p</span> /var/log/journal
+<span class="su">sudo</span> <span class="b">systemctl</span> restart systemd-journald
+<span class="cm"># or set Storage=persistent in /etc/systemd/journald.conf</span></code></pre></figure><div class="callout tip"><strong>Tip</strong>Very useful after crashes.</div></div></details>
+<details class="topic command" open=""><summary><code>tail / less / grep</code><span class="what">Classic log reading</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="su">sudo</span> <span class="b">tail</span> <span class="f">-f</span> /var/log/messages
+<span class="su">sudo</span> <span class="b">less</span> /var/log/secure
+<span class="su">sudo</span> <span class="b">grep</span> <span class="s">"Failed password"</span> /var/log/secure
+<span class="su">sudo</span> <span class="b">grep</span> <span class="f">-i</span> error /var/log/syslog <span class="o">|</span> <span class="b">tail</span></code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>dmesg</code><span class="what">Kernel ring buffer (hardware, drivers, USB)</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">dmesg</span> <span class="f">-T</span> <span class="o">|</span> <span class="b">tail</span>
+<span class="b">dmesg</span> <span class="f">--level=err</span>,warn
+<span class="b">dmesg</span> <span class="o">|</span> <span class="b">grep</span> <span class="f">-i</span> usb</code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>logger</code><span class="what">Write your own log line</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">logger</span> <span class="s">"Backup finished"</span>
+<span class="b">logger</span> <span class="f">-p</span> local0.info <span class="f">-t</span> mybackup <span class="s">"done"</span></code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>last / lastb / lastlog</code><span class="what">Login history</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">last</span> <span class="f">-n</span> 10
+<span class="su">sudo</span> <span class="b">lastb</span> <span class="o">|</span> <span class="b">head</span>      <span class="cm"># failed logins</span>
+<span class="b">lastlog</span></code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>logrotate</code><span class="what">Rotate logs</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="su">sudo</span> <span class="b">logrotate</span> <span class="f">-d</span> /etc/logrotate.conf    <span class="cm"># debug (dry run)</span>
+<span class="su">sudo</span> <span class="b">logrotate</span> <span class="f">-f</span> /etc/logrotate.d/myapp   <span class="cm"># force now</span></code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>rsyslog service</code><span class="what">Manage the daemon</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="su">sudo</span> <span class="b">systemctl</span> status rsyslog
+<span class="su">sudo</span> <span class="b">systemctl</span> restart rsyslog</code></pre></figure></div></details>
+</div>
+<h2>/etc/rsyslog.conf rules</h2>
+<figure class="code"><figcaption><span>/etc/rsyslog.conf rules</span></figcaption><pre><code>authpriv.*                       /var/log/secure
+*.info;mail.none;authpriv.none   /var/log/messages
+mail.*                           -/var/log/maillog
+*.emerg                          :omusers:*
+<span class="cm"># send everything to remote server:</span>
+<span class="cm"># *.* @@loghost.example.com:514</span></code></pre></figure>
+<h2>/etc/logrotate.d/myapp</h2>
+<figure class="code"><figcaption><span>/etc/logrotate.d/myapp</span></figcaption><pre><code>/var/log/myapp/*.log {
+    weekly
+    rotate 4
+    compress
+    missingok
+    notifempty
+    create 0640 appuser appuser
+}</code></pre></figure>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Module 3: Operating Running Systems, lesson 20</p>
+<h1>Reading Log Files: practice</h1>
+<p class="lead">Try each task in a virtual machine first. Then open the solution.</p>
+</header>
+<h2>Tasks</h2>
+<ol class="numbered tasks">
+<li><p>Write your own test message and find it again.</p>
+<details class="answer-box"><summary>Show a solution</summary><p><code>logger -t mytest "hello from me"</code>, then <code>journalctl -t mytest</code></p></details></li>
+<li><p>Find failed SSH logins from today.</p>
+<details class="answer-box"><summary>Show a solution</summary><p><code>sudo journalctl -u sshd --since today | grep "Failed password"</code>. On Ubuntu the unit is <code>ssh</code>.</p></details></li>
+</ol>
+<h2 id="l20-use">Where you will use this</h2>
+<ul><li>A service won't start: <code>journalctl -xeu servicename</code>.</li><li>Who tried to hack SSH? <code>sudo journalctl -u sshd | grep -i failed</code> or <code>grep "Failed password" /var/log/secure</code>.</li><li>What happened right before the crash? <code>journalctl -b -1 -p err</code>.</li><li>/var/log filling the disk: <code>du -sh /var/log/*</code> + <code>journalctl --vacuum-size=200M</code>.</li><li>Test your logging rules: <code>logger -p auth.info "test"</code>.</li></ul>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Module 3: Operating Running Systems, lesson 20</p>
+<h1>Reading Log Files: quick revision</h1>
+</header>
+<div class="callout memory" id="l20-mem"><strong>Memory tricks</strong><ul><li><b>Journal cheat</b>: <code>-u</code> unit • <code>-p</code> priority • <code>-b</code> boot • <code>-f</code> follow • <code>-n</code> lines • <code>-r</code> reverse • <code>-k</code> kernel • <code>--since</code>.</li><li>Severity mnemonic: <b>E</b>very <b>A</b>wful <b>C</b>ow <b>E</b>ats <b>W</b>ild <b>N</b>ettles <b>I</b>n <b>D</b>ay — emerg alert crit err warning notice info debug.</li><li>RHEL: <b>messages/secure</b> • Ubuntu: <b>syslog/auth.log</b>.</li></ul></div>
+<div class="callout trap"><strong>Common mistakes</strong><ul><li>Forgetting <code>sudo</code> — regular users see only their own journal entries.</li><li>Assuming old boots are kept (journal may be volatile).</li><li>Deleting a log file instead of truncating it while a process holds it open (<code>: &gt; file</code> or use logrotate).</li></ul></div>
+<h2 id="l20-quiz">Self-check</h2>
+<details class="qa"><summary>Show errors from the sshd service of this boot?</summary><div class="inside"><code>journalctl -u sshd -p err -b</code></div></details>
+<details class="qa"><summary>Which log file has auth messages on RHEL / Ubuntu?</summary><div class="inside"><code>/var/log/secure</code> / <code>/var/log/auth.log</code></div></details>
+<details class="qa"><summary>Make the journal survive reboot?</summary><div class="inside">Create <code>/var/log/journal</code> (or <code>Storage=persistent</code>) and restart journald.</div></details>
+<details class="qa"><summary>Syslog priority 3 is?</summary><div class="inside">err</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="../recall.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

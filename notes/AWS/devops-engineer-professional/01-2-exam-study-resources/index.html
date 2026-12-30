@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>1.2 Exam study resources | AWS DevOps Engineer Professional</title>
+<link rel="stylesheet" href="../../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="t1-2" data-title="Study notes">
+<header class="page-head">
+<p class="where">Lesson 1, video 1.2, 5m 3s</p>
+<h1>Exam study resources</h1>
+</header>
+<div class="callout key"><strong>In short</strong><p>Study with three pillars: white papers, hands-on console practice, and practising best-practice architecture. Then click through every DevOps-related service.</p></div>
+<h2>Key points</h2>
+<ul>
+<li><strong>White papers</strong> are listed in the official exam guide. Skip them and you will have 'a big problem': they teach the terminology and concepts the exam uses.</li>
+<li><strong>Hands-on practice</strong>: open every service relevant to the exam and try it yourself.</li>
+<li><strong>Architecture practice</strong>: draw what a best-practice system looks like and connect it to the theory.</li>
+<li>Sign in with <strong>two-factor authentication (MFA)</strong>. It is good security habit and part of controlling access.</li>
+<li>AWS has <strong>200+ services</strong>. Missing one can cost you 3 or 4 questions, which alone can fail you.</li>
+<li>Take <strong>notes</strong> while you go service by service.</li>
+<li><strong>Developer Tools</strong> is the group that matters most for DevOps. Aim for mastery of each service in it.</li>
+</ul>
+<h2>Understand it</h2>
+<p>Reading alone gives you names. Practice gives you the details questions depend on, such as what a service does when it fails. Study each service in one sitting: read its FAQ page, create the smallest example in the console, build the same thing again with CloudFormation, then delete it. Write one line for each of these: what it does, what triggers it, what it can trigger, and how it is billed.</p>
+<h2>Compare and remember</h2>
+<div class="table-wrap"><table><caption>Console tour: what each service is, in one line</caption>
+<thead><tr><th>Group</th><th>Service</th><th>Remember it as</th></tr></thead>
+<tbody>
+<tr><td>Compute</td><td>EC2</td><td>Building block of compute: on-demand, spot, reserved instances</td></tr>
+<tr><td>Compute</td><td>Lightsail</td><td>Simple platform-style offering (WordPress is the example)</td></tr>
+<tr><td>Compute</td><td>ECR</td><td>Elastic Container Registry: where your own containers are stored</td></tr>
+<tr><td>Compute</td><td>ECS / EKS</td><td>Container service / Elastic Kubernetes Service</td></tr>
+<tr><td>Compute</td><td>Lambda</td><td>Managed serverless: small functions attached to events</td></tr>
+<tr><td>Compute</td><td>Batch</td><td>Run batch-based jobs</td></tr>
+<tr><td>Compute</td><td>Elastic Beanstalk</td><td>Fully managed PaaS, e.g. run Flask apps</td></tr>
+<tr><td>Compute</td><td>Serverless Application Repository</td><td>Build and combine serverless apps</td></tr>
+<tr><td>Compute</td><td>Outposts</td><td>Run AWS inside your own data center</td></tr>
+<tr><td>Compute</td><td>EC2 Image Builder</td><td>Create machine images programmatically</td></tr>
+<tr><td>Security</td><td>IAM, Cognito, GuardDuty, KMS</td><td>Access control, user sign-in, threat detection, encryption keys</td></tr>
+<tr><td>Developer Tools</td><td>CodeStar</td><td>Automated continuous-integration environment</td></tr>
+<tr><td>Developer Tools</td><td>CodeCommit</td><td>Amazon's source control system</td></tr>
+<tr><td>Developer Tools</td><td>CodeBuild · CodeDeploy · CodePipeline</td><td>Build · deploy · the continuous deployment pipeline that ties it together</td></tr>
+<tr><td>Developer Tools</td><td>Cloud9</td><td>Cloud-based development environment</td></tr>
+<tr><td>Developer Tools</td><td>X-Ray</td><td>Look inside (introspect) Lambda functions and requests</td></tr>
+</tbody></table></div>
+<div class="callout memory"><strong>Memory hook</strong><p><b>W · H · A</b></p><p>Whitepapers, Hands-on, Architecture. Remove one leg and the stool falls over.</p></div>
+<div class="callout trap"><strong>Exam traps</strong><ul>
+<li>AWS terminology is very specific. Even experienced DevOps engineers get tripped by a service name they never opened.</li>
+</ul></div>
+<h2>Think it through</h2>
+<ol class="numbered tasks">
+<li><p>Make a one-page study card for CodeBuild.</p>
+<details class="answer-box"><summary>Show the answer</summary><p>It runs build commands in a temporary container. It is triggered by CodePipeline, a repository event or an API call. It produces artifacts, usually in S3 or ECR, and logs in CloudWatch. You pay for build minutes.</p></details></li>
+</ol>
+<h2>Quick check</h2>
+<details class="qa"><summary>Name the three study pillars.</summary><div class="inside">White papers, hands-on practice, and architecting best-practice systems.</div></details>
+<details class="qa"><summary>Why click through every service in the console?</summary><div class="inside">With 200+ services it is easy to miss one, and one missing service can appear in 3-4 questions.</div></details>
+<details class="qa"><summary>Which console group is most important for DevOps?</summary><div class="inside">Developer Tools: CodeStar, CodeCommit, CodeBuild, CodeDeploy, CodePipeline, Cloud9, X-Ray.</div></details>
+<details class="qa"><summary>Which security services does the instructor tell you to review?</summary><div class="inside">IAM, Cognito, GuardDuty and Key Management Service (KMS).</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,47 +1,58 @@
 # My notes library
 
-Open `index.html` to use it. It needs no server, no installation and no internet.
+A website of revision notes. Open `index.html` by double-click. It needs no install, no build step and no internet.
 
-## How it is organised
+## Folders
 
 ```
 My Notes/
-├── index.html            Home page: shelves and search
-├── library.js            The list of topic folders
-├── shared/               The look and code every page uses
-│   ├── library.css
-│   ├── common.js
-│   ├── home.js
-│   ├── topic-page.js
-│   └── note-page.js
-└── topics/
-    ├── _template/        Copy this to start a topic
-    └── binary-search/    A sample topic
-        ├── index.html    The topic page and its key points
-        ├── style.css     Styles for this topic only
-        ├── script.js     Code for this topic only
-        ├── topic.js      Title, subject, colour, file lists, test questions
-        ├── notes/        Study notes (web pages, PDFs)
-        ├── images/       Diagrams, photos, scans
-        └── books/        PDFs and e-books
+  index.html              the home page with the bookshelves
+  library.js              what is on the shelves, and in what order
+  shared/                 the design and the code every page uses
+  notes/
+    AWS/                  a subject
+      index.html style.css script.js topic.js images/ books/
+      saa-c03-full-notes/       a revision sheet
+        index.html style.css script.js topic.js images/ books/
+        03-permissions-and-best-practices/       a topic
+          index.html style.css script.js lesson.js
+          notes/ images/ books/
+      saa-c03-topic-by-topic/
+      devops-engineer-professional/
+    Kubernetes/
+      absolute-beginners/
+      simulation-lab/
+    Linux/                one sheet, so its topics are directly inside
+      01-installing-linux/
+    SY0-801/              empty, ready for your notes
+    _template/            copy this to start something new
 ```
 
-Each topic keeps its own content, styles and code. The common look sits in `shared/`, so one change there updates every topic. A topic's own `style.css` can override it.
+Change the look of the whole library in `shared/library.css`. A style.css further in changes only its own subject, sheet or topic.
+
+## Add your own files
+
+1. Put a PDF, picture or book into the `notes`, `images` or `books` folder of a topic.
+2. Add a line for it in that topic's `lesson.js`. An example is in the file.
+
+For a subject or sheet, use its `images` or `books` folder and its `topic.js`. Keep each file under 25 MB, which is the limit of most free hosts.
 
 ## Add a topic
 
-1. Copy `topics/_template` and rename the copy. Use lowercase words with hyphens, such as `linear-algebra`.
-2. Put your files in `notes`, `images` and `books`.
-3. Open `topic.js` and fill in the title, subject and file lists.
-4. Write the key points in the topic's `index.html`.
-5. Add the folder name to `library.js`.
+1. Copy `notes/_template/01-first-topic` into the subject, for example `notes/SY0-801/01-first-topic`, and rename the copy.
+2. Edit its `index.html`. Each `<section class="page">` becomes one page.
+3. Add a line for it under `lessons` in the subject's `topic.js`.
 
-A web page cannot look inside folders by itself, which is why files are listed in `topic.js`. A file you forget to list is still safe in its folder, but it will not show on the page.
+Inside a sheet such as `notes/AWS/saa-c03-full-notes`, copy one of its own topic folders instead, because the links to `shared` are one level longer there.
 
-## Good to know
+## Add a subject
 
-- Search covers titles, summaries, tags, captions, authors and test questions. It does not read inside notes or PDFs, so add important words to `tags`.
-- "Revised" dates are saved in the browser you use, not in these files. Some browsers, Firefox among them, may not share them with the home page when you open the files directly.
-- PDFs open in the browser. EPUB files usually download or open in your e-book app.
-- To remove a topic, delete its folder and its line in `library.js`.
-- If you publish this folder online, everyone who can open the site can download the books too.
+1. Copy `notes/_template` and rename the copy, for example `notes/Docker`.
+2. Fill in its `topic.js` and `index.html`.
+3. Add the folder name to `library.js`.
+
+## While studying
+
+- `/` jumps to the search box. The left and right arrow keys change the page.
+- Every `<details class="qa">` question becomes a flashcard.
+- Progress is stored in the browser you use, so each device keeps its own.

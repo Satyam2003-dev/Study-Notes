@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>12. Storage Management Essentials | Linux Fundamentals</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Module 2: Essential Administration Tasks, lesson 12</p>
+<h1>Storage Management Essentials</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Raw disk → <b>partition</b> → <b>filesystem</b> → <b>mount point</b> → (make it permanent in <code>/etc/fstab</code>). Check each step with <code>lsblk</code>.</p></div>
+<h2>After this lesson you can</h2>
+<ul>
+<li>Take a new disk from bare hardware to a mount that survives a reboot</li>
+<li>Edit fstab without breaking the next boot</li>
+<li>Explain what LVM adds</li>
+</ul>
+<h2>Four steps from disk to directory</h2>
+<ol>
+<li>Partition: divide the disk. A partition table describes the parts.</li>
+<li>Format: create a filesystem inside the partition, which gives you names and permissions.</li>
+<li>Mount: attach the filesystem to a directory.</li>
+<li>Record it in <code>/etc/fstab</code> so it returns after a reboot.</li>
+</ol>
+<figure class="code"><pre><code>lsblk                                   <span class="cm"># find the new disk, here sdb</span>
+sudo parted -s /dev/sdb mklabel gpt mkpart data xfs 1MiB 100%
+sudo mkfs.xfs /dev/sdb1
+sudo mkdir -p /data
+sudo mount /dev/sdb1 /data
+sudo blkid /dev/sdb1                    <span class="cm"># copy the UUID</span></code></pre></figure>
+<p>The <code>mklabel</code> and <code>mkfs</code> steps erase what was there. Check the size and name with <code>lsblk</code> before you press Enter.</p>
+<h2>Edit fstab safely</h2>
+<p>A wrong line can stop the machine in emergency mode at boot. Test before you reboot:</p>
+<ol>
+<li>Copy the file: <code>sudo cp /etc/fstab /etc/fstab.bak</code>.</li>
+<li>Add <code>UUID=... /data xfs defaults,nofail 0 0</code>. <code>nofail</code> lets the system boot when the disk is missing.</li>
+<li>Run <code>sudo findmnt --verify</code>, then <code>sudo systemctl daemon-reload</code>.</li>
+<li>Run <code>sudo umount /data</code>, then <code>sudo mount -a</code>, and check with <code>findmnt /data</code>.</li>
+</ol>
+<h2>Why use LVM</h2>
+<p>A plain partition has a fixed place and size. LVM puts a pool in between. Disks join the pool (volume group), and you cut logical volumes from it that can grow while in use.</p>
+<figure class="code"><pre><code>sudo lvextend -r -L +5G /dev/vg0/data</code></pre></figure>
+<p><code>-r</code> grows the filesystem as well. ext4 can also shrink when it is not mounted. XFS can only grow, so leave spare room in the volume group.</p>
+<h2>When the disk is full</h2>
+<p>Check <code>df -h</code> for space and <code>df -i</code> for inodes, because millions of tiny files can use up the inodes first. If <code>du</code> finds less than <code>df</code> reports, a deleted file is still open. <code>sudo lsof +L1</code> shows which process holds it.</p>
+<h2 id="l12-concepts">Key terms and facts</h2><ul><li><b>Block device names</b>: <code>/dev/sda</code>, <code>/dev/sdb</code> (SATA/SCSI/USB), <code>/dev/vda</code> (virtio VM), <code>/dev/nvme0n1</code> (NVMe). Partitions: <code>sda1</code>, <code>nvme0n1p1</code>.</li><li><b>Partition table</b>: <b>MBR</b> (old, max 2 TB, 4 primary) vs <b>GPT</b> (modern, huge disks, UEFI).</li><li><b>Filesystems</b>: <b>xfs</b> (RHEL default), <b>ext4</b> (Ubuntu default), btrfs, vfat/exFAT (USB), ntfs, swap.</li><li><b>Mount point</b>: any empty directory where a filesystem appears.</li><li><b>UUID</b>: permanent ID of a filesystem. Safer than <code>/dev/sdb1</code> which can change between boots.</li><li><b>/etc/fstab</b>: lists filesystems to mount at boot. 6 fields: <code>device  mountpoint  type  options  dump  fsck-order</code>.</li><li><b>Swap</b>: disk space used like extra RAM.</li><li><b>LVM</b> (optional extra): flexible volumes — PV (physical volume) → VG (volume group) → LV (logical volume); can resize live.</li></ul>
+</section>
+
+<section class="page" id="commands" data-title="Commands">
+<header class="page-head">
+<p class="where">Module 2: Essential Administration Tasks, lesson 12</p>
+<h1>Storage Management Essentials: commands</h1>
+</header>
+<div id="l12-cmds"></div><div>
+<details class="topic command" open=""><summary><code>lsblk</code><span class="what">See disks, partitions, mounts</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">lsblk</span>
+<span class="b">lsblk</span> <span class="f">-f</span>           <span class="cm"># + filesystem/UUID</span>
+<span class="b">lsblk</span> <span class="f">-o</span> NAME,SIZE,TYPE,FSTYPE,MOUNTPOINT</code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>blkid</code><span class="what">UUID &amp; type</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="su">sudo</span> <span class="b">blkid</span> /dev/sdb1</code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>fdisk</code><span class="what">Partition tool (MBR/GPT)</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="su">sudo</span> <span class="b">fdisk</span> <span class="f">-l</span>
+<span class="su">sudo</span> <span class="b">fdisk</span> /dev/sdb
+<span class="cm"># inside: m help | p print | n new | d delete | t type | g new GPT | o new MBR | w WRITE &amp; exit | q quit without saving</span></code></pre></figure><div class="callout tip"><strong>Tip</strong>Nothing is saved until you press <b>w</b>.</div></div></details>
+<details class="topic command" open=""><summary><code>gdisk / parted</code><span class="what">GPT-focused tools</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="su">sudo</span> <span class="b">gdisk</span> /dev/sdb
+<span class="su">sudo</span> <span class="b">parted</span> /dev/sdb print
+<span class="su">sudo</span> <span class="b">parted</span> /dev/sdb mklabel gpt
+<span class="su">sudo</span> <span class="b">parted</span> /dev/sdb mkpart primary xfs 1MiB 100%</code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>partprobe</code><span class="what">Tell kernel about new partitions</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="su">sudo</span> <span class="b">partprobe</span> /dev/sdb</code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>mkfs</code><span class="what">Create (format) a filesystem</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="su">sudo</span> <span class="b">mkfs.xfs</span> /dev/sdb1
+<span class="su">sudo</span> <span class="b">mkfs.ext4</span> /dev/sdb1
+<span class="su">sudo</span> <span class="b">mkfs</span> <span class="f">-t</span> ext4 <span class="f">-L</span> data /dev/sdb1</code></pre></figure><div class="callout tip"><strong>Tip</strong><b>Destroys data</b> on that partition!</div></div></details>
+<details class="topic command" open=""><summary><code>mkswap / swapon</code><span class="what">Swap space</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="su">sudo</span> <span class="b">mkswap</span> /dev/sdb2
+<span class="su">sudo</span> <span class="b">swapon</span> /dev/sdb2
+<span class="su">sudo</span> <span class="b">swapoff</span> /dev/sdb2
+<span class="b">swapon</span> <span class="f">--show</span> <span class="o">;</span> <span class="b">free</span> <span class="f">-h</span></code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>mount / umount</code><span class="what">Attach / detach</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="su">sudo</span> <span class="b">mkdir</span> /data
+<span class="su">sudo</span> <span class="b">mount</span> /dev/sdb1 /data
+<span class="su">sudo</span> <span class="b">mount</span> UUID=xxxx /data
+<span class="su">sudo</span> <span class="b">umount</span> /data
+<span class="su">sudo</span> <span class="b">mount</span> <span class="f">-a</span>      <span class="cm"># mount everything in fstab</span></code></pre></figure><div class="callout tip"><strong>Tip</strong><code>mount -a</code> is the test for fstab errors.</div></div></details>
+<details class="topic command" open=""><summary><code>findmnt</code><span class="what">Show mounts / verify fstab</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">findmnt</span> /data
+<span class="su">sudo</span> <span class="b">findmnt</span> <span class="f">--verify</span></code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>df</code><span class="what">Free space</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">df</span> <span class="f">-h</span>
+<span class="b">df</span> <span class="f">-hT</span>
+<span class="b">df</span> <span class="f">-i</span>      <span class="cm"># inodes</span></code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>du</code><span class="what">Used space by folder</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">du</span> <span class="f">-sh</span> /var/*</code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>xfs_repair / fsck</code><span class="what">Repair filesystem (unmounted!)</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="su">sudo</span> <span class="b">umount</span> /dev/sdb1
+<span class="su">sudo</span> <span class="b">xfs_repair</span> /dev/sdb1
+<span class="su">sudo</span> <span class="b">fsck</span> /dev/sdb1</code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>tune2fs / xfs_admin</code><span class="what">Labels etc.</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="su">sudo</span> <span class="b">tune2fs</span> <span class="f">-L</span> mydata /dev/sdb1   <span class="cm"># ext4</span>
+<span class="su">sudo</span> <span class="b">xfs_admin</span> <span class="f">-L</span> mydata /dev/sdb1  <span class="cm"># xfs</span></code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>pvcreate / vgcreate / lvcreate</code><span class="what">LVM quick recipe</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="su">sudo</span> <span class="b">pvcreate</span> /dev/sdb1
+<span class="su">sudo</span> <span class="b">vgcreate</span> vgdata /dev/sdb1
+<span class="su">sudo</span> <span class="b">lvcreate</span> <span class="f">-n</span> lvweb <span class="f">-L</span> 5G vgdata
+<span class="su">sudo</span> <span class="b">mkfs.xfs</span> /dev/vgdata/lvweb
+<span class="su">sudo</span> <span class="b">lvextend</span> <span class="f">-r</span> <span class="f">-L</span> +2G /dev/vgdata/lvweb   <span class="cm"># grow + resize FS</span>
+<span class="su">sudo</span> <span class="b">pvs</span> <span class="o">;</span> <span class="su">sudo</span> <span class="b">vgs</span> <span class="o">;</span> <span class="su">sudo</span> <span class="b">lvs</span></code></pre></figure><div class="callout tip"><strong>Tip</strong><code>-r</code> resizes the filesystem too.</div></div></details>
+</div>
+<h2>Sample /etc/fstab</h2>
+<figure class="code"><figcaption><span>Sample /etc/fstab</span></figcaption><pre><code><span class="cm"># /etc/fstab   device                  mountpoint  type  options   dump fsck</span>
+UUID=1a2b3c4d-....-....        /data       xfs   defaults  0    0
+UUID=5e6f....                  /backup     ext4  defaults,nofail  0 2
+/dev/mapper/vgdata-lvweb       /web        xfs   defaults  0    0
+UUID=9988....                  none        swap  sw        0    0</code></pre></figure>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Module 2: Essential Administration Tasks, lesson 12</p>
+<h1>Storage Management Essentials: practice</h1>
+<p class="lead">Try each task in a virtual machine first. Then open the solution.</p>
+</header>
+<h2>Tasks</h2>
+<ol class="numbered tasks">
+<li><p>Without a spare disk, practise with a file: create 200 MB, format it as ext4 and mount it on <code>/mnt</code>.</p>
+<details class="answer-box"><summary>Show a solution</summary><p><code>truncate -s 200M disk.img</code>, <code>mkfs.ext4 disk.img</code>, <code>sudo mount -o loop disk.img /mnt</code>. Clean up with <code>sudo umount /mnt</code>.</p></details></li>
+<li><p>Explain why fstab should use a UUID.</p>
+<details class="answer-box"><summary>Show a solution</summary><p>Names such as <code>/dev/sdb</code> depend on the order in which disks are found, so they can change. The UUID belongs to the filesystem.</p></details></li>
+</ol>
+<h2 id="l12-use">Where you will use this</h2>
+<ul><li>Add a new 100 GB disk: <code>lsblk</code> → <code>fdisk /dev/sdb</code> (n, w) → <code>mkfs.xfs /dev/sdb1</code> → <code>mkdir /data</code> → add UUID line to fstab → <code>mount -a</code> → <code>df -h</code>.</li><li>Server out of space: <code>df -h</code> (which filesystem?) → <code>du -h --max-depth=1 /var | sort -h</code>.</li><li>Extra swap quickly: create partition → <code>mkswap</code> → <code>swapon</code> → add to fstab.</li><li>Grow a volume online: <code>lvextend -r -L +5G /dev/vg/lv</code>.</li></ul>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Module 2: Essential Administration Tasks, lesson 12</p>
+<h1>Storage Management Essentials: quick revision</h1>
+</header>
+<div class="callout memory" id="l12-mem"><strong>Memory tricks</strong><ul><li><b>Storage chain</b>: <i>Disk → Partition → Filesystem → Mount → fstab</i>.</li><li>Always use <b>UUID</b> in fstab. Test with <code>mount -a</code> BEFORE rebooting.</li><li>fdisk: <b>n</b>ew, <b>p</b>rint, <b>w</b>rite. Nothing happens until <code>w</code>.</li><li>xfs = RHEL default (can grow, not shrink). ext4 = Ubuntu default.</li><li>Add <code>nofail</code> for removable/optional disks so a missing disk doesn't stop boot.</li></ul></div>
+<div class="callout trap"><strong>Common mistakes</strong><ul><li>Typo in fstab → system drops into emergency mode. Always test with <code>mount -a</code>.</li><li><code>mkfs</code> on the wrong device. Check <code>lsblk</code> twice.</li><li>Forgetting <code>systemctl daemon-reload</code> after editing fstab on systemd systems (if mount behaves oddly).</li><li>Trying to shrink XFS (not supported).</li></ul></div>
+<h2 id="l12-quiz">Self-check</h2>
+<details class="qa"><summary>Order of steps for a new disk?</summary><div class="inside">Partition → mkfs → mkdir mount point → mount → add to fstab.</div></details>
+<details class="qa"><summary>Why use UUID in fstab?</summary><div class="inside">Device names like /dev/sdb can change; UUID is permanent.</div></details>
+<details class="qa"><summary>Command to test fstab safely?</summary><div class="inside"><code>sudo mount -a</code> (and <code>findmnt --verify</code>)</div></details>
+<details class="qa"><summary>MBR vs GPT?</summary><div class="inside">MBR: ≤2 TB, 4 primary partitions. GPT: large disks, many partitions, UEFI.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="../recall.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

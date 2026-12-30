@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>7.2 High availability, scalability and fault tolerance | AWS DevOps Engineer Professional</title>
+<link rel="stylesheet" href="../../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="t7-2" data-title="Study notes">
+<header class="page-head">
+<p class="where">Lesson 7, video 7.2, 5m 17s</p>
+<h1>High availability, scalability and fault tolerance</h1>
+</header>
+<div class="callout key"><strong>In short</strong><p>Three related but different ideas. HA = how often it is up. Scalability = grow and shrink with demand. Fault tolerance = keep working when something fails.</p></div>
+<h2>Key points</h2>
+<ul>
+<li><strong>High availability:</strong> how often is the application available. Use ELB, multi-AZ replication, and health checks (CPU, latency, availability). Services: <strong>Route 53, Elastic Load Balancer, RDS</strong>.</li>
+<li>S3's very high reliability comes from many replications, giving only a fraction of a second of downtime.</li>
+<li><strong>Scalability:</strong> scale <strong>out and in</strong>. Story: a sports social network went from <strong>3 to 100 web servers</strong> when <strong>40 million users in an hour</strong> arrived. Then it scaled back in to avoid paying 20–40 times too much.</li>
+<li><strong>Elasticity</strong> = scale out and scale in. <strong>AWS Batch</strong> is an example: jobs in a queue, instances launch only when there is work.</li>
+<li><strong>Fault tolerance:</strong> design assuming <strong>failure will happen</strong>. Multi-AZ survives a data center fire; multi-region survives a whole region failing.</li>
+</ul>
+<h2>Understand it</h2>
+<div class="table-wrap"><table><thead><tr><th>Term</th><th>Question it answers</th><th>Example</th></tr></thead>
+<tbody><tr><td>High availability</td><td>How soon is it back?</td><td>A second server takes over after a short break</td></tr>
+<tr><td>Fault tolerance</td><td>Did anyone notice?</td><td>Enough spare servers run already</td></tr>
+<tr><td>Scalability</td><td>Can it handle more?</td><td>More servers behind the load balancer</td></tr></tbody></table></div>
+<p>Do the arithmetic for fault tolerance. If you need four servers and use two zones, losing one zone must leave four, so you run eight. With three zones, two in each, losing one leaves four, so six are enough. More zones make the same safety cheaper.</p>
+<p>Availability in numbers: 99.9% allows about 8.8 hours of downtime a year, and 99.99% about 53 minutes.</p>
+<h2>Compare and remember</h2>
+<div class="table-wrap"><table><caption>Three different ideas</caption>
+<thead><tr><th>Concept</th><th>Question it answers</th><th>How on AWS</th></tr></thead>
+<tbody>
+<tr><td>High availability</td><td>How often is it up?</td><td>ELB, multi-AZ, Route 53, RDS, health checks</td></tr>
+<tr><td>Scalability</td><td>Can it grow and shrink with demand?</td><td>Auto scaling policies, Batch, scale out and scale in</td></tr>
+<tr><td>Fault tolerance</td><td>Does it survive a failure?</td><td>Multi-AZ, multi-region, expect failure by design</td></tr>
+</tbody></table></div>
+<div class="callout memory"><strong>Memory hook</strong><p><b>Up-time · Up-and-down · Take-a-hit</b></p><p>HA is up-time. Scalability is up-and-down. Fault tolerance is taking a hit and carrying on.</p></div>
+<div class="callout trap"><strong>Exam traps</strong><ul>
+<li>Scaling out without scaling back in is a cost mistake. Elasticity needs both directions.</li>
+</ul></div>
+<h2>Think it through</h2>
+<ol class="numbered tasks">
+<li><p>You need six servers at all times, even if one zone fails. How many do you run in three zones?</p>
+<details class="answer-box"><summary>Show the answer</summary><p>Nine, three in each. After losing one zone, six remain.</p></details></li>
+</ol>
+<h2>Quick check</h2>
+<details class="qa"><summary>Define high availability.</summary><div class="inside">How often the application is available; reduce time it is not.</div></details>
+<details class="qa"><summary>Define scalability and elasticity.</summary><div class="inside">Scale out for load and scale in afterward to save money.</div></details>
+<details class="qa"><summary>Define fault tolerance.</summary><div class="inside">Designing so the system keeps working when failures occur.</div></details>
+<details class="qa"><summary>Which services help high availability?</summary><div class="inside">Route 53, Elastic Load Balancer and RDS multi-AZ.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

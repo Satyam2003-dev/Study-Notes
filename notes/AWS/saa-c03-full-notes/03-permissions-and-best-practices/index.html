@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>Lesson 3: Permissions &amp; Best Practices | AWS SAA-C03 full notes</title>
+<link rel="stylesheet" href="../../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="l3" data-title="Study notes">
+<header class="page-head">
+<p class="where">Module 2: Design Secure Architectures (30% of the exam)</p>
+<h1>Lesson 3: Permissions &amp; Best Practices</h1>
+<p class="lead">First four Security-pillar principles: <b>(1) strong identity foundation, (2) enable traceability, (3) apply security at all layers, (4) automate security best practices</b>. Each one shows what makes AWS different from on-prem.</p>
+</header>
+<div class="card"><h3>Goals</h3><ul><li>Explain least privilege, RBAC vs ABAC, shared responsibility, the 5 policy types and the <b>6-step policy evaluation logic</b>.</li><li>Choose between Organizations, Control Tower, SAML/OIDC federation and AWS SSO.</li><li>Know the detection → aggregation → remediation chain: GuardDuty, Security Hub, Config, Detective, EventBridge…</li></ul></div>
+
+<details class="topic" open=""><summary><span class="no">3.1</span><span>Implement a strong identity foundation</span><span class="time">8m</span></summary>
+<div class="inside">
+<div class="callout key"><strong>Key idea</strong><div><b>Principle:</b> Implement <b>least privilege</b> and enforce <b>separation of duties</b> with appropriate <b>authorization</b> for every interaction with AWS resources. <b>Centralize identity management</b> and aim to <b>eliminate long-term static credentials</b> — temporary credentials are an easy security win.</div></div>
+
+<h3>RBAC vs ABAC</h3>
+<div class="table-wrap"><table><tbody><tr><th></th><th>RBAC (role-based)</th><th>ABAC (attribute-based)</th></tr>
+<tr><td>Decision based on</td><td><b>Identity</b> of the principal: IAM users, federated users, <b>group membership</b>, <b>EC2 instance profiles</b></td><td><b>Properties</b> of the request via <b>policy conditions</b>: tags on the principal, tags on the resource, source IP, whether TLS is used…</td></tr>
+<tr><td>Least-privilege precision</td><td>Close, lower precision</td><td><b>Closer to least privilege</b></td></tr>
+<tr><td>Operational overhead</td><td><b>Low</b></td><td><b>Higher</b> (more complex)</td></tr></tbody></table></div>
+<div class="callout memory"><strong>Memory hook</strong><div><b>Hook:</b> RBAC = <i>who you are</i>. ABAC = <i>what's on the request</i> (tags &amp; conditions).</div></div>
+
+<h3>Shared Responsibility Model</h3>
+<div class="table-wrap"><table><tbody><tr><th>AWS — security <u>OF</u> the cloud</th><th>Customer — security <u>IN</u> the cloud</th></tr>
+<tr><td>Physical &amp; environmental controls, data centres, hardware, underlying infrastructure, <b>service API endpoints</b>, faithfully executing requests</td><td>Your data, how you encrypt/protect it, which service, which keys, which Region, IAM config</td></tr></tbody></table></div>
+<ul><li><b>Inherited</b> (AWS only): physical &amp; environmental.</li>
+<li><b>Shared</b> (both): <b>patch management</b> (AWS patches the hypervisor; you patch the <b>guest OS</b>), configuration management, <b>training &amp; awareness</b> (customer trains own staff).</li>
+<li><b>Customer-specific</b>: service choice, encryption keys, Regions.</li></ul>
+<div class="callout key"><strong>Key idea</strong><div>AWS and customer <b>jointly own the whole workload</b>.</div></div>
+</div></details>
+
+<details class="topic" open=""><summary><span class="no">3.2</span><span>Authentication &amp; Federation</span><span class="time">18m</span></summary>
+<div class="inside">
+<h3>A. Identity types &amp; ways to authenticate</h3>
+<ul><li><b>Static identity</b>: IAM user (long-term credentials). <b>Temporary identity</b>: IAM <b>role</b>, or <b>federated</b> external identity.</li>
+<li><b>Console</b> (browser): easiest, but you can't automate through it → good for learning. Supports <b>MFA</b> — enable for IAM users <u>and the root account</u>.</li>
+<li><b>CLI / SDKs</b>: use <b>access keys</b>; they <b>automatically sign</b> requests (Sig v4).</li>
+<li><b>Direct API calls</b>: also keys, but you <b>sign by hand</b> → highest overhead.</li></ul>
+
+<h3>B. Policy types (all JSON)</h3>
+<div class="table-wrap"><table><tbody><tr><th>Type</th><th>Where / what</th></tr>
+<tr><td><b>Identity-based</b></td><td>Attached to users/groups/roles. <i>Managed</i> (standalone, reusable, one-to-many, <b>version-controlled up to 5 versions</b>; AWS-managed or customer-managed) vs <i>Inline</i> (embedded in one user/group/role; <b>not reusable, no versions</b>).</td></tr>
+<tr><td><b>Resource-based</b></td><td>On the resource, e.g. <b>S3 bucket policy</b>.</td></tr>
+<tr><td><b>Permission boundary</b></td><td>Sets the <b>maximum</b> permissions for a user/role. Effective = <b>intersection</b> of boundary ∩ permission policy.</td></tr>
+<tr><td><b>Service Control Policy (SCP)</b></td><td>Boundary at the <b>account</b> level via AWS Organizations (max perms for all users/groups in account).</td></tr>
+<tr><td><b>Session policy</b></td><td>JSON passed when assuming a role, narrows permissions further for that session.</td></tr></tbody></table></div>
+
+<h3>C. Policy evaluation logic (learn this flow!)</h3>
+<div class="callout key"><strong>Key idea</strong><div><b>Default = deny.</b> No explicit allow ⇒ denied. An <b>explicit deny always wins</b>.</div></div>
+<ol class="numbered">
+<li><b>Explicit deny?</b> Check <u>all</u> applicable policies (incl. resource-based). If any explicit deny → <b>DENY</b>. Otherwise continue.</li>
+<li><b>Organizations SCP?</b> If the account is in an org with an SCP → must be allowed in the SCP (intersection). No allow → implicit DENY. (No SCP → continue.)</li>
+<li><b>Resource-based policy?</b> If one exists and has an <b>Allow</b> → <b>final ALLOW</b>. If no resource policy / no allow → continue (not denied yet).</li>
+<li><b>Identity-based policy?</b> None, or no explicit allow → implicit DENY. Explicit allow → continue (not final).</li>
+<li><b>Permission boundary?</b> If one exists, an allow must also exist in it, else implicit DENY. None → continue.</li>
+<li><b>Session principal?</b> Not a session (regular IAM identity) → <b>ALLOW</b>. If it's an assumed-role/federated session: <i>No session policy</i> → role session = ALLOW. <i>Session policy supplied</i> → needs an explicit allow in it, else implicit DENY.</li></ol>
+<div class="callout memory"><strong>Memory hook</strong><div><b>Hook:</b> "<b>D</b>eny → <b>S</b>CP → <b>R</b>esource → <b>I</b>dentity → <b>B</b>oundary → <b>S</b>ession" ⇒ <b>D-S-R-I-B-S</b>. Resource-based allow can short-circuit to ALLOW at step 3; everything else is an <i>intersection</i> of filters.</div></div>
+
+<h3>D. Multi-account management</h3>
+<div class="table-wrap"><table><tbody><tr><th>Service</th><th>What it gives you</th></tr>
+<tr><td><b>AWS Organizations</b></td><td>Manage many accounts; <b>OUs (folders)</b> with <b>inherited policies</b>; <b>consolidated billing</b>; central <b>SCPs, tag policies, backup policies</b>.</td></tr>
+<tr><td><b>AWS Control Tower</b></td><td>Built <b>on top of Organizations</b> + <b>account templates</b> (baseline new accounts via CloudFormation) + <b>guardrails</b> (preventive/detective, more sophisticated than SCPs alone).</td></tr></tbody></table></div>
+
+<h3>E. Federation</h3>
+<ul><li><b>SAML federation</b> (works per-account, even without Organizations): create <b>IAM roles</b> with permissions + say which principal may assume them. IdPs: <b>Active Directory, Azure AD, Google Workspace, Okta</b>…</li>
+<li><b>OpenID Connect (OIDC)</b>: per account or for specific services. IdPs: Amazon.com, Facebook, Google, Salesforce…</li>
+<li>Downside: you configure federation <b>in each account</b>.</li>
+<li><b>AWS SSO (IAM Identity Center)</b>: consolidates federation for <b>multiple accounts in one place</b>. Assumes IAM roles in member accounts with <b>session policies</b>. <b>Requires all accounts to be in the same AWS Organization.</b> IdPs: AD, Azure AD, CyberArk, Okta, OneLogin, Ping Identity…</li></ul>
+<div class="callout tip"><strong>Exam tip</strong><div><b>Exam rule of thumb:</b> many accounts + central login → <b>AWS SSO + Organizations</b>. Need preset guardrails/baselines for new accounts → <b>Control Tower</b>. One account + corporate IdP → <b>SAML federation with IAM roles</b>.</div></div>
+</div></details>
+
+<details class="topic" open=""><summary><span class="no">3.3</span><span>Question Breakdown 1 — partner data in S3</span><span class="time">6m</span></summary>
+<div class="inside">
+<div class="card"><h3>Question breakdown</h3><p><b>Scenario:</b> A product transfers data to individual partners; each partner's unique data lives in <b>dedicated S3 buckets</b>. Which permissions implementation <b>best minimises the risk</b> of a partner accessing inappropriate data?</p>
+<div class="table-wrap"><table><tbody><tr><th>Option</th><th>Verdict</th><th>Why</th></tr>
+<tr><td>A. <b>S3 bucket policy</b> per bucket with cross-account permissions</td><td>✅ <b>Correct</b></td><td>Unique per bucket; you can scope to that specific partner principal → closest to least privilege.</td></tr>
+<tr><td>B. Bucket ACL + object ACLs cross-account</td><td>❌</td><td>ACL grantee can only be a <b>12-digit account ID</b> — can't narrow to a user/role; anyone in that account could access.</td></tr>
+<tr><td>C. IAM user + credentials delivered to partner</td><td>❌</td><td><b>Static credentials</b> can be leaked/shared anywhere.</td></tr>
+<tr><td>D. IAM role in your account with cross-account trust</td><td>❌ (better than C)</td><td>No static keys, but any resource in the partner account able to assume the role could use it.</td></tr></tbody></table></div></div>
+<div class="callout tip"><strong>Exam tip</strong><div><b>Lesson:</b> Most answers are <i>functional</i>; you must pick <b>function + least privilege</b>. Separate buckets + bucket policy scoped to partner = best.</div></div>
+</div></details>
+
+<details class="topic" open=""><summary><span class="no">3.4</span><span>Enable traceability</span><span class="time">4m</span></summary>
+<div class="inside">
+<div class="callout key"><strong>Key idea</strong><div><b>Principle:</b> <b>Monitor, alert and audit</b> actions and changes in <b>real time</b>; <b>integrate log &amp; metric collection</b> with systems to <b>automatically investigate and act</b> (automation / ML wherever possible).</div></div>
+<h3>Amazon GuardDuty</h3>
+<ul><li>Uses an <b>ML model</b> seeded with known threats, then learns your normal baseline.</li>
+<li>Ingests: <b>CloudTrail</b> logs, <b>VPC Flow Logs</b> (even if you haven't enabled them), <b>VPC DNS logs</b>.</li>
+<li>Anything outside the baseline → <b>finding</b>; findings can go to <b>EventBridge</b> or be viewed in <b>Security Hub</b>.</li></ul>
+<h3>AWS Security Hub = central dashboard for findings</h3>
+<div class="table-wrap"><table><tbody><tr><th>Source</th><th>Sends to Security Hub</th></tr>
+<tr><td>GuardDuty</td><td>Abnormal-behaviour findings</td></tr>
+<tr><td>AWS Config</td><td>Rule results — compliant / non-compliant resources</td></tr>
+<tr><td>Amazon Inspector</td><td><b>CVEs</b> on running <b>EC2</b> instances and <b>ECR</b> images</td></tr>
+<tr><td>Amazon Macie</td><td>Sensitive data / access behaviour on <b>S3</b></td></tr>
+<tr><td>AWS Firewall Manager</td><td>Non-compliant <b>security groups</b> and <b>WAF web ACLs</b></td></tr></tbody></table></div>
+<div class="callout memory"><strong>Memory hook</strong><div><b>Hook:</b> "<b>G</b>uardDuty watches, <b>C</b>onfig checks, <b>I</b>nspector scans EC2/ECR, <b>M</b>acie guards S3, <b>F</b>irewall Manager polices rules — all report to <b>Security Hub</b>."</div></div>
+</div></details>
+
+<details class="topic" open=""><summary><span class="no">3.5</span><span>Audit, Alert &amp; Remediate Security Events</span><span class="time">4m</span></summary>
+<div class="inside">
+<p>Security Hub only <i>views</i>. To <i>act</i>, it can forward findings to:</p>
+<ul><li><b>AWS Audit Manager</b> → generates <b>PDF reports</b> for auditors / internal compliance vs frameworks &amp; controls.</li>
+<li><b>Amazon EventBridge</b> → events enable <b>event-driven automated mitigation</b>.</li>
+<li><b>Amazon Detective</b> → find <b>root cause</b> (e.g. elevated API error rates, misused IAM access keys).</li></ul>
+<h3>Viewing vs. remediating</h3>
+<div class="table-wrap"><table><tbody><tr><th>Tool</th><th>Behaviour</th></tr>
+<tr><td>CloudWatch alarms</td><td>View in console, or → <b>SNS topic → email</b>. No remediation by itself.</td></tr>
+<tr><td>Security Hub findings</td><td>Console view with filter/sort. No remediation.</td></tr>
+<tr><td><b>EventBridge</b></td><td>Rules filter events → targets (e.g. <b>Lambda</b>) → <b>automatic</b> mitigation.</td></tr>
+<tr><td><b>AWS Config rules</b></td><td>Detect non-compliant resources → auto-remediate with <b>Systems Manager Automation documents</b>.</td></tr></tbody></table></div>
+<div class="callout key"><strong>Key idea</strong><div>Well-Architected prefers <b>automation</b> → pick <b>EventBridge / Config + Lambda / SSM Automation</b> when a question says "automatically remediate".</div></div>
+</div></details>
+
+<details class="topic" open=""><summary><span class="no">3.6</span><span>Question Breakdown 2 — verify compliance (select two)</span><span class="time">6m</span></summary>
+<div class="inside">
+<div class="card"><h3>Question breakdown</h3><p><b>Scenario:</b> Evaluate <b>compliance against individual controls</b> for business continuity, security, <b>PCI</b> (payments) and <b>GDPR</b> (EU data privacy). Which <b>two</b> services verify compliance?</p>
+<div class="table-wrap"><table><tbody><tr><th>Option</th><th>Verdict</th><th>Why</th></tr>
+<tr><td>A. CloudTrail</td><td>❌</td><td>Only aggregates logs; no logic to decide if a control is met.</td></tr>
+<tr><td>B. Lambda</td><td>❌</td><td>Good for mitigation/automation; no inherent audit/compliance features.</td></tr>
+<tr><td>C. <b>AWS Config</b></td><td>✅</td><td>Dedicated <b>rules</b> to evaluate compliance (e.g. EBS volumes encrypted?).</td></tr>
+<tr><td>D. Detective</td><td>❌</td><td>Forensics/investigation <i>after</i> you suspect a problem; no control evaluation.</td></tr>
+<tr><td>E. <b>Security Hub</b></td><td>✅</td><td>Evaluates controls; uses <b>Config rules under the hood</b>.</td></tr></tbody></table></div></div>
+<div class="callout trap"><strong>Exam trap</strong><div><b>Multi-response warning:</b> <b>No partial credit</b> — you must get <u>both</u> right. Eliminate 3 of 5 and the rest are correct even if unfamiliar.</div></div>
+</div></details>
+
+<details class="topic" open=""><summary><span class="no">3.7</span><span>Apply security at all layers — case study Part 1 (network &amp; front end)</span><span class="time">6m</span></summary>
+<div class="inside">
+<div class="callout key"><strong>Key idea</strong><div><b>Principle:</b> Apply a <b>defense-in-depth</b> approach with multiple controls, at <b>all layers</b>: network edge, VPC, load balancing, every instance/compute service, OS, application, code (+ permissions).</div></div>
+<p><b>Defense in depth</b> = security features <i>everywhere it's appropriate</i> (skip where it doesn't make sense or a better place exists); <u>don't rely on one layer</u> — on-prem focuses on the network, but many AWS services have no network.</p>
+<p><b>Case study:</b> web app on <b>EC2</b> accepting <b>Layer 7</b> requests, needs a <b>DynamoDB</b> table (same Region + account).</p>
+<ol class="numbered">
+<li><b>Public subnet</b> (direct inbound/outbound internet) → only <i>external-facing</i> things like the load balancer. <b>Never</b> put the app there (a public IP could expose it).</li>
+<li><b>Private subnet</b> (outbound-only at most, <b>no inbound</b> from internet) → application runtime.</li>
+<li><b>Application Load Balancer (ALB)</b> — Layer 7 <b>reverse proxy</b>: HTTP/HTTPS is <b>terminated at the ALB</b>, new connection to backend → <b>no direct TCP socket</b> from client to EC2 (decoupling = security).</li>
+<li><b>Security group on the ALB only</b>, e.g. inbound <b>443</b> from anywhere, nothing else.</li>
+<li><b>AWS WAF Web ACL</b> on the ALB: OWASP Top 10 rules, <b>SQL injection</b>, <b>cross-site scripting (XSS)</b>, reject anything not matching your app's profile.</li></ol>
+</div></details>
+
+<details class="topic" open=""><summary><span class="no">3.8</span><span>Apply security at all layers — case study Part 2 (compute, endpoints, data)</span><span class="time">6m</span></summary>
+<div class="inside">
+<ol class="numbered">
+<li>EC2 (or <b>Auto Scaling group</b>) in the <b>private subnet</b> → no public IP, no direct inbound.</li>
+<li><b>Amazon Inspector</b> scans running instances on a schedule against <b>CVE</b> database. <b>Passive</b>: it reports (dashboard, EventBridge, SNS, Security Hub) but does <u>not</u> shut down or fix anything.</li>
+<li><b>App security group</b>: inbound <u>only from the ALB's security group</u>; outbound — <b>remove the default allow-all</b>, add specific rules (e.g. to DynamoDB).</li>
+<li><b>EC2 instance profile + IAM role</b> → DynamoDB access via CLI/SDK (no static keys).</li>
+<li><b>VPC Gateway Endpoint</b> for DynamoDB (route-table entry) → traffic <b>never goes via internet gateway</b>/shared public AWS network; private end-to-end.</li>
+<li><b>Condition on the role policy</b>: only allow requests from the specific <b>VPC ID</b> → an <i>active guardrail</i>.</li>
+<li><b>Permission boundary</b> on the role → permissions can't be expanded maliciously/accidentally.</li>
+<li><b>Endpoint policy</b> on the gateway endpoint → only traffic from the app's private subnet.</li>
+<li><b>Organizations SCP</b> → <b>deny</b> access to that DynamoDB table <b>except through the VPC gateway endpoint</b>.</li>
+<li><b>Encrypt at rest with a customer-managed KMS key (CMK)</b>; key policy lets <b>only that IAM role</b> use the key for encrypt/decrypt.</li></ol>
+<div class="callout memory"><strong>Memory hook</strong><div><b>Layer ladder (outside → in):</b> Edge/WAF → ALB+SG → private subnet → Inspector → SG → IAM role → VPC endpoint → condition → boundary → endpoint policy → SCP → KMS key policy.</div></div>
+</div></details>
+
+<details class="topic" open=""><summary><span class="no">3.9</span><span>Question Breakdown 3 — private cross-Region S3 (select three)</span><span class="time">5m</span></summary>
+<div class="inside">
+<div class="card"><h3>Question breakdown</h3><p><b>Scenario:</b> App on EC2 in a <b>private subnet in us-west-2</b> must access <b>S3 buckets in ap-southeast-1</b>, and <b>end-to-end traffic must stay private</b>. Pick <b>three</b> steps.</p>
+<p><small>This is the "combine them all" type of multi-response: the 3 answers together form <u>one</u> complete solution (vs. the other type where each correct answer works alone).</small></p>
+<div class="table-wrap"><table><tbody><tr><th>Group</th><th>Verdict</th><th>Why</th></tr>
+<tr><td>A, C, E — <b>Gateway endpoint</b> in us-west-2 + route entry + configure app to use ap-southeast-1</td><td>❌</td><td>Gateway <i>and</i> Interface endpoints only reach services in the <b>same Region</b> as the VPC. Traffic to ap-southeast-1 bypasses the endpoint → NAT/IGW → public network.</td></tr>
+<tr><td><b>B, D, F</b> — VPC in ap-southeast-1 with <b>S3 Interface endpoint</b> + <b>inter-Region VPC peering</b> + app uses the <b>ap-southeast-1 Interface-endpoint DNS name</b></td><td>✅</td><td>Interface endpoint = an <b>ENI</b> with a private IP/DNS you can reach across peering. (Gateway endpoints use route tables, no ENI, so can't be used this way.)</td></tr></tbody></table></div></div>
+<div class="callout tip"><strong>Exam tip</strong><div><b>Remember:</b> Gateway endpoint = route table, same-Region only (S3 &amp; DynamoDB). Interface endpoint = ENI + DNS, reachable over peering/VPN/DX.</div></div>
+</div></details>
+
+<details class="topic" open=""><summary><span class="no">3.10</span><span>Automate security best practices (compute + Config)</span><span class="time">7m</span></summary>
+<div class="inside">
+<div class="callout key"><strong>Key idea</strong><div><b>Principle:</b> Automated, software-based security mechanisms let you <b>scale securely, faster and cost-effectively</b>; create architectures with controls <b>defined and managed as code in version-controlled templates</b>.</div></div>
+<p>Ask of every automation: <b>does it scale across Regions and accounts?</b></p>
+<h3>Securing compute — 5 habits</h3>
+<ol class="numbered"><li><b>Reduce network attack surface</b>: private subnets, least-privilege <b>security groups &amp; NACLs</b>.</li>
+<li><b>Regular vulnerability scanning</b>: Inspector (or third party) for running OS on EC2 <i>and</i> <b>AMIs</b>.</li>
+<li><b>Patch promptly</b>: roll patching into the SDLC — promote patches env → prod, with rollback.</li>
+<li><b>Prefer immutability</b>: replace, don't patch in place. <b>Elastic Beanstalk, Auto Scaling, ECS/EKS containers</b>.</li></ol>
+<h3>Automation pattern: AWS Config</h3>
+<ul><li>Example: WAF Web ACL created <u>without logging</u> → Config rule flags non-compliant → <b>SSM Automation document</b> auto-enables logging.</li>
+<li>Many Regions/accounts → <b>Config Conformance Packs</b> (YAML template, deployed as a <b>CloudFormation stack</b>).</li>
+<li>Better scale: in <b>AWS Organizations</b>, use a <b>Config delegated administrator</b> account and <b>aggregate</b> all Regions + accounts; deploy the pack there once.</li></ul>
+</div></details>
+
+<details class="topic" open=""><summary><span class="no">3.11</span><span>Automate security best practices in AWS Organizations</span><span class="time">5m</span></summary>
+<div class="inside">
+<ul>
+<li><b>Management account</b> = the account where you enable Organizations (the org <b>root</b>). It does <u>not</u> benefit from org features → <b>no workloads or sensitive resources</b>. Use for billing, SSO set-up, creating policies (SCPs, tag, backup).</li>
+<li>Structure: <b>Root → OUs (like folders, can nest) → member accounts</b>. Policies <b>inherit downward</b>; a policy on the root applies to <b>every</b> OU/account. You can also attach policies to a single account.</li>
+<li><b>Member accounts</b>: create via CLI/console/API or <b>invite</b> existing. An account belongs to <b>only one organization</b>.</li>
+<li><b>Sample org:</b> OUs for application infrastructure (non-prod, prod) + a <b>management/security OU</b> with a <b>security audit account</b>.</li>
+<li><b>Organization trail</b> (CloudTrail) from the management account → centralises logs from <b>all Regions and accounts</b>.</li>
+<li><b>Delegated administrator</b> for security services in the security-audit account: <b>GuardDuty, Firewall Manager, Inspector, Macie, Security Hub</b>, Config → consolidated findings, lower governance overhead.</li></ul>
+<div class="callout memory"><strong>Memory hook</strong><div><b>Hook:</b> Management account = "<i>billing &amp; policy only</i>"; security tooling lives in the <b>delegated admin / security audit account</b>.</div></div>
+</div></details>
+
+<details class="topic" open=""><summary><span class="no">3.12</span><span>Question Breakdown 4 — OS patching at scale</span><span class="time">6m</span></summary>
+<div class="inside">
+<div class="card"><h3>Question breakdown</h3><p><b>Scenario:</b> Minimise <b>operational overhead</b> of EC2 fleet <b>OS security governance</b> across several Regions/accounts in one organization, growing over time.</p>
+<div class="table-wrap"><table><tbody><tr><th>Option</th><th>Verdict</th><th>Why</th></tr>
+<tr><td>A. SSM Patch Manager + Patch Groups</td><td>❌ (functional)</td><td>Must deploy/maintain in <b>every account &amp; Region</b>; every change repeated → still high overhead.</td></tr>
+<tr><td>B. Third-party patch management</td><td>❌</td><td>Scale unknown, licensing, can't automate from AWS, still per account/Region.</td></tr>
+<tr><td>C. <b>Containers on EC2 in Auto Scaling groups, refreshed from updated AMIs</b></td><td>✅</td><td><b>Immutable OS</b>: bake patched AMI (<b>EC2 Image Builder</b>, share with the org) then <b>rolling replacement</b> via ASG — automated.</td></tr>
+<tr><td>D. Same but <b>manually provisioned</b> EC2</td><td>❌</td><td>Immutable, but must relaunch by hand rather than automated ASG rolling replacement.</td></tr></tbody></table></div></div>
+<div class="callout tip"><strong>Exam tip</strong><div><b>Lesson:</b> All four were technically valid. The keyword <b>"minimise operational overhead"</b> + <b>"growth"</b> ⇒ automation + immutability.</div></div>
+</div></details>
+
+<h2>Quick recall</h2>
+<details class="qa"><summary>RBAC vs ABAC?</summary><div class="inside">RBAC: based on identity/group/role (low overhead). ABAC: based on tags &amp; request conditions (closer to least privilege, more overhead).</div></details>
+<details class="qa"><summary>Who patches what (EC2)?</summary><div class="inside">AWS: hypervisor/host. Customer: guest OS.</div></details>
+<details class="qa"><summary>Policy evaluation order?</summary><div class="inside">Explicit deny → SCP → resource policy (allow = final) → identity policy → permission boundary → session policy. Default deny.</div></details>
+<details class="qa"><summary>Effective perms with a boundary/SCP?</summary><div class="inside">The intersection of boundary and permission policy.</div></details>
+<details class="qa"><summary>Managed vs inline policy?</summary><div class="inside">Managed: reusable, versioned (5 versions). Inline: embedded in a single identity, no versions.</div></details>
+<details class="qa"><summary>Control Tower vs Organizations?</summary><div class="inside">Control Tower is built on Organizations and adds account templates (baselines) + guardrails.</div></details>
+<details class="qa"><summary>AWS SSO requires…</summary><div class="inside">All accounts in the same AWS Organization; consolidates federation (SAML IdPs) for multi-account.</div></details>
+<details class="qa"><summary>What does GuardDuty ingest?</summary><div class="inside">CloudTrail, VPC Flow Logs, VPC DNS logs (ML baseline).</div></details>
+<details class="qa"><summary>Which services feed Security Hub?</summary><div class="inside">GuardDuty, Config, Inspector, Macie, Firewall Manager.</div></details>
+<details class="qa"><summary>Automatic remediation tools?</summary><div class="inside">EventBridge rules → Lambda; Config rules → SSM Automation docs.</div></details>
+<details class="qa"><summary>Gateway vs Interface endpoint?</summary><div class="inside">Gateway: route table, S3/DynamoDB, same Region only. Interface: ENI + DNS, works over peering.</div></details>
+<details class="qa"><summary>Does Inspector auto-fix?</summary><div class="inside">No. It only reports (passive).</div></details>
+<details class="qa"><summary>What's immutability?</summary><div class="inside">Replace instances with new ones from updated AMIs rather than patching in place.</div></details>
+<details class="qa"><summary>Why keep workloads out of the management account?</summary><div class="inside">It gets no benefit from org features/SCPs; keep it for billing &amp; policy admin only.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

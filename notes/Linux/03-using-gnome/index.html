@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>3. Using GNOME | Linux Fundamentals</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Module 1: Essentials, lesson 3</p>
+<h1>Using GNOME</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>GNOME is the default graphical desktop on most distros. You mostly live in the terminal, but you must know how to start apps, open a terminal and tune useful settings.</p></div>
+<h2>After this lesson you can</h2>
+<ul>
+<li>Explain the layers that make up a graphical desktop</li>
+<li>Move between the desktop, a terminal and a text console</li>
+<li>Change GNOME settings from the command line</li>
+</ul>
+<h2>The layers of the desktop</h2>
+<p>A Linux desktop is a normal program running on top of the system, so a server works perfectly well without one. From bottom to top the layers are the kernel's graphics driver, the display server, and the desktop environment. Wayland is the modern display protocol and X11 is the older one. GNOME sits on top and draws windows, the top bar and the settings app. GDM is the login screen that starts your session.</p>
+<p>Knowing the layers helps you narrow a fault. If the login screen works but the desktop doesn't, look at the user's settings. If there is no graphical screen at all, look at the driver or at the boot target.</p>
+<h2>Text consoles</h2>
+<p>Linux offers several virtual consoles. If the desktop freezes, press Ctrl+Alt+F3 to get a text login, fix the problem there, and return with Ctrl+Alt+F1 or Ctrl+Alt+F2, depending on the distribution.</p>
+<h2>Settings from the command line</h2>
+<p>GNOME keeps its settings in a small database called dconf. <code>gsettings</code> reads and changes it safely. Every setting has a schema, a key and a value.</p>
+<figure class="code"><pre><code>gsettings list-recursively org.gnome.desktop.interface | head
+gsettings get org.gnome.desktop.interface clock-format
+gsettings set org.gnome.desktop.interface clock-format '24h'
+gsettings reset org.gnome.desktop.interface clock-format</code></pre></figure>
+<p>The commands change settings for the current user only, so do not run them with <code>sudo</code>.</p>
+<h2 id="l3-concepts">Key terms and facts</h2><ul><li><b>Desktop environment</b>: GNOME (default Ubuntu/RHEL/Fedora), KDE, XFCE, Cinnamon. Same Linux underneath.</li><li><b>Display server</b>: Wayland (modern default) or X11 (older). Check with <code>echo $XDG_SESSION_TYPE</code>.</li><li><b>Activities / Super key</b>: press the Super (Windows) key to search apps, windows and files.</li><li><b>Display manager (GDM)</b>: the graphical login screen. Gear icon at login lets you choose session.</li><li><b>Terminal</b>: GNOME Terminal / Console. Copy/paste is <code>Ctrl+Shift+C</code> / <code>Ctrl+Shift+V</code> (plain Ctrl+C would stop a program!).</li><li><b>Settings</b> app: network, display, keyboard layout, power, users, date/time.</li><li><b>Extensions &amp; Tweaks</b>: add dock, minimize buttons, etc.</li></ul>
+</section>
+
+<section class="page" id="commands" data-title="Commands">
+<header class="page-head">
+<p class="where">Module 1: Essentials, lesson 3</p>
+<h1>Using GNOME: commands</h1>
+</header>
+<div id="l3-cmds"></div><div>
+<details class="topic command" open=""><summary><code>gnome-terminal</code><span class="what">Open a terminal from anywhere</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">gnome-terminal</span> &amp;</code></pre></figure><div class="callout tip"><strong>Tip</strong>Shortcut often <code>Ctrl+Alt+T</code>.</div></div></details>
+<details class="topic command" open=""><summary><code>gnome-control-center</code><span class="what">Open Settings from the command line</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">gnome-control-center</span> network</code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>gsettings</code><span class="what">Read/change GNOME settings from CLI</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">gsettings</span> get org.gnome.desktop.interface color-scheme
+<span class="b">gsettings</span> set org.gnome.desktop.interface color-scheme <span class="s">'prefer-dark'</span></code></pre></figure><div class="callout tip"><strong>Tip</strong>Great for scripts.</div></div></details>
+<details class="topic command" open=""><summary><code>gnome-tweaks</code><span class="what">Extra appearance/behaviour settings</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="su">sudo</span> <span class="b">dnf</span> install gnome-tweaks   <span class="cm"># or apt install</span></code></pre></figure><div class="callout tip"><strong>Tip</strong>Add window buttons, fonts, startup apps.</div></div></details>
+<details class="topic command" open=""><summary><code>echo $XDG_SESSION_TYPE</code><span class="what">Wayland or X11?</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">echo</span> <span class="v">$XDG_SESSION_TYPE</span></code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>firefox &amp; / nautilus &amp;</code><span class="what">Start a GUI app from the terminal and keep the terminal free</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">firefox</span> &amp;
+<span class="b">nautilus</span> .  &amp;</code></pre></figure><div class="callout tip"><strong>Tip</strong><code>&amp;</code> puts it in the background. (Lesson 18)</div></div></details>
+<details class="topic command" open=""><summary><code>Alt+F2</code><span class="what">Run dialog: type a command name and press Enter</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">Alt+F2</span> → gnome-terminal</code></pre></figure></div></details>
+<details class="topic command" open=""><summary><code>systemctl get-default</code><span class="what">Is the machine booting into GUI or text?</span></summary>
+<div class="inside"><figure class="code"><figcaption><span>bash</span></figcaption><pre><code><span class="b">systemctl</span> get-default
+<span class="su">sudo</span> <span class="b">systemctl</span> set-default multi-user.target</code></pre></figure><div class="callout tip"><strong>Tip</strong><code>graphical.target</code> = GUI. (Lesson 14)</div></div></details>
+</div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Module 1: Essentials, lesson 3</p>
+<h1>Using GNOME: practice</h1>
+<p class="lead">Try each task in a virtual machine first. Then open the solution.</p>
+</header>
+<h2>Tasks</h2>
+<ol class="numbered tasks">
+<li><p>Find out whether you are on Wayland or X11, and whether the machine boots to a desktop.</p>
+<details class="answer-box"><summary>Show a solution</summary><p><code>echo $XDG_SESSION_TYPE</code> prints wayland or x11. <code>systemctl get-default</code> prints graphical.target when it boots to a desktop.</p></details></li>
+<li><p>Switch the clock to 24-hour format, check it, then restore the default.</p>
+<details class="answer-box"><summary>Show a solution</summary><p>Use the <code>set</code>, <code>get</code> and <code>reset</code> lines shown above.</p></details></li>
+</ol>
+<h2 id="l3-use">Where you will use this</h2>
+<ul><li>Install a minimal server then add a desktop only if you need one.</li><li>Change keyboard layout or screen resolution in a VM via Settings.</li><li>Open several terminal tabs (<code>Ctrl+Shift+T</code>) while editing a file in one and testing in another.</li></ul>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Module 1: Essentials, lesson 3</p>
+<h1>Using GNOME: quick revision</h1>
+</header>
+<div class="callout memory" id="l3-mem"><strong>Memory tricks</strong><ul><li>Terminal copy/paste = <b>Ctrl+Shift+C/V</b>.</li><li>Super key = search everything.</li><li>Servers usually have <b>no GUI</b> — GNOME is for your workstation/VM.</li></ul></div>
+<div class="callout trap"><strong>Common mistakes</strong><ul><li>Pressing <code>Ctrl+C</code> to copy in terminal — it kills the running program.</li><li>Assuming every Linux has GNOME.</li></ul></div>
+<h2 id="l3-quiz">Self-check</h2>
+<details class="qa"><summary>Copy shortcut in the terminal?</summary><div class="inside"><code>Ctrl+Shift+C</code></div></details>
+<details class="qa"><summary>How do you check Wayland or X11?</summary><div class="inside"><code>echo $XDG_SESSION_TYPE</code></div></details>
+<details class="qa"><summary>Which target boots to GUI?</summary><div class="inside"><code>graphical.target</code></div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="../recall.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
