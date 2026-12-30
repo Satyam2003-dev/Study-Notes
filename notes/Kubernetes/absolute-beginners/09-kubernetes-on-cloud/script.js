@@ -8,7 +8,7 @@
       data: {
         labels: ['Self-managed', 'Managed Kubernetes'],
         datasets: [
-          { label: 'Control plane operations', data: [40, 5], backgroundColor: '#85215c', stack: 'ops' },
+          { label: 'Control plane operations', data: [40, 5], backgroundColor: '#5162e2', stack: 'ops' },
           { label: 'Node lifecycle operations', data: [30, 20], backgroundColor: '#c98a00', stack: 'ops' },
           { label: 'Workloads, access & security', data: [30, 35], backgroundColor: '#1a7346', stack: 'ops' }
         ]

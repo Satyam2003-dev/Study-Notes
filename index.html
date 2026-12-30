@@ -3,34 +3,37 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width">
-<title>My notes library</title>
+<meta name="robots" content="noindex">
+<title>My Notes</title>
 <link rel="stylesheet" href="shared/library.css">
 <script src="shared/common.js"></script>
 </head>
 <body class="home">
-<header class="band top">
-  <h1>My notes library</h1>
-  <form role="search">
-    <div class="find">
-      <label for="search">Search topics and lessons</label>
-      <input id="search" type="search" autocomplete="off">
-    </div>
-    <button id="theme" type="button" aria-label="Switch between light and dark"></button>
-  </form>
+<div class="window">
+<header class="app-bar">
+  <button class="tool app-menu" type="button" aria-label="Subjects" aria-expanded="false"><i class="icon"></i></button>
+  <a class="logo" href="index.html" aria-label="My Notes, home"><span>My Notes</span></a>
+  <nav class="subjects" aria-label="Subjects"></nav>
+  <form class="app-search" role="search"><input id="search" type="search" placeholder="Search topics" aria-label="Search subjects and topics" autocomplete="off"></form>
+  <button id="theme" class="tool theme" type="button"><i class="icon"></i></button>
+  <a class="btn primary go" id="continue" hidden>Continue</a>
 </header>
-<main>
-  <div id="problems" class="band" role="alert" hidden></div>
-  <div id="shelves"></div>
-  <p id="none" class="band" hidden>Nothing matches. Open a topic to search the full text of its notes.</p>
-</main>
-<footer class="band">
-  <h2>Add a subject</h2>
-  <ol class="numbered">
+<div class="app">
+<nav class="side" aria-label="Library"></nav>
+<main class="main" tabindex="-1">
+  <div id="problems" role="alert" hidden></div>
+  <div class="files-head"><div><h1>My notes</h1><span class="muted" id="total"></span></div></div>
+  <div class="files" id="files"></div>
+  <p id="none" hidden>Nothing matches. Open a sheet to search the full text of its notes.</p>
+  <section class="progress-card" id="going" hidden></section>
+  <details class="qa add"><summary>Add a subject</summary><div class="inside"><ol class="numbered">
     <li>Copy the folder <code>notes/_template</code> and rename the copy, for example <code>notes/Docker</code>.</li>
     <li>Fill in its <code>topic.js</code> and write your notes in its topic folders.</li>
     <li>Add the folder name to <code>library.js</code>.</li>
-  </ol>
-</footer>
+  </ol></div></details>
+</main>
+</div>
+</div>
 <script src="library.js"></script>
 <script src="shared/home.js"></script>
 </body>

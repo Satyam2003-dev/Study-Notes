@@ -6,7 +6,7 @@
     if (!window.Chart || chartInstances.voteChart) return;
     makeChart('voteChart', {
       type: 'bar',
-      data: { labels: ['Cats','Dogs'], datasets: [{ label: 'Votes in this demo', data: [voteTotals.cats,voteTotals.dogs], backgroundColor: ['#85215c','#c98a00'], borderRadius: 7 }] },
+      data: { labels: ['Cats','Dogs'], datasets: [{ label: 'Votes in this demo', data: [voteTotals.cats,voteTotals.dogs], backgroundColor: ['#5162e2','#c98a00'], borderRadius: 7 }] },
       options: { plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { precision: 0 } } } }
     });
   }

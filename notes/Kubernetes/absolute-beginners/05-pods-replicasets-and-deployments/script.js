@@ -34,7 +34,7 @@
     if (!window.Chart || chartInstances.rollChart) return;
     makeChart('rollChart', {
       type: 'doughnut',
-      data: { labels: ['Old v1', 'New v2'], datasets: [{ data: [100,0], backgroundColor: ['#b799aa','#85215c'], borderWidth: 0 }] },
+      data: { labels: ['Old v1', 'New v2'], datasets: [{ data: [100,0], backgroundColor: ['#b799aa','#5162e2'], borderWidth: 0 }] },
       options: { cutout: '68%', plugins: { legend: { position: 'bottom' } } }
     });
   }

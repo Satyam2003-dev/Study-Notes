@@ -8,7 +8,7 @@
       data: {
         labels: ['09:00','09:05','09:10','09:15','09:20','09:25','09:30'],
         datasets: [
-          { label: 'Incoming requests (hundreds/min)', data: [12,14,13,15,14,13,14], borderColor: '#85215c', backgroundColor: '#85215c22', fill: true, tension: .35, yAxisID: 'y' },
+          { label: 'Incoming requests (hundreds/min)', data: [12,14,13,15,14,13,14], borderColor: '#5162e2', backgroundColor: '#85215c22', fill: true, tension: .35, yAxisID: 'y' },
           { label: 'Ready Pod replicas', data: [2,2,2,2,2,2,2], borderColor: '#c98a00', backgroundColor: '#c98a0022', stepped: true, tension: 0, yAxisID: 'y1' }
         ]
       },

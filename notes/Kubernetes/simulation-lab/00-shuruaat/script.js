@@ -186,21 +186,21 @@ function rr(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h
 function txt(s,x,y,font,col,al){ctx.font=font;ctx.fillStyle=col;ctx.textAlign=al||'center';ctx.fillText(s,x,y);}
 function draw(){
   ctx.globalCompositeOperation='source-over';ctx.shadowBlur=0;
-  ctx.fillStyle='#26111e';ctx.fillRect(0,0,W,H);
+  ctx.fillStyle='#1e2242';ctx.fillRect(0,0,W,H);
   ctx.fillStyle='rgba(127,166,196,.10)';for(var gx=14;gx<W;gx+=28)for(var gy=14;gy<H;gy+=28)ctx.fillRect(gx,gy,1.5,1.5);
   /* control plane */
   txt('CONTROL PLANE',CP.api.x-70,14,'600 10px "IBM Plex Mono",monospace','#a78a9a','left');
   Object.keys(CP).forEach(function(k){var c=CP[k],w=124,h=30;
     ctx.save();if(c.f>0){ctx.shadowColor='#7FA2FF';ctx.shadowBlur=18*c.f;}
-    rr(c.x-w/2,c.y-h/2,w,h,15);ctx.fillStyle='#351a2b';ctx.fill();ctx.lineWidth=1.5;ctx.strokeStyle=c.f>0?'rgba(127,162,255,'+(0.4+c.f*0.6)+')':'#5d3a4e';ctx.stroke();ctx.restore();
-    txt(c.l,c.x,c.y+4,'600 12px "IBM Plex Mono",monospace',c.f>0?'#FFFFFF':'#cdb4c1');});
+    rr(c.x-w/2,c.y-h/2,w,h,15);ctx.fillStyle='#2a2f55';ctx.fill();ctx.lineWidth=1.5;ctx.strokeStyle=c.f>0?'rgba(127,162,255,'+(0.4+c.f*0.6)+')':'#4a5187';ctx.stroke();ctx.restore();
+    txt(c.l,c.x,c.y+4,'600 12px "IBM Plex Mono",monospace',c.f>0?'#FFFFFF':'#b9bee3');});
   /* static wiring */
   ctx.lineWidth=1;ctx.strokeStyle='rgba(127,166,196,.16)';
   G.clients.forEach(function(c){ctx.beginPath();ctx.moveTo(c.x+10,c.y);ctx.lineTo(G.ing.x,G.ing.y);ctx.stroke();});
   ctx.beginPath();ctx.moveTo(G.ing.x,G.ing.y);ctx.lineTo(G.svc.x,G.svc.y);ctx.stroke();
   nodes.forEach(function(n){ctx.beginPath();ctx.moveTo(G.svc.x+34,G.svc.y);ctx.bezierCurveTo(G.svc.x+120,G.svc.y,n.x-60,n.y+n.h/2,n.x,n.y+n.h/2);ctx.stroke();});
   /* clients */
-  G.clients.forEach(function(c){ctx.fillStyle='#47263a';ctx.beginPath();ctx.arc(c.x,c.y-5,6,0,7);ctx.fill();rr(c.x-9,c.y+2,18,10,5);ctx.fill();});
+  G.clients.forEach(function(c){ctx.fillStyle='#383e6b';ctx.beginPath();ctx.arc(c.x,c.y-5,6,0,7);ctx.fill();rr(c.x-9,c.y+2,18,10,5);ctx.fill();});
   txt('USERS',G.clients[0].x,G.clients[0].y-22,'600 10px "IBM Plex Mono",monospace','#a78a9a');
   /* ingress hexagon */
   var ig=G.ing;ctx.save();ctx.shadowColor='#ffd23f';ctx.shadowBlur=14;ctx.beginPath();for(var i=0;i<6;i++){var a=Math.PI/3*i+Math.PI/6;ctx.lineTo(ig.x+32*Math.cos(a),ig.y+32*Math.sin(a));}ctx.closePath();
@@ -208,7 +208,7 @@ function draw(){
   txt('Ingress',ig.x,ig.y+4,'700 12px "IBM Plex Sans",sans-serif','#ffd23f');txt('app.example.com',ig.x,ig.y+52,'500 10px "IBM Plex Mono",monospace','#b799aa');
   /* service */
   var sv=G.svc,eps=endpoints().length;ctx.save();ctx.shadowColor='#7FA2FF';ctx.shadowBlur=eps?16:4;
-  ctx.beginPath();ctx.arc(sv.x,sv.y,34,0,7);ctx.fillStyle='#351a2b';ctx.fill();ctx.strokeStyle=eps?'#7FA2FF':'#FF7B7B';ctx.lineWidth=2;ctx.stroke();ctx.restore();
+  ctx.beginPath();ctx.arc(sv.x,sv.y,34,0,7);ctx.fillStyle='#2a2f55';ctx.fill();ctx.strokeStyle=eps?'#7FA2FF':'#FF7B7B';ctx.lineWidth=2;ctx.stroke();ctx.restore();
   ctx.save();ctx.setLineDash([4,6]);ctx.lineDashOffset=-now*30;ctx.beginPath();ctx.arc(sv.x,sv.y,42,0,7);ctx.strokeStyle='rgba(127,162,255,.5)';ctx.stroke();ctx.restore();
   txt('svc/web',sv.x,sv.y+1,'700 12px "IBM Plex Sans",sans-serif','#DDE7FA');txt(eps+' endpoints',sv.x,sv.y+15,'500 9.5px "IBM Plex Mono",monospace',eps?'#b799aa':'#FF9B9B');
   txt('ClusterIP 10.96.12.34',sv.x,sv.y+60,'500 10px "IBM Plex Mono",monospace','#b799aa');
@@ -216,12 +216,12 @@ function draw(){
   nodes.forEach(function(n){
     ctx.save();var bad=n.down;
     if(n.f>0){ctx.shadowColor=bad?'#FF5252':'#3CC4BC';ctx.shadowBlur=30*n.f;}
-    rr(n.x,n.y,n.w,n.h,12);ctx.fillStyle=bad?'#1E0E12':'#301726';ctx.fill();ctx.lineWidth=1.6;ctx.strokeStyle=bad?'#FF5252':'#5d3a4e';ctx.stroke();ctx.restore();
+    rr(n.x,n.y,n.w,n.h,12);ctx.fillStyle=bad?'#1E0E12':'#301726';ctx.fill();ctx.lineWidth=1.6;ctx.strokeStyle=bad?'#FF5252':'#4a5187';ctx.stroke();ctx.restore();
     if(bad){ctx.save();rr(n.x,n.y,n.w,n.h,12);ctx.clip();ctx.strokeStyle='rgba(255,82,82,.12)';ctx.lineWidth=6;for(var hx=-n.h;hx<n.w;hx+=22){ctx.beginPath();ctx.moveTo(n.x+hx,n.y+n.h);ctx.lineTo(n.x+hx+n.h,n.y);ctx.stroke();}ctx.restore();}
     txt(n.name,n.x+12,n.y+20,'700 13px "IBM Plex Mono",monospace','#DDE7FA','left');
     var stt=!bad?'Ready':(n.nr?(n.evicted?'NotReady, Pods evicted':'NotReady, eviction '+Math.max(0,Math.ceil(7-n.downT))+'s'):'Lease missing...');
     txt('\u25CF '+stt,n.x+n.w-12,n.y+20,'600 11px "IBM Plex Mono",monospace',!bad?'#3CC4BC':(n.nr?'#FF7B7B':'#E5A33B'),'right');
-    txt('kubelet \u00B7 kube-proxy \u00B7 containerd',n.x+12,n.y+34,'500 9.5px "IBM Plex Mono",monospace','#8f7081','left');
+    txt('kubelet \u00B7 kube-proxy \u00B7 containerd',n.x+12,n.y+34,'500 9.5px "IBM Plex Mono",monospace','#8f96c4','left');
     for(var s=0;s<8;s++){ctx.beginPath();ctx.arc(n.sx[s],n.sy[s],14,0,7);ctx.strokeStyle='rgba(127,166,196,.13)';ctx.setLineDash([3,4]);ctx.lineWidth=1;ctx.stroke();ctx.setLineDash([]);}
   });
   /* beams */
@@ -244,7 +244,7 @@ function draw(){
     }
     if(p.state!=='lost')txt('v'+p.ver,p.x,p.y+4,'700 10px "IBM Plex Mono",monospace','#FFFFFF');
     ctx.restore();
-    if(p.state==='ready')txt(p.name.slice(4),p.x,p.y+27,'500 9px "IBM Plex Mono",monospace','#8f7081');
+    if(p.state==='ready')txt(p.name.slice(4),p.x,p.y+27,'500 9px "IBM Plex Mono",monospace','#8f96c4');
   });
   /* requests */
   ctx.save();ctx.globalCompositeOperation='lighter';

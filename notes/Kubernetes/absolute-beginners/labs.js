@@ -29,7 +29,7 @@ function recolourCharts() {
     chart.update('none');
   });
 }
-function chartTextColor() { return isDark() ? '#bfa9b5' : '#65505e'; }
+function chartTextColor() { return isDark() ? '#a9afcd' : '#65505e'; }
 function chartGridColor() { return isDark() ? '#432c3a' : '#e6dce3'; }
 function makeChart(id, config) {
   const canvas = document.getElementById(id);

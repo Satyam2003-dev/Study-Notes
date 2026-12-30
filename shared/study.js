@@ -113,7 +113,7 @@
     const nav = el("nav", { className: "page-nav", ariaLabel: "Previous and next page" });
     for (const [by, text] of [[-1, "Previous"], [1, "Next"]]) {
       const to = beside(i, by);
-      if (to) nav.append(el("a", { href: to.url }, el("span", { textContent: text }), el("b", { textContent: to.name })));
+      if (to) nav.append(el("a", { href: to.url, className: by < 0 ? "prev" : "next" }, el("span", { textContent: text }), el("b", { textContent: to.name })));
     }
     p.append(nav);
   });
@@ -133,20 +133,25 @@
 
   /* Top bar and lesson list */
   const bar = el("header", { className: "app-bar", innerHTML:
-    `<button class="app-menu" type="button" aria-label="Lessons" aria-expanded="false">☰</button>
-     <div class="crumbs"><a href="${root}index.html">Library</a>${subject ? `<a href="${root}notes/${link(subject)}/index.html">${subject}</a>` : ""}${inLesson ? '<a class="up" href="../index.html"></a>' : ""}<b></b></div>
-     <div class="app-search" role="search"><input id="search" type="search" placeholder="Search this topic" aria-label="Search this topic" autocomplete="off"><div class="hits" hidden></div></div>
-     <button class="size" type="button" aria-label="Smaller text" data-size="-1">A−</button>
-     <button class="size" type="button" aria-label="Larger text" data-size="1">A+</button>
-     <button class="theme" type="button"></button>` });
-  $(".crumbs b", bar).textContent = here ? here[1] : topic.title;
-  if (here) $(".up", bar).textContent = topic.title;
+    `<button class="tool app-menu" type="button" aria-label="Topic list" aria-expanded="false"><i class="icon"></i></button>
+     <a class="logo" href="${root}index.html" aria-label="My Notes, home">${logo}<span>My Notes</span></a>
+     <nav class="subjects" aria-label="Subjects"></nav>
+     <div class="app-search" role="search"><input id="search" type="search" placeholder="Search these notes" aria-label="Search this topic" autocomplete="off"><div class="hits" hidden></div></div>
+     <button class="tool size" type="button" aria-label="Smaller text" data-size="-1">A−</button>
+     <button class="tool size" type="button" aria-label="Larger text" data-size="1">A+</button>
+     <button class="tool theme" type="button"><i class="icon"></i></button>
+     ${allCards || cards.length ? '<a class="btn primary go" href="#flashcards">Flashcards</a>' : ""}` });
+  const crumbs = el("nav", { className: "crumbs", ariaLabel: "Where you are" }, el("a", { href: root + "index.html", textContent: "Home" }),
+    ...(subject ? [el("a", { href: `${root}notes/${link(subject)}/index.html`, textContent: subject })] : []),
+    ...(here ? [el("a", { className: "up", href: "../index.html", textContent: topic.title })] : []), el("b", { textContent: here ? here[1] : topic.title }));
   const side = el("nav", { className: "side", ariaLabel: "Lessons" });
   const meter = el("div", { className: "meter" }, el("span"), el("progress", { max: total || 1, ariaLabel: "Lessons revised" }));
   side.append(meter);
   const pageLink = p => { const a = el("a", { href: "#" + p.id }, el("span", { textContent: title(p) })); a.dataset.page = p.id; return a; };
   const lessonLink = ([folder, name]) => { const a = el("a", { href: lessonUrl(folder) }, el("span", { textContent: name })); a.dataset.lesson = folder; return a; };
-  if (here) side.append(el("a", { href: "../index.html" }, el("span", { textContent: "Overview" })));
+  const smallSubjects = el("div", { className: "side-subjects" });
+  side.prepend(smallSubjects);
+  if (here) side.append(el("a", { className: "top", href: "../index.html" }, el("span", { textContent: "Overview" })));
   // Pages of a topic come before its lessons, except those in the "Revise" group.
   const groups = new Map();
   const put = (g, node) => { if (!groups.has(g)) groups.set(g, []); groups.get(g).push(node); };
@@ -160,38 +165,57 @@
     }
   });
   if (!here) pages.filter(p => p.dataset.group === "Revise").forEach(p => put("Revise", pageLink(p)));
-  for (const [g, nodes] of groups) side.append(...(g ? [el("h2", { textContent: g })] : []), ...nodes);
+  // Groups open and close. The one you are in is open; a sheet's first page opens the first group and "Revise".
+  let opened = false;
+  for (const [g, nodes] of groups) {
+    if (!g) { side.append(...nodes); continue; }
+    const mine = nodes.some(n => n.matches("[aria-current]"));
+    side.append(category(g, nodes, mine || groups.size < 3 || (!here && (!opened || g === "Revise"))));
+    opened = true;
+  }
+  const overview = $("[data-page]", side);
+  if (!here && overview) overview.classList.add("top");
   const toc = el("aside", { className: "toc", ariaLabel: "On this page" });
   const shell = el("div", { className: "app" }), body = el("div", { className: "main" });
-  main.before(bar, shell);
+  const frame = el("div", { className: "window" }, bar, shell);
+  main.before(frame);
+  main.prepend(crumbs);
   body.append(main, toc);
+  body.tabIndex = -1;
   shell.append(side, body);
   $(".theme", bar).onclick = theme.toggle;
-  const paintTheme = () => { const dark = document.documentElement.dataset.theme === "dark"; $(".theme", bar).textContent = dark ? "Light" : "Dark"; $(".theme", bar).setAttribute("aria-label", dark ? "Use light colours" : "Use dark colours"); };
+  const paintTheme = () => { const dark = document.documentElement.dataset.theme === "dark"; $(".theme", bar).setAttribute("aria-label", dark ? "Use light colours" : "Use dark colours"); };
   document.addEventListener("themechange", paintTheme); paintTheme();
   $$("[data-size]", bar).forEach(b => { b.onclick = () => {
     const size = Math.max(14, Math.min(22, saved.get("size", 16) + Number(b.dataset.size)));
     saved.set("size", size); document.documentElement.style.setProperty("--size", size + "px");
   }; });
   const menu = open => { document.body.classList.toggle("menu-open", open); $(".app-menu", bar).setAttribute("aria-expanded", open); };
-  $(".app-menu", bar).onclick = () => menu(!document.body.classList.contains("menu-open"));
+  // On a phone the button opens the topic list; on a computer it hides or shows it.
+  const phone = matchMedia("(max-width:900px)");
+  document.body.classList.toggle("side-closed", saved.get("side-closed", false));
+  $(".app-menu", bar).onclick = () => {
+    if (phone.matches) menu(!document.body.classList.contains("menu-open"));
+    else saved.set("side-closed", document.body.classList.toggle("side-closed"));
+  };
+  const listSubjects = () => { for (const box of [$(".subjects", bar), smallSubjects]) box.append(...subjectLinks(slug.split("/")[0])); };
+  document.head.append(el("script", { src: root + "library.js", onload: listSubjects }));
 
   /* A subject page, such as notes/AWS, lists the sheets inside it: put <div data-sheets></div> on it */
   const shelf = $("[data-sheets]");
   if (topic.sheets) $(".app-search", bar).style.visibility = "hidden";
   if (shelf && topic.sheets) (async () => {
-    shelf.className = "sheets";
+    shelf.className = "files";
+    const above = shelf.previousElementSibling, head = el("div", { className: "files-head" });
+    shelf.before(head); head.append(above, viewButtons());
+    side.append(el("div", { className: "side-art", innerHTML: art }));
     for (const folder of topic.sheets) {
       window.topic = null;
       await new Promise(end => { const s = el("script", { src: link(folder) + "/topic.js", onload: end, onerror: end }); document.head.append(s); });
       const t = window.topic, url = link(folder) + "/index.html";
       if (!t) { shelf.append(el("p", { textContent: `Could not read ${folder}/topic.js. Check the folder name.` })); continue; }
-      const ids = (t.lessons || []).map(l => l[0]), marks = saved.get("done:" + slug + "/" + folder, {});
-      const cover = el("span", { className: "sheet-cover" }, el("img", { src: link(folder) + "/" + link(t.cover), alt: "" }));
-      cover.style.background = t.colour;
-      shelf.append(el("a", { className: "sheet", href: url }, cover, el("span", {}, el("b", { textContent: t.title }), el("span", { textContent: t.summary }),
-        el("span", { className: "muted", textContent: `${ids.filter(id => marks[id]).length} of ${ids.length} revised` }))));
-      side.append(el("a", { href: url }, el("span", { textContent: t.title })));
+      shelf.append(sheetCard(t, link(folder) + "/", saved.get("done:" + slug + "/" + folder, {})));
+      $(".side-art", side).before(el("a", { href: url }, el("span", { textContent: t.title })));
     }
     window.topic = topic;
   })();
@@ -199,11 +223,18 @@
   /* Course map: put <div data-map></div> on the first page */
   const map = $("[data-map]");
   if (map) {
-    map.className = "grid";
-    const all = [...lessons.map(p => [p.dataset.group || "", pageLink(p)]), ...course.map(l => [l[2] || "", lessonLink(l)])];
+    // "Lesson 5: Recovery", "5. Recovery" and "5.1 Recovery" show their number in the circle.
+    const card = (a, name) => {
+      const [, no, rest] = name.match(/^(?:Lesson |Topic |Part )?(\d+(?:\.\d+)?)[.:]?\s+(.+)$/) || [];
+      a.className = "file";
+      a.replaceChildren(el("span", { className: "tile" }, no || icon("doc")), el("span", { className: "count" }), el("b", { textContent: rest || name }), el("span", { className: "state" }));
+      return a;
+    };
+    const above = map.previousElementSibling;
+    if (above?.tagName === "H2") { const head = el("div", { className: "files-head" }); above.before(head); head.append(above, viewButtons()); }
+    const all = [...lessons.map(p => [p.dataset.group || "", card(pageLink(p), title(p))]), ...course.map(l => [l[2] || "", card(lessonLink(l), l[1])])];
     for (const g of new Set(all.map(x => x[0]))) {
-      map.append(el("div", { className: "card" }, el("h3", { textContent: g || "Lessons" }), el("ul", { className: "links" },
-        ...all.filter(x => x[0] === g).map(x => el("li", {}, x[1])))));
+      map.append(el("h3", { className: "files-group", textContent: g || "Topics" }), el("div", { className: "files" }, ...all.filter(x => x[0] === g).map(x => x[1])));
     }
   }
 
@@ -214,6 +245,7 @@
     meter.hidden = !total;
     $$("[data-page]").forEach(a => a.classList.toggle("done", !here && !!done[a.dataset.page]));
     $$("[data-lesson]").forEach(a => a.classList.toggle("done", !!done[a.dataset.lesson]));
+    $$(".file .state", main).forEach(s => { if (s.parentNode.dataset.lesson || s.parentNode.dataset.page) s.textContent = s.parentNode.classList.contains("done") ? "Revised" : "Not revised yet"; });
     $$("[data-mark]").forEach(b => { const on = !!done[b.dataset.mark]; b.setAttribute("aria-pressed", on); b.textContent = on ? "Revised ✓" : "Mark as revised"; });
   }
 
@@ -227,7 +259,11 @@
       current = page;
       pages.forEach(p => p.classList.toggle("on", p === page));
       $$("[data-page]", side).forEach(a => { if (a.dataset.page === page.id) { a.setAttribute("aria-current", "page"); } else a.removeAttribute("aria-current"); });
-      $("[aria-current]", side)?.scrollIntoView({ block: "nearest" });
+      const mine = $$("[aria-current]", side).filter(a => !a.closest(".side-subjects")).at(-1);
+      mine?.closest(".cat")?.set(true);
+      mine?.scrollIntoView({ block: "nearest", behavior: "instant" });
+      // The home page offers to continue from here.
+      if (!topic.sheets) saved.set("last", { url: location.href.slice(root.length).split("#")[0] + (page === pages[0] ? "" : "#" + page.id), title: here ? here[1] : topic.title });
       const heads = $$("h2, details.topic > summary", page).filter(h => !h.closest(".card"));
       toc.replaceChildren(...(heads.length > 2 ? [el("h2", { textContent: "On this page" }), ...heads.map((h, i) => {
         const holder = h.tagName === "SUMMARY" ? h.parentNode : h;
@@ -246,8 +282,23 @@
       if (target.tagName === "DETAILS") target.open = true;
       target.scrollIntoView({ behavior: "instant" });
       target.classList.remove("found"); void target.offsetWidth; target.classList.add("found");
-    } else scrollTo({ top: 0, behavior: "instant" });
+    } else for (const box of [window, body]) box.scrollTo({ top: 0, behavior: "instant" });
+    // Space and Page Down scroll the notes straight away.
+    if (!phone.matches && !document.activeElement?.closest("a,button,input,select")) body.focus({ preventScroll: true });
   }
+
+  /* "On this page" follows the part you are reading */
+  let waiting = false;
+  body.addEventListener("scroll", () => {
+    if (waiting) return;
+    waiting = true;
+    requestAnimationFrame(() => {
+      waiting = false;
+      const links = $$("a", toc), top = body.getBoundingClientRect().top + 90;
+      const at = links.findLast(a => document.getElementById(decodeURIComponent(a.hash.slice(1)))?.getBoundingClientRect().top < top);
+      links.forEach(a => a.classList.toggle("here", a === at));
+    });
+  }, { passive: true });
 
   /* Search looks through everything written in the topic */
   const box = $("#search"), hits = $(".hits", bar);

@@ -1,0 +1,12 @@
+# Files that stay out of the live website
+.git
+.gitignore
+.gitkeep
+.DS_Store
+.assetsignore
+.wrangler
+node_modules
+wrangler.jsonc
+README.md
+_to_delete
+notes/_template

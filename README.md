@@ -6,8 +6,8 @@ A website of revision notes. Open `index.html` by double-click. It needs no inst
 
 ```
 My Notes/
-  index.html              the home page with the bookshelves
-  library.js              what is on the shelves, and in what order
+  index.html              the home page with every sheet
+  library.js              which sheets are shown, and in what order
   shared/                 the design and the code every page uses
   notes/
     AWS/                  a subject

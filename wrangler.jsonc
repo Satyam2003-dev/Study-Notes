@@ -1,0 +1,9 @@
+{
+  // Hosting settings for Cloudflare. The website itself doesn't use this file.
+  "name": "my-notes-library",
+  "compatibility_date": "2026-12-30",
+  // The site has no address until the login is switched on. Then both become true.
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": { "directory": "." }
+}
