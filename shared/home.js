@@ -18,9 +18,6 @@
   const folder = t => `notes/${link(t.slug)}/`;
   const marks = t => saved.get("done:" + t.slug, {});
 
-  // The side lists only the subjects. Each subject's own page lists what is inside it.
-  const tree = () => $(".side").append(...subjectLinks(), el("div", { className: "side-art", innerHTML: art }));
-
   // One card per subject. Its page lists the sheets and topics inside.
   function subjectCard(name) {
     const sheets = topics.filter(t => t.slug.split("/")[0] === name);
@@ -52,7 +49,6 @@
   }
 
   $(".logo").insertAdjacentHTML("afterbegin", logo);
-  $(".subjects").append(...subjectLinks());
   $(".files-head").append(viewButtons());
 
   (async () => {
@@ -60,22 +56,13 @@
     if (!window.library) problems.push("library.js has a mistake in it, often a missing comma or quote.");
     $("#problems").hidden = !problems.length;
     $("#problems").append(...problems.map(p => el("p", { textContent: p })));
-    tree();
     draw();
     search.addEventListener("input", draw);
     search.form.addEventListener("submit", e => e.preventDefault());
     addEventListener("pageshow", draw);
   })();
 
-  const menu = open => { document.body.classList.toggle("menu-open", open); $(".app-menu").setAttribute("aria-expanded", open); };
-  document.body.classList.toggle("side-closed", saved.get("side-closed", false));
-  $(".app-menu").onclick = () => {
-    if (matchMedia("(max-width:900px)").matches) menu(!document.body.classList.contains("menu-open"));
-    else saved.set("side-closed", document.body.classList.toggle("side-closed"));
-  };
-  document.addEventListener("click", e => { if (!e.target.closest(".side,.app-menu")) menu(false); });
   document.addEventListener("keydown", e => {
-    if (e.key === "Escape") menu(false);
     if (e.key === "/" && !e.target.closest("input")) { e.preventDefault(); search.focus(); }
   });
   const paint = () => $("#theme").setAttribute("aria-label", document.documentElement.dataset.theme === "dark" ? "Use light colours" : "Use dark colours");

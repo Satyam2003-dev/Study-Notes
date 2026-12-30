@@ -56,3 +56,10 @@ Inside a sheet such as `notes/AWS/saa-c03-full-notes`, copy one of its own topic
 - `/` jumps to the search box. The left and right arrow keys change the page.
 - Every `<details class="qa">` question becomes a flashcard.
 - Progress is stored in the browser you use, so each device keeps its own.
+
+## Put it online
+
+1. Save to GitHub: `git add -A && git commit -m "Update notes" && git push`.
+2. Publish: `bash publish.sh`. It checks that the address asks for a login before it uploads your notes.
+
+To take the site offline: `npx wrangler@latest deploy`.

@@ -1,2 +1,5 @@
 .DS_Store
 _to_delete/
+.live-address
+.wrangler/
+node_modules/

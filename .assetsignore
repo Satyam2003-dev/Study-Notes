@@ -7,6 +7,8 @@
 .wrangler
 node_modules
 wrangler.jsonc
+publish.sh
+.live-address
 README.md
 _to_delete
 notes/_template

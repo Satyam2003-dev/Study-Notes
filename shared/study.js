@@ -1,6 +1,6 @@
 // Runs every study page: a topic (notes/<subject>/index.html) and each of its lessons
 // (a folder next to it, with its own index.html). It reads the <section class="page"> parts of the
-// file and adds the top bar, subjects, tabs, search, progress, flashcards and previous/next links.
+// file and adds the top bar, tabs, search, progress, flashcards and previous/next links.
 // A topic's script.js can listen for "pagechange" (detail: page id) and "themechange".
 {
   const $ = (s, root = document) => root.querySelector(s);
@@ -131,11 +131,9 @@
     setTimeout(() => { b.textContent = "Copy"; }, 1400);
   }
 
-  /* Top bar, subjects and tabs */
+  /* Top bar and tabs */
   const bar = el("header", { className: "app-bar", innerHTML:
-    `<button class="tool app-menu" type="button" aria-label="Subjects" aria-expanded="false"><i class="icon"></i></button>
-     <a class="logo" href="${root}index.html" aria-label="My Notes, home">${logo}<span>My Notes</span></a>
-     <nav class="subjects" aria-label="Subjects"></nav>
+    `<a class="logo" href="${root}index.html" aria-label="My Notes, home">${logo}<span>My Notes</span></a>
      <div class="app-search" role="search"><input id="search" type="search" placeholder="Search these notes" aria-label="Search this topic" autocomplete="off"><div class="hits" hidden></div></div>
      <button class="tool size" type="button" aria-label="Smaller text" data-size="-1">A−</button>
      <button class="tool size" type="button" aria-label="Larger text" data-size="1">A+</button>
@@ -144,9 +142,7 @@
   const crumbs = el("nav", { className: "crumbs", ariaLabel: "Where you are" }, el("a", { href: root + "index.html", textContent: "Home" }),
     ...(subject ? [el("a", { href: `${root}notes/${link(subject)}/index.html`, textContent: subject })] : []),
     ...(here ? [el("a", { className: "up", href: "../index.html", textContent: topic.title })] : []), el("b", { textContent: here ? here[1] : topic.title }));
-  // The side lists only the subjects. Topics are reached from the cards on a sheet's first page,
-  // the links above the title, search and previous/next.
-  const side = el("nav", { className: "side", ariaLabel: "Subjects" });
+  // Topics are reached from the cards on a sheet's first page, the links above the title, search and previous/next.
   const meter = el("div", { className: "meter" }, el("span"), el("progress", { max: total || 1, ariaLabel: "Lessons revised" }));
   crumbs.append(meter);
   const pageLink = p => { const a = el("a", { href: "#" + p.id }, el("span", { textContent: title(p) })); a.dataset.page = p.id; return a; };
@@ -160,7 +156,7 @@
   main.prepend(crumbs, tabs);
   body.append(main, toc);
   body.tabIndex = -1;
-  shell.append(side, body);
+  shell.append(body);
   $(".theme", bar).onclick = theme.toggle;
   const paintTheme = () => { const dark = document.documentElement.dataset.theme === "dark"; $(".theme", bar).setAttribute("aria-label", dark ? "Use light colours" : "Use dark colours"); };
   document.addEventListener("themechange", paintTheme); paintTheme();
@@ -168,20 +164,7 @@
     const size = Math.max(14, Math.min(22, saved.get("size", 16) + Number(b.dataset.size)));
     saved.set("size", size); document.documentElement.style.setProperty("--size", size + "px");
   }; });
-  const menu = open => { document.body.classList.toggle("menu-open", open); $(".app-menu", bar).setAttribute("aria-expanded", open); };
-  // On a phone the button opens the subjects; on a computer it hides or shows it.
   const phone = matchMedia("(max-width:900px)");
-  document.body.classList.toggle("side-closed", saved.get("side-closed", false));
-  $(".app-menu", bar).onclick = () => {
-    if (phone.matches) menu(!document.body.classList.contains("menu-open"));
-    else saved.set("side-closed", document.body.classList.toggle("side-closed"));
-  };
-  const listSubjects = () => {
-    const now = slug.split("/")[0];
-    $(".subjects", bar).append(...subjectLinks(now));
-    side.append(...subjectLinks(now), el("div", { className: "side-art", innerHTML: art }));
-  };
-  document.head.append(el("script", { src: root + "library.js", onload: listSubjects }));
 
   /* A subject page, such as notes/AWS, lists the sheets inside it: put <div data-sheets></div> on it */
   const shelf = $("[data-sheets]");
@@ -236,7 +219,7 @@
   function route() {
     const id = decodeURIComponent(location.hash.slice(1)), target = id ? document.getElementById(id) : null;
     const page = target?.closest(".page") || pages[0];
-    menu(false); closeHits();
+    closeHits();
     if (page !== current) {
       current = page;
       pages.forEach(p => p.classList.toggle("on", p === page));
@@ -309,7 +292,7 @@
   box.addEventListener("input", find);
   box.addEventListener("focus", find);
   hits.addEventListener("click", e => { const a = e.target.closest("a"); if (a) { closeHits(); if (a.hash === location.hash) route(); } });
-  document.addEventListener("click", e => { if (!e.target.closest(".app-search")) closeHits(); if (!e.target.closest(".side,.app-menu")) menu(false); });
+  document.addEventListener("click", e => { if (!e.target.closest(".app-search")) closeHits(); });
 
   /* Flashcards */
   let deck = cards.slice(), at = 0, turned = false;
@@ -356,7 +339,7 @@
   });
 
   document.addEventListener("keydown", e => {
-    if (e.key === "Escape") { closeHits(); menu(false); if (document.activeElement === box) box.blur(); return; }
+    if (e.key === "Escape") { closeHits(); if (document.activeElement === box) box.blur(); return; }
     if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey || e.target.closest("input,select,textarea,.scene,[contenteditable]")) return;
     if (e.key === "/") { e.preventDefault(); box.focus(); box.select(); return; }
     const by = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
