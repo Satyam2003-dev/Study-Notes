@@ -60,10 +60,12 @@ function sheetTile(t, path, name = "tile art") {
   if (t.cover) tile.append(el("img", { src: path + link(t.cover), alt: "" }));
   return tile;
 }
+// Shown on the large cards only.
+const revised = (n, total) => el("progress", { max: total || 1, value: n, ariaHidden: "true" });
 // One sheet as a file card.
 function sheetCard(t, path, marks) {
   const total = (t.lessons || []).length, n = (t.lessons || []).filter(l => marks[l[0]]).length;
   return el("a", { className: "file" + (total && n === total ? " done" : ""), href: path + "index.html", title: t.summary || "" }, sheetTile(t, path),
-    el("span", { className: "count", textContent: total ? `${total} topic${total === 1 ? "" : "s"}` : "" }), el("b", { textContent: t.title }),
-    el("span", { className: "state", textContent: total ? `${n} of ${total} revised` : "No topics yet" }));
+    el("span", { className: "count", textContent: total ? `${total} topic${total === 1 ? "" : "s"}` : "" }), el("b", { textContent: t.title }), ...(t.summary ? [el("span", { className: "about", textContent: t.summary })] : []),
+    el("span", { className: "state", textContent: total ? `${n} of ${total} revised` : "No topics yet" }), revised(n, total));
 }

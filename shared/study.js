@@ -170,7 +170,7 @@
   const shelf = $("[data-sheets]");
   if (topic.sheets) $(".app-search", bar).style.visibility = "hidden";
   if (shelf && topic.sheets) (async () => {
-    shelf.className = "files";
+    shelf.className = "files big";
     const above = shelf.previousElementSibling, head = el("div", { className: "files-head" });
     shelf.before(head); head.append(above, viewButtons());
     for (const folder of topic.sheets) {

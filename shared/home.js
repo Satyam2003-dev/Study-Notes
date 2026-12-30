@@ -25,7 +25,7 @@
     const done = sheets.reduce((n, t) => { const m = marks(t); return n + (t.lessons || []).filter(l => m[l[0]]).length; }, 0);
     return el("a", { className: "file", href: `notes/${link(name)}/index.html` }, sheetTile(sheets[0], folder(sheets[0])),
       el("span", { className: "count", textContent: total ? `${total} topics` : "" }), el("b", { textContent: name }),
-      el("span", { className: "state", textContent: total ? `${done} of ${total} revised` : "No topics yet" }));
+      el("span", { className: "state", textContent: total ? `${done} of ${total} revised` : "No topics yet" }), revised(done, total));
   }
 
   function draw() {
@@ -35,6 +35,7 @@
     const subjects = [...new Set(topics.map(t => t.slug.split("/")[0]))];
     const found = terms.length ? topics.filter(t => match(about(t))) : [];
     const pages = terms.length ? topics.flatMap(t => (t.lessons || []).filter(l => match([l[1], l[2], t.title].join(" ")) && !match(t.title)).map(l => [t, l])).slice(0, 60) : [];
+    $("#files").classList.toggle("big", !terms.length);
     $("#files").replaceChildren(...(terms.length ? [] : subjects.map(subjectCard)), ...found.map(t => sheetCard(t, folder(t), marks(t))), ...pages.map(([t, l]) =>
       el("a", { className: "file", href: folder(t) + link(l[0]) + "/index.html" }, el("span", { className: "tile" }, icon("doc")), el("span", { className: "count", textContent: marks(t)[l[0]] ? "Revised" : "" }), el("b", { textContent: l[1] }), el("span", { className: "state", textContent: t.title }))));
     $("#none").hidden = !terms.length || found.length + pages.length > 0;
