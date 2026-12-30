@@ -24,10 +24,30 @@ kubectl rollout status deployment/web
 kubectl rollout history deployment/web
 kubectl rollout undo deployment/web</code></pre></figure>
 <p>Labels jodne wala glue hain. Deployment ka <code>selector</code>, Pod template ke <code>labels</code> aur Service ka <code>selector</code> match hone chahiye.</p>
+<h2>Rollout ko number se samjho</h2>
+<p>4 replicas, <code>maxSurge: 1</code>, <code>maxUnavailable: 0</code>. Pehle 1 naya Pod banta hai, to kul 5. Woh ready hua to 1 purana hatta hai. Yahi 4 baar hota hai. Ready copies kabhi 4 se kam nahi hoti. Lekin node par ek extra Pod ki jagah honi chahiye, warna rollout atak jayega.</p>
+<h2>Kaun si strategy</h2>
+<div class="table-wrap"><table><thead><tr><th>Strategy</th><th>Kab</th></tr></thead>
+<tbody><tr><td>RollingUpdate</td><td>Default. Purana aur naya version saath chal sakte hain</td></tr>
+<tr><td>Recreate</td><td>Dono saath nahi chal sakte. Thodi der app band rahegi</td></tr>
+<tr><td>Blue/green</td><td>Do Deployments, Service ka selector ek se doosre par badlo</td></tr>
+<tr><td>Canary</td><td>Naye version ki 1 copy, purane ki 9, phir dheere badhao</td></tr></tbody></table></div>
+<p>Blue/green aur canary Deployment ki setting nahi hain. Inhe tum do Deployments se ya Argo Rollouts jaise tool se banate ho.</p>
+<h2>Labels ka sahi use</h2>
+<figure class="code"><pre><code>kubectl get pods -l app=web
+kubectl get pods -l 'app=web,env in (dev,test)'
+kubectl get pods --show-labels</code></pre></figure>
+<p><code>app</code>, <code>env</code>, <code>version</code> jaise labels rakho. Version ka label Service ke selector mein mat daalo, warna rollout ke time naye Pods traffic se bahar reh jayenge. Deployment ka <code>selector</code> banne ke baad badla nahi ja sakta.</p>
+<h2>Rollback se pehle socho</h2>
+<p><code>rollout undo</code> sirf Deployment ko wapas laata hai. Database ka badlav wapas nahi hota. Isliye database aise badlo ki purana version bhi chal sake.</p>
 <h2>Khud socho</h2>
 <ol class="numbered tasks">
 <li><p>Naya version kharab hai aur rollout beech mein atka hai. Users ko kya dikhta hai aur tum kya karoge?</p>
 <details class="answer-box"><summary>Jawab dekho</summary><p>Readiness fail hone se naye Pods ko traffic nahi milta, purane chalte rehte hain. <code>kubectl rollout undo</code> se wapas jao.</p></details></li>
+<li><p>Service ka selector <code>app: web</code> hai aur canary Deployment ke Pods par bhi <code>app: web</code> hai. 9 purane, 1 naya. Naye ko kitna traffic milega?</p>
+<details class="answer-box"><summary>Jawab dekho</summary><p>Lagbhag 10%, kyunki Service saare ready Pods mein baant deti hai. Pakka percent chahiye to Gateway ya service mesh chahiye.</p></details></li>
+<li><p><code>maxUnavailable: 0</code> aur <code>maxSurge: 0</code> ek saath likh diya. Kya hoga?</p>
+<details class="answer-box"><summary>Jawab dekho</summary><p>API server mana kar dega. Na naya Pod ban sakta hai, na purana hat sakta hai, to rollout aage badh hi nahi sakta.</p></details></li>
 </ol>
 </section>
 

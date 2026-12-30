@@ -12,7 +12,50 @@
 </head>
 <body>
 <main>
-<section class="page" id="ch-6" data-title="Study notes">
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Chapter 7: Stable access to Pods</p>
+<h1>Services</h1>
+</header>
+<h2>After this topic you can</h2>
+<ul>
+<li>Choose a Service type for a need</li>
+<li>Keep port, targetPort and nodePort apart</li>
+<li>Repair a Service that doesn't answer</li>
+</ul>
+<h2>What a Service really is</h2>
+<p>A Service is a fixed name and address in front of Pods that come and go. It doesn't know Pods by name. It looks for a <b>label</b>, and every ready Pod with that label becomes a target. Ten new Pods with the label join without any change to the Service.</p>
+<h2>Choosing a type</h2>
+<div class="table-wrap"><table><thead><tr><th>Need</th><th>Choose</th></tr></thead>
+<tbody><tr><td>Only other apps in the cluster use it</td><td>ClusterIP, the default</td></tr>
+<tr><td>A quick look from outside while learning</td><td>NodePort, or <code>kubectl port-forward</code></td></tr>
+<tr><td>One public service on a cloud</td><td>LoadBalancer</td></tr>
+<tr><td>Many websites behind one address</td><td>Gateway API or Ingress, in front of ClusterIP Services</td></tr></tbody></table></div>
+<p>A database should stay on ClusterIP. Nobody outside the cluster needs to reach it.</p>
+<p>Each LoadBalancer Service usually gets its own cloud load balancer and its own cost. That is why many sites share one Gateway or Ingress. If a tutorial uses the <i>Ingress NGINX</i> controller, note that <a href="https://www.kubernetes.io/blog/2025/11/11/ingress-nginx-retirement/" target="_blank" rel="noopener">it was retired in March 2026</a>. The project recommends Gateway API.</p>
+<h2>The three ports, in order of travel</h2>
+<p>Outside visitor, <b>nodePort</b> 30080, then Service <b>port</b> 80, then container <b>targetPort</b> 8080. Only <code>targetPort</code> must match what the app listens on. If you leave it out, it takes the same number as <code>port</code>.</p>
+<h2>When a Service doesn't answer</h2>
+<ol>
+<li><code>kubectl get endpointslices -l kubernetes.io/service-name=web-service</code>. No addresses means no ready Pod has the label.</li>
+<li>Compare the labels: <code>kubectl get pods --show-labels</code> with the <code>selector</code> in the Service.</li>
+<li>Check that <code>targetPort</code> is the port the app uses.</li>
+<li>Check that the app listens on <code>0.0.0.0</code>. If it listens only on <code>127.0.0.1</code>, nothing outside its Pod can reach it.</li>
+<li>Skip the Service for a moment: <code>kubectl port-forward pod/NAME 8080:8080</code>. If that works, the app is fine.</li>
+</ol>
+<p>Most Service problems are found in step 1 or 2.</p>
+<h2>Practice</h2>
+<ol class="numbered tasks">
+<li><p>The Service has <code>port: 80</code> and no <code>targetPort</code>. The app listens on 3000. What goes wrong?</p>
+<details class="answer-box"><summary>Show the answer</summary><p>Traffic goes to port 80 in the Pod, where nothing listens, so the connection is refused. Set <code>targetPort: 3000</code>.</p></details></li>
+<li><p>A LoadBalancer Service shows <code>&lt;pending&gt;</code> for its external address on Minikube. Is it broken?</p>
+<details class="answer-box"><summary>Show the answer</summary><p>No. There is no cloud to provide a load balancer. Run <code>minikube tunnel</code>, or use NodePort.</p></details></li>
+<li><p>You rename the label in the Deployment from <code>app: web</code> to <code>app: shop</code>. What else must change?</p>
+<details class="answer-box"><summary>Show the answer</summary><p>The Service selector. Otherwise it finds no Pods. A Deployment's own selector can't be edited after creation, so you also have to create the Deployment again.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="ch-6" data-title="Lesson and labs">
 <header class="page-head">
 <p class="where">Chapter 7: Stable access to Pods</p>
 <h1>Kubernetes Services</h1>

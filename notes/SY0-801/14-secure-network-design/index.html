@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>14. Secure network design and remote access | CompTIA Security+ SY0-801</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 3: Security Architecture, topic 14</p>
+<h1>Secure network design and remote access</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Put systems into zones, control every crossing, and decide in advance what happens when a device fails.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Place a public server safely</li>
+<li>Choose fail-open or fail-closed</li>
+<li>Compare VPN options with Zero Trust access</li>
+</ul>
+<h2>Zones</h2>
+<div class="flow"><span>Internet</span><span>Screened subnet: web and mail gateway</span><span>Internal network</span><span>Restricted: databases and management</span></div>
+<p>Public servers sit in the <b>screened subnet</b>. If one is taken over, the attacker still has a firewall between them and the data. A <b>jump server</b> is the single, recorded door for administrators into sensitive systems.</p>
+<h2>Placing devices</h2>
+<div class="table-wrap"><table><thead><tr><th></th><th>Inline</th><th>Passive</th></tr></thead>
+<tbody><tr><td>Sees</td><td>Traffic passes through it</td><td>A copy of the traffic</td></tr>
+<tr><td>Can block</td><td>Yes</td><td>No</td></tr>
+<tr><td>If it fails</td><td>Traffic may stop</td><td>Traffic continues</td></tr>
+<tr><td>Example</td><td>Firewall, IPS (Intrusion prevention system)</td><td>IDS (Intrusion detection system) on a mirror port or tap</td></tr></tbody></table></div>
+<h2>Failure modes</h2>
+<p><b>Fail-open</b> lets traffic or people through when the control breaks. It favours availability and safety. <b>Fail-closed</b> blocks everything. It favours protection. Doors on an escape route must open. A firewall in front of patient records should usually close.</p>
+<p>Using different vendors at two layers means one flaw does not open both. It also doubles what your team must know.</p>
+<h2>Zero Trust in practice</h2>
+<div class="table-wrap"><table><thead><tr><th>Part</th><th>Job</th></tr></thead>
+<tbody><tr><td>Policy engine</td><td>Decides, using user, device and context</td></tr>
+<tr><td>Policy administrator</td><td>Tells the network to set up or end the session</td></tr>
+<tr><td>Policy enforcement point</td><td>The gate in front of the resource</td></tr></tbody></table></div>
+<p>The engine and administrator form the <b>control plane</b>. The gate works in the <b>data plane</b>. Checks continue during the session: if the antivirus is turned off at noon, access ends at noon. Users reach one application, not the whole network.</p>
+<h2>Remote access</h2>
+<div class="table-wrap"><table><thead><tr><th>Option</th><th>Use</th></tr></thead>
+<tbody><tr><td>Site-to-site VPN (Virtual private network)</td><td>Joins two offices</td></tr>
+<tr><td>Remote access VPN</td><td>One user to the company</td></tr>
+<tr><td>Full tunnel</td><td>All traffic goes through the company. Safer, slower</td></tr>
+<tr><td>Split tunnel</td><td>Only company traffic does. Faster, but web traffic is not inspected</td></tr>
+<tr><td>Out-of-band management</td><td>A separate path to reach devices when the main network is down</td></tr>
+<tr><td>SSE (Security service edge)</td><td>Cloud service with web filtering, SaaS (Software as a service) control and private app access</td></tr>
+<tr><td>SASE (Secure access service edge)</td><td>SSE plus wide area networking</td></tr></tbody></table></div>
+<p>IPsec (Internet Protocol Security) protects traffic at the network layer. TLS (Transport Layer Security) protects an application session. SSH (Secure Shell) replaces Telnet, and SFTP (SSH File Transfer Protocol) replaces FTP (File Transfer Protocol). With end-to-end encryption even the service provider cannot read messages.</p>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>FTP</td><td>File Transfer Protocol</td></tr>
+<tr><td>IDS</td><td>Intrusion detection system</td></tr>
+<tr><td>IPS</td><td>Intrusion prevention system</td></tr>
+<tr><td>IPsec</td><td>Internet Protocol Security</td></tr>
+<tr><td>SaaS</td><td>Software as a service</td></tr>
+<tr><td>SASE</td><td>Secure access service edge</td></tr>
+<tr><td>SFTP</td><td>SSH File Transfer Protocol</td></tr>
+<tr><td>SSE</td><td>Security service edge</td></tr>
+<tr><td>SSH</td><td>Secure Shell</td></tr>
+<tr><td>TLS</td><td>Transport Layer Security</td></tr>
+<tr><td>VPN</td><td>Virtual private network</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 3: Security Architecture, topic 14</p>
+<h1>Secure network design and remote access: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>You must publish a booking website that uses a customer database. Where does each go?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>The web server goes in the screened subnet. The database goes in a restricted internal zone, and only the web server may connect, on the database port only.</p></details></li>
+<li><p>Remote staff are infected by websites the office filter would have blocked. Why, and what are two fixes?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>Split tunnelling sends web traffic directly to the internet. Use a full tunnel or a cloud web filter through SSE.</p></details></li>
+<li><p>An electronic lock loses power in a fire. Which failure mode is right for people leaving?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>Fail-open, because life safety comes first.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 3: Security Architecture, topic 14</p>
+<h1>Secure network design and remote access: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Put systems into zones, control every crossing, and decide in advance what happens when a device fails.</p></div>
+
+<h2>Self-check</h2>
+<details class="qa"><summary>Where does a public web server belong?</summary><div class="inside">In the screened subnet.</div></details>
+<details class="qa"><summary>Which placement can block traffic?</summary><div class="inside">Inline.</div></details>
+<details class="qa"><summary>Which mode puts protection before uptime?</summary><div class="inside">Fail-closed.</div></details>
+<details class="qa"><summary>What decides access in Zero Trust?</summary><div class="inside">The policy engine.</div></details>
+<details class="qa"><summary>Purpose of out-of-band management?</summary><div class="inside">Reaching devices when the normal network is down.</div></details>
+<details class="qa"><summary>What does split tunnel leave uninspected?</summary><div class="inside">Traffic going directly to the internet.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

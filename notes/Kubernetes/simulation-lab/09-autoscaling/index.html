@@ -24,10 +24,46 @@
 <tr><td>VPA</td><td>Pod ki CPU aur memory request</td></tr>
 <tr><td>Cluster Autoscaler, Karpenter</td><td>Nodes ki ginti</td></tr></tbody></table></div>
 <p>Upar jaldi, neeche dheere: default mein HPA scale-down se pehle 5 minute dekhta hai. HPA aur VPA ko ek hi CPU metric par saath mat chalao.</p>
+<h2>Ek chhota HPA</h2>
+<figure class="code"><pre><code>apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: web
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: web
+  minReplicas: 2
+  maxReplicas: 10
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: 60</code></pre></figure>
+<p>Target 60% isliye rakha ki naye Pods aane tak purane Pods ke paas thodi jagah bache. 90% target par load badhte hi app dheemi ho jayegi.</p>
+<h2>Poori chain</h2>
+<p>Traffic badha, CPU badha, HPA ne Pods badhaye, nodes bhar gaye, naye Pods <code>Pending</code> hue, Cluster Autoscaler ya Karpenter ne naya node lagaya. Naya node aane mein aksar kuch minute lagte hain. Achanak bheed aane wali ho to pehle se <code>minReplicas</code> badha do.</p>
+<h2>CPU hamesha sahi number nahi</h2>
+<p>Queue se kaam karne wali app ka CPU kam reh sakta hai jabki hazaaron messages pade hain. Wahan queue ki lambai par scale karo. <b>KEDA</b> yeh kaam karta hai aur zero tak bhi le ja sakta hai.</p>
+<h2>Jab HPA kaam na kare</h2>
+<ol>
+<li><code>kubectl get hpa</code>. Target mein <code>&lt;unknown&gt;</code> hai to metric nahi mil raha.</li>
+<li><code>kubectl top pods</code>. Error hai to Metrics Server nahi chal raha.</li>
+<li>Deployment mein CPU request likhi hai ya nahi.</li>
+<li><code>maxReplicas</code> tak pahunch to nahi gaye.</li>
+</ol>
+<p>HPA lagane ke baad manifest se <code>replicas</code> hata do. Warna har <code>apply</code> HPA ka number badal dega.</p>
 <h2>Khud socho</h2>
 <ol class="numbered tasks">
 <li><p>3 Pods 100% par hain, target 50%, <code>maxReplicas</code> 5. Kitne Pods banenge?</p>
 <details class="answer-box"><summary>Jawab dekho</summary><p>Formula 6 deta hai, lekin max 5 hai, isliye 5.</p></details></li>
+<li><p>6 Pods 20% CPU par hain, target 60%, <code>minReplicas</code> 3. Kitne Pods bachenge?</p>
+<details class="answer-box"><summary>Jawab dekho</summary><p>Formula: <code>ceil(6 x 20 / 60) = 2</code>. Lekin minimum 3 hai, isliye 3. Ghatne se pehle 5 minute ka intezaar bhi hota hai.</p></details></li>
+<li><p>HPA ne 10 Pods banaye par 4 <code>Pending</code> hain. Ab kiski baari hai?</p>
+<details class="answer-box"><summary>Jawab dekho</summary><p>Nodes ki. Cluster Autoscaler ya Karpenter chahiye, ya haath se node jodo.</p></details></li>
 </ol>
 </section>
 

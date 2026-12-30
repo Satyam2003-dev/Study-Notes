@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>7. Attack surfaces and vectors | CompTIA Security+ SY0-801</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 2: Threats, Vulnerabilities, and Attacks, topic 7</p>
+<h1>Attack surfaces and vectors</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>The attack surface is every place someone could try to get in. A vector is the path they actually take.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Name the vector from how an attack arrived</li>
+<li>Spot forgotten systems</li>
+<li>Suggest a defence for each path</li>
+</ul>
+<h2>Vectors by group</h2>
+<div class="table-wrap"><table><thead><tr><th>Group</th><th>Paths</th><th>First defences</th></tr></thead>
+<tbody><tr><td>Messages</td><td>Email, SMS, chat, voice calls</td><td>Filtering, sender checks, a report button</td></tr>
+<tr><td>Files and images</td><td>Macros, archives, QR codes</td><td>Attachment sandbox, macros off</td></tr>
+<tr><td>Browser</td><td>Saved passwords, session cookies, extensions</td><td>Approved extensions only, patched browsers</td></tr>
+<tr><td>Network</td><td>Routers, firewalls, open ports, session keys</td><td>Patching, closed ports, separate management network</td></tr>
+<tr><td>Remote access</td><td>RDP (Remote Desktop Protocol), VNC (Virtual Network Computing), VPN (Virtual private network)</td><td>MFA (Multifactor authentication), a gateway, never directly on the internet</td></tr>
+<tr><td>Endpoints</td><td>Laptops, phones, printers, servers</td><td>EDR (Endpoint detection and response), encryption, hardening</td></tr>
+<tr><td>Supply chain</td><td>Software updates, service providers, hardware</td><td>Vendor checks, signed updates, a software bill of materials</td></tr>
+<tr><td>External media</td><td>USB sticks, borrowed chargers</td><td>Block or scan, never plug in a found device</td></tr>
+<tr><td>People</td><td>Visitors, contractors, helpful staff</td><td>Badges, escorts, training</td></tr>
+<tr><td>IoT (Internet of Things) and OT (Operational technology)</td><td>Cameras, sensors, factory controllers</td><td>Own segment, changed default passwords</td></tr>
+<tr><td>Radio</td><td>Bluetooth, RFID (Radio-frequency identification), NFC (Near-field communication), key fobs</td><td>Turn off when unused, encrypted badges</td></tr></tbody></table></div>
+<h2>Two ideas to know well</h2>
+<p><b>Advanced persistent threat (APT)</b>: a skilled, funded attacker who wants to stay. After entry they create extra accounts, keys and scheduled tasks so that removing one does not remove them.</p>
+<p><b>Living off the land</b>: the attacker uses tools already on the machine, such as PowerShell. There is no malware file to find, so you look for unusual behaviour. An accountant's PC running encoded PowerShell at 3 a.m. is suspicious even though PowerShell is allowed.</p>
+<h2>The session cookie problem</h2>
+<p>After you log in, a cookie proves who you are. Whoever steals it is logged in as you, with no password or MFA prompt. Short sessions, binding the session to a device and sign-out everywhere reduce the damage.</p>
+<h2>Systems people forget</h2>
+<div class="table-wrap"><table><thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody><tr><td>Unsupported</td><td>The maker no longer produces fixes</td></tr>
+<tr><td>Unpatched</td><td>A fix exists but is not installed</td></tr>
+<tr><td>Unmanaged</td><td>Nobody owns or monitors it</td></tr>
+<tr><td>Shadow IT</td><td>Staff use a service without approval</td></tr>
+<tr><td>Rogue device</td><td>Unknown hardware on the network</td></tr>
+<tr><td>BYOD (Bring your own device)</td><td>Personal devices used for work</td></tr></tbody></table></div>
+<p>Shadow IT often shows a real need. Offer an approved tool that works, or people will find another one.</p>
+<div class="callout trap"><strong>Common mistake</strong><p>A watering hole attacks a website the targets already visit. No email is involved, so mail filtering cannot help.</p></div>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>APT</td><td>Advanced persistent threat</td></tr>
+<tr><td>BYOD</td><td>Bring your own device</td></tr>
+<tr><td>EDR</td><td>Endpoint detection and response</td></tr>
+<tr><td>IoT</td><td>Internet of Things</td></tr>
+<tr><td>MFA</td><td>Multifactor authentication</td></tr>
+<tr><td>NFC</td><td>Near-field communication</td></tr>
+<tr><td>OT</td><td>Operational technology</td></tr>
+<tr><td>QR</td><td>Quick response</td></tr>
+<tr><td>RDP</td><td>Remote Desktop Protocol</td></tr>
+<tr><td>RFID</td><td>Radio-frequency identification</td></tr>
+<tr><td>SMS</td><td>Short Message Service</td></tr>
+<tr><td>USB</td><td>Universal Serial Bus</td></tr>
+<tr><td>VNC</td><td>Virtual Network Computing</td></tr>
+<tr><td>VPN</td><td>Virtual private network</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 2: Threats, Vulnerabilities, and Attacks, topic 7</p>
+<h1>Attack surfaces and vectors: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>An attacker reads a manager's mail although MFA is on and the password is unknown to them. What was probably stolen?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>A session cookie or token. End all sessions, then look for the malware or fake login page that took it.</p></details></li>
+<li><p>A payroll supplier's update contains a backdoor. It has a valid signature. Which vector is it and what would limit the harm?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>Supply chain. Test updates in stages, limit what the application may reach, and watch its behaviour.</p></details></li>
+<li><p>List three attack surfaces in your own home network.</p>
+<details class="answer-box"><summary>Show a solution</summary><p>For example: router admin page, a smart camera with its default password, and a laptop with old browser extensions.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 2: Threats, Vulnerabilities, and Attacks, topic 7</p>
+<h1>Attack surfaces and vectors: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>The attack surface is every place someone could try to get in. A vector is the path they actually take.</p></div>
+<div class="callout trap"><strong>Common mistake</strong><p>A watering hole attacks a website the targets already visit. No email is involved, so mail filtering cannot help.</p></div>
+<h2>Self-check</h2>
+<details class="qa"><summary>Attack surface or vector: an open RDP port?</summary><div class="inside">Part of the attack surface. Using it to break in makes it the vector.</div></details>
+<details class="qa"><summary>Fix available but not installed?</summary><div class="inside">Unpatched.</div></details>
+<details class="qa"><summary>No fixes made any more?</summary><div class="inside">Unsupported, also called end of life.</div></details>
+<details class="qa"><summary>Why is living off the land hard to detect?</summary><div class="inside">It uses legitimate tools, so there is no bad file to match.</div></details>
+<details class="qa"><summary>Which vector is a malicious QR code?</summary><div class="inside">Image-based.</div></details>
+<details class="qa"><summary>What is shadow IT?</summary><div class="inside">Technology used for work without approval.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

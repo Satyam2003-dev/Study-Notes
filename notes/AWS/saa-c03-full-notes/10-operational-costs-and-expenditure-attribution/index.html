@@ -12,7 +12,58 @@
 </head>
 <body>
 <main>
-<section class="page" id="l10" data-title="Study notes">
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Module 5: Design Cost-Optimized Architectures (20% of the exam)</p>
+<h1>Operational Costs &amp; Expenditure Attribution</h1>
+</header>
+<h2>After this topic you can</h2>
+<ul>
+<li>Compare a self-managed and a managed option by total cost</li>
+<li>Set up tags that make a bill readable</li>
+<li>Choose the right billing tool for a question</li>
+</ul>
+<h2>The price tag isn't the cost</h2>
+<p>An EC2 instance with a database looks cheaper than RDS on the price page. Add the hours for patching, backups, failover tests and night calls, and it often isn't. Total cost of ownership counts people as well as machines.</p>
+<div class="table-wrap"><table><thead><tr><th>Task</th><th>Database on EC2</th><th>RDS</th><th>DynamoDB</th></tr></thead>
+<tbody><tr><td>Patch the operating system</td><td>You</td><td>AWS</td><td>AWS</td></tr>
+<tr><td>Patch the database</td><td>You</td><td>AWS, in a window you choose</td><td>AWS</td></tr>
+<tr><td>Backups</td><td>You build them</td><td>A setting</td><td>A setting</td></tr>
+<tr><td>Failover</td><td>You build it</td><td>Multi-AZ setting</td><td>Built in</td></tr>
+<tr><td>Tables, queries and access</td><td>You</td><td>You</td><td>You</td></tr></tbody></table></div>
+<p>Work in the last row makes your product better. The rest only keeps it running, which AWS calls undifferentiated heavy lifting.</p>
+<p>Self-managed is still right when you need control that the service doesn't give, such as a special extension or access to the operating system. The question will say so.</p>
+<h2>Making a bill readable</h2>
+<p>A bill of 40,000 dollars tells you nothing. The same bill split by team and product starts a useful conversation.</p>
+<ol>
+<li>Agree on a few tags, such as <code>team</code>, <code>project</code> and <code>environment</code>.</li>
+<li>Make them hard to skip, with tag policies and checks at creation.</li>
+<li><b>Activate them as cost allocation tags in the billing console.</b> Until then they don't appear in cost reports. You can ask for a backfill of up to 12 months for tags that were already on the resources.</li>
+<li>Review the untagged part every month.</li>
+</ol>
+<p>Separate accounts for each team or environment give a clean split even without tags. Organizations joins the bills and shares volume discounts.</p>
+<h2>Which tool</h2>
+<div class="table-wrap"><table><thead><tr><th>Question</th><th>Tool</th></tr></thead>
+<tbody><tr><td>Where did the money go, and what comes next?</td><td>Cost Explorer</td></tr>
+<tr><td>Warn me, or act, when we pass a limit</td><td>AWS Budgets</td></tr>
+<tr><td>Something looks unusual today</td><td>Cost Anomaly Detection</td></tr>
+<tr><td>Every line, by the hour, for our own queries</td><td>Cost and Usage Report with Athena</td></tr>
+<tr><td>Is this server the right size?</td><td>Compute Optimizer</td></tr>
+<tr><td>What will a new design cost?</td><td>Pricing Calculator</td></tr></tbody></table></div>
+<h2>Measure cost against value</h2>
+<p>A rising bill isn't bad if sales rise faster. Use a unit cost, such as cost per order. If orders double and the cost per order falls, the system is getting better although the bill went up.</p>
+<h2>Practice</h2>
+<ol class="numbered tasks">
+<li><p>A team tagged everything last month, but Cost Explorer shows no such tags. Why?</p>
+<details class="answer-box"><summary>Show the answer</summary><p>The tags weren't activated as cost allocation tags. Activate them in the billing console, and request a backfill if last month's costs should be split too.</p></details></li>
+<li><p>You must run the same command on 800 servers. Session Manager or Run Command?</p>
+<details class="answer-box"><summary>Show the answer</summary><p>Run Command. It reaches many servers at once and collects the results. Session Manager opens one terminal at a time.</p></details></li>
+<li><p>The bill grew by 30% while orders grew by 60%. Good or bad?</p>
+<details class="answer-box"><summary>Show the answer</summary><p>Good. The cost per order fell by almost a fifth: 1.30 divided by 1.60 is about 0.81.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="l10" data-title="Full lesson">
 <header class="page-head">
 <p class="where">Module 5: Design Cost-Optimized Architectures (20% of the exam)</p>
 <h1>Lesson 10: Operational Costs &amp; Expenditure Attribution</h1>

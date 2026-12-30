@@ -17,14 +17,14 @@ My Notes/
         03-permissions-and-best-practices/       a topic
           index.html style.css script.js lesson.js
           notes/ images/ books/
-      saa-c03-topic-by-topic/
       devops-engineer-professional/
     Kubernetes/
       absolute-beginners/
       simulation-lab/
     Linux/                one sheet, so its topics are directly inside
       01-installing-linux/
-    SY0-801/              empty, ready for your notes
+    SY0-801/              one sheet, so its topics are directly inside
+      01-security-goals-and-strategies/
     _template/            copy this to start something new
 ```
 

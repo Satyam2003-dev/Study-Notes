@@ -27,10 +27,36 @@
 <figure class="code"><pre><code>kubectl drain node1 --ignore-daemonsets --delete-emptydir-data
 kubectl uncordon node1</code></pre></figure>
 <p><code>--delete-emptydir-data</code> temporary data mita deta hai, isliye pehle check karo. PodDisruptionBudget drain ko rokta hai agar bahut kam copies bachengi.</p>
+<h2>Pending ka message padhna</h2>
+<p><code>kubectl describe pod</code> ke end mein aisa kuch dikhta hai:</p>
+<figure class="code"><pre><code>0/3 nodes are available: 1 node(s) had untolerated taint,
+2 Insufficient memory.</code></pre></figure>
+<p>Matlab: 3 nodes the, ek par taint hai, do par memory ki jagah nahi. Yeh line seedha jawab deti hai, isliye guess karne se pehle ise padho.</p>
+<h2>Hisaab requests ka hota hai</h2>
+<p>Node par 4 GB hai aur Pods ne kul 3.5 GB <i>request</i> kiya hai. Naya Pod 1 GB maangta hai to nahi aayega, chahe asli use sirf 1 GB ho. <code>kubectl describe node NAME</code> mein <i>Allocated resources</i> dekho.</p>
+<h2>Copies ko phailana</h2>
+<figure class="code"><pre><code>topologySpreadConstraints:
+  - maxSkew: 1
+    topologyKey: topology.kubernetes.io/zone
+    whenUnsatisfiable: ScheduleAnyway
+    labelSelector:
+      matchLabels:
+        app: web</code></pre></figure>
+<p>Iska matlab: zones ke beech copies ka farq 1 se zyada na ho. <code>ScheduleAnyway</code> narmi hai, <code>DoNotSchedule</code> sakhti hai. Sakht rule mein jagah na mile to Pod Pending rahega.</p>
+<h2>Cordon aur drain ka farq</h2>
+<div class="table-wrap"><table><thead><tr><th>Command</th><th>Kya hota hai</th></tr></thead>
+<tbody><tr><td><code>kubectl cordon</code></td><td>Naye Pods nahi aayenge, purane chalte rahenge</td></tr>
+<tr><td><code>kubectl drain</code></td><td>Cordon karta hai aur purane Pods bhi hatata hai</td></tr>
+<tr><td><code>kubectl uncordon</code></td><td>Node phir se khul jata hai</td></tr></tbody></table></div>
+<p>Uncordon karne par purane Pods wapas nahi aate. Naye Pods hi us node par jate hain.</p>
 <h2>Khud socho</h2>
 <ol class="numbered tasks">
 <li><p>Drain aage nahi badh raha. Kya check karoge?</p>
 <details class="answer-box"><summary>Jawab dekho</summary><p>PodDisruptionBudget. Agar <code>minAvailable</code> replicas ke barabar hai to koi Pod hat nahi sakta. Replicas badhao ya budget theek karo.</p></details></li>
+<li><p>GPU node par sirf GPU wale Pods chahiye, aur GPU Pods sirf wahin jayein. Kya lagaoge?</p>
+<details class="answer-box"><summary>Jawab dekho</summary><p>Dono: node par taint, taaki baaki Pods door rahein. GPU Pods par toleration aur node affinity, taaki woh wahin jayein.</p></details></li>
+<li><p>Drain ke baad woh Pod wapas nahi bana jo kisi Deployment ka nahi tha. Kyun?</p>
+<details class="answer-box"><summary>Jawab dekho</summary><p>Akela Pod kisi controller ka nahi hota. <code>drain</code> use <code>--force</code> ke bina hatata bhi nahi, kyunki woh hamesha ke liye chala jayega.</p></details></li>
 </ol>
 </section>
 

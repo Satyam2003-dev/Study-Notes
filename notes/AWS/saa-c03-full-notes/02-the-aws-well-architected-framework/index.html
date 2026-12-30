@@ -12,7 +12,48 @@
 </head>
 <body>
 <main>
-<section class="page" id="l2" data-title="Study notes">
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Module 1: Exam Foundation</p>
+<h1>The AWS Well-Architected Framework</h1>
+</header>
+<h2>After this topic you can</h2>
+<ul>
+<li>Explain each tested pillar as a question you can ask about any design</li>
+<li>Recognise which pillar a scenario is about</li>
+<li>Describe a trade-off between two pillars</li>
+</ul>
+<h2>Use the pillars as questions</h2>
+<p>The framework is easier to remember as things you would ask about a design than as a list of principles.</p>
+<div class="table-wrap"><table><thead><tr><th>Pillar</th><th>Ask this</th><th>A weak design</th></tr></thead>
+<tbody><tr><td>Security</td><td>Who can reach the data, and how would we know?</td><td>Shared admin user, no logs</td></tr>
+<tr><td>Reliability</td><td>What happens when this one part stops?</td><td>One server in one zone</td></tr>
+<tr><td>Performance efficiency</td><td>Is this the right tool, and does it follow demand?</td><td>One huge instance, idle at night</td></tr>
+<tr><td>Cost optimization</td><td>What are we paying for that nobody uses?</td><td>Test servers running all weekend</td></tr></tbody></table></div>
+<p>Operational excellence and sustainability have no domain of their own in the exam, but their habits appear inside the others: automate changes, make small ones, and use only what you need.</p>
+<h2>One example through four pillars</h2>
+<p>Take a photo website: one EC2 instance with the app, the database and the photos on its disk.</p>
+<ul>
+<li><b>Security:</b> move the database to a private subnet, give the instance an IAM role instead of stored keys, and encrypt the photos.</li>
+<li><b>Reliability:</b> put instances in two zones behind a load balancer, and use RDS Multi-AZ. Photos go to S3, so losing a server loses nothing.</li>
+<li><b>Performance:</b> serve the photos through CloudFront, and scale the app on demand.</li>
+<li><b>Cost:</b> with photos in S3 the servers can be small, and old photos can move to a cheaper storage class.</li>
+</ul>
+<p>One change, moving photos to S3, helped all four. Questions like that kind of answer.</p>
+<h2>Trade-offs</h2>
+<p>Pillars also pull against each other. A second Region improves reliability and raises cost. Encrypting with your own keys gives more control and adds work. The question tells you which side matters, so don't choose the strongest design by habit. "Internal tool, a few hours of downtime is acceptable" is a hint to spend less.</p>
+<h2>Where you'll use this</h2>
+<p>Lessons 3 to 10 take the four tested pillars one principle at a time. When a lesson feels like a list of services, come back and ask which question above it answers.</p>
+<h2>Practice</h2>
+<ol class="numbered tasks">
+<li><p>A company wants to survive the loss of a whole data centre, but not of a whole Region. What is enough?</p>
+<details class="answer-box"><summary>Show the answer</summary><p>Two or more Availability Zones in one Region. A second Region costs more and answers a problem they don't have.</p></details></li>
+<li><p>Which pillar is at work: "Replace one large server with six small ones"?</p>
+<details class="answer-box"><summary>Show the answer</summary><p>Mainly reliability, because losing one server now costs a sixth of the capacity. It can also help cost, since small units follow demand more closely.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="l2" data-title="Full lesson">
 <header class="page-head">
 <p class="where">Module 1: Exam Foundation</p>
 <h1>Lesson 2: The AWS Well-Architected Framework</h1>

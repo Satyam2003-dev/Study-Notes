@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>15. Data protection | CompTIA Security+ SY0-801</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 3: Security Architecture, topic 15</p>
+<h1>Data protection</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Know what data you have, what state it is in, who is responsible for it and which rules apply. Then pick the method.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Match a method to a business need</li>
+<li>Name the right data role</li>
+<li>Protect data in all three states</li>
+</ul>
+<h2>States</h2>
+<div class="table-wrap"><table><thead><tr><th>State</th><th>Example</th><th>Protection</th></tr></thead>
+<tbody><tr><td>At rest</td><td>Disk, backup, database</td><td>Disk or database encryption, permissions</td></tr>
+<tr><td>In transit</td><td>Upload, API (Application programming interface) call</td><td>TLS (Transport Layer Security), VPN (Virtual private network)</td></tr>
+<tr><td>In use</td><td>Open in memory</td><td>Access control, secure enclaves</td></tr></tbody></table></div>
+<p>Normal encryption must be removed before a program can work with the data, so data in use is the hardest to protect.</p>
+<h2>Types and classification</h2>
+<p>Structured data has fixed fields, like a table. Unstructured data does not, like email and photos, and is harder to search and control. Regulated data, trade secrets, intellectual property, legal and financial data all need extra care.</p>
+<p>Labels usually run from public to internal, confidential and restricted. <b>Critical</b> is different: it says the business stops without it. Public data still needs integrity. A wrong price on your website hurts even though anyone may read it.</p>
+<h2>Methods</h2>
+<div class="table-wrap"><table><thead><tr><th>Method</th><th>Reversible?</th><th>Good for</th></tr></thead>
+<tbody><tr><td>Encryption</td><td>Yes, with the key</td><td>Storage and transfer</td></tr>
+<tr><td>Hashing</td><td>No</td><td>Integrity, passwords</td></tr>
+<tr><td>Tokenization</td><td>Only through the vault</td><td>Card numbers in many systems</td></tr>
+<tr><td>Masking</td><td>Hidden from the viewer</td><td>Support screens</td></tr>
+<tr><td>De-identification</td><td>Should not be</td><td>Research and testing</td></tr>
+<tr><td>Data minimization</td><td>Not collected</td><td>Lowering risk at the source</td></tr>
+<tr><td>Segmentation</td><td>Not applicable</td><td>Keeping sensitive stores apart</td></tr></tbody></table></div>
+<p>Removing names may not be enough. Postcode, birth date and gender together can identify many people.</p>
+<h2>Roles</h2>
+<div class="table-wrap"><table><thead><tr><th>Role</th><th>Job</th></tr></thead>
+<tbody><tr><td>Owner</td><td>Senior person accountable for the data</td></tr>
+<tr><td>Steward</td><td>Keeps quality and meaning correct</td></tr>
+<tr><td>Custodian</td><td>Runs storage, backup and permissions</td></tr>
+<tr><td>Controller</td><td>Decides why and how personal data is used</td></tr>
+<tr><td>Processor</td><td>Handles it for the controller</td></tr>
+<tr><td>Subprocessor</td><td>Helps the processor</td></tr></tbody></table></div>
+<h2>Life cycle and location</h2>
+<div class="flow"><span>Create</span><span>Store</span><span>Use</span><span>Share</span><span>Archive</span><span>Destroy</span></div>
+<p>Labels let tools act, for example DLP (Data loss prevention) blocking an email with a restricted file. <b>Geofencing</b> and geographic restrictions limit where data can be opened or kept. A <b>legal hold</b> pauses destruction, whatever the retention schedule says.</p>
+<h2>Rules you may meet</h2>
+<div class="table-wrap"><table><thead><tr><th>Data</th><th>Common rule</th></tr></thead>
+<tbody><tr><td>Personal data of people in the EU</td><td>GDPR (General Data Protection Regulation)</td></tr>
+<tr><td>Health data in the US</td><td>HIPAA (Health Insurance Portability and Accountability Act)</td></tr>
+<tr><td>Payment cards</td><td>PCI DSS (Payment Card Industry Data Security Standard), an industry contract rule and not a law</td></tr>
+<tr><td>Children's data online in the US</td><td>COPPA (Children's Online Privacy Protection Act)</td></tr>
+<tr><td>Personal data in India</td><td>Digital Personal Data Protection Act</td></tr></tbody></table></div>
+<p>One file can fall under several rules.</p>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>API</td><td>Application programming interface</td></tr>
+<tr><td>COPPA</td><td>Children's Online Privacy Protection Act</td></tr>
+<tr><td>DLP</td><td>Data loss prevention</td></tr>
+<tr><td>GDPR</td><td>General Data Protection Regulation</td></tr>
+<tr><td>HIPAA</td><td>Health Insurance Portability and Accountability Act</td></tr>
+<tr><td>PCI DSS</td><td>Payment Card Industry Data Security Standard</td></tr>
+<tr><td>TLS</td><td>Transport Layer Security</td></tr>
+<tr><td>VPN</td><td>Virtual private network</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 3: Security Architecture, topic 15</p>
+<h1>Data protection: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>Support staff must confirm the last four digits of a card. The shop must also be able to charge it again. Which methods?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>Masking on the screen, and tokenization for the repeat charge.</p></details></li>
+<li><p>A clinic uses a payroll firm, which stores its files with a cloud host. Name the roles.</p>
+<details class="answer-box"><summary>Show a solution</summary><p>The clinic is the controller, the payroll firm the processor and the cloud host the subprocessor.</p></details></li>
+<li><p>Retention says delete mail after two years. A lawsuit begins. What do you do?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>Apply a legal hold to the relevant mail and stop its deletion until legal releases it.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 3: Security Architecture, topic 15</p>
+<h1>Data protection: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Know what data you have, what state it is in, who is responsible for it and which rules apply. Then pick the method.</p></div>
+
+<h2>Self-check</h2>
+<details class="qa"><summary>Which role is accountable for data?</summary><div class="inside">The owner.</div></details>
+<details class="qa"><summary>Who runs backups and permissions?</summary><div class="inside">The custodian.</div></details>
+<details class="qa"><summary>Which method can only be reversed through a vault?</summary><div class="inside">Tokenization.</div></details>
+<details class="qa"><summary>Hardest state to protect?</summary><div class="inside">In use.</div></details>
+<details class="qa"><summary>What overrides a deletion schedule?</summary><div class="inside">A legal hold.</div></details>
+<details class="qa"><summary>Is PCI DSS a law?</summary><div class="inside">No, it is an industry standard enforced by contract.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

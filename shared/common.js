@@ -46,15 +46,6 @@ const subjectLinks = now => [...new Set((window.library || []).map(s => s.split(
   return a;
 });
 
-// A heading in the topic tree that opens and closes.
-function category(name, nodes, open) {
-  const list = el("div", { hidden: !open }, ...nodes);
-  const head = el("button", { type: "button", textContent: name, ariaExpanded: String(open) });
-  const set = on => { list.hidden = !on; head.ariaExpanded = String(on); };
-  head.onclick = () => set(list.hidden);
-  return Object.assign(el("div", { className: "cat" }, head, list), { set });
-}
-
 // The buttons that switch between cards and a list. The choice is remembered.
 function viewButtons(...more) {
   const make = (view, name, label) => {

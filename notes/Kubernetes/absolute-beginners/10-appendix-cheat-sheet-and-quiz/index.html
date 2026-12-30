@@ -12,7 +12,61 @@
 </head>
 <body>
 <main>
-<section class="page" id="ch-9" data-title="Study notes">
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Chapter 10: Review and practice</p>
+<h1>Appendix, Cheat Sheet &amp; Quiz</h1>
+</header>
+<h2>After this topic you can</h2>
+<ul>
+<li>Do daily work with about a dozen commands</li>
+<li>Follow one path for any problem</li>
+<li>Choose your next step</li>
+</ul>
+<h2>The commands you use every day</h2>
+<div class="table-wrap"><table><thead><tr><th>I want to</th><th>Command</th></tr></thead>
+<tbody><tr><td>See what is there</td><td><code>kubectl get pods,deploy,svc</code></td></tr>
+<tr><td>See everything about one thing</td><td><code>kubectl describe pod NAME</code></td></tr>
+<tr><td>Read the app's messages</td><td><code>kubectl logs NAME -f</code></td></tr>
+<tr><td>Go inside</td><td><code>kubectl exec -it NAME -- sh</code></td></tr>
+<tr><td>Create or change from a file</td><td><code>kubectl apply -f FILE</code></td></tr>
+<tr><td>Restart all copies gently</td><td><code>kubectl rollout restart deployment/NAME</code></td></tr>
+<tr><td>Go back one version</td><td><code>kubectl rollout undo deployment/NAME</code></td></tr>
+<tr><td>Change the number of copies</td><td><code>kubectl scale deployment/NAME --replicas=5</code></td></tr>
+<tr><td>See recent events</td><td><code>kubectl events</code></td></tr>
+<tr><td>Look up a field</td><td><code>kubectl explain pod.spec</code></td></tr></tbody></table></div>
+<p>Add <code>-n NAME</code> for another namespace, or <code>-A</code> for all of them. If something "isn't there", it is often in another namespace.</p>
+<h2>One path for any problem</h2>
+<ol>
+<li><b>Get.</b> Is the Pod there, and what is its status?</li>
+<li><b>Describe.</b> Read the Events at the end.</li>
+<li><b>Logs.</b> Add <code>--previous</code> after a crash.</li>
+<li><b>Endpoints.</b> Does the Service have targets?</li>
+<li><b>Compare.</b> What changed last? <code>kubectl rollout history</code> helps.</li>
+</ol>
+<p>Go through it in order, even when you think you know the answer. It is faster than guessing.</p>
+<h2>Explain it to test yourself</h2>
+<p>You understand the course if you can answer these without looking:</p>
+<ul>
+<li>Why does a deleted Pod come back?</li>
+<li>Why do we need a Service if Pods have addresses?</li>
+<li>What does the scheduler do, and what does the kubelet do?</li>
+<li>What happens to users during a rolling update?</li>
+<li>Where does data go when a Pod is replaced?</li>
+</ul>
+<h2>Where to go next</h2>
+<p>Build something small of your own: one web app, one database, a Service for each and a volume for the data. Break it on purpose and repair it. Then learn ConfigMaps and Secrets, probes, requests and limits, namespaces, Helm and RBAC. The [Kubernetes simulation lab](../../simulation-lab/index.html) covers most of those with animations.</p>
+<p>If you want a certificate, KCNA tests ideas with multiple choice. CKAD (for developers) and CKA (for administrators) are done at a real command line, so speed with kubectl matters.</p>
+<h2>Practice</h2>
+<ol class="numbered tasks">
+<li><p><code>kubectl get pods</code> says "No resources found", but the site works. Why?</p>
+<details class="answer-box"><summary>Show the answer</summary><p>You are looking in the wrong namespace, or at the wrong cluster. Try <code>kubectl get pods -A</code> and <code>kubectl config current-context</code>.</p></details></li>
+<li><p>What do you type to restart an app that has frozen, without downtime?</p>
+<details class="answer-box"><summary>Show the answer</summary><p><code>kubectl rollout restart deployment/NAME</code>. It replaces the Pods a few at a time. With only one copy or no readiness probe there can still be a short gap.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="ch-9" data-title="Lesson and labs">
 <header class="page-head">
 <p class="where">Chapter 10: Review and practice</p>
 <h1>Appendix, cheat sheet &amp; quiz</h1>

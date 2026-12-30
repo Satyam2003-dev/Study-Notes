@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>8. Vulnerabilities and scoring | CompTIA Security+ SY0-801</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 2: Threats, Vulnerabilities, and Attacks, topic 8</p>
+<h1>Vulnerabilities and scoring</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>A CVE (Common Vulnerabilities and Exposures) names a flaw. CVSS (Common Vulnerability Scoring System) rates its severity. Your own situation decides its priority.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Read a CVSS score correctly</li>
+<li>Explain race conditions and zero days</li>
+<li>Recognize common weakness types</li>
+</ul>
+<h2>Naming and scoring</h2>
+<div class="table-wrap"><table><thead><tr><th>CVSS score</th><th>Severity</th></tr></thead>
+<tbody><tr><td>0.0</td><td>None</td></tr>
+<tr><td>0.1 to 3.9</td><td>Low</td></tr>
+<tr><td>4.0 to 6.9</td><td>Medium</td></tr>
+<tr><td>7.0 to 8.9</td><td>High</td></tr>
+<tr><td>9.0 to 10.0</td><td>Critical</td></tr></tbody></table></div>
+<p>The score looks at how the flaw is reached, how hard it is, whether login or a user's click is needed, and the effect on confidentiality, integrity and availability. CVSS 4.0 also separates harm to the vulnerable system from harm to systems behind it.</p>
+<p>Severity is not priority. Ask three questions: is it being exploited, can attackers reach the system, and how valuable is it?</p>
+<h2>Weaknesses in software</h2>
+<div class="table-wrap"><table><thead><tr><th>Weakness</th><th>In plain words</th><th>Defence</th></tr></thead>
+<tbody><tr><td>Race condition</td><td>Two actions overlap and the result depends on timing</td><td>Locking, atomic operations</td></tr>
+<tr><td>TOCTOU (Time of check to time of use)</td><td>Something changes between the check and the use</td><td>Check and use in one step</td></tr>
+<tr><td>Buffer overflow</td><td>Input is written past the space reserved for it</td><td>Safe languages, length checks, ASLR (Address space layout randomization)</td></tr>
+<tr><td>Hardcoded secret</td><td>A password sits in the code</td><td>A secrets vault</td></tr>
+<tr><td>Poor error handling</td><td>An error page shows paths and queries</td><td>Short message to users, details to the log</td></tr>
+<tr><td>Malicious update</td><td>A trusted update carries attack code</td><td>Signatures, staged rollout</td></tr>
+<tr><td>Zero day</td><td>Used before a fix exists</td><td>Layers, isolation, behaviour detection</td></tr></tbody></table></div>
+<h2>Weaknesses around software</h2>
+<ul>
+<li><b>Operating system</b>: a kernel flaw can turn a normal user into an administrator.</li>
+<li><b>Virtualization</b>: <b>VM escape</b> breaks out of a guest to the host. <b>Resource reuse</b> leaves one guest's data in memory given to another.</li>
+<li><b>Cryptography</b>: old algorithms, short keys, badly kept keys.</li>
+<li><b>Accounts</b>: leavers who still can log in, and a weak identity provider that opens every connected app.</li>
+<li><b>Misconfiguration</b>: default passwords, open storage buckets, debug mode left on.</li>
+<li><b>Public repositories</b>: once a key is pushed, treat it as stolen. Deleting the commit is not enough, so rotate it.</li>
+<li><b>Mobile</b>: <b>sideloading</b> installs apps from outside the store. <b>Jailbreaking</b> or rooting removes built-in protection.</li>
+<li><b>Low-power devices</b>: small batteries and processors often mean weak encryption.</li>
+</ul>
+<h2>Try it: read a score</h2>
+<p>Open the National Vulnerability Database and look up a CVE you have heard of. Find the vector string. <code>AV:N</code> means reachable over a network, <code>PR:N</code> means no login needed, <code>UI:N</code> means nobody has to click. Those three together explain most critical scores. Then open the CVSS calculator, change only the impact values to none, and watch the score fall to zero.</p>
+<div class="callout trap"><strong>Common mistake</strong><p>A CVE number tells you nothing about how serious the flaw is.</p></div>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>ASLR</td><td>Address space layout randomization</td></tr>
+<tr><td>AV</td><td>Asset value</td></tr>
+<tr><td>CVE</td><td>Common Vulnerabilities and Exposures</td></tr>
+<tr><td>CVSS</td><td>Common Vulnerability Scoring System</td></tr>
+<tr><td>TOCTOU</td><td>Time of check to time of use</td></tr>
+<tr><td>VM</td><td>Virtual machine</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 2: Threats, Vulnerabilities, and Attacks, topic 8</p>
+<h1>Vulnerabilities and scoring: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>An app checks that a file belongs to you, then opens it a moment later. An attacker swaps the file in between. Name the flaw.</p>
+<details class="answer-box"><summary>Show a solution</summary><p>Time of check to time of use, a kind of race condition.</p></details></li>
+<li><p>Flaw X scores 9.8 on a test machine with no network. Flaw Y scores 7.5 on the public login page and is being exploited. Order them.</p>
+<details class="answer-box"><summary>Show a solution</summary><p>Y first. It is reachable, active and valuable. X can wait for the normal patch cycle.</p></details></li>
+<li><p>A developer pushed a cloud key to a public repository for four minutes. What now?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>Revoke and replace the key, check the logs for use, and add secret scanning before commits.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 2: Threats, Vulnerabilities, and Attacks, topic 8</p>
+<h1>Vulnerabilities and scoring: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>A CVE (Common Vulnerabilities and Exposures) names a flaw. CVSS (Common Vulnerability Scoring System) rates its severity. Your own situation decides its priority.</p></div>
+<div class="callout trap"><strong>Common mistake</strong><p>A CVE number tells you nothing about how serious the flaw is.</p></div>
+<h2>Self-check</h2>
+<details class="qa"><summary>CVE or CVSS: which is the score?</summary><div class="inside">CVSS.</div></details>
+<details class="qa"><summary>Score 8.1 is which band?</summary><div class="inside">High.</div></details>
+<details class="qa"><summary>What is VM escape?</summary><div class="inside">Code in a virtual machine gains access to the host.</div></details>
+<details class="qa"><summary>What is a zero day?</summary><div class="inside">A flaw exploited before a fix is available.</div></details>
+<details class="qa"><summary>Installing an app from a website instead of the store?</summary><div class="inside">Sideloading.</div></details>
+<details class="qa"><summary>Weak algorithm in a scenario suggests what kind of vulnerability?</summary><div class="inside">Cryptographic.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

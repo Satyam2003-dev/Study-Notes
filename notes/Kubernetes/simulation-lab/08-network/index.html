@@ -32,10 +32,43 @@
 <li>NetworkPolicy check karo.</li>
 </ol>
 <p>NetworkPolicy ka asar tabhi hota hai jab network plugin use support kare. Jab ek policy kisi Pod ko chunti hai, us direction mein baaki sab band ho jata hai.</p>
+<h2>Andar se bahar tak ka raasta</h2>
+<ol>
+<li>User ka browser Gateway ya Ingress ke address par aata hai.</li>
+<li>Host aur path dekhkar sahi Service chuni jati hai.</li>
+<li>Service ready Pods mein se ek chunti hai.</li>
+<li>Traffic Pod ke <code>targetPort</code> par pahunchta hai.</li>
+</ol>
+<p>Kahin bhi toote to isi order mein check karo.</p>
+<p><b>Dhyan do:</b> purana <i>Ingress NGINX</i> controller <a href="https://www.kubernetes.io/blog/2025/11/11/ingress-nginx-retirement/" target="_blank" rel="noopener">March 2026 mein retire ho chuka hai</a>. Naye kaam ke liye Gateway API ya koi aur chalu controller chuno.</p>
+<h2>Port ka jhagda khatam</h2>
+<div class="table-wrap"><table><thead><tr><th>Naam</th><th>Kiska port</th><th>Kaun use karta hai</th></tr></thead>
+<tbody><tr><td><code>port</code></td><td>Service ka</td><td>Cluster ki doosri apps</td></tr>
+<tr><td><code>targetPort</code></td><td>Container ka</td><td>Service, Pod tak pahunchne ke liye</td></tr>
+<tr><td><code>nodePort</code></td><td>Node ka</td><td>Bahar se aane wale</td></tr></tbody></table></div>
+<p><code>containerPort</code> sirf jaankari hai. Use na likho tab bhi port chalta hai.</p>
+<h2>Pehle sab band, phir zaroorat ka kholo</h2>
+<figure class="code"><pre><code>apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: default-deny
+  namespace: shop
+spec:
+  podSelector: {}
+  policyTypes: [Ingress, Egress]</code></pre></figure>
+<p>Yeh <code>shop</code> ke saare Pods ka aana aur jaana band karta hai. Iske baad DNS kholo, phir web se api, phir api se database. Policies judti hain. Koi ek policy ijazat de to raasta khul jata hai.</p>
+<h2>Error se andaza</h2>
+<div class="table-wrap"><table><thead><tr><th>Error</th><th>Aam wajah</th></tr></thead>
+<tbody><tr><td><code>connection refused</code></td><td>Pahunch gaye, par us port par koi sun nahi raha</td></tr>
+<tr><td>Timeout</td><td>NetworkPolicy, firewall ya galat IP</td></tr>
+<tr><td><code>could not resolve host</code></td><td>DNS ya Service ka naam galat</td></tr>
+<tr><td>502 ya 503</td><td>Gateway theek hai, peeche koi ready Pod nahi</td></tr></tbody></table></div>
 <h2>Khud socho</h2>
 <ol class="numbered tasks">
 <li><p>Egress band karne ke baad app ko koi bhi naam nahi milta. Kyun?</p>
 <details class="answer-box"><summary>Jawab dekho</summary><p>DNS bhi egress hai. <code>kube-system</code> ke DNS Pods ke liye UDP aur TCP port 53 kholo.</p></details></li>
+<li><p><code>curl http://web</code> par <code>connection refused</code> aata hai, aur EndpointSlice mein IPs hain. Kya check karoge?</p>
+<details class="answer-box"><summary>Jawab dekho</summary><p><code>targetPort</code>. Service Pod tak pahunch rahi hai par galat port par. Yeh bhi dekho ki app <code>0.0.0.0</code> par sun rahi hai, sirf <code>127.0.0.1</code> par nahi.</p></details></li>
 </ol>
 </section>
 

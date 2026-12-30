@@ -25,10 +25,45 @@
 <tr><td>Time par chalne wala kaam</td><td>CronJob</td></tr></tbody></table></div>
 <p>StatefulSet Pods ko <code>db-0</code>, <code>db-1</code> jaise pakke naam deta hai aur order se banata hai. Pod dobara bane to wahi naam aur wahi disk milti hai. Iske saath headless Service (<code>clusterIP: None</code>) chahiye, taaki <code>db-0.db</code> jaisa address kaam kare. StatefulSet khud data copy nahi karta, woh kaam database ka hai.</p>
 <p>CronJob mein <code>concurrencyPolicy: Forbid</code> lagao agar do runs ek saath nahi chalne chahiye.</p>
+<h2>Pehla sawaal: copy badalne se farq padta hai?</h2>
+<p>Nahi padta to Deployment. Padta hai, yaani har copy ka apna naam ya data hai, to StatefulSet. Bas itna yaad rakho to aadhe sawaal hal ho jate hain.</p>
+<h2>StatefulSet dhyan se</h2>
+<ul>
+<li>Pods order mein bante hain: <code>db-0</code> ready hone ke baad <code>db-1</code>.</li>
+<li>Har Pod ki apni PVC hoti hai, <code>volumeClaimTemplates</code> se.</li>
+<li>Scale down karne par PVC default mein nahi hatti. Data bacha rehta hai, aur disk ka paisa bhi lagta rehta hai.</li>
+</ul>
+<p>Production database ke liye aksar <b>operator</b> use hota hai, ya cloud ka managed database. Woh replication aur failover sambhalta hai.</p>
+<h2>Job ki zaroori settings</h2>
+<figure class="code"><pre><code>apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: report
+spec:
+  schedule: "30 2 * * *"
+  timeZone: "Asia/Kolkata"
+  concurrencyPolicy: Forbid
+  jobTemplate:
+    spec:
+      backoffLimit: 3
+      activeDeadlineSeconds: 1800
+      template:
+        spec:
+          restartPolicy: Never
+          containers:
+            - name: report
+              image: my-report:1.4</code></pre></figure>
+<p>Yeh roz raat 2:30 baje chalta hai. 3 baar tak dobara koshish karega, aur 30 minute se zyada nahi chalega. Job kabhi kabhi do baar bhi chal sakta hai, isliye kaam aisa likho ki dobara chalne se nuksaan na ho.</p>
+<h2>DaemonSet kahan dikhta hai</h2>
+<p>Log collector, monitoring agent, CNI plugin aur kube-proxy. Yeh sab har node par chahiye. Control plane node par bhi chahiye to toleration lagana padta hai.</p>
 <h2>Khud socho</h2>
 <ol class="numbered tasks">
 <li><p>Har node ke logs collect karne hain. Deployment kyun nahi?</p>
 <details class="answer-box"><summary>Jawab dekho</summary><p>Deployment kisi node par do Pods aur kisi par zero de sakta hai. DaemonSet har node par ek deta hai, naye node par bhi.</p></details></li>
+<li><p>StatefulSet ko 3 se 1 kiya, phir wapas 3. Purana data milega?</p>
+<details class="answer-box"><summary>Jawab dekho</summary><p>Haan, default mein. <code>db-1</code> aur <code>db-2</code> ki PVC bachi rehti hai aur wahi Pods unhe dobara jod lete hain.</p></details></li>
+<li><p>CronJob ka pichla run abhi chal raha hai aur agle ka time ho gaya. <code>Forbid</code> mein kya hoga?</p>
+<details class="answer-box"><summary>Jawab dekho</summary><p>Naya run chhod diya jata hai. <code>Replace</code> hota to purana band karke naya shuru hota.</p></details></li>
 </ol>
 </section>
 

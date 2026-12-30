@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>30. Audits and penetration tests | CompTIA Security+ SY0-801</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 5: Security Program Management and Oversight, topic 30</p>
+<h1>Audits and penetration tests</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>An audit checks you against a rule. An assessment advises you. A penetration test shows what an attacker could really do.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Choose the right kind of review</li>
+<li>Tell the test environments apart</li>
+<li>Separate passive from active reconnaissance</li>
+</ul>
+<h2>Audits and assessments</h2>
+<div class="table-wrap"><table><thead><tr><th></th><th>Audit</th><th>Assessment</th></tr></thead>
+<tbody><tr><td>Question</td><td>Do you meet the standard?</td><td>How are you doing and what should improve?</td></tr>
+<tr><td>Style</td><td>Formal and independent</td><td>Flexible</td></tr>
+<tr><td>Result</td><td>Pass, fail or findings</td><td>Advice</td></tr></tbody></table></div>
+<p>Internal reviews include self-assessments and work for the <b>audit committee</b>. External ones include regulators, examinations and independent third parties. Someone who built the system should not audit it.</p>
+<p>Evidence comes from <b>sampling</b>, interviews, questionnaires, observation and documents. "We do it" is a claim. A dated record is evidence.</p>
+<p>A <b>gap analysis</b> compares today with the target, and is a good first step towards certification.</p>
+<h2>Frameworks to recognize</h2>
+<div class="table-wrap"><table><thead><tr><th>Name</th><th>Use</th></tr></thead>
+<tbody><tr><td>NIST (National Institute of Standards and Technology) Cybersecurity Framework 2.0</td><td>Govern, Identify, Protect, Detect, Respond, Recover</td></tr>
+<tr><td>ISO/IEC 27001</td><td>A security management system that can be certified</td></tr>
+<tr><td>CIS (Center for Internet Security) Controls</td><td>A practical ordered list of safeguards</td></tr>
+<tr><td>MITRE ATT&amp;CK</td><td>A catalogue of attacker techniques</td></tr>
+<tr><td>Cyber Kill Chain</td><td>Seven stages of an intrusion</td></tr>
+<tr><td>Diamond Model</td><td>Links adversary, victim, capability and infrastructure</td></tr></tbody></table></div>
+<h2>Penetration tests</h2>
+<div class="flow"><span>Agree scope in writing</span><span>Reconnaissance</span><span>Find weaknesses</span><span>Exploit</span><span>See how far it goes</span><span>Clean up</span><span>Report</span><span>Retest</span></div>
+<div class="table-wrap"><table><thead><tr><th>Environment</th><th>The tester knows</th></tr></thead>
+<tbody><tr><td>Known</td><td>Everything: diagrams, code, accounts</td></tr>
+<tr><td>Partially known</td><td>Some, like a normal user</td></tr>
+<tr><td>Unknown</td><td>Only what the public can find</td></tr></tbody></table></div>
+<p>Less knowledge is more realistic, while more knowledge finds more in the same time.</p>
+<p><b>Passive</b> reconnaissance never touches the target: job adverts, public records, search engines. <b>Active</b> reconnaissance does, for example with a port scan, and can be noticed.</p>
+<div class="table-wrap"><table><thead><tr><th>Style</th><th>Focus</th></tr></thead>
+<tbody><tr><td>Offensive (red)</td><td>Attacks</td></tr>
+<tr><td>Defensive (blue)</td><td>Detects and responds</td></tr>
+<tr><td>Integrated (purple)</td><td>Both share what they learn</td></tr>
+<tr><td>Physical</td><td>Doors, locks, reception</td></tr></tbody></table></div>
+<p><b>Functional</b> testing checks that a feature does what the specification says. <b>Behavioural</b> testing watches how the system and people act in real use, including the unexpected.</p>
+<div class="callout trap"><strong>Common mistake</strong><p>A vulnerability scan lists possible weaknesses. A penetration test proves which ones can be used and what they lead to.</p></div>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>ATT&amp;CK</td><td>Adversarial Tactics, Techniques, and Common Knowledge</td></tr>
+<tr><td>CIS</td><td>Center for Internet Security</td></tr>
+<tr><td>DNS</td><td>Domain Name System</td></tr>
+<tr><td>ISO</td><td>International Organization for Standardization</td></tr>
+<tr><td>MITRE</td><td>The name of a US non-profit organization, not a short form</td></tr>
+<tr><td>NIST</td><td>National Institute of Standards and Technology</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 5: Security Program Management and Oversight, topic 30</p>
+<h1>Audits and penetration tests: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>You want ISO 27001 in a year but do not know how far away you are. What first?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>A gap analysis against the standard, then a plan with owners.</p></details></li>
+<li><p>Sort into passive and active: reading LinkedIn, running a port scan, checking public DNS records through a third-party site, calling reception.</p>
+<details class="answer-box"><summary>Show a solution</summary><p>Passive: LinkedIn and third-party DNS records. Active: the port scan and the call.</p></details></li>
+<li><p>During a test you find another company's data on the server. What do you do?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>Stop, do not copy it, tell the agreed contact at once and follow the rules of engagement.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 5: Security Program Management and Oversight, topic 30</p>
+<h1>Audits and penetration tests: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>An audit checks you against a rule. An assessment advises you. A penetration test shows what an attacker could really do.</p></div>
+<div class="callout trap"><strong>Common mistake</strong><p>A vulnerability scan lists possible weaknesses. A penetration test proves which ones can be used and what they lead to.</p></div>
+<h2>Self-check</h2>
+<details class="qa"><summary>Which review gives a formal result against a standard?</summary><div class="inside">An audit.</div></details>
+<details class="qa"><summary>Tester gets full documentation?</summary><div class="inside">Known environment.</div></details>
+<details class="qa"><summary>Port scanning is which reconnaissance?</summary><div class="inside">Active.</div></details>
+<details class="qa"><summary>Comparing current and required state?</summary><div class="inside">Gap analysis.</div></details>
+<details class="qa"><summary>Red and blue working together?</summary><div class="inside">Purple, or integrated, testing.</div></details>
+<details class="qa"><summary>Which framework catalogues attacker techniques?</summary><div class="inside">MITRE ATT&amp;CK.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

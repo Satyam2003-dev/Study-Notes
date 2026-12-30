@@ -24,10 +24,38 @@
 <tr><td>readiness</td><td>Kya abhi traffic le sakta hai?</td><td>Service se hata diya jata hai, restart nahi</td></tr></tbody></table></div>
 <p>Liveness mein database check mat karo. Database slow hua to saare Pods ek saath restart honge aur problem badh jayegi. Aisi check readiness mein rakho.</p>
 <p><b>Request</b> scheduler ke liye booking hai. <b>Limit</b> chalte waqt ki had hai. CPU limit paar karne par app dheema hota hai, memory limit paar karne par container maar diya jata hai.</p>
+<h2>Ek achhi shuruaat</h2>
+<figure class="code"><pre><code>startupProbe:
+  httpGet: { path: /healthz, port: 8080 }
+  periodSeconds: 5
+  failureThreshold: 30
+livenessProbe:
+  httpGet: { path: /healthz, port: 8080 }
+  periodSeconds: 10
+readinessProbe:
+  httpGet: { path: /ready, port: 8080 }
+  periodSeconds: 5
+resources:
+  requests: { cpu: 200m, memory: 256Mi }
+  limits: { memory: 256Mi }</code></pre></figure>
+<p><code>/healthz</code> sirf itna bole ki app atki nahi hai. <code>/ready</code> bole ki app abhi kaam le sakti hai. Startup ke liye yahan 5 x 30 = 150 second milte hain.</p>
+<h2>Unit samjho</h2>
+<p><code>1000m</code> CPU ka matlab ek poora core, <code>200m</code> ka matlab uska paanchva hissa. Memory mein <code>Mi</code> aur <code>Gi</code> likho. <code>256m</code> memory likhna galti hai, kyunki <code>m</code> ka matlab hazaarva hissa hota hai.</p>
+<h2>QoS: memory kam padi to pehle kaun jayega</h2>
+<div class="table-wrap"><table><thead><tr><th>Class</th><th>Kab milti hai</th><th>Node par memory kam ho to</th></tr></thead>
+<tbody><tr><td>BestEffort</td><td>Koi request ya limit nahi</td><td>Sabse pehle jata hai</td></tr>
+<tr><td>Burstable</td><td>Request hai, par limit ke barabar nahi</td><td>Request se zyada use kiya to pehle jata hai</td></tr>
+<tr><td>Guaranteed</td><td>CPU aur memory dono mein request = limit</td><td>Sabse baad mein</td></tr></tbody></table></div>
+<h2>Number kahan se laayein</h2>
+<p>Andaza mat lagao. App ko asli load par chalao aur <code>kubectl top pod</code> dekho. Request ko normal use ke paas rakho, memory limit ko sabse unche use se thoda upar.</p>
 <h2>Khud socho</h2>
 <ol class="numbered tasks">
 <li><p>App ko start hone mein 90 second lagte hain aur liveness use pehle hi maar deta hai. Fix kya hai?</p>
 <details class="answer-box"><summary>Jawab dekho</summary><p>Startup probe lagao, jaise <code>failureThreshold: 30</code> aur <code>periodSeconds: 5</code>. Jab tak woh pass nahi hota, liveness shuru nahi hota.</p></details></li>
+<li><p>Pod <code>Running</code> hai par <code>0/1</code> ready dikhata hai aur restart nahi ho raha. Kya chal raha hai?</p>
+<details class="answer-box"><summary>Jawab dekho</summary><p>Readiness fail ho rahi hai. Readiness restart nahi karti, sirf traffic rokti hai. <code>describe</code> mein probe ka error dekho.</p></details></li>
+<li><p>Pod mein CPU limit bahut kam hai. App marega ya dheema hoga?</p>
+<details class="answer-box"><summary>Jawab dekho</summary><p>Dheema hoga. CPU limit par app ko rok rok kar chalaya jata hai. Memory limit paar karne par container band hota hai.</p></details></li>
 </ol>
 </section>
 

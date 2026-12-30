@@ -21,10 +21,44 @@
 <p>RBAC mein char objects hain. <b>Role</b> ek namespace ke liye rules hai aur <b>ClusterRole</b> poore cluster ke liye. <b>RoleBinding</b> aur <b>ClusterRoleBinding</b> un rules ko user, group ya ServiceAccount se jodte hain. RBAC mein "deny" nahi hota. Jo likha nahi, woh band hai.</p>
 <figure class="code"><pre><code>kubectl auth can-i delete pods --as=system:serviceaccount:shop:web -n shop</code></pre></figure>
 <p>Pod ko mazboot banao: <code>runAsNonRoot: true</code>, <code>allowPrivilegeEscalation: false</code>, <code>readOnlyRootFilesystem: true</code> aur <code>capabilities: drop: [ALL]</code>. App ko API ki zaroorat nahi to <code>automountServiceAccountToken: false</code> lagao.</p>
+<h2>Ek chhota Role</h2>
+<figure class="code"><pre><code>apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: pod-reader
+  namespace: shop
+rules:
+  - apiGroups: [""]
+    resources: ["pods", "pods/log"]
+    verbs: ["get", "list", "watch"]</code></pre></figure>
+<p>Ise RoleBinding se kisi user ya ServiceAccount ko do. Rule padhne ka tareeka: <i>kis cheez par</i> (<code>resources</code>), <i>kya kar sakte ho</i> (<code>verbs</code>), <i>kahan</i> (<code>namespace</code>).</p>
+<p>Kuch ijazatein dikhne se zyada badi hain. Jo Pod bana sakta hai, woh us namespace ka koi bhi Secret Pod mein lagakar padh sakta hai. <code>*</code> verb aur <code>cluster-admin</code> sirf bahut zaroori hone par do.</p>
+<h2>Pod Security levels</h2>
+<div class="table-wrap"><table><thead><tr><th>Level</th><th>Matlab</th></tr></thead>
+<tbody><tr><td>privileged</td><td>Koi rok nahi, sirf system ke kaam ke liye</td></tr>
+<tr><td>baseline</td><td>Jaane-pehchane khatre band</td></tr>
+<tr><td>restricted</td><td>Sabse sakht, normal apps ka lakshya</td></tr></tbody></table></div>
+<figure class="code"><pre><code>kubectl label namespace shop pod-security.kubernetes.io/warn=restricted
+kubectl label namespace shop pod-security.kubernetes.io/enforce=baseline</code></pre></figure>
+<p>Pehle <code>warn</code> lagao aur dekho kya toot-ta hai, phir <code>enforce</code> ko sakht karo.</p>
+<h2>Suraksha ki parat</h2>
+<ol>
+<li><b>Image:</b> scan karo, pakka tag ya digest lo, bharose wali registry se.</li>
+<li><b>Pod:</b> root nahi, extra capabilities nahi.</li>
+<li><b>Network:</b> default band, zaroorat ka kholo.</li>
+<li><b>API:</b> RBAC mein kam se kam ijazat.</li>
+<li><b>Data:</b> Secrets ka encryption aur backup.</li>
+<li><b>Nazar:</b> audit logs, taaki pata chale kisne kya kiya.</li>
+</ol>
+<p>Ek parat toote to doosri bachaye, yahi idea hai.</p>
 <h2>Khud socho</h2>
 <ol class="numbered tasks">
 <li><p>Developer ko sirf <code>shop</code> namespace mein Pods dekhne aur logs padhne hain. Kya banaoge?</p>
 <details class="answer-box"><summary>Jawab dekho</summary><p><code>shop</code> mein ek Role: <code>pods</code> par <code>get, list, watch</code> aur <code>pods/log</code> par <code>get</code>. Phir RoleBinding se developer ko jodo.</p></details></li>
+<li><p>App ko API server se kuch nahi chahiye. Uske Pod mein kya band karoge aur kyun?</p>
+<details class="answer-box"><summary>Jawab dekho</summary><p><code>automountServiceAccountToken: false</code>. App hack hui to hamlawar ko cluster ka token nahi milega.</p></details></li>
+<li><p>Role sahi hai phir bhi <code>forbidden</code> aa raha hai. Kya dekhoge?</p>
+<details class="answer-box"><summary>Jawab dekho</summary><p>RoleBinding: sahi namespace, sahi ServiceAccount naam aur sahi Role. Phir <code>kubectl auth can-i</code> se usi account ke naam par check karo.</p></details></li>
 </ol>
 </section>
 

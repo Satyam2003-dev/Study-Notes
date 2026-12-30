@@ -25,10 +25,42 @@
 <tr><td>ReadWriteOncePod</td><td>Sirf ek Pod</td></tr></tbody></table></div>
 <p><code>reclaimPolicy: Delete</code> mein PVC hatane par asli disk bhi chali jati hai. Zaroori data ke liye <code>Retain</code> rakho aur backup lo.</p>
 <p>ConfigMap mein normal settings, Secret mein password. Secret sirf base64 mein hota hai, jo encryption nahi hai. RBAC se access rokna aur etcd encryption chalu karna zaroori hai. Volume se mount ki hui value kuch der baad update hoti hai, environment variable Pod restart ke baad hi.</p>
+<h2>Kaun si volume kab</h2>
+<div class="table-wrap"><table><thead><tr><th>Volume</th><th>Kitni der rehti hai</th><th>Kaam</th></tr></thead>
+<tbody><tr><td><code>emptyDir</code></td><td>Pod ke saath</td><td>Temporary files, do containers ke beech sharing</td></tr>
+<tr><td>ConfigMap, Secret</td><td>Object ke saath</td><td>Settings aur passwords</td></tr>
+<tr><td>PVC</td><td>Pod ke baad bhi</td><td>Database, uploads</td></tr>
+<tr><td><code>hostPath</code></td><td>Node ke saath</td><td>Sirf system tools. Normal app mein mat use karo</td></tr></tbody></table></div>
+<p>Container restart hone par <code>emptyDir</code> bacha rehta hai. Pod hatne par chala jata hai.</p>
+<h2>PVC maangna</h2>
+<figure class="code"><pre><code>apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: data
+spec:
+  accessModes: [ReadWriteOnce]
+  storageClassName: standard
+  resources:
+    requests:
+      storage: 10Gi</code></pre></figure>
+<p>PVC bada kiya ja sakta hai, agar StorageClass mein <code>allowVolumeExpansion: true</code> ho. Chhota nahi kiya ja sakta.</p>
+<h2>Settings app tak kaise pahunchein</h2>
+<div class="table-wrap"><table><thead><tr><th>Tareeka</th><th>Badalne par</th></tr></thead>
+<tbody><tr><td>Environment variable</td><td>Pod dobara banana padega</td></tr>
+<tr><td>Volume mount</td><td>Thodi der mein file badal jati hai, app ko dobara padhni hogi</td></tr>
+<tr><td><code>subPath</code> wala mount</td><td>Update nahi hota</td></tr></tbody></table></div>
+<p>ConfigMap badalne ke baad <code>kubectl rollout restart deployment/web</code> sabse seedha tareeka hai.</p>
+<h2>Secret ko sach mein chhupana</h2>
+<p>Secret ki file Git mein mat daalo. base64 ko koi bhi khol sakta hai. Sealed Secrets, External Secrets ya cloud ka secret manager use karo.</p>
+<p>Disk ka hona backup nahi hai. Galti se table delete hui to woh disk par bhi delete hui. Snapshot ya database ka apna backup alag se lo, aur use wapas laakar test karo.</p>
 <h2>Khud socho</h2>
 <ol class="numbered tasks">
 <li><p>PVC <code>Pending</code> hai. Do aam wajah batao.</p>
 <details class="answer-box"><summary>Jawab dekho</summary><p>StorageClass ka naam galat hai ya default nahi hai. Ya <code>volumeBindingMode: WaitForFirstConsumer</code> hai aur abhi koi Pod PVC use nahi kar raha.</p></details></li>
+<li><p>Do Pods alag nodes par hain aur dono ko ek hi files likhni hain. <code>ReadWriteOnce</code> chalega?</p>
+<details class="answer-box"><summary>Jawab dekho</summary><p>Nahi, woh ek hi node ke liye hai. <code>ReadWriteMany</code> wala storage chahiye, jaise NFS, EFS ya CephFS.</p></details></li>
+<li><p>ConfigMap badla par app purani setting dikha rahi hai. Kyun?</p>
+<details class="answer-box"><summary>Jawab dekho</summary><p>Shayad value environment variable se aati hai, jo Pod start hone par hi padhi jati hai. Rollout restart karo.</p></details></li>
 </ol>
 </section>
 

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>17. Hardening and network defence | CompTIA Security+ SY0-801</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 4: Security Operations, topic 17</p>
+<h1>Hardening and network defence</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Remove what you do not need, separate what remains, and filter and watch every path between.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Read a firewall rule list</li>
+<li>Tell an IDS from an IPS</li>
+<li>Harden a new server step by step</li>
+</ul>
+<h2>Harden first</h2>
+<div class="flow"><span>Change default passwords</span><span>Remove unused software</span><span>Close unused ports</span><span>Patch</span><span>Set secure configuration</span><span>Turn on logging</span><span>Go live</span></div>
+<p>Windows domains push settings with <b>Group Policy</b>. Linux can confine programs with <b>SELinux</b> (Security-Enhanced Linux), which is mandatory access control. Its modes are enforcing (blocks), permissive (only logs) and disabled. CIS (Center for Internet Security) Benchmarks give tested starting settings.</p>
+<h2>Windows file permissions with icacls</h2>
+<p>Practise in a test folder with a test user:</p>
+<figure class="code"><figcaption><span>Command Prompt, as administrator</span></figcaption><pre><code>mkdir C:\lab
+icacls C:\lab
+icacls C:\lab /inheritance:r /grant Administrators:(OI)(CI)F
+icacls C:\lab /grant testuser:(OI)(CI)R</code></pre></figure>
+<p><code>F</code> is full control, <code>M</code> modify, <code>RX</code> read and run, <code>R</code> read. <code>(OI)</code> passes the right to files inside and <code>(CI)</code> to folders inside. Sign in as the test user: reading works and saving is refused. That is least privilege you can see. An explicit deny usually wins over an allow.</p>
+<h2>Firewall rules</h2>
+<p>Rules are read from top to bottom and the first match wins. Put specific rules above general ones and end with deny all.</p>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>Source</th><th>Destination</th><th>Port</th><th>Action</th></tr></thead>
+<tbody><tr><td>1</td><td>203.0.113.9</td><td>Any</td><td>Any</td><td>Deny</td></tr>
+<tr><td>2</td><td>Any</td><td>Web server</td><td>443</td><td>Allow</td></tr>
+<tr><td>3</td><td>Admin network</td><td>Web server</td><td>22</td><td>Allow</td></tr>
+<tr><td>4</td><td>Any</td><td>Any</td><td>Any</td><td>Deny</td></tr></tbody></table></div>
+<p>Swap rules 1 and 2 and the blocked address reaches the website.</p>
+<div class="table-wrap"><table><thead><tr><th>Firewall</th><th>Looks at</th></tr></thead>
+<tbody><tr><td>Layer 4</td><td>Addresses, ports and connection state</td></tr>
+<tr><td>Layer 7 or next generation</td><td>The application and its content</td></tr>
+<tr><td>WAF (Web application firewall)</td><td>Web requests, such as injection attempts</td></tr>
+<tr><td>UTM (Unified threat management)</td><td>One box with many functions</td></tr></tbody></table></div>
+<p><b>Content filters</b> block sites by category, reputation or address. They run as an agent on each device or as a central proxy. <b>DLP</b> (Data loss prevention) looks for sensitive data on its way out.</p>
+<h2>Detection and prevention</h2>
+<div class="table-wrap"><table><thead><tr><th></th><th>IDS (Intrusion detection system)</th><th>IPS (Intrusion prevention system)</th></tr></thead>
+<tbody><tr><td>Position</td><td>Beside the traffic</td><td>In the path</td></tr>
+<tr><td>Action</td><td>Alerts</td><td>Blocks</td></tr>
+<tr><td>False alarm costs</td><td>Attention</td><td>Real users are blocked</td></tr></tbody></table></div>
+<p><b>Signature</b> detection finds known attacks. <b>Anomaly</b> detection compares with normal behaviour, so it can find new ones with more false alarms. A <b>WIPS</b> (Wireless intrusion prevention system) guards the radio space against rogue access points.</p>
+<p><b>Deception</b> uses a honeypot (fake system), honeynet (fake network), honeyfile or honeytoken. Nobody has a real reason to touch them, so an alert deserves attention.</p>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>CIS</td><td>Center for Internet Security</td></tr>
+<tr><td>DLP</td><td>Data loss prevention</td></tr>
+<tr><td>IDS</td><td>Intrusion detection system</td></tr>
+<tr><td>IPS</td><td>Intrusion prevention system</td></tr>
+<tr><td>SELinux</td><td>Security-Enhanced Linux</td></tr>
+<tr><td>UTM</td><td>Unified threat management</td></tr>
+<tr><td>WAF</td><td>Web application firewall</td></tr>
+<tr><td>WIPS</td><td>Wireless intrusion prevention system</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 4: Security Operations, topic 17</p>
+<h1>Hardening and network defence: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>Users cannot reach a new site on port 8443. Rule 5 allows it, and rule 4 denies everything. What is wrong?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>Order. The deny matches first. Move the allow rule above it.</p></details></li>
+<li><p>You want proof that someone is browsing file shares without permission, with few false alarms. What do you place?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>A honeyfile with a tempting name and an alert on opening it.</p></details></li>
+<li><p>Security wants to block attacks on an online shop, but fears blocking customers. How do you introduce the control?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>Run the WAF or IPS in detection mode first, tune it on real traffic, then switch to blocking.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 4: Security Operations, topic 17</p>
+<h1>Hardening and network defence: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Remove what you do not need, separate what remains, and filter and watch every path between.</p></div>
+
+<h2>Self-check</h2>
+<details class="qa"><summary>Which rule comes last in a firewall?</summary><div class="inside">Deny all.</div></details>
+<details class="qa"><summary>Which device blocks inline?</summary><div class="inside">IPS.</div></details>
+<details class="qa"><summary>Which detection can find an unknown attack?</summary><div class="inside">Anomaly-based.</div></details>
+<details class="qa"><summary>Permissive mode in SELinux does what?</summary><div class="inside">Logs violations without blocking.</div></details>
+<details class="qa"><summary>Which firewall protects web applications?</summary><div class="inside">A WAF.</div></details>
+<details class="qa"><summary>What does <code>icacls folder</code> show?</summary><div class="inside">The current permissions on the folder.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

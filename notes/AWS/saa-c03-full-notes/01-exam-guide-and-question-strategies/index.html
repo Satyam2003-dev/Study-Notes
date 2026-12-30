@@ -12,7 +12,47 @@
 </head>
 <body>
 <main>
-<section class="page" id="l1" data-title="Study notes">
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Module 1: Exam Foundation</p>
+<h1>Exam Guide &amp; Question Strategies</h1>
+</header>
+<h2>After this topic you can</h2>
+<ul>
+<li>Plan your study time by domain weight</li>
+<li>Work through a long scenario in a fixed order</li>
+<li>Decide between two answers that both work</li>
+</ul>
+<p><b>The pass mark for this exam is 720 out of 1,000.</b> <a href="https://docs.aws.amazon.com/pdfs/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03.pdf" target="_blank" rel="noopener">AWS's current guide</a> says 50 questions are scored, 15 are not, and 720 passes.</p>
+<h2>What the exam is testing</h2>
+<p>Almost every question is a small story: a company, a problem, a limit, and four designs. Usually more than one design would work. You are asked for the one that fits the limit best, so the limit matters more than the technology. The result is one total score. You don't have to pass each domain on its own, but security carries the most marks.</p>
+<h2>A routine for each question</h2>
+<ol>
+<li>Read the last sentence first. It tells you what is being asked, such as "lowest cost" or "least operational overhead".</li>
+<li>Read the story and note the hard limits: Regions, downtime, data loss, compliance, existing tools.</li>
+<li>Cross out answers that break a limit, even if they sound modern.</li>
+<li>Compare what is left using the word from step 1.</li>
+<li>If two still stand after two minutes, choose one, flag it and move on.</li>
+</ol>
+<div class="table-wrap"><table><thead><tr><th>Words in the question</th><th>What they point to</th></tr></thead>
+<tbody><tr><td>Least operational overhead</td><td>A managed or serverless service</td></tr>
+<tr><td>Most cost-effective</td><td>The cheapest design that still meets every limit</td></tr>
+<tr><td>Highly available</td><td>At least two Availability Zones</td></tr>
+<tr><td>Decouple</td><td>A queue, a topic or an event bus</td></tr>
+<tr><td>Without changing the application</td><td>A setting or service around the app, not a rewrite</td></tr></tbody></table></div>
+<h2>How to spend your study time</h2>
+<p>Split it roughly by weight: security 30%, resilience 26%, performance 24%, cost 20%. After each lesson, build the smallest working example in your own account and delete it. Details such as "a bucket policy can also grant access" stay with you once you have met them.</p>
+<p>When you review practice questions, write one line for every wrong option saying what would have to change for it to be right. That turns one question into four.</p>
+<h2>Practice</h2>
+<ol class="numbered tasks">
+<li><p>A question asks for the solution with the "least operational overhead". Two answers remain: a script on EC2 run by cron, and an EventBridge schedule that starts a Lambda function. Which do you choose, and why?</p>
+<details class="answer-box"><summary>Show the answer</summary><p>EventBridge with Lambda. Nobody has to patch, monitor or restart a server. The cron script works, but someone must look after the instance.</p></details></li>
+<li><p>You have 20 minutes left and 14 unanswered questions. What do you do?</p>
+<details class="answer-box"><summary>Show the answer</summary><p>Answer all 14 with your best elimination first, because a blank scores the same as a wrong answer. Use what is left for flagged questions.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="l1" data-title="Full lesson">
 <header class="page-head">
 <p class="where">Module 1: Exam Foundation</p>
 <h1>Lesson 1: Exam Guide &amp; Question Strategies</h1>
@@ -40,7 +80,7 @@
 <div class="table-wrap"><table><tbody><tr><th>Item</th><th>Value</th><th>Why it matters</th></tr>
 <tr><td>Questions</td><td><b>65</b></td><td>Many are long scenarios – reading takes time.</td></tr>
 <tr><td>Time</td><td><b>130 minutes</b></td><td>≈ 2 min per question. Watch the clock.</td></tr>
-<tr><td>Passing score</td><td><b>750 / 1000</b></td><td>NOT simply 75% — each question has a <i>variable score</i> by difficulty.</td></tr>
+<tr><td>Passing score</td><td><b>720 / 1000</b></td><td>NOT simply 72% — each question has a <i>variable score</i> by difficulty.</td></tr>
 <tr><td>Unscored questions</td><td><b>15 of the 65</b></td><td>AWS uses them to test new questions. You can't tell which are unscored → answer everything seriously.</td></tr>
 <tr><td>Guessing penalty</td><td><b>None</b></td><td>Never leave a question blank. Answer all 65.</td></tr></tbody></table></div>
 
@@ -49,7 +89,7 @@
 <li><b>Multiple choice</b> – 4 options, <b>radio buttons</b>, pick exactly 1.</li>
 <li><b>Multiple response</b> – 5 or 6 options, <b>check boxes</b>; the question clearly says <i>"select two"</i> or <i>"select three"</i>. Check the right number!</li>
 </ul>
-<div class="callout memory"><strong>Memory hook</strong><div><b>Memory hook:</b> <b>65 · 130 · 750 · 15</b> → "65 questions, 130 minutes, 750 to pass, 15 don't count."</div></div>
+<div class="callout memory"><strong>Memory hook</strong><div><b>Memory hook:</b> <b>65 · 130 · 720 · 15</b> → "65 questions, 130 minutes, 720 to pass, 15 don't count."</div></div>
 
 <h3>The 5 exam strategies</h3>
 <ol class="numbered">
@@ -110,7 +150,7 @@
 </div></details>
 
 <h2>Quick recall</h2>
-<details class="qa"><summary>How many questions / minutes / passing score?</summary><div class="inside">65 questions · 130 min · 750/1000 (variable scoring).</div></details>
+<details class="qa"><summary>How many questions / minutes / passing score?</summary><div class="inside">65 questions · 130 min · 720/1000 (variable scoring).</div></details>
 <details class="qa"><summary>How many questions are unscored?</summary><div class="inside">15 of the 65 — new questions AWS is trialling. You can't tell which.</div></details>
 <details class="qa"><summary>Is there a penalty for guessing?</summary><div class="inside">No → answer all 65.</div></details>
 <details class="qa"><summary>Radio buttons vs check boxes?</summary><div class="inside">Radio = multiple choice (4 options, pick 1). Check boxes = multiple response (5–6 options, "select two/three").</div></details>

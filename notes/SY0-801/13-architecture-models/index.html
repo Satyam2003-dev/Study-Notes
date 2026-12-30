@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>13. Cloud and on-premises models | CompTIA Security+ SY0-801</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 3: Security Architecture, topic 13</p>
+<h1>Cloud and on-premises models</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Every architecture moves responsibility and risk to a different place. None of them removes it.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Pick a cloud model from a description</li>
+<li>Say who secures what</li>
+<li>Weigh technical and business needs</li>
+</ul>
+<h2>Cloud deployment</h2>
+<div class="table-wrap"><table><thead><tr><th>Model</th><th>Who uses it</th><th>Point to remember</th></tr></thead>
+<tbody><tr><td>Public</td><td>Many customers share a provider</td><td>Cheap and quick to grow</td></tr>
+<tr><td>Private</td><td>One organization</td><td>Most control, most work</td></tr>
+<tr><td>Community</td><td>Organizations with a common need</td><td>Shared cost and rules</td></tr>
+<tr><td>Hybrid</td><td>Private and public connected</td><td>The connection and matching policies are the weak spots</td></tr>
+<tr><td>Multicloud</td><td>More than one provider</td><td>Less dependence, more to learn and monitor</td></tr></tbody></table></div>
+<h2>Shared responsibility</h2>
+<div class="table-wrap"><table><thead><tr><th></th><th>IaaS (Infrastructure as a service)</th><th>PaaS (Platform as a service)</th><th>SaaS (Software as a service)</th></tr></thead>
+<tbody><tr><td>Data and user access</td><td>You</td><td>You</td><td>You</td></tr>
+<tr><td>Application</td><td>You</td><td>You</td><td>Provider</td></tr>
+<tr><td>Operating system</td><td>You</td><td>Provider</td><td>Provider</td></tr>
+<tr><td>Hardware and building</td><td>Provider</td><td>Provider</td><td>Provider</td></tr></tbody></table></div>
+<p>Your data and your access settings are always yours. Most cloud leaks come from a wrong setting on the customer's side.</p>
+<p><b>Serverless</b> still has servers, but the provider runs them. You secure the code, its permissions and its inputs.</p>
+<p><b>Infrastructure as code</b> describes the setup in files. Builds are repeatable and reviewable. One mistake in a template is also repeated everywhere, so scan it. <b>Drift</b> is the gap between the file and reality after someone edits by hand.</p>
+<h2>Other models</h2>
+<div class="table-wrap"><table><thead><tr><th>Model</th><th>Strength</th><th>Watch out for</th></tr></thead>
+<tbody><tr><td>On-premises</td><td>Full control</td><td>You pay for and secure everything</td></tr>
+<tr><td>OT (Operational technology) and industrial control</td><td>Runs physical processes</td><td>Safety and uptime come first, patches are rare</td></tr>
+<tr><td>Air gap</td><td>No network path in</td><td>USB sticks and laptops cross it</td></tr>
+<tr><td>Microservices</td><td>Small parts updated separately</td><td>Many APIs (Application programming interface) to authenticate and encrypt</td></tr>
+<tr><td>Monolith</td><td>Simple to deploy</td><td>One flaw can affect everything</td></tr></tbody></table></div>
+<h2>Segmentation</h2>
+<p><b>Logical</b> segmentation uses VLANs (Virtual local area network), subnets and rules. It is flexible and cheap. <b>Physical</b> segmentation uses separate switches and cables. It is stronger and costs more. Both limit how far an intruder can move.</p>
+<h2>Making the choice</h2>
+<ul>
+<li>Technical: availability, resilience, recovery time, scale, computing power, ability to patch.</li>
+<li>Business: cost, usability, ownership, risk transfer, data classification.</li>
+<li><b>Data sovereignty</b>: data is subject to the law of the country where it is stored.</li>
+<li>Proprietary or open source: vendor support and lock-in against open review and your own upkeep.</li>
+</ul>
+<div class="callout trap"><strong>Common mistake</strong><p>Two providers do not automatically make you safer. If your team understands only one of them, the other is a blind spot.</p></div>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>API</td><td>Application programming interface</td></tr>
+<tr><td>IaaS</td><td>Infrastructure as a service</td></tr>
+<tr><td>OT</td><td>Operational technology</td></tr>
+<tr><td>PaaS</td><td>Platform as a service</td></tr>
+<tr><td>SaaS</td><td>Software as a service</td></tr>
+<tr><td>USB</td><td>Universal Serial Bus</td></tr>
+<tr><td>VLAN</td><td>Virtual local area network</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 3: Security Architecture, topic 13</p>
+<h1>Cloud and on-premises models: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>Four universities want one research platform with the same privacy rules. Which model?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>Community cloud.</p></details></li>
+<li><p>A company uses SaaS email. Staff files leak because sharing was set to "anyone with the link". Who is responsible?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>The company. Access settings belong to the customer in every service model.</p></details></li>
+<li><p>An air-gapped plant gets infected. How could that happen, and what would you control?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>Through removable media or a service engineer's laptop. Scan media at a separate station and control maintenance devices.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 3: Security Architecture, topic 13</p>
+<h1>Cloud and on-premises models: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Every architecture moves responsibility and risk to a different place. None of them removes it.</p></div>
+<div class="callout trap"><strong>Common mistake</strong><p>Two providers do not automatically make you safer. If your team understands only one of them, the other is a blind spot.</p></div>
+<h2>Self-check</h2>
+<details class="qa"><summary>Who secures the operating system in IaaS?</summary><div class="inside">The customer.</div></details>
+<details class="qa"><summary>What always stays with the customer?</summary><div class="inside">Data and access.</div></details>
+<details class="qa"><summary>Infrastructure no longer matches its template?</summary><div class="inside">Drift.</div></details>
+<details class="qa"><summary>What does OT value most?</summary><div class="inside">Safety and availability.</div></details>
+<details class="qa"><summary>VLANs are which kind of segmentation?</summary><div class="inside">Logical.</div></details>
+<details class="qa"><summary>What is data sovereignty?</summary><div class="inside">Data follows the laws of the place where it is stored.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

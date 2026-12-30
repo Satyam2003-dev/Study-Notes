@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>11. Indicators of compromise | CompTIA Security+ SY0-801</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 2: Threats, Vulnerabilities, and Attacks, topic 11</p>
+<h1>Indicators of compromise</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>One odd sign is a clue. Several signs that agree make a case.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Read common indicators</li>
+<li>Connect signs across systems</li>
+<li>Choose the first response</li>
+</ul>
+<h2>Where signs appear</h2>
+<div class="table-wrap"><table><thead><tr><th>Place</th><th>Sign</th><th>May mean</th></tr></thead>
+<tbody><tr><td>Account</td><td>Logins from Delhi and Paris 20 minutes apart</td><td>Impossible travel, stolen credentials</td></tr>
+<tr><td>Account</td><td>The same user active on two devices at once</td><td>Shared or stolen session</td></tr>
+<tr><td>Account</td><td>Sudden lockouts</td><td>Password guessing</td></tr>
+<tr><td>Account</td><td>A new mailbox rule that deletes alerts</td><td>The attacker is hiding</td></tr>
+<tr><td>Host</td><td>Processor at 100% from an unknown process</td><td>Crypto mining or encryption in progress</td></tr>
+<tr><td>Host</td><td>File hash matches a threat feed</td><td>Known malware</td></tr>
+<tr><td>Network</td><td>Regular small connections to one new address</td><td>Contact with a control server, called beaconing</td></tr>
+<tr><td>Network</td><td>A large upload at night</td><td>Data theft</td></tr>
+<tr><td>Logs</td><td>Gaps, cleared logs, entries out of hours</td><td>Someone covered their tracks</td></tr>
+<tr><td>Outside</td><td>Your data appears on a leak site</td><td>The breach already happened</td></tr></tbody></table></div>
+<h2>Strong and weak indicators</h2>
+<p>Hashes, IP addresses and domains are easy for an attacker to change. Behaviour is harder to change. "Office program starts PowerShell, which downloads a file" stays useful when the hash does not.</p>
+<h2>From sign to answer</h2>
+<div class="flow"><span>Collect all the signs</span><span>Put them in time order</span><span>Ask which attack explains every one</span><span>Contain</span><span>Investigate the cause</span></div>
+<p>Clocks must agree or the order will be wrong, so synchronize systems with NTP (Network Time Protocol). A legitimate reason also exists sometimes. A VPN (Virtual private network) can make one person appear in another country.</p>
+<div class="callout trap"><strong>Common mistake</strong><p>When a question asks what to do <b>first</b> in an active attack, the answer is usually to contain it. Finding the root cause comes later.</p></div>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>IP</td><td>Internet Protocol</td></tr>
+<tr><td>NTP</td><td>Network Time Protocol</td></tr>
+<tr><td>VPN</td><td>Virtual private network</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 2: Threats, Vulnerabilities, and Attacks, topic 11</p>
+<h1>Indicators of compromise: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>09:02 a user opens an invoice. 09:03 a macro starts PowerShell. 09:05 the PC contacts a new domain every 60 seconds. 09:40 a login from that PC reaches the file server. Tell the story.</p>
+<details class="answer-box"><summary>Show a solution</summary><p>A malicious attachment ran code, the PC beacons to a control server, and the attacker moved sideways to the file server. Isolate the PC and check the file server.</p></details></li>
+<li><p>An admin's security log was cleared on Sunday. There is no change ticket. Is this proof of an attack?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>Not proof, but a strong indicator. Check copies in the central log store and what happened just before.</p></details></li>
+<li><p>Which is the better long-term detection: a list of bad IP addresses, or a rule for Office programs starting a shell?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>The rule. Attackers change addresses easily, while the behaviour is harder to avoid.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 2: Threats, Vulnerabilities, and Attacks, topic 11</p>
+<h1>Indicators of compromise: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>One odd sign is a clue. Several signs that agree make a case.</p></div>
+<div class="callout trap"><strong>Common mistake</strong><p>When a question asks what to do <b>first</b> in an active attack, the answer is usually to contain it. Finding the root cause comes later.</p></div>
+<h2>Self-check</h2>
+<details class="qa"><summary>Login from two distant places in a short time?</summary><div class="inside">Impossible travel.</div></details>
+<details class="qa"><summary>Regular small outbound connections?</summary><div class="inside">Beaconing to a control server.</div></details>
+<details class="qa"><summary>Why is a missing log itself an indicator?</summary><div class="inside">Attackers delete logs to hide.</div></details>
+<details class="qa"><summary>Why synchronize clocks?</summary><div class="inside">To put events from different systems in the right order.</div></details>
+<details class="qa"><summary>Which indicators are easiest to change?</summary><div class="inside">Hashes, IP addresses and domains.</div></details>
+<details class="qa"><summary>First priority in an active incident?</summary><div class="inside">Containment.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

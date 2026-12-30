@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>23. Automation and AI in operations | CompTIA Security+ SY0-801</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 4: Security Operations, topic 23</p>
+<h1>Automation and AI in operations</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Automate a process that already works, put limits on it, and keep a person in charge of dangerous steps.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Find good tasks to automate</li>
+<li>Place security checks in a build pipeline</li>
+<li>Limit an AI agent safely</li>
+</ul>
+<h2>Automation and orchestration</h2>
+<p><b>Automation</b> does one task without a person. <b>Orchestration</b> connects several tasks across tools. A reported phishing mail could trigger: check the link, delete copies, block the domain, open a ticket.</p>
+<div class="table-wrap"><table><thead><tr><th>Good use</th><th>Result</th></tr></thead>
+<tbody><tr><td>Creating and removing accounts</td><td>Fast and consistent, nobody forgotten</td></tr>
+<tr><td>Enforcing secure settings</td><td>Drift is corrected</td></tr>
+<tr><td>Adding details to tickets</td><td>Analysts start sooner</td></tr>
+<tr><td>Escalating alerts</td><td>Nothing waits unseen</td></tr>
+<tr><td>Standard cloud builds</td><td>Every server starts hardened</td></tr></tbody></table></div>
+<p><b>Desired state management</b> compares each system with its definition and corrects differences.</p>
+<h2>Security in the pipeline</h2>
+<div class="flow"><span>Commit: secret scan</span><span>Build: code and dependency scan</span><span>Test: dynamic scan</span><span>Approve</span><span>Deploy</span><span>Monitor</span></div>
+<p>A <b>gate</b> stops the build when a check fails. Finding a flaw at commit is cheap. Finding it in production is not. The pipeline holds powerful credentials, so protect it like a production system.</p>
+<h2>AI at work</h2>
+<div class="table-wrap"><table><thead><tr><th>Use</th><th>Help</th><th>Limit</th></tr></thead>
+<tbody><tr><td>Assistant</td><td>Summaries, draft queries</td><td>Can be wrong</td></tr>
+<tr><td>Learned baseline</td><td>Notices unusual behaviour</td><td>Learns bad habits if trained during an attack</td></tr>
+<tr><td>Prediction</td><td>Suggests what to fix first</td><td>Depends on data quality</td></tr>
+<tr><td>Agent</td><td>Acts by itself</td><td>Every right it has can be misused</td></tr></tbody></table></div>
+<p>Give an agent its own identity, few rights, an approval step for risky actions, full logs and a stop button.</p>
+<h2>What goes wrong</h2>
+<ul>
+<li><b>Complexity</b>: nobody can follow the workflow.</li>
+<li><b>Cost</b>: licences and upkeep exceed the time saved.</li>
+<li><b>Single point of failure</b>: everything waits for one tool.</li>
+<li><b>Technical debt</b>: quick scripts that only one person understands.</li>
+<li><b>Faulty logic</b>: a mistake now happens at machine speed.</li>
+<li><b>No guardrails</b>: an automatic block shuts out customers.</li>
+</ul>
+<div class="callout trap"><strong>Common mistake</strong><p>Automating a broken process gives you mistakes faster. Repair the process first.</p></div>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>AI</td><td>Artificial intelligence</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 4: Security Operations, topic 23</p>
+<h1>Automation and AI in operations: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>A script disables accounts after five failed logins. An attacker uses it to lock out the whole company. What was missing?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>A guardrail, such as a limit on how many accounts it may disable before a person approves, and exceptions for emergency accounts.</p></details></li>
+<li><p>Choose two tasks to automate first: rare crisis decisions, daily leaver accounts, copying alert details to tickets.</p>
+<details class="answer-box"><summary>Show a solution</summary><p>Leaver accounts and ticket details. They are frequent, repetitive and have clear rules. Crisis decisions need people.</p></details></li>
+<li><p>An AI agent may "fix" cloud settings. Write its limits.</p>
+<details class="answer-box"><summary>Show a solution</summary><p>Its own account, rights to named settings only, a proposed change that a person approves, full logs and a tested way to undo.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 4: Security Operations, topic 23</p>
+<h1>Automation and AI in operations: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Automate a process that already works, put limits on it, and keep a person in charge of dangerous steps.</p></div>
+<div class="callout trap"><strong>Common mistake</strong><p>Automating a broken process gives you mistakes faster. Repair the process first.</p></div>
+<h2>Self-check</h2>
+<details class="qa"><summary>Automation or orchestration: many tools together?</summary><div class="inside">Orchestration.</div></details>
+<details class="qa"><summary>What stops insecure code from moving on?</summary><div class="inside">A gate in the pipeline.</div></details>
+<details class="qa"><summary>What corrects configuration drift?</summary><div class="inside">Desired state management.</div></details>
+<details class="qa"><summary>Biggest concern with an AI agent?</summary><div class="inside">It can act, so it needs least privilege, approval and logs.</div></details>
+<details class="qa"><summary>What is technical debt here?</summary><div class="inside">Quick automation that becomes hard to maintain.</div></details>
+<details class="qa"><summary>When should you not automate?</summary><div class="inside">When the process itself is broken or unclear.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

@@ -12,7 +12,49 @@
 </head>
 <body>
 <main>
-<section class="page" id="ch-5" data-title="Study notes">
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Chapter 6: Network foundations</p>
+<h1>Networking</h1>
+</header>
+<h2>After this topic you can</h2>
+<ul>
+<li>Explain why each Pod has its own IP address</li>
+<li>Tell apart Pod, Service and node addresses</li>
+<li>Test a connection step by step</li>
+</ul>
+<h2>Why a Pod gets its own address</h2>
+<p>On one server, two apps can't both use port 80, so you hand out port numbers and keep a list. Kubernetes gives each Pod an address of its own. Every app can use its normal port, and nobody keeps a list.</p>
+<p>Containers <b>in the same Pod</b> share that address. They reach each other on <code>localhost</code>, so two of them can't use the same port.</p>
+<h2>Three kinds of address</h2>
+<div class="table-wrap"><table><thead><tr><th>Address</th><th>Lives as long as</th><th>Use it for</th></tr></thead>
+<tbody><tr><td>Node IP</td><td>The machine</td><td>Entering from outside, in simple setups</td></tr>
+<tr><td>Pod IP</td><td>That one Pod</td><td>Tests only, since it changes</td></tr>
+<tr><td>Service IP</td><td>The Service</td><td>Talking to an app inside the cluster</td></tr></tbody></table></div>
+<p>Never write a Pod IP in a configuration file. The next Pod will have another one.</p>
+<h2>Names instead of numbers</h2>
+<p>The cluster has its own DNS. In the same namespace <code>http://web</code> is enough. From another namespace use <code>http://web.shop</code>, where <code>shop</code> is the namespace. The full name is <code>web.shop.svc.cluster.local</code>.</p>
+<h2>Who builds the network</h2>
+<p>Kubernetes sets the rules, and a <b>CNI plugin</b> makes them true. Your choice matters for one more reason: NetworkPolicy only works if the plugin supports it. Flannel on its own doesn't enforce policies. Calico and Cilium do.</p>
+<p>By default every Pod can talk to every other Pod. That is convenient for learning and too open for production.</p>
+<p><b>Weave Net</b>, named on the next tab, comes from a company that closed in 2024. Choose a maintained plugin for anything new.</p>
+<h2>Testing a connection</h2>
+<figure class="code"><pre><code>kubectl get pods -o wide
+kubectl run test --rm -it --image=busybox:1.36 --restart=Never -- sh
+wget -qO- http://10.244.1.7
+nslookup web
+wget -qO- http://web</code></pre></figure>
+<p>Run the last three inside the test Pod. If the Pod IP answers but the name doesn't, the problem is in DNS or the Service. If the Pod IP doesn't answer either, look at the app and the network.</p>
+<h2>Practice</h2>
+<ol class="numbered tasks">
+<li><p>Two containers in one Pod both listen on port 8080. What happens?</p>
+<details class="answer-box"><summary>Show the answer</summary><p>The second one fails to start listening, because they share one network address. Change a port or use two Pods.</p></details></li>
+<li><p>You created a NetworkPolicy that blocks everything, and traffic still flows. Why?</p>
+<details class="answer-box"><summary>Show the answer</summary><p>The network plugin probably doesn't enforce policies. Kubernetes stores the object, but only a supporting plugin acts on it.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="ch-5" data-title="Lesson and labs">
 <header class="page-head">
 <p class="where">Chapter 6: Network foundations</p>
 <h1>Networking in Kubernetes</h1>

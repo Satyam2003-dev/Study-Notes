@@ -12,7 +12,67 @@
 </head>
 <body>
 <main>
-<section class="page" id="ch-4" data-title="Study notes">
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Chapter 5: Workloads and desired state</p>
+<h1>Pods, ReplicaSets &amp; Deployments</h1>
+</header>
+<h2>After this topic you can</h2>
+<ul>
+<li>Say what a Deployment, a ReplicaSet and a Pod each do</li>
+<li>Release a new version and go back</li>
+<li>Diagnose the four most common Pod problems</li>
+</ul>
+<h2>Three layers, three jobs</h2>
+<p>A <b>Pod</b> runs your container. A <b>ReplicaSet</b> keeps the right number of Pods. A <b>Deployment</b> moves from one ReplicaSet to the next when the version changes. You normally write only the Deployment, and the other two are made for you.</p>
+<p>A Pod made alone isn't replaced when its node dies, so use a Deployment for real work.</p>
+<h2>The glue is labels</h2>
+<figure class="code"><pre><code>apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: web          <span class="cm"># which Pods are mine?</span>
+  template:
+    metadata:
+      labels:
+        app: web        <span class="cm"># must match the line above</span>
+    spec:
+      containers:
+        - name: web
+          image: nginx:1.27
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 80</code></pre></figure>
+<p>If the two labels differ, the API server refuses the file. The readiness probe tells Kubernetes when a new Pod may receive visitors. Without one, a Pod counts as ready as soon as its container starts, even if the app needs another minute.</p>
+<h2>A release and a way back</h2>
+<figure class="code"><pre><code>kubectl set image deployment/web web=nginx:1.28
+kubectl rollout status deployment/web
+kubectl rollout undo deployment/web</code></pre></figure>
+<p>During the release a second ReplicaSet grows while the first one shrinks. The old one stays with zero Pods, which is why going back is quick. If the new Pods never become ready, the rollout stops there and the old Pods keep serving.</p>
+<h2>When a Pod isn't healthy</h2>
+<div class="table-wrap"><table><thead><tr><th>You see</th><th>Usual reason</th><th>First step</th></tr></thead>
+<tbody><tr><td><code>Pending</code></td><td>No node has room</td><td><code>kubectl describe pod</code></td></tr>
+<tr><td><code>ImagePullBackOff</code></td><td>Wrong image name, or no login</td><td>Check the spelling and the registry</td></tr>
+<tr><td><code>CrashLoopBackOff</code></td><td>The app starts and exits</td><td><code>kubectl logs NAME --previous</code></td></tr>
+<tr><td><code>Running</code> but <code>0/1</code> ready</td><td>The readiness probe fails</td><td>Check its path and port</td></tr></tbody></table></div>
+<p>Always look at <code>describe</code> before <code>logs</code>. It tells you whether the container ever started.</p>
+<h2>Practice</h2>
+<ol class="numbered tasks">
+<li><p>You change the image to a tag that doesn't exist. Do users lose the site?</p>
+<details class="answer-box"><summary>Show the answer</summary><p>No, as long as the old Pods are healthy. The new Pod can't start, so the rollout waits. Undo it or correct the tag.</p></details></li>
+<li><p>You delete a ReplicaSet that belongs to a Deployment. What happens?</p>
+<details class="answer-box"><summary>Show the answer</summary><p>The Deployment makes it again, because it still wants that ReplicaSet to exist.</p></details></li>
+<li><p>Pods show <code>Running</code> and <code>0/1</code>. Does the Service send them traffic?</p>
+<details class="answer-box"><summary>Show the answer</summary><p>No. Only ready Pods get traffic from a Service.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="ch-4" data-title="Lesson and labs">
 <header class="page-head">
 <p class="where">Chapter 5: Workloads and desired state</p>
 <h1>Pods, ReplicaSets &amp; Deployments</h1>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>1. Security goals and strategies | CompTIA Security+ SY0-801</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 1: General Security Concepts, topic 1</p>
+<h1>Security goals and strategies</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Every control protects a goal. Name the goal first (secret, correct, available, provable), then choose the tool.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Tell which goal an incident damaged</li>
+<li>Separate authentication, authorization and accounting</li>
+<li>Explain defense in depth, Zero Trust and least privilege without mixing them</li>
+</ul>
+<h2>The CIA triad</h2>
+<div class="table-wrap"><table><thead><tr><th>Goal</th><th>Question it answers</th><th>Broken when</th><th>Typical protection</th></tr></thead>
+<tbody><tr><td>Confidentiality</td><td>Can only the right people read it?</td><td>A salary sheet is emailed to everyone</td><td>Encryption, permissions, masking</td></tr>
+<tr><td>Integrity</td><td>Is it exactly what the owner approved?</td><td>A bank account number is changed in an invoice</td><td>Hashes, signatures, change control</td></tr>
+<tr><td>Availability</td><td>Can people use it when they need it?</td><td>The booking site is down on sale day</td><td>Redundancy, backups, patching, DDoS (Distributed denial of service) protection</td></tr></tbody></table></div>
+<p>An authorized edit does not break integrity. Only an unauthorized or accidental change does. Availability can fail with no attacker at all: a burnt power supply counts.</p>
+<p>The goals pull against each other. Extra login steps protect secrets but slow people down. Extra copies help uptime but give data more places to leak. A good design states which goal matters most for that system.</p>
+<h2>AAA</h2>
+<ul>
+<li><b>Identification</b> is the claim: "I am ravi".</li>
+<li><b>Authentication</b> proves the claim: password, key, fingerprint. Devices and services authenticate too.</li>
+<li><b>Authorization</b> decides what that identity may do.</li>
+<li><b>Accounting</b> records what it did: logs, session times, usage.</li>
+</ul>
+<h2>Non-repudiation</h2>
+<p>Non-repudiation means a person cannot believably deny an action. It needs an identity that belongs to one person and a record that cannot be quietly changed. A digital signature gives both. A shared <code>admin</code> account destroys it, because any user of the account can blame another.</p>
+<div class="callout trap"><strong>Common mistake</strong><p>A hash alone proves integrity, not who sent the data. Anyone can calculate a hash. You need a private key for non-repudiation.</p></div>
+<h2>Three strategies</h2>
+<div class="table-wrap"><table><thead><tr><th>Strategy</th><th>Core thought</th><th>Example</th></tr></thead>
+<tbody><tr><td>Defense in depth</td><td>Any single layer can fail, so use several that differ</td><td>Badge door, segmented network, MFA (Multifactor authentication), disk encryption, trained staff</td></tr>
+<tr><td>Zero Trust</td><td>Being inside the network earns nothing. Check every request</td><td>Access depends on user, device health and context each time</td></tr>
+<tr><td>Least privilege</td><td>Give only what the job needs, only for as long as needed</td><td>A report writer gets read access to one database</td></tr></tbody></table></div>
+<p>Layers that share one weakness are really one layer. Five products behind the same admin password fall together. Zero Trust does not ban VPNs (Virtual private network) or firewalls. It stops treating network location as proof.</p>
+<div class="callout memory"><strong>Memory trick</strong><p>CIA (Confidentiality, integrity and availability) is about the <b>data</b>. AAA is about the <b>user</b>. Depth <b>stacks</b>, Zero Trust <b>checks</b>, least privilege <b>limits</b>.</p></div>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>AAA</td><td>Authentication, authorization and accounting</td></tr>
+<tr><td>CIA</td><td>Confidentiality, integrity and availability</td></tr>
+<tr><td>DDoS</td><td>Distributed denial of service</td></tr>
+<tr><td>MFA</td><td>Multifactor authentication</td></tr>
+<tr><td>VPN</td><td>Virtual private network</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 1: General Security Concepts, topic 1</p>
+<h1>Security goals and strategies: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>A nurse opens a patient record they have rights to, but changes the blood group by mistake. The audit log shows their name. Which goal is harmed, and which A helped find it?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>Integrity, because the data is now wrong. Accounting identified who made the change. Confidentiality is fine because the nurse was allowed to read the record.</p></details></li>
+<li><p>A company has an expensive firewall and nothing else. A contractor's infected laptop is plugged in at a desk. Which strategies would have reduced the damage?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>Zero Trust would not trust the laptop for being inside. Defense in depth would add endpoint protection and segmentation. Least privilege would limit what the contractor's account could reach.</p></details></li>
+<li><p>Three technicians share the login <code>support1</code>. A customer file is deleted. What is lost and how do you fix it?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>Accountability and non-repudiation. Give each technician a named account and send logs to a store they cannot edit.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 1: General Security Concepts, topic 1</p>
+<h1>Security goals and strategies: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Every control protects a goal. Name the goal first (secret, correct, available, provable), then choose the tool.</p></div>
+<div class="callout trap"><strong>Common mistake</strong><p>A hash alone proves integrity, not who sent the data. Anyone can calculate a hash. You need a private key for non-repudiation.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p>CIA (Confidentiality, integrity and availability) is about the <b>data</b>. AAA is about the <b>user</b>. Depth <b>stacks</b>, Zero Trust <b>checks</b>, least privilege <b>limits</b>.</p></div>
+<h2>Self-check</h2>
+<details class="qa"><summary>"Users cannot reach the service" points to which goal?</summary><div class="inside">Availability.</div></details>
+<details class="qa"><summary>Difference between authentication and authorization?</summary><div class="inside">Authentication proves who you are. Authorization decides what you may do.</div></details>
+<details class="qa"><summary>Logging belongs to which A?</summary><div class="inside">Accounting.</div></details>
+<details class="qa"><summary>What two things does non-repudiation need?</summary><div class="inside">An identity used by one person only, and tamper-evident proof such as a digital signature.</div></details>
+<details class="qa"><summary>"Never trust, always verify" describes what?</summary><div class="inside">Zero Trust.</div></details>
+<details class="qa"><summary>Why is a shared account a problem?</summary><div class="inside">You cannot prove which person acted.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

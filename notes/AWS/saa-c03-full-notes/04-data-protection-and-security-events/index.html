@@ -12,7 +12,53 @@
 </head>
 <body>
 <main>
-<section class="page" id="l4" data-title="Study notes">
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Module 2: Design Secure Architectures (30% of the exam)</p>
+<h1>Data Protection &amp; Security Events</h1>
+</header>
+<h2>After this topic you can</h2>
+<ul>
+<li>Choose who should hold the encryption key in a scenario</li>
+<li>Protect data in transit and at rest for common services</li>
+<li>Put the first steps after a break-in in the right order</li>
+</ul>
+<h2>Encryption is a question about keys</h2>
+<p>All the S3 options encrypt the data. What differs is who controls the key and who can prove its use.</p>
+<div class="table-wrap"><table><thead><tr><th>Need in the question</th><th>Choice</th></tr></thead>
+<tbody><tr><td>Encrypted, no extra work</td><td>SSE-S3, which S3 applies to new objects by default</td></tr>
+<tr><td>Control who may decrypt, and see each use in CloudTrail</td><td>SSE-KMS with your own key</td></tr>
+<tr><td>AWS must never see the plain data</td><td>Client-side encryption</td></tr>
+<tr><td>A dedicated hardware module under your control</td><td>CloudHSM</td></tr></tbody></table></div>
+<p>Since April 2026 <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/default-s3-c-encryption-setting-faq.html" target="_blank" rel="noopener">S3 turns SSE-C off on new buckets</a>, so treat it as a special case. AWS also now says "KMS key" where older notes say "CMK".</p>
+<p>With SSE-KMS a reader needs two permissions: one to get the object and one to use the key. "Access denied, but the bucket policy is right" usually means the key permission is missing.</p>
+<h2>Encrypting something that already exists</h2>
+<p>You can't switch on encryption for an existing RDS database. Take a snapshot, copy the snapshot with encryption on, and restore from the copy. An existing EBS volume works the same way. Then move the app to the new one.</p>
+<p>For data in transit, use TLS certificates from ACM on the load balancer or CloudFront. A bucket policy can refuse any request that isn't HTTPS.</p>
+<h2>Keeping people away from the data</h2>
+<p>Each time a person logs in to a server or a database, they can copy, change or delete something by mistake. Replace the visit with a tool: Session Manager instead of SSH, a dashboard instead of database logins, an API with fixed operations instead of free SQL. Macie finds personal data in S3 that nobody knew was there. Secrets Manager keeps database passwords and can rotate them.</p>
+<p>Two names changed: Kinesis Data Firehose is now <b>Amazon Data Firehose</b>, and AWS Chatbot is now <b>Amazon Q Developer in chat applications</b>.</p>
+<h2>When something goes wrong</h2>
+<ol>
+<li><b>Contain.</b> Swap the instance's security group for one with no rules. The machine keeps running, so its memory survives.</li>
+<li><b>Preserve.</b> Take snapshots of the disks and save the logs.</li>
+<li><b>Remove access.</b> Revoke the role's sessions and rotate any exposed keys.</li>
+<li><b>Recover.</b> Start a clean replacement from a trusted image. Don't repair the infected one.</li>
+<li><b>Learn.</b> Add the check that would have caught it earlier.</li>
+</ol>
+<p>Terminating the instance first feels safe, but it destroys the evidence.</p>
+<h2>Practice</h2>
+<ol class="numbered tasks">
+<li><p>Auditors want proof of every time a certain set of S3 files was decrypted. Which encryption do you use?</p>
+<details class="answer-box"><summary>Show the answer</summary><p>SSE-KMS with a customer managed key. Each use of the key is recorded in CloudTrail. SSE-S3 gives you no such record of key use.</p></details></li>
+<li><p>An RDS database was created without encryption, and a new policy requires it. What are the steps?</p>
+<details class="answer-box"><summary>Show the answer</summary><p>Take a snapshot, copy it with a KMS key, restore a new instance from the encrypted copy, and point the application to it. Plan a short stop so no writes are lost.</p></details></li>
+<li><p>A Lambda function has <code>s3:GetObject</code> on a bucket that uses SSE-KMS, but gets "access denied". What is probably missing?</p>
+<details class="answer-box"><summary>Show the answer</summary><p><code>kms:Decrypt</code> on the key, in the function's role and allowed by the key policy.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="l4" data-title="Full lesson">
 <header class="page-head">
 <p class="where">Module 2: Design Secure Architectures (30% of the exam)</p>
 <h1>Lesson 4: Data Protection &amp; Security Events</h1>

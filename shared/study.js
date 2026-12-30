@@ -1,6 +1,6 @@
 // Runs every study page: a topic (notes/<subject>/index.html) and each of its lessons
 // (a folder next to it, with its own index.html). It reads the <section class="page"> parts of the
-// file and adds the top bar, lesson list, search, progress, flashcards and previous/next links.
+// file and adds the top bar, subjects, tabs, search, progress, flashcards and previous/next links.
 // A topic's script.js can listen for "pagechange" (detail: page id) and "themechange".
 {
   const $ = (s, root = document) => root.querySelector(s);
@@ -131,9 +131,9 @@
     setTimeout(() => { b.textContent = "Copy"; }, 1400);
   }
 
-  /* Top bar and lesson list */
+  /* Top bar, subjects and tabs */
   const bar = el("header", { className: "app-bar", innerHTML:
-    `<button class="tool app-menu" type="button" aria-label="Topic list" aria-expanded="false"><i class="icon"></i></button>
+    `<button class="tool app-menu" type="button" aria-label="Subjects" aria-expanded="false"><i class="icon"></i></button>
      <a class="logo" href="${root}index.html" aria-label="My Notes, home">${logo}<span>My Notes</span></a>
      <nav class="subjects" aria-label="Subjects"></nav>
      <div class="app-search" role="search"><input id="search" type="search" placeholder="Search these notes" aria-label="Search this topic" autocomplete="off"><div class="hits" hidden></div></div>
@@ -144,42 +144,20 @@
   const crumbs = el("nav", { className: "crumbs", ariaLabel: "Where you are" }, el("a", { href: root + "index.html", textContent: "Home" }),
     ...(subject ? [el("a", { href: `${root}notes/${link(subject)}/index.html`, textContent: subject })] : []),
     ...(here ? [el("a", { className: "up", href: "../index.html", textContent: topic.title })] : []), el("b", { textContent: here ? here[1] : topic.title }));
-  const side = el("nav", { className: "side", ariaLabel: "Lessons" });
+  // The side lists only the subjects. Topics are reached from the cards on a sheet's first page,
+  // the links above the title, search and previous/next.
+  const side = el("nav", { className: "side", ariaLabel: "Subjects" });
   const meter = el("div", { className: "meter" }, el("span"), el("progress", { max: total || 1, ariaLabel: "Lessons revised" }));
-  side.append(meter);
+  crumbs.append(meter);
   const pageLink = p => { const a = el("a", { href: "#" + p.id }, el("span", { textContent: title(p) })); a.dataset.page = p.id; return a; };
   const lessonLink = ([folder, name]) => { const a = el("a", { href: lessonUrl(folder) }, el("span", { textContent: name })); a.dataset.lesson = folder; return a; };
-  const smallSubjects = el("div", { className: "side-subjects" });
-  side.prepend(smallSubjects);
-  if (here) side.append(el("a", { className: "top", href: "../index.html" }, el("span", { textContent: "Overview" })));
-  // Pages of a topic come before its lessons, except those in the "Revise" group.
-  const groups = new Map();
-  const put = (g, node) => { if (!groups.has(g)) groups.set(g, []); groups.get(g).push(node); };
-  if (!here) pages.filter(p => p.dataset.group !== "Revise").forEach(p => put(p.dataset.group || "", pageLink(p)));
-  course.forEach(l => {
-    const a = lessonLink(l);
-    put(l[2] || "", a);
-    if (l === here) {
-      a.setAttribute("aria-current", "page");
-      if (pages.length > 1) put(l[2] || "", el("div", { className: "inside-lesson" }, ...pages.map(pageLink)));
-    }
-  });
-  if (!here) pages.filter(p => p.dataset.group === "Revise").forEach(p => put("Revise", pageLink(p)));
-  // Groups open and close. The one you are in is open; a sheet's first page opens the first group and "Revise".
-  let opened = false;
-  for (const [g, nodes] of groups) {
-    if (!g) { side.append(...nodes); continue; }
-    const mine = nodes.some(n => n.matches("[aria-current]"));
-    side.append(category(g, nodes, mine || groups.size < 3 || (!here && (!opened || g === "Revise"))));
-    opened = true;
-  }
-  const overview = $("[data-page]", side);
-  if (!here && overview) overview.classList.add("top");
+  // The pages of this topic, such as Study notes, Commands and Practice, are tabs.
+  const tabs = el("nav", { className: "tabs", ariaLabel: "Pages of this topic", hidden: pages.length < 2 }, ...pages.map(pageLink));
   const toc = el("aside", { className: "toc", ariaLabel: "On this page" });
   const shell = el("div", { className: "app" }), body = el("div", { className: "main" });
   const frame = el("div", { className: "window" }, bar, shell);
   main.before(frame);
-  main.prepend(crumbs);
+  main.prepend(crumbs, tabs);
   body.append(main, toc);
   body.tabIndex = -1;
   shell.append(side, body);
@@ -191,14 +169,18 @@
     saved.set("size", size); document.documentElement.style.setProperty("--size", size + "px");
   }; });
   const menu = open => { document.body.classList.toggle("menu-open", open); $(".app-menu", bar).setAttribute("aria-expanded", open); };
-  // On a phone the button opens the topic list; on a computer it hides or shows it.
+  // On a phone the button opens the subjects; on a computer it hides or shows it.
   const phone = matchMedia("(max-width:900px)");
   document.body.classList.toggle("side-closed", saved.get("side-closed", false));
   $(".app-menu", bar).onclick = () => {
     if (phone.matches) menu(!document.body.classList.contains("menu-open"));
     else saved.set("side-closed", document.body.classList.toggle("side-closed"));
   };
-  const listSubjects = () => { for (const box of [$(".subjects", bar), smallSubjects]) box.append(...subjectLinks(slug.split("/")[0])); };
+  const listSubjects = () => {
+    const now = slug.split("/")[0];
+    $(".subjects", bar).append(...subjectLinks(now));
+    side.append(...subjectLinks(now), el("div", { className: "side-art", innerHTML: art }));
+  };
   document.head.append(el("script", { src: root + "library.js", onload: listSubjects }));
 
   /* A subject page, such as notes/AWS, lists the sheets inside it: put <div data-sheets></div> on it */
@@ -208,14 +190,12 @@
     shelf.className = "files";
     const above = shelf.previousElementSibling, head = el("div", { className: "files-head" });
     shelf.before(head); head.append(above, viewButtons());
-    side.append(el("div", { className: "side-art", innerHTML: art }));
     for (const folder of topic.sheets) {
       window.topic = null;
       await new Promise(end => { const s = el("script", { src: link(folder) + "/topic.js", onload: end, onerror: end }); document.head.append(s); });
       const t = window.topic, url = link(folder) + "/index.html";
       if (!t) { shelf.append(el("p", { textContent: `Could not read ${folder}/topic.js. Check the folder name.` })); continue; }
       shelf.append(sheetCard(t, link(folder) + "/", saved.get("done:" + slug + "/" + folder, {})));
-      $(".side-art", side).before(el("a", { href: url }, el("span", { textContent: t.title })));
     }
     window.topic = topic;
   })();
@@ -232,6 +212,8 @@
     };
     const above = map.previousElementSibling;
     if (above?.tagName === "H2") { const head = el("div", { className: "files-head" }); above.before(head); head.append(above, viewButtons()); }
+    // The topics come first on the page, straight after its title.
+    if (map.previousElementSibling?.matches(".files-head")) $(".page-head", map.closest(".page")).after(map.previousElementSibling, map);
     const all = [...lessons.map(p => [p.dataset.group || "", card(pageLink(p), title(p))]), ...course.map(l => [l[2] || "", card(lessonLink(l), l[1])])];
     for (const g of new Set(all.map(x => x[0]))) {
       map.append(el("h3", { className: "files-group", textContent: g || "Topics" }), el("div", { className: "files" }, ...all.filter(x => x[0] === g).map(x => x[1])));
@@ -258,10 +240,7 @@
     if (page !== current) {
       current = page;
       pages.forEach(p => p.classList.toggle("on", p === page));
-      $$("[data-page]", side).forEach(a => { if (a.dataset.page === page.id) { a.setAttribute("aria-current", "page"); } else a.removeAttribute("aria-current"); });
-      const mine = $$("[aria-current]", side).filter(a => !a.closest(".side-subjects")).at(-1);
-      mine?.closest(".cat")?.set(true);
-      mine?.scrollIntoView({ block: "nearest", behavior: "instant" });
+      $$("[data-page]", tabs).forEach(a => { if (a.dataset.page === page.id) { a.setAttribute("aria-current", "page"); } else a.removeAttribute("aria-current"); });
       // The home page offers to continue from here.
       if (!topic.sheets) saved.set("last", { url: location.href.slice(root.length).split("#")[0] + (page === pages[0] ? "" : "#" + page.id), title: here ? here[1] : topic.title });
       const heads = $$("h2, details.topic > summary", page).filter(h => !h.closest(".card"));

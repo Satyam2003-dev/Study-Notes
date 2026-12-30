@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>12. Attacks on AI and AI risks | CompTIA Security+ SY0-801</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 2: Threats, Vulnerabilities, and Attacks, topic 12</p>
+<h1>Attacks on AI and AI risks</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Ask when the attack happens: in the training data, in the model itself, or in what the model is given while running.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Separate poisoning, manipulation and evasion</li>
+<li>Tell prompt injection from jailbreaking</li>
+<li>Set safe limits for an AI agent</li>
+</ul>
+<h2>Attacks on the model</h2>
+<div class="table-wrap"><table><thead><tr><th>Attack</th><th>Stage</th><th>What happens</th></tr></thead>
+<tbody><tr><td>Data poisoning</td><td>Before or during training</td><td>Bad examples teach the wrong thing</td></tr>
+<tr><td>Backdoor</td><td>During training</td><td>A secret trigger causes a chosen answer</td></tr>
+<tr><td>Model manipulation</td><td>After training</td><td>Weights or files are altered</td></tr>
+<tr><td>Evasion</td><td>In use</td><td>Crafted input fools a healthy model</td></tr>
+<tr><td>Model theft or extraction</td><td>In use</td><td>Many queries copy its behaviour or reveal training data</td></tr></tbody></table></div>
+<p>A downloaded model is software from a stranger. Check its source, verify its hash and test it, as you would for any supplier.</p>
+<h2>Attacks through language</h2>
+<p>A language model reads instructions and data in the same stream, and cannot reliably tell them apart. That is the root of prompt injection.</p>
+<div class="table-wrap"><table><thead><tr><th></th><th>Goal</th><th>Example</th></tr></thead>
+<tbody><tr><td>Direct injection</td><td>Make the app ignore its owner's instructions</td><td>A user types a new instruction into the chat</td></tr>
+<tr><td>Indirect injection</td><td>The same, hidden in content the model reads</td><td>White text in a CV tells the screening tool to rate it first</td></tr>
+<tr><td>Jailbreaking</td><td>Get content the safety rules forbid</td><td>A role-play story used to unlock banned answers</td></tr></tbody></table></div>
+<p>Injection attacks the <b>application</b>. Jailbreaking attacks the <b>safety rules</b>.</p>
+<p>The danger grows when the model can act. If it can run code, send mail or read files, injected text can become <b>code execution</b> or data theft. A stolen token can also hijack someone's AI session and its history.</p>
+<h2>Business risks</h2>
+<div class="table-wrap"><table><thead><tr><th>Risk</th><th>Meaning</th><th>Control</th></tr></thead>
+<tbody><tr><td>Data loss</td><td>Staff paste secrets into public tools</td><td>An approved tool, DLP (Data loss prevention), clear rules</td></tr>
+<tr><td>Privacy</td><td>Personal data is used without a basis</td><td>Minimize, get consent, check the contract</td></tr>
+<tr><td>Bias</td><td>Unfair results for a group</td><td>Test results across groups</td></tr>
+<tr><td>Poor explainability</td><td>Nobody can say why it decided</td><td>Simpler model, records, human review</td></tr>
+<tr><td>Hallucination</td><td>A confident false answer</td><td>Verify before acting</td></tr>
+<tr><td>Ethics and accountability</td><td>Nobody owns the outcome</td><td>A named owner and oversight</td></tr></tbody></table></div>
+<p>Hallucinated package names are a special trap. An attacker can register the invented name and wait for people to install it.</p>
+<h2>Guardrails that work</h2>
+<p>Give the agent least privilege. Ask a human before payments, deletions or messages. Treat model output as untrusted input. Filter both directions, log every action and limit spending and rate.</p>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>AI</td><td>Artificial intelligence</td></tr>
+<tr><td>DLP</td><td>Data loss prevention</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 2: Threats, Vulnerabilities, and Attacks, topic 12</p>
+<h1>Attacks on AI and AI risks: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>An assistant summarizes incoming mail and can also send mail. One message contains hidden text telling it to forward the inbox. Name the attack and two controls.</p>
+<details class="answer-box"><summary>Show a solution</summary><p>Indirect prompt injection. Remove the right to send without approval, and restrict recipients. Filtering the content helps but cannot be the only control.</p></details></li>
+<li><p>A malware detector works well until files get a few harmless extra bytes. The model was not changed. What is this?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>Evasion, because the attack is in the input while the model is running.</p></details></li>
+<li><p>Write three rules for staff who use public chatbots.</p>
+<details class="answer-box"><summary>Show a solution</summary><p>For example: no customer or secret data, check facts before use, and use only the approved service with a company account.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 2: Threats, Vulnerabilities, and Attacks, topic 12</p>
+<h1>Attacks on AI and AI risks: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Ask when the attack happens: in the training data, in the model itself, or in what the model is given while running.</p></div>
+
+<h2>Self-check</h2>
+<details class="qa"><summary>Bad training data is called what?</summary><div class="inside">Data poisoning.</div></details>
+<details class="qa"><summary>Instructions hidden in a web page the AI reads?</summary><div class="inside">Indirect prompt injection.</div></details>
+<details class="qa"><summary>Goal of jailbreaking?</summary><div class="inside">To bypass the model's safety rules.</div></details>
+<details class="qa"><summary>What is a hallucination?</summary><div class="inside">A false answer given with confidence.</div></details>
+<details class="qa"><summary>Why does an AI agent need least privilege?</summary><div class="inside">Injected text could make it misuse any right it has.</div></details>
+<details class="qa"><summary>Unable to say why a model refused a loan?</summary><div class="inside">An explainability problem.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

@@ -21,10 +21,34 @@
 <p>Container alag computer nahi hai. Woh host ke Linux par ek process hai, jise kernel do cheezon se alag rakhta hai: <i>namespaces</i> (kya dikhega) aur <i>cgroups</i> (kitna CPU aur memory milega). Isliye woh jaldi start hota hai.</p>
 <p>Container ke andar likha data container ke saath chala jata hai. Bachana hai to volume mein rakho.</p>
 <p>Image ka tag pakka rakho, jaise <code>nginx:1.27</code>. <code>latest</code> se pata nahi chalta ki kaun sa version chal raha hai.</p>
+<h2>Image kaise banti hai</h2>
+<figure class="code"><pre><code>FROM python:3.12-slim
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install -r requirements.txt
+COPY . .
+USER 1000
+CMD ["python", "app.py"]</code></pre></figure>
+<p>Har line ek layer banati hai. Jo layer nahi badli, woh dobara nahi banti. Isliye <code>requirements.txt</code> pehle copy karte hain: sirf code badla to libraries dobara install nahi hongi.</p>
+<p>Safar yeh hai: <code>docker build</code> se image, <code>docker push</code> se registry, aur phir node registry se <code>pull</code> karta hai.</p>
+<h2>Kaun kaam karta hai</h2>
+<p>Kubernetes khud container nahi chalata. kubelet <b>container runtime</b> ko bolta hai, jaise containerd ya CRI-O. Docker se bani image in sab par chalti hai, kyunki format ek hi (OCI) hai.</p>
+<h2>Achhi image ki aadatein</h2>
+<div class="table-wrap"><table><thead><tr><th>Aadat</th><th>Fayda</th></tr></thead>
+<tbody><tr><td>Chhoti base image, jaise <code>slim</code></td><td>Jaldi download, kam kamzoriyan</td></tr>
+<tr><td>Pakka tag</td><td>Rollback aur debugging aasaan</td></tr>
+<tr><td>Root ke bina user</td><td>Hamla hone par nuksaan kam</td></tr>
+<tr><td>Password image mein nahi</td><td>Jo bhi pull kare woh padh sakta hai</td></tr></tbody></table></div>
+<h2>Multi-stage build</h2>
+<p>Pehle stage mein compiler aur tools rakho, doosre stage mein sirf taiyaar app copy karo. Final image chhoti hoti hai aur usmein build ke tools nahi hote.</p>
 <h2>Khud socho</h2>
 <ol class="numbered tasks">
 <li><p>Container aur VM mein sabse bada farq ek line mein batao.</p>
 <details class="answer-box"><summary>Jawab dekho</summary><p>VM apna poora operating system aur kernel laata hai, container host ka kernel share karta hai.</p></details></li>
+<li><p>Container ke andar file banayi, container delete hua, file gayab. Kyun?</p>
+<details class="answer-box"><summary>Jawab dekho</summary><p>Container ka likhne wala hissa temporary hota hai. Data ko volume, database ya object storage mein rakho.</p></details></li>
+<li><p>Sirf ek line code badla, phir bhi build mein libraries dobara install ho rahi hain. Kya galat hai?</p>
+<details class="answer-box"><summary>Jawab dekho</summary><p>Shayad <code>COPY . .</code> <code>pip install</code> se pehle likha hai. Pehle sirf <code>requirements.txt</code> copy karo.</p></details></li>
 </ol>
 </section>
 

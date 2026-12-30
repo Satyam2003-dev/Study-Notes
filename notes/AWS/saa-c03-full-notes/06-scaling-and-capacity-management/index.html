@@ -12,7 +12,56 @@
 </head>
 <body>
 <main>
-<section class="page" id="l6" data-title="Study notes">
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Module 3: Design Resilient Architectures (26% of the exam)</p>
+<h1>Scaling &amp; Capacity Management</h1>
+</header>
+<h2>After this topic you can</h2>
+<ul>
+<li>Make an application stateless so that it can scale</li>
+<li>Choose between a queue, a topic, an event bus and a stream</li>
+<li>Release a new version so that going back is quick</li>
+</ul>
+<h2>First make the servers replaceable</h2>
+<p>Auto Scaling adds and removes servers. That only works if losing one hurts nobody, so nothing important may live on a server.</p>
+<div class="table-wrap"><table><thead><tr><th>Kept on the server</th><th>Move it to</th></tr></thead>
+<tbody><tr><td>Login sessions and carts</td><td>ElastiCache or DynamoDB</td></tr>
+<tr><td>Uploaded files</td><td>S3, or EFS if the app needs a file system</td></tr>
+<tr><td>Logs</td><td>CloudWatch Logs</td></tr>
+<tr><td>Configuration and secrets</td><td>Parameter Store or Secrets Manager</td></tr></tbody></table></div>
+<p>Sticky sessions hide the problem. They keep a user on one server, and the cart still disappears when that server does.</p>
+<h2>Loose coupling</h2>
+<p>If service A calls B directly, B's outage becomes A's outage. Put something between them that can wait.</p>
+<div class="table-wrap"><table><thead><tr><th>Service</th><th>Use it when</th></tr></thead>
+<tbody><tr><td>SQS</td><td>One group of workers processes each message, at its own speed</td></tr>
+<tr><td>SNS</td><td>One message must reach many receivers now</td></tr>
+<tr><td>EventBridge</td><td>Events are filtered by content and sent to different targets</td></tr>
+<tr><td>Kinesis Data Streams</td><td>Many readers need the same ordered flow, and may replay it</td></tr></tbody></table></div>
+<p>A common pair is SNS in front of several SQS queues: one order event reaches billing, stock and email, and each works through its own queue. Set a dead-letter queue so that a message that keeps failing doesn't block the rest. Scale the workers on queue length, not on CPU.</p>
+<h2>Choosing how to scale</h2>
+<ul>
+<li><b>Target tracking</b> keeps a number steady, such as 50% CPU. Start here.</li>
+<li><b>Step scaling</b> reacts more strongly to a bigger breach.</li>
+<li><b>Scheduled scaling</b> suits a known time, such as a sale at 9 am.</li>
+<li><b>Predictive scaling</b> learns daily and weekly patterns and adds capacity in advance.</li>
+</ul>
+<p><b>Update to the lesson:</b> predictive scaling is no longer only for EC2. <a href="https://docs.aws.amazon.com/AmazonECS/latest/developerguide/predictive-auto-scaling.html" target="_blank" rel="noopener">Amazon ECS services have it too</a>.</p>
+<p>For a relational database, reads scale with replicas. A single writer mostly scales by getting bigger. Aurora Serverless adjusts that size for you.</p>
+<h2>Changing without fear</h2>
+<p>In a blue/green release the new version runs beside the old one and you switch traffic. Going back is another switch. In a canary release a few users get the new version first. Blue/green costs double for a short time. A canary costs little but needs good monitoring, because the trouble shows only in a small share of traffic.</p>
+<h2>Practice</h2>
+<ol class="numbered tasks">
+<li><p>Orders arrive ten times faster during a sale, and the payment service can't keep up. No order may be lost. What do you add?</p>
+<details class="answer-box"><summary>Show the answer</summary><p>An SQS queue between the shop and the payment workers. The queue holds the extra orders, and the workers scale on queue length. A dead-letter queue keeps the ones that repeatedly fail.</p></details></li>
+<li><p>A file upload works, but the photo sometimes shows as missing. The site runs on three servers. Why, and what is the fix?</p>
+<details class="answer-box"><summary>Show the answer</summary><p>The photo was saved on the disk of one server, and other requests go to the other two. Store uploads in S3.</p></details></li>
+<li><p>An Auto Scaling group has a minimum of 2 in one zone. Is it highly available?</p>
+<details class="answer-box"><summary>Show the answer</summary><p>Not for a zone failure. Spread the group over at least two zones.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="l6" data-title="Full lesson">
 <header class="page-head">
 <p class="where">Module 3: Design Resilient Architectures (26% of the exam)</p>
 <h1>Lesson 6: Scaling &amp; Capacity Management</h1>

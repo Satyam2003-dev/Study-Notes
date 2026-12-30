@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>20. Monitoring and alerting | CompTIA Security+ SY0-801</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 4: Security Operations, topic 20</p>
+<h1>Monitoring and alerting</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Collect the right data in one place, know what normal looks like, and alert only on what someone will act on.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Follow a log from device to alert</li>
+<li>Choose between flow data and packet capture</li>
+<li>Reduce alert fatigue</li>
+</ul>
+<h2>The path of a log</h2>
+<div class="flow"><span>Collect</span><span>Aggregate</span><span>Normalize</span><span>Correlate</span><span>Alert</span><span>Triage</span><span>Archive</span></div>
+<p><b>Normalizing</b> turns different formats into the same fields. <b>Correlating</b> links events: a failed login on the VPN (Virtual private network), a success, then a new admin account. One event may be ordinary, while the three together are not.</p>
+<div class="table-wrap"><table><thead><tr><th>Word</th><th>Meaning</th></tr></thead>
+<tbody><tr><td>Dashboard</td><td>Current state at a glance</td></tr>
+<tr><td>Report</td><td>A summary over time, for managers</td></tr>
+<tr><td>Baseline</td><td>A record of normal</td></tr>
+<tr><td>Tuning</td><td>Adjusting rules to cut noise</td></tr>
+<tr><td>Archiving</td><td>Keeping logs safely for as long as required</td></tr></tbody></table></div>
+<p><b>Alert fatigue</b> is when people stop reading alarms. Remove useless alerts, group related ones and give each an owner.</p>
+<h2>Tools</h2>
+<div class="table-wrap"><table><thead><tr><th>Tool</th><th>Job</th></tr></thead>
+<tbody><tr><td>SIEM (Security information and event management)</td><td>Gathers and correlates logs</td></tr>
+<tr><td>SOAR (Security orchestration, automation and response)</td><td>Runs playbooks across tools</td></tr>
+<tr><td>Agent</td><td>Software on the host, more detail</td></tr>
+<tr><td>Agentless</td><td>Uses existing access, easier to start</td></tr>
+<tr><td>SCAP (Security Content Automation Protocol)</td><td>A standard way to check settings and flaws automatically</td></tr>
+<tr><td>Benchmark</td><td>Recommended secure settings</td></tr>
+<tr><td>DLP (Data loss prevention)</td><td>Watches data leaving</td></tr>
+<tr><td>Packet analyzer</td><td>Wireshark or tcpdump</td></tr></tbody></table></div>
+<h2>Protocols and network data</h2>
+<div class="table-wrap"><table><thead><tr><th>Item</th><th>Remember</th></tr></thead>
+<tbody><tr><td>Syslog</td><td>Sends logs. Severity 0 is an emergency, 7 is debug</td></tr>
+<tr><td>SNMPv3</td><td>Device health with authentication and encryption. Versions 1 and 2c send readable text</td></tr>
+<tr><td>SNMP (Simple Network Management Protocol) trap</td><td>A message the device sends by itself</td></tr>
+<tr><td>NetFlow or IPFIX (IP Flow Information Export)</td><td>Who talked to whom, when and how much. No content</td></tr>
+<tr><td>Packet capture</td><td>The full content. Large and sensitive</td></tr>
+<tr><td>Mirror port or tap</td><td>Copies traffic to a sensor</td></tr>
+<tr><td>NTP (Network Time Protocol)</td><td>Keeps clocks equal</td></tr></tbody></table></div>
+<p>Think of flow data as a phone bill and packet capture as a recording of the call.</p>
+<figure class="code"><figcaption><span>a targeted capture</span></figcaption><pre><code>tcpdump -i eth0 host 10.0.0.5 and port 443 -w case12.pcap</code></pre></figure>
+<p>Capture only the host and port you need, and only where you are allowed. The law limits how you may monitor people, and a company policy cannot override the law.</p>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>DLP</td><td>Data loss prevention</td></tr>
+<tr><td>IPFIX</td><td>IP Flow Information Export</td></tr>
+<tr><td>NTP</td><td>Network Time Protocol</td></tr>
+<tr><td>SCAP</td><td>Security Content Automation Protocol</td></tr>
+<tr><td>SIEM</td><td>Security information and event management</td></tr>
+<tr><td>SNMP</td><td>Simple Network Management Protocol</td></tr>
+<tr><td>SOAR</td><td>Security orchestration, automation and response</td></tr>
+<tr><td>VPN</td><td>Virtual private network</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 4: Security Operations, topic 20</p>
+<h1>Monitoring and alerting: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>The SIEM sends 4,000 alerts a day and analysts read 200. What would you do?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>Find the noisiest rules, fix or remove them, group related alerts, rank by asset value and automate simple checks.</p></details></li>
+<li><p>Files left the network last night. You need the amount and the destination. Which source is enough?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>Flow data. Content would need packet capture, which must already have been running.</p></details></li>
+<li><p>Events from two servers appear in an impossible order. What do you check first?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>Clock synchronization and time zones.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 4: Security Operations, topic 20</p>
+<h1>Monitoring and alerting: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Collect the right data in one place, know what normal looks like, and alert only on what someone will act on.</p></div>
+
+<h2>Self-check</h2>
+<details class="qa"><summary>What does a SIEM do?</summary><div class="inside">Collects, normalizes and correlates logs, then alerts.</div></details>
+<details class="qa"><summary>Which SNMP version is secure?</summary><div class="inside">Version 3.</div></details>
+<details class="qa"><summary>Does NetFlow show content?</summary><div class="inside">No.</div></details>
+<details class="qa"><summary>What comes before you can spot anomalies?</summary><div class="inside">A baseline.</div></details>
+<details class="qa"><summary>What automates checks against security settings?</summary><div class="inside">SCAP.</div></details>
+<details class="qa"><summary>What does SOAR add to a SIEM?</summary><div class="inside">Automated response through playbooks.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

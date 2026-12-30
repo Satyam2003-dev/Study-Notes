@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>10. Network, application and credential attacks | CompTIA Security+ SY0-801</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 2: Threats, Vulnerabilities, and Attacks, topic 10</p>
+<h1>Network, application and credential attacks</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Each attack leaves a pattern. Learn the pattern and the fix together.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Recognize an attack from a log line</li>
+<li>Tell brute force from spraying</li>
+<li>Match each attack to its best defence</li>
+</ul>
+<h2>Network attacks</h2>
+<div class="table-wrap"><table><thead><tr><th>Attack</th><th>Pattern</th><th>Defence</th></tr></thead>
+<tbody><tr><td>DDoS (Distributed denial of service)</td><td>A flood from thousands of sources</td><td>Scrubbing service, rate limits, a CDN (Content delivery network)</td></tr>
+<tr><td>Amplification</td><td>Small requests to open servers cause large replies to the victim</td><td>Block spoofed traffic, close open resolvers</td></tr>
+<tr><td>On-path</td><td>Someone sits between two parties</td><td>TLS (Transport Layer Security) with certificate checks</td></tr>
+<tr><td>ARP (Address Resolution Protocol) spoofing</td><td>Two IP addresses show one MAC address</td><td>Dynamic ARP inspection</td></tr>
+<tr><td>MAC spoofing</td><td>A device copies an allowed hardware address</td><td>802.1X instead of MAC lists</td></tr>
+<tr><td>DNS (Domain Name System) poisoning</td><td>A correct name leads to a wrong address</td><td>DNSSEC (Domain Name System Security Extensions), protected resolvers</td></tr>
+<tr><td>Downgrade</td><td>A connection is pushed to an old protocol</td><td>Disable old versions</td></tr>
+<tr><td>Evil twin</td><td>A copied Wi-Fi name</td><td>WPA3 (Wi-Fi Protected Access 3) or 802.1X, wireless monitoring</td></tr>
+<tr><td>Rogue access point</td><td>An unapproved access point on your LAN (Local area network)</td><td>Port security, wireless scans</td></tr></tbody></table></div>
+<h2>Application attacks</h2>
+<div class="table-wrap"><table><thead><tr><th>Attack</th><th>What you see</th><th>Defence</th></tr></thead>
+<tbody><tr><td>SQL (Structured Query Language) injection</td><td><code>' OR 1=1 --</code> in a field</td><td>Parameterized queries</td></tr>
+<tr><td>Cross-site scripting</td><td>A script tag in page input</td><td>Output encoding, content security policy</td></tr>
+<tr><td>Command injection</td><td><code>; cat /etc/passwd</code></td><td>Avoid the shell, allow-list input</td></tr>
+<tr><td>Directory traversal</td><td><code>../../</code> in a path</td><td>Fixed base folder, checked paths</td></tr>
+<tr><td>Buffer overflow</td><td>Very long, odd input and a crash</td><td>Length checks, memory protection</td></tr>
+<tr><td>CSRF (Cross-site request forgery)</td><td>A logged-in user's browser is made to send a request</td><td>Anti-CSRF token, SameSite cookies</td></tr>
+<tr><td>SSRF (Server-side request forgery)</td><td>Your server is made to call an internal address</td><td>Allow list of destinations</td></tr>
+<tr><td>Replay</td><td>A valid request arrives twice</td><td>Timestamps, one-time values</td></tr></tbody></table></div>
+<p>Privilege escalation is <b>vertical</b> when a user becomes admin, and <b>horizontal</b> when a user reaches another user's data at the same level.</p>
+<h2>Credential attacks</h2>
+<div class="table-wrap"><table><thead><tr><th>Attack</th><th>Pattern in the login log</th></tr></thead>
+<tbody><tr><td>Brute force</td><td>One account, many passwords</td></tr>
+<tr><td>Password spraying</td><td>Many accounts, one or two common passwords</td></tr>
+<tr><td>Credential stuffing</td><td>Many accounts, each with a pair leaked from elsewhere</td></tr>
+<tr><td>Enumeration</td><td>"Unknown user" and "wrong password" differ, so valid names leak</td></tr>
+<tr><td>Pass the hash</td><td>Login with a stolen hash, no cracking</td></tr>
+<tr><td>MFA (Multifactor authentication) fatigue</td><td>Repeated prompts until the user taps approve</td></tr></tbody></table></div>
+<p>Account lockout stops brute force but not spraying, because each account sees one failure.</p>
+<div class="callout memory"><strong>Memory trick</strong><p>Brute force goes <b>deep</b>. Spraying goes <b>wide</b>. Stuffing <b>reuses</b>.</p></div>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>ARP</td><td>Address Resolution Protocol</td></tr>
+<tr><td>CDN</td><td>Content delivery network</td></tr>
+<tr><td>CSRF</td><td>Cross-site request forgery</td></tr>
+<tr><td>DDoS</td><td>Distributed denial of service</td></tr>
+<tr><td>DNS</td><td>Domain Name System</td></tr>
+<tr><td>DNSSEC</td><td>Domain Name System Security Extensions</td></tr>
+<tr><td>IP</td><td>Internet Protocol</td></tr>
+<tr><td>LAN</td><td>Local area network</td></tr>
+<tr><td>MAC</td><td>Media Access Control address (networks), or mandatory access control (permissions)</td></tr>
+<tr><td>MFA</td><td>Multifactor authentication</td></tr>
+<tr><td>SQL</td><td>Structured Query Language</td></tr>
+<tr><td>SSRF</td><td>Server-side request forgery</td></tr>
+<tr><td>TLS</td><td>Transport Layer Security</td></tr>
+<tr><td>WPA3</td><td>Wi-Fi Protected Access 3</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 2: Threats, Vulnerabilities, and Attacks, topic 10</p>
+<h1>Network, application and credential attacks: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>The log shows one failed login for each of 900 users within five minutes, all from one address. What is it and what helps?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>Password spraying. Use MFA, block common passwords and alert on failures across accounts.</p></details></li>
+<li><p>Changing <code>?id=1042</code> to <code>?id=1043</code> shows another customer's order. Name the attack.</p>
+<details class="answer-box"><summary>Show a solution</summary><p>Horizontal privilege escalation. The server must check that the order belongs to the logged-in user.</p></details></li>
+<li><p>Rewrite this safely: <code>"SELECT * FROM users WHERE name='" + input + "'"</code>.</p>
+<details class="answer-box"><summary>Show a solution</summary><p>Use a parameterized query such as <code>SELECT * FROM users WHERE name = ?</code> and pass the input separately, so it is never read as code.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 2: Threats, Vulnerabilities, and Attacks, topic 10</p>
+<h1>Network, application and credential attacks: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Each attack leaves a pattern. Learn the pattern and the fix together.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p>Brute force goes <b>deep</b>. Spraying goes <b>wide</b>. Stuffing <b>reuses</b>.</p></div>
+<h2>Self-check</h2>
+<details class="qa"><summary>Two IPs with one MAC address?</summary><div class="inside">ARP spoofing.</div></details>
+<details class="qa"><summary>Best defence against SQL injection?</summary><div class="inside">Parameterized queries.</div></details>
+<details class="qa"><summary><code>../</code> in a URL?</summary><div class="inside">Directory traversal.</div></details>
+<details class="qa"><summary>Which attack beats account lockout by going slowly across users?</summary><div class="inside">Password spraying.</div></details>
+<details class="qa"><summary>Difference between CSRF and SSRF?</summary><div class="inside">CSRF abuses the user's browser. SSRF abuses the server.</div></details>
+<details class="qa"><summary>Why should login errors be identical?</summary><div class="inside">To prevent account enumeration.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

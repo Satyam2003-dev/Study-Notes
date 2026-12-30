@@ -30,10 +30,30 @@
 <tr><td><code>ImagePullBackOff</code></td><td>Image ka naam galat ya login chahiye</td></tr>
 <tr><td><code>CrashLoopBackOff</code></td><td>App start hokar band ho raha hai</td></tr>
 <tr><td><code>OOMKilled</code></td><td>Memory limit se zyada use</td></tr></tbody></table></div>
+<h2>Pod ki zindagi</h2>
+<p>Pod <i>Pending</i> se <i>Running</i> hota hai, phir <i>Succeeded</i> ya <i>Failed</i>. Pod purana hokar theek nahi hota, uski jagah naya Pod aata hai. Naye Pod ka naam aur IP alag hota hai. Isliye Pod ko naam se yaad mat rakho, label se dhoondo.</p>
+<h2>Ek saath kaun rahega</h2>
+<div class="table-wrap"><table><thead><tr><th>Container</th><th>Kab chalta hai</th><th>Example</th></tr></thead>
+<tbody><tr><td>Init container</td><td>App se pehle, ek baar, order mein</td><td>Database taiyaar hone ka intezaar</td></tr>
+<tr><td>Main container</td><td>Hamesha</td><td>Tumhari app</td></tr>
+<tr><td>Sidecar</td><td>App ke saath saath</td><td>Log bhejna, proxy</td></tr></tbody></table></div>
+<p>Sawaal poochho: "Kya dono hamesha saath hi badhenge aur saath hi marenge?" Haan, to ek Pod. Nahi, to do Pods. Web app aur database ko ek Pod mein rakhna aam galti hai.</p>
+<h2>Band hone ka sahi tareeka</h2>
+<p>Pod hatane par Kubernetes app ko <code>SIGTERM</code> bhejta hai aur default mein 30 second deta hai. Uske baad zabardasti band karta hai. App ko is signal par naye kaam lena band karke purana kaam poora karna chahiye.</p>
+<h2>Exit code padhna</h2>
+<div class="table-wrap"><table><thead><tr><th>Code</th><th>Matlab</th></tr></thead>
+<tbody><tr><td>0</td><td>App ne kaam poora karke band kiya</td></tr>
+<tr><td>1</td><td>App ke andar error</td></tr>
+<tr><td>127</td><td>Command mili hi nahi</td></tr>
+<tr><td>137</td><td>Zabardasti band, aksar memory limit</td></tr>
+<tr><td>143</td><td><code>SIGTERM</code> se band hua</td></tr></tbody></table></div>
+<p>Image mein shell nahi hai to <code>kubectl debug -it NAME --image=busybox:1.36 --target=CONTAINER</code> se debug container jodo.</p>
 <h2>Khud socho</h2>
 <ol class="numbered tasks">
 <li><p>Pod baar baar restart ho raha hai aur <code>logs</code> khaali hai. Kya karoge?</p>
 <details class="answer-box"><summary>Jawab dekho</summary><p><code>kubectl logs NAME --previous</code> se purane container ke logs dekho, aur <code>describe</code> mein exit code. 137 ka matlab aksar memory limit ya force kill.</p></details></li>
+<li><p>Web app aur Redis cache ko ek Pod mein rakhna hai. Theek hai?</p>
+<details class="answer-box"><summary>Jawab dekho</summary><p>Aam taur par nahi. Web app ki 5 copies karoge to 5 alag cache ban jayenge. Redis ko apna Deployment ya StatefulSet aur Service do.</p></details></li>
 </ol>
 </section>
 

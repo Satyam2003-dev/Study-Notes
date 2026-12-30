@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>28. Third-party risk | CompTIA Security+ SY0-801</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 5: Security Program Management and Oversight, topic 28</p>
+<h1>Third-party risk</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>You can give a supplier the work, but not the responsibility. Check before you sign, and keep checking.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Pick the right agreement from its purpose</li>
+<li>Ask useful due diligence questions</li>
+<li>Write rules for a security test</li>
+</ul>
+<h2>Choosing</h2>
+<div class="table-wrap"><table><thead><tr><th>Document</th><th>You are asking</th></tr></thead>
+<tbody><tr><td>EOI (Expression of interest)</td><td>Who is interested?</td></tr>
+<tr><td>RFI (Request for information)</td><td>What exists? Tell us about it</td></tr>
+<tr><td>RFP (Request for proposal)</td><td>How would you solve our problem?</td></tr>
+<tr><td>RFQ (Request for quotation)</td><td>What is the price for exactly this?</td></tr></tbody></table></div>
+<p><b>Due diligence</b> checks security evidence, finances, history, legal trouble, subcontractors and where data is kept. People who choose must declare any <b>conflict of interest</b>, for example a cousin who owns the supplier.</p>
+<h2>Agreements</h2>
+<div class="table-wrap"><table><thead><tr><th>Agreement</th><th>Purpose</th></tr></thead>
+<tbody><tr><td>NDA (Non-disclosure agreement)</td><td>Keep shared information secret</td></tr>
+<tr><td>MSA (Master service agreement)</td><td>General terms for a long relationship</td></tr>
+<tr><td>SOW (Statement of work)</td><td>One project: tasks, dates, price</td></tr>
+<tr><td>SLA (Service-level agreement)</td><td>Promised service level and what happens if it is missed</td></tr>
+<tr><td>SLO (Service-level objective)</td><td>The target inside it, such as 99.9% uptime</td></tr>
+<tr><td>MOU (Memorandum of understanding)</td><td>We intend to cooperate, usually not binding</td></tr>
+<tr><td>MOA (Memorandum of agreement)</td><td>Who does what, more definite</td></tr>
+<tr><td>BPA (Business partnership agreement)</td><td>How partners share work, profit and decisions</td></tr></tbody></table></div>
+<p>Uptime sounds abstract. 99.9% allows about 8 hours 46 minutes of downtime a year, and 99.99% about 53 minutes.</p>
+<p>Put in the contract: security requirements, breach notice time, right to audit, rules for subcontractors, and return or destruction of data at the end.</p>
+<h2>Watching</h2>
+<p>Keep a register of suppliers with their access, data and importance. Review the critical ones more often. If you cannot inspect a big provider yourself, use independent proof such as a SOC 2 (System and Organization Controls 2) Type II report or ISO 27001 certificate. Read its scope, because it may not cover your service.</p>
+<p><b>Vendor lock-in</b> makes leaving hard. Plan the exit before you enter: formats, copies and time. <b>Jurisdiction</b> matters, because data abroad is under that country's law.</p>
+<h2>Rules of engagement</h2>
+<p>Before anyone tests a system, agree in writing on: targets and exclusions, dates and hours, allowed methods, contacts, how to handle data found, and when to stop. Without written permission a test is an attack. Your cloud provider may have its own rules too.</p>
+<div class="callout trap"><strong>Common mistake</strong><p>SOC 2 Type I looks at one moment. Type II checks that controls worked over a period, so it is stronger evidence.</p></div>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>BPA</td><td>Business partnership agreement</td></tr>
+<tr><td>EOI</td><td>Expression of interest</td></tr>
+<tr><td>ISO</td><td>International Organization for Standardization</td></tr>
+<tr><td>MOA</td><td>Memorandum of agreement</td></tr>
+<tr><td>MOU</td><td>Memorandum of understanding</td></tr>
+<tr><td>MSA</td><td>Master service agreement</td></tr>
+<tr><td>NDA</td><td>Non-disclosure agreement</td></tr>
+<tr><td>RFI</td><td>Request for information</td></tr>
+<tr><td>RFP</td><td>Request for proposal</td></tr>
+<tr><td>RFQ</td><td>Request for quotation</td></tr>
+<tr><td>SLA</td><td>Service-level agreement</td></tr>
+<tr><td>SLO</td><td>Service-level objective</td></tr>
+<tr><td>SOC 2</td><td>System and Organization Controls 2</td></tr>
+<tr><td>SOW</td><td>Statement of work</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 5: Security Program Management and Oversight, topic 28</p>
+<h1>Third-party risk: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>You know exactly which 50 laptops you need and want prices from three shops. Which document?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>RFQ.</p></details></li>
+<li><p>A supplier is breached, and your customers' data leaks. Your boss says "it is their problem". Answer.</p>
+<details class="answer-box"><summary>Show a solution</summary><p>Your organization stays accountable to its customers and probably to the regulator. The contract may let you recover costs, but not hand over the duty.</p></details></li>
+<li><p>Write four due diligence questions for a payroll provider.</p>
+<details class="answer-box"><summary>Show a solution</summary><p>Where is data stored and who can reach it? Do you have a recent SOC 2 Type II or ISO 27001? How fast do you report a breach? What happens to our data when we leave?</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 5: Security Program Management and Oversight, topic 28</p>
+<h1>Third-party risk: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>You can give a supplier the work, but not the responsibility. Check before you sign, and keep checking.</p></div>
+<div class="callout trap"><strong>Common mistake</strong><p>SOC 2 Type I looks at one moment. Type II checks that controls worked over a period, so it is stronger evidence.</p></div>
+<h2>Self-check</h2>
+<details class="qa"><summary>Which agreement keeps information confidential?</summary><div class="inside">NDA.</div></details>
+<details class="qa"><summary>Which agreement contains uptime and penalties?</summary><div class="inside">SLA.</div></details>
+<details class="qa"><summary>Which describes one project under an MSA?</summary><div class="inside">SOW.</div></details>
+<details class="qa"><summary>Which clause lets you inspect a vendor?</summary><div class="inside">Right to audit.</div></details>
+<details class="qa"><summary>What sets the limits of a penetration test?</summary><div class="inside">Rules of engagement.</div></details>
+<details class="qa"><summary>Cooperation without firm commitment?</summary><div class="inside">MOU.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

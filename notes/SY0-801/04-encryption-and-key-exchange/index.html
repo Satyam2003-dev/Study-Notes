@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>4. Encryption and key exchange | CompTIA Security+ SY0-801</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 1: General Security Concepts, topic 4</p>
+<h1>Encryption and key exchange</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Symmetric encryption is fast but needs a shared secret. Asymmetric encryption solves the sharing. Real systems use both.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Explain how a web session gets its key</li>
+<li>Pick the right encryption level for a risk</li>
+<li>Reject outdated algorithms</li>
+</ul>
+<h2>Two families</h2>
+<div class="table-wrap"><table><thead><tr><th></th><th>Symmetric</th><th>Asymmetric</th></tr></thead>
+<tbody><tr><td>Keys</td><td>One shared key</td><td>Public key and private key</td></tr>
+<tr><td>Speed</td><td>Fast, good for large data</td><td>Slow, good for small data</td></tr>
+<tr><td>Hard part</td><td>Getting the key to the other side safely</td><td>Proving whose public key it is</td></tr>
+<tr><td>Examples</td><td>AES (Advanced Encryption Standard), ChaCha20</td><td>RSA, ECC (Elliptic curve cryptography)</td></tr></tbody></table></div>
+<p>To send a secret to Meera, encrypt with <b>Meera's public key</b>. Only her private key opens it. To prove a message came from Meera, she signs with <b>her private key</b> and anyone checks with her public key.</p>
+<h2>Key exchange</h2>
+<p>Diffie-Hellman lets two parties create the same secret over a line that others can read. It carries no message itself. The <b>ephemeral</b> form (ECDHE) makes a fresh key for every session, so stealing the server's key next year does not open today's recorded traffic. That property is called <b>forward secrecy</b>.</p>
+<div class="flow"><span>Verify the server's certificate</span><span>Agree a session key with ECDHE</span><span>Encrypt the data with AES</span></div>
+<p>This mix is called hybrid encryption. TLS (Transport Layer Security), SSH (Secure Shell) and VPNs (Virtual private network) all work this way.</p>
+<h2>Encryption levels</h2>
+<div class="table-wrap"><table><thead><tr><th>Level</th><th>Protects against</th><th>Does not protect against</th></tr></thead>
+<tbody><tr><td>Full disk</td><td>Lost or stolen device</td><td>Someone using the unlocked, running system</td></tr>
+<tr><td>Partition or volume</td><td>Theft of that part</td><td>Access while it is mounted</td></tr>
+<tr><td>File</td><td>Copying of one file</td><td>Weak file passwords</td></tr>
+<tr><td>Database</td><td>Theft of database files</td><td>A user with too many rights</td></tr>
+<tr><td>Record or column</td><td>Admins reading the sensitive field</td><td>An application that is itself compromised</td></tr>
+<tr><td>Transport</td><td>Listening on the network</td><td>Data at either end</td></tr></tbody></table></div>
+<h2>Algorithms and key length</h2>
+<p>Use AES with 128 or 256 bits, RSA with at least 2048 bits, ECC with about 256 bits, and TLS 1.2 or 1.3. Avoid DES (Data Encryption Standard), 3DES, RC4 and old SSL (Secure Sockets Layer) and TLS versions. Key sizes compare only inside one family: ECC at 256 bits is about as strong as RSA at 3072.</p>
+<p>Large quantum computers could break RSA and ECC. NIST (National Institute of Standards and Technology) has published replacements, including ML-KEM (Module-Lattice-Based Key-Encapsulation Mechanism) for key exchange and ML-DSA (Module-Lattice-Based Digital Signature Algorithm) for signatures. AES-256 is considered to hold up well.</p>
+<div class="callout memory"><strong>Memory trick</strong><p><b>S</b>ymmetric = <b>S</b>ame key, <b>S</b>peed. <b>A</b>symmetric = <b>A</b> pair.</p></div>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>AES</td><td>Advanced Encryption Standard</td></tr>
+<tr><td>DES</td><td>Data Encryption Standard</td></tr>
+<tr><td>ECC</td><td>Elliptic curve cryptography</td></tr>
+<tr><td>ECDHE</td><td>Elliptic Curve Diffie-Hellman Ephemeral</td></tr>
+<tr><td>HTTPS</td><td>Hypertext Transfer Protocol Secure</td></tr>
+<tr><td>ML-DSA</td><td>Module-Lattice-Based Digital Signature Algorithm</td></tr>
+<tr><td>ML-KEM</td><td>Module-Lattice-Based Key-Encapsulation Mechanism</td></tr>
+<tr><td>NIST</td><td>National Institute of Standards and Technology</td></tr>
+<tr><td>PIN</td><td>Personal identification number</td></tr>
+<tr><td>RSA</td><td>Rivest-Shamir-Adleman</td></tr>
+<tr><td>SSH</td><td>Secure Shell</td></tr>
+<tr><td>SSL</td><td>Secure Sockets Layer</td></tr>
+<tr><td>TLS</td><td>Transport Layer Security</td></tr>
+<tr><td>TPM</td><td>Trusted Platform Module</td></tr>
+<tr><td>VPN</td><td>Virtual private network</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 1: General Security Concepts, topic 4</p>
+<h1>Encryption and key exchange: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>A laptop with client data is stolen from a train while switched off. Which level protects it?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>Full disk encryption, as long as the key is protected by a TPM, PIN or password.</p></details></li>
+<li><p>Database admins must run the database but must not read card numbers. What do you choose?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>Column or record level encryption with keys that the admins do not hold.</p></details></li>
+<li><p>Why does HTTPS not simply encrypt the whole page with RSA?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>RSA is slow and works on small pieces. It is used to verify identity, while AES encrypts the traffic with a session key.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 1: General Security Concepts, topic 4</p>
+<h1>Encryption and key exchange: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Symmetric encryption is fast but needs a shared secret. Asymmetric encryption solves the sharing. Real systems use both.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p><b>S</b>ymmetric = <b>S</b>ame key, <b>S</b>peed. <b>A</b>symmetric = <b>A</b> pair.</p></div>
+<h2>Self-check</h2>
+<details class="qa"><summary>Which kind suits a 2 TB backup?</summary><div class="inside">Symmetric, such as AES.</div></details>
+<details class="qa"><summary>Which key do you use to send someone a secret?</summary><div class="inside">The receiver's public key.</div></details>
+<details class="qa"><summary>What does Diffie-Hellman produce?</summary><div class="inside">A shared secret. It does not encrypt the data.</div></details>
+<details class="qa"><summary>What does forward secrecy give you?</summary><div class="inside">Past sessions stay safe even if a long-term key is stolen later.</div></details>
+<details class="qa"><summary>Name three algorithms to reject.</summary><div class="inside">DES, 3DES and RC4.</div></details>
+<details class="qa"><summary>Does full disk encryption help when the laptop is unlocked?</summary><div class="inside">No.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

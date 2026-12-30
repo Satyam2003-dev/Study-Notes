@@ -12,7 +12,54 @@
 </head>
 <body>
 <main>
-<section class="page" id="ch-8" data-title="Study notes">
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Chapter 9: Cloud operations</p>
+<h1>Kubernetes on Cloud</h1>
+</header>
+<h2>After this topic you can</h2>
+<ul>
+<li>Say what a managed cluster takes off your hands</li>
+<li>Create a cloud cluster and remove it completely</li>
+<li>Avoid the usual surprises on the bill</li>
+</ul>
+<h2>What the provider does for you</h2>
+<p>In a managed cluster the provider runs the control plane: the API server, etcd, its backups and its upgrades. You keep the work that is about your apps.</p>
+<div class="table-wrap"><table><thead><tr><th>Task</th><th>Own cluster</th><th>Managed cluster</th></tr></thead>
+<tbody><tr><td>Run and back up etcd</td><td>You</td><td>Provider</td></tr>
+<tr><td>Upgrade the control plane</td><td>You</td><td>Provider, you choose when</td></tr>
+<tr><td>Upgrade the nodes</td><td>You</td><td>Shared, or automatic in some modes</td></tr>
+<tr><td>Images, manifests, access rules</td><td>You</td><td>You</td></tr>
+<tr><td>Monitoring your app</td><td>You</td><td>You</td></tr>
+<tr><td>Backing up your app's data</td><td>You</td><td>You</td></tr></tbody></table></div>
+<p>GKE Autopilot, EKS Auto Mode and similar offers go further and look after the nodes as well.</p>
+<h2>GKE, EKS or AKS?</h2>
+<p>The Kubernetes part is nearly the same, so your YAML moves with small changes. The differences are around it: sign-in, disks, load balancers and prices. Choose the cloud your data and your team already use.</p>
+<h2>The same steps on every cloud</h2>
+<ol>
+<li>Create the cluster, in the console or with the provider's tool.</li>
+<li>Get the login for kubectl.</li>
+<li><b>Check which cluster you are talking to.</b></li>
+<li>Apply the same files you used on your laptop.</li>
+<li>Change the web Services to LoadBalancer, or use a Gateway.</li>
+</ol>
+<figure class="code"><pre><code>kubectl config get-contexts
+kubectl config current-context
+kubectl config use-context minikube</code></pre></figure>
+<p>Step 3 prevents the classic accident: deleting something in production while you think you are on the laptop.</p>
+<h2>What costs money</h2>
+<p>You pay for the nodes, for load balancers, for disks and often for the control plane, whether anyone uses the app or not. Set a budget alert before you begin.</p>
+<p>When you finish, delete the Services of type LoadBalancer and the PersistentVolumeClaims first, then the cluster. Load balancers and disks can survive the cluster and keep costing money. Look in the console once more at the end.</p>
+<h2>Practice</h2>
+<ol class="numbered tasks">
+<li><p>You move the voting app from Minikube to GKE. What must change in the YAML?</p>
+<details class="answer-box"><summary>Show the answer</summary><p>Very little. The Services for the two web pages become LoadBalancer, or go behind a Gateway. The storage class may have another name. Images must be in a registry the cluster can reach.</p></details></li>
+<li><p>You deleted a cloud cluster and still pay for it a month later. What did you forget?</p>
+<details class="answer-box"><summary>Show the answer</summary><p>Probably load balancers, disks or reserved IP addresses that were left behind. Find them in the console and delete them.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="ch-8" data-title="Lesson and labs">
 <header class="page-head">
 <p class="where">Chapter 9: Cloud operations</p>
 <h1>Kubernetes on the cloud</h1>

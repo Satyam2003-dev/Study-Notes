@@ -12,7 +12,55 @@
 </head>
 <body>
 <main>
-<section class="page" id="ch-2" data-title="Study notes">
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Chapter 3: Cluster components</p>
+<h1>Concepts &amp; Architecture</h1>
+</header>
+<h2>After this topic you can</h2>
+<ul>
+<li>Follow a request from kubectl to a running container</li>
+<li>Say what stops working when each part fails</li>
+<li>Know where to look first for a stuck Pod</li>
+</ul>
+<h2>Two groups of machines</h2>
+<p>The <b>control plane</b> decides. The <b>worker nodes</b> do the work. On a laptop with Minikube one machine plays both parts. In production they are separate, and the control plane usually has three machines.</p>
+<h2>The journey of one command</h2>
+<p>You type <code>kubectl apply -f web.yaml</code> for a Deployment with one copy.</p>
+<ol>
+<li>kubectl sends the file to the <b>API server</b>, the only entrance.</li>
+<li>The API server checks who you are, whether you may do this, and whether the file is valid. Then it stores the wish in <b>etcd</b>.</li>
+<li>A <b>controller</b> sees a Deployment without Pods and creates them as records.</li>
+<li>The <b>scheduler</b> sees a Pod without a node and picks one with enough room.</li>
+<li>The <b>kubelet</b> on that node sees its new Pod and asks the container runtime to pull the image and start it.</li>
+<li>The kubelet reports back, and you see <code>Running</code>.</li>
+</ol>
+<p>Nobody gives orders to anybody. Each part watches the API server and does its own share.</p>
+<h2>If one part stops</h2>
+<div class="table-wrap"><table><thead><tr><th>Part</th><th>What you notice</th></tr></thead>
+<tbody><tr><td>API server</td><td>kubectl fails, running apps continue</td></tr>
+<tr><td>etcd</td><td>No change can be saved, and without a backup the cluster's memory may be lost</td></tr>
+<tr><td>Scheduler</td><td>New Pods stay <code>Pending</code></td></tr>
+<tr><td>Controller manager</td><td>Lost Pods aren't replaced</td></tr>
+<tr><td>kubelet</td><td>The node becomes <code>NotReady</code></td></tr></tbody></table></div>
+<p>Running apps don't pass through the control plane, so customers can often still use them while it is down.</p>
+<h2>Look around in your own cluster</h2>
+<figure class="code"><pre><code>kubectl get nodes -o wide
+kubectl get pods -n kube-system
+kubectl describe node minikube</code></pre></figure>
+<p>The second command shows the parts from this chapter running as Pods. In a managed cloud cluster you don't see all of them, because the provider runs the control plane.</p>
+<h2>Which version?</h2>
+<p>Kubernetes has a new minor version about three times a year, and each gets <a href="https://kubernetes.io/releases" target="_blank" rel="noopener">roughly a year of fixes</a>. The example output on the next tab shows an older version, so yours will differ. Keep kubectl within one minor version of the cluster.</p>
+<h2>Practice</h2>
+<ol class="numbered tasks">
+<li><p>A Pod has been <code>Pending</code> for ten minutes. Which part do you think of, and what do you type?</p>
+<details class="answer-box"><summary>Show the answer</summary><p>The scheduler couldn't place it, usually because no node has enough free CPU or memory. <code>kubectl describe pod NAME</code> gives the reason under Events.</p></details></li>
+<li><p>The control plane is down for five minutes. Is the website down?</p>
+<details class="answer-box"><summary>Show the answer</summary><p>Usually not. Running Pods and their networking continue. You can't make changes, and failed Pods aren't replaced until it is back.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="ch-2" data-title="Lesson and labs">
 <header class="page-head">
 <p class="where">Chapter 3: Cluster components</p>
 <h1>Kubernetes concepts &amp; architecture</h1>

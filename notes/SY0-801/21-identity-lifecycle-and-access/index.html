@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>21. Identity life cycle and access control | CompTIA Security+ SY0-801</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 4: Security Operations, topic 21</p>
+<h1>Identity life cycle and access control</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>The right person gets the right access at the right time, and loses it as soon as it is not needed.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Handle joiners, movers and leavers</li>
+<li>Match an access model to a description</li>
+<li>Run an access review</li>
+</ul>
+<h2>The life cycle</h2>
+<div class="flow"><span>Prove identity</span><span>Create the account</span><span>Give access by role</span><span>Adjust when the job changes</span><span>Review</span><span>Remove</span></div>
+<p><b>Identity proofing</b> confirms who someone is before they get an account. A document check with a live photo is strong. Questions about a pet or a school are weak, because the answers are on social media. The help desk needs the same care for resets.</p>
+<div class="table-wrap"><table><thead><tr><th>Event</th><th>Do</th><th>If forgotten</th></tr></thead>
+<tbody><tr><td>Joiner</td><td>Grant what the role needs</td><td>People borrow accounts</td></tr>
+<tr><td>Mover</td><td>Add new rights and remove old ones</td><td><b>Privilege creep</b></td></tr>
+<tr><td>Leaver</td><td>Disable the account, end sessions, revoke tokens, collect devices</td><td>An open door</td></tr></tbody></table></div>
+<p>Disable first and delete later, because you may need the data. SCIM (System for Cross-domain Identity Management) can pass changes from the HR system to applications automatically.</p>
+<p>Give rights to groups and roles, not to individuals. A <b>toxic combination</b> is two rights that are harmless apart and dangerous together, such as creating a supplier and approving payment. <b>Separation of duties</b> prevents it.</p>
+<h2>Account types</h2>
+<div class="table-wrap"><table><thead><tr><th>Account</th><th>Rule</th></tr></thead>
+<tbody><tr><td>User</td><td>One person, normal rights</td></tr>
+<tr><td>Privileged</td><td>A separate account, MFA (Multifactor authentication), used only for admin work</td></tr>
+<tr><td>Service</td><td>Used by software. No interactive login, rotated secret</td></tr>
+<tr><td>Third party</td><td>An end date and a sponsor</td></tr>
+<tr><td>Break-glass</td><td>Emergency only. Sealed, monitored and tested</td></tr></tbody></table></div>
+<p>Privileged access management keeps admin passwords in a vault and records sessions. <b>Just-in-time</b> access grants the right for an hour and then removes it.</p>
+<h2>Access control models</h2>
+<div class="table-wrap"><table><thead><tr><th>Model</th><th>Who or what decides</th><th>Clue</th></tr></thead>
+<tbody><tr><td>Discretionary (DAC)</td><td>The owner of the file</td><td>"The owner shares it"</td></tr>
+<tr><td>Mandatory (MAC)</td><td>The system, using labels and clearance</td><td>"Secret, top secret"</td></tr>
+<tr><td>Role-based (RBAC)</td><td>The job</td><td>"All nurses can"</td></tr>
+<tr><td>Attribute-based (ABAC)</td><td>Several properties together</td><td>"Managers, on company laptops, in India"</td></tr>
+<tr><td>Rule-based</td><td>A rule for everyone</td><td>"This port is blocked"</td></tr>
+<tr><td>Time-based</td><td>The clock</td><td>"Only 9 to 6"</td></tr></tbody></table></div>
+<div class="callout trap"><strong>Common mistake</strong><p>Role-based and rule-based share the letters RBAC. In the exam, RBAC normally means role-based.</p></div>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>ABAC</td><td>Attribute-based access control</td></tr>
+<tr><td>DAC</td><td>Discretionary access control</td></tr>
+<tr><td>HR</td><td>Human resources</td></tr>
+<tr><td>MAC</td><td>Media Access Control address (networks), or mandatory access control (permissions)</td></tr>
+<tr><td>MFA</td><td>Multifactor authentication</td></tr>
+<tr><td>RBAC</td><td>Role-based access control</td></tr>
+<tr><td>SCIM</td><td>System for Cross-domain Identity Management</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 4: Security Operations, topic 21</p>
+<h1>Identity life cycle and access control: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>Asha moved from finance to marketing a year ago and can still approve invoices. Name the problem and the prevention.</p>
+<details class="answer-box"><summary>Show a solution</summary><p>Privilege creep. Remove old access as part of each move, and have managers review access regularly.</p></details></li>
+<li><p>An employee is dismissed at 4 p.m. and has mail open on a phone. Changing the password is not enough. Why?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>The phone's session and tokens may stay valid. Disable the account, end all sessions, revoke tokens and wipe company data.</p></details></li>
+<li><p>Which model fits "doctors may open records only for their own patients, from hospital devices"?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>Attribute-based. The decision needs role, relationship and device.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 4: Security Operations, topic 21</p>
+<h1>Identity life cycle and access control: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>The right person gets the right access at the right time, and loses it as soon as it is not needed.</p></div>
+<div class="callout trap"><strong>Common mistake</strong><p>Role-based and rule-based share the letters RBAC. In the exam, RBAC normally means role-based.</p></div>
+<h2>Self-check</h2>
+<details class="qa"><summary>Owner decides who may read the file?</summary><div class="inside">Discretionary access control.</div></details>
+<details class="qa"><summary>Labels and clearances?</summary><div class="inside">Mandatory access control.</div></details>
+<details class="qa"><summary>Rights that collect as someone changes jobs?</summary><div class="inside">Privilege creep.</div></details>
+<details class="qa"><summary>First action when someone leaves?</summary><div class="inside">Disable the account and end active sessions.</div></details>
+<details class="qa"><summary>Weakest proofing method?</summary><div class="inside">Knowledge-based questions.</div></details>
+<details class="qa"><summary>What is just-in-time access?</summary><div class="inside">A right granted for a short period and then removed.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

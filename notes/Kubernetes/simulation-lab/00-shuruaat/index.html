@@ -19,10 +19,36 @@
 </header>
 <p>Kubernetes ek hi idea baar baar use karta hai: tum <b>desired state</b> likhte ho ("mujhe 3 copies chahiye"), aur controllers <b>actual state</b> ko dekh kar farq mitate rehte hain. Isi chakkar ko <i>reconcile loop</i> kehte hain.</p>
 <p>Isi wajah se Pod delete karne par naya Pod aa jata hai. Tumne ek copy hatayi, lekin desired number wahi raha. Kam copies chahiye to Pod mat hatao, desired number badlo.</p>
+<h2>Ek request ki poori kahani</h2>
+<ol>
+<li>Tum <code>kubectl apply -f web.yaml</code> chalate ho.</li>
+<li>API server check karta hai: tum kaun ho, ijazat hai ya nahi, file sahi hai ya nahi.</li>
+<li>Tumhari maang etcd mein save hoti hai.</li>
+<li>Controllers dekhte hain ki Pods kam hain aur unka record banate hain.</li>
+<li>Scheduler har Pod ke liye node chunta hai.</li>
+<li>Us node ka kubelet container start karwata hai.</li>
+</ol>
+<p>Yahan koi kisi ko order nahi deta. Har part API server ko dekhta rehta hai aur apna kaam karta hai.</p>
+<h2>Lab ko kaise padhna hai</h2>
+<p>Pehle yeh notes padho, phir simulation chalao, phir band karke khud samjhao ki kya hua. Jo hissa samjha na pao, wahi dobara dekho. Har topic ke end mein "Khud socho" ke sawaal bina dekhe karo.</p>
+<h2>Kubernetes kya nahi karta</h2>
+<ul>
+<li>Tumhara code theek nahi karta. App crash hoti hai to woh baar baar crash hogi.</li>
+<li>Data ka backup apne aap nahi leta.</li>
+<li>Image nahi banata. Woh kaam Docker ya CI ka hai.</li>
+<li>Chhoti si ek website ke liye zaroori bhi nahi hai.</li>
+</ul>
+<h2>Rozana ke pehle commands</h2>
+<figure class="code"><pre><code>kubectl get nodes
+kubectl get pods -A
+kubectl get deploy,svc
+kubectl describe pod NAME</code></pre></figure>
 <h2>Khud socho</h2>
 <ol class="numbered tasks">
 <li><p>Live cluster mein ek Pod maaro aur dekho naya Pod kaun banata hai.</p>
 <details class="answer-box"><summary>Jawab dekho</summary><p>ReplicaSet controller dekhta hai ki ek copy kam hai aur naya Pod banata hai. Phir scheduler use node deta hai aur us node ka kubelet container chalata hai.</p></details></li>
+<li><p>Tumne <code>replicas: 3</code> likha hai aur ek Pod haath se delete kiya. 2 Pods chahiye to kya karoge?</p>
+<details class="answer-box"><summary>Jawab dekho</summary><p>File mein <code>replicas: 2</code> karke dobara apply karo. Pod delete karne se controller naya bana dega, kyunki maang abhi bhi 3 ki hai.</p></details></li>
 </ol>
 </section>
 

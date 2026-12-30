@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>16. Resilience, backups and recovery | CompTIA Security+ SY0-801</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 3: Security Architecture, topic 16</p>
+<h1>Resilience, backups and recovery</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>The business decides how much downtime and data loss it can bear. Technology is then chosen to meet those two numbers.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Use RTO, RPO, MTTR and MTBF correctly</li>
+<li>Choose a site and backup plan</li>
+<li>Explain why RAID is not a backup</li>
+</ul>
+<h2>The four measures</h2>
+<div class="table-wrap"><table><thead><tr><th>Measure</th><th>Question</th></tr></thead>
+<tbody><tr><td>RTO (Recovery time objective)</td><td>How long may the service be down?</td></tr>
+<tr><td>RPO (Recovery point objective)</td><td>How much data, counted in time, may we lose?</td></tr>
+<tr><td>MTTR (Mean time to repair)</td><td>How long does a repair take on average?</td></tr>
+<tr><td>MTBF (Mean time between failures)</td><td>How long does it run between failures?</td></tr></tbody></table></div>
+<p>Example: backups run every 4 hours. The server fails 3 hours after the last one. You lose 3 hours of data, and in the worst case 4. That suits an RPO of 4 hours, not 1. If repairs take 6 hours and the RTO is 2, you need a standby and not a faster technician.</p>
+<div class="flow"><span>Last backup</span><span>RPO: data lost</span><span>Failure</span><span>RTO: time to restore</span><span>Service back</span></div>
+<h2>Sites</h2>
+<div class="table-wrap"><table><thead><tr><th>Site</th><th>Ready with</th><th>Time to start</th><th>Cost</th></tr></thead>
+<tbody><tr><td>Hot</td><td>Equipment and current data</td><td>Minutes</td><td>High</td></tr>
+<tr><td>Warm</td><td>Equipment, data must be restored</td><td>Hours to days</td><td>Medium</td></tr>
+<tr><td>Cold</td><td>Space and power</td><td>Days to weeks</td><td>Low</td></tr></tbody></table></div>
+<p>Choose the cheapest site that still meets the RTO. Keep it far enough away that one flood does not reach both. <b>Platform diversity</b> avoids one flaw stopping everything.</p>
+<h2>Redundancy</h2>
+<ul>
+<li>A <b>load balancer</b> spreads requests across servers.</li>
+<li>A <b>cluster</b> acts as one system. <b>Active-active</b> shares work, <b>active-passive</b> keeps a spare.</li>
+<li>A <b>UPS</b> (Uninterruptible power supply) covers minutes. A <b>generator</b> covers hours or days.</li>
+<li>A second power supply helps when one unit fails, not when the building goes dark.</li>
+</ul>
+<div class="table-wrap"><table><thead><tr><th>RAID (Redundant array of independent disks)</th><th>Idea</th><th>Disks that may fail</th></tr></thead>
+<tbody><tr><td>0</td><td>Striping, speed only</td><td>None</td></tr>
+<tr><td>1</td><td>Mirror</td><td>One of a pair</td></tr>
+<tr><td>5</td><td>Striping with parity</td><td>One</td></tr>
+<tr><td>6</td><td>Double parity</td><td>Two</td></tr>
+<tr><td>10</td><td>Mirrors that are striped</td><td>One in each mirror</td></tr></tbody></table></div>
+<h2>Backups</h2>
+<div class="table-wrap"><table><thead><tr><th>Type</th><th>Copies</th><th>Backup speed</th><th>To restore</th></tr></thead>
+<tbody><tr><td>Full</td><td>Everything</td><td>Slowest</td><td>The full copy</td></tr>
+<tr><td>Incremental</td><td>Changes since the last backup of any kind</td><td>Fastest</td><td>Full and every incremental</td></tr>
+<tr><td>Differential</td><td>Changes since the last full</td><td>Medium</td><td>Full and the latest differential</td></tr></tbody></table></div>
+<p>A <b>snapshot</b> is quick but often sits on the same storage. A <b>journal</b> records each change so you can return to a moment. <b>Immutable</b> copies cannot be changed for a set time, which stops ransomware. Follow 3-2-1: three copies, two kinds of media, one off site.</p>
+<div class="callout trap"><strong>Common mistake</strong><p>RAID and replication copy a deletion or an encryption at once. They give availability. Only a backup gives you yesterday.</p></div>
+<h2>Continuity, recovery and tests</h2>
+<p>Business continuity keeps important work going, even on paper. Disaster recovery brings IT back. Test from easy to hard:</p>
+<div class="flow"><span>Tabletop discussion</span><span>Simulation</span><span>Parallel run</span><span>Real failover</span></div>
+<p>Capacity covers people as well as machines. If one person alone knows the restore steps, that is a single point of failure.</p>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>MTBF</td><td>Mean time between failures</td></tr>
+<tr><td>MTTR</td><td>Mean time to repair</td></tr>
+<tr><td>RAID</td><td>Redundant array of independent disks</td></tr>
+<tr><td>RPO</td><td>Recovery point objective</td></tr>
+<tr><td>RTO</td><td>Recovery time objective</td></tr>
+<tr><td>UPS</td><td>Uninterruptible power supply</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 3: Security Architecture, topic 16</p>
+<h1>Resilience, backups and recovery: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>Full backup on Sunday, incrementals each night. The server dies on Thursday morning. What do you restore? What if the nightly ones were differential?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>Incremental: Sunday, then Monday, Tuesday and Wednesday in order. Differential: Sunday and Wednesday only.</p></details></li>
+<li><p>A shop accepts 8 hours of downtime and 15 minutes of lost orders. Which site and data plan would you suggest?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>A warm site can meet 8 hours if restoring is practised. Fifteen minutes needs frequent replication or log backups, together with separate immutable backups.</p></details></li>
+<li><p>A machine ran 2,000 hours and failed 4 times, with 12 hours of repair in total. Find MTBF and MTTR.</p>
+<details class="answer-box"><summary>Show a solution</summary><p>MTBF is 2,000 / 4 = 500 hours. MTTR is 12 / 4 = 3 hours.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 3: Security Architecture, topic 16</p>
+<h1>Resilience, backups and recovery: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>The business decides how much downtime and data loss it can bear. Technology is then chosen to meet those two numbers.</p></div>
+<div class="callout trap"><strong>Common mistake</strong><p>RAID and replication copy a deletion or an encryption at once. They give availability. Only a backup gives you yesterday.</p></div>
+<h2>Self-check</h2>
+<details class="qa"><summary>Which measure is about data loss?</summary><div class="inside">RPO.</div></details>
+<details class="qa"><summary>Which site is ready within minutes?</summary><div class="inside">Hot.</div></details>
+<details class="qa"><summary>Fastest backup to make?</summary><div class="inside">Incremental.</div></details>
+<details class="qa"><summary>What bridges the gap until a generator starts?</summary><div class="inside">A UPS.</div></details>
+<details class="qa"><summary>Which backup resists ransomware?</summary><div class="inside">An immutable or offline one.</div></details>
+<details class="qa"><summary>Is a high MTBF good?</summary><div class="inside">Yes, it means fewer failures. A high MTTR is bad.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

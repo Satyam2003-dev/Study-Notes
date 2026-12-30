@@ -12,7 +12,58 @@
 </head>
 <body>
 <main>
-<section class="page" id="l9" data-title="Study notes">
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Module 5: Design Cost-Optimized Architectures (20% of the exam)</p>
+<h1>Cloud Financial Management &amp; Efficiency</h1>
+</header>
+<h2>After this topic you can</h2>
+<ul>
+<li>Choose a way to pay for compute from the shape of the load</li>
+<li>Find the hidden cost in an architecture diagram</li>
+<li>Cut storage cost without losing access</li>
+</ul>
+<h2>Paying for compute</h2>
+<p>Look at two things: how steady the load is, and whether it can be interrupted.</p>
+<div class="table-wrap"><table><thead><tr><th>Load</th><th>Pay with</th></tr></thead>
+<tbody><tr><td>Steady for a year or more, may change family or move to Fargate or Lambda</td><td>Compute Savings Plan</td></tr>
+<tr><td>Steady, and the instance family is settled</td><td>EC2 Instance Savings Plan</td></tr>
+<tr><td>Can stop and restart at any time</td><td>Spot</td></tr>
+<tr><td>Short, new or unpredictable, must not be interrupted</td><td>On-Demand</td></tr>
+<tr><td>A licence tied to physical hardware</td><td>Dedicated Hosts</td></tr></tbody></table></div>
+<p>These mix well. Cover the steady base with a Savings Plan, the daily peak with On-Demand, and background work with Spot. Spot gives a two-minute warning, so the work must be saved as it goes.</p>
+<p>Commit only to what runs all the time. A commitment for servers you later delete still has to be paid.</p>
+<h2>Storage classes</h2>
+<div class="table-wrap"><table><thead><tr><th>How it is used</th><th>S3 class</th></tr></thead>
+<tbody><tr><td>Often</td><td>Standard</td></tr>
+<tr><td>Unknown or changing</td><td>Intelligent-Tiering</td></tr>
+<tr><td>About once a month, needed at once</td><td>Standard-IA</td></tr>
+<tr><td>The same, and easy to create again</td><td>One Zone-IA</td></tr>
+<tr><td>Archive, needed in milliseconds</td><td>Glacier Instant Retrieval</td></tr>
+<tr><td>Archive, can wait minutes to hours</td><td>Glacier Flexible Retrieval</td></tr>
+<tr><td>Kept for years, can wait many hours</td><td>Glacier Deep Archive</td></tr></tbody></table></div>
+<p>Cheaper classes charge for reading and have minimum storage periods. Moving files that are read daily to an archive class raises the bill.</p>
+<h2>The costs a diagram hides</h2>
+<ul>
+<li><b>NAT gateway:</b> charged by the hour and by the gigabyte. Traffic to S3 or DynamoDB through it is money wasted, because a gateway endpoint is free.</li>
+<li><b>Traffic between zones:</b> paid in both directions. A chatty service and its database in different zones add up.</li>
+<li><b>Public IPv4 addresses:</b> charged by the hour, even when attached.</li>
+<li><b>Idle parts:</b> load balancers with no traffic, unattached volumes, old snapshots.</li>
+</ul>
+<h2>Scaling to zero</h2>
+<p>Test environments are used about 45 hours of the 168 in a week. Switching them off the rest of the time saves over 70%. An Auto Scaling group can go to zero. Aurora Serverless v2 <a href="https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2-auto-pause.html" target="_blank" rel="noopener">can pause at zero capacity</a> and usually takes about 15 seconds to wake. A load balancer still costs money while it waits.</p>
+<h2>Practice</h2>
+<ol class="numbered tasks">
+<li><p>Servers in a private subnet download several terabytes from S3 each month, and the NAT gateway bill is high. What is the fix?</p>
+<details class="answer-box"><summary>Show the answer</summary><p>Add a gateway VPC endpoint for S3 and its route. Traffic then bypasses the NAT gateway, and the endpoint has no charge.</p></details></li>
+<li><p>A nightly job takes three hours, can restart from its last step, and must finish by morning. How do you run it cheaply?</p>
+<details class="answer-box"><summary>Show the answer</summary><p>On Spot Instances with progress saved as it goes, using several instance types. Allow On-Demand as a fallback so that it finishes in time.</p></details></li>
+<li><p>Logs are read often for 30 days, rarely until 90 days, and must be kept for seven years. What do you set up?</p>
+<details class="answer-box"><summary>Show the answer</summary><p>An S3 lifecycle rule: Standard at first, Standard-IA after 30 days, Glacier Deep Archive after 90 days, and deletion after seven years.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="l9" data-title="Full lesson">
 <header class="page-head">
 <p class="where">Module 5: Design Cost-Optimized Architectures (20% of the exam)</p>
 <h1>Lesson 9: Cloud Financial Management &amp; Efficiency</h1>

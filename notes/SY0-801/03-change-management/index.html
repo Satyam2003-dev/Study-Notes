@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>3. Change management | CompTIA Security+ SY0-801</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 1: General Security Concepts, topic 3</p>
+<h1>Change management</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Many outages and security holes come from ordinary changes. A controlled change is tested, approved, reversible and written down.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Put the steps of a change in order</li>
+<li>Predict technical side effects</li>
+<li>Decide between rolling back and fixing forward</li>
+</ul>
+<h2>The path of a change</h2>
+<div class="flow"><span>Request</span><span>Impact analysis</span><span>Test</span><span>Approval</span><span>Scheduled window</span><span>Implement</span><span>Verify</span><span>Update documents and close</span></div>
+<p>The <b>owner</b> answers for the change. <b>Stakeholders</b> are everyone who will feel it. The <b>change advisory board (CAB)</b> weighs the evidence and approves or rejects. It needs the impact analysis and test results in front of it to decide.</p>
+<p>An SOP (Standard operating procedure) describes the standard way to do routine changes. A <b>maintenance window</b> is a quiet, announced time to do the work.</p>
+<h2>Backout or fail forward</h2>
+<div class="table-wrap"><table><thead><tr><th>Plan</th><th>Meaning</th><th>Use when</th></tr></thead>
+<tbody><tr><td>Backout</td><td>Return to the previous state</td><td>The old state still exists and is safe</td></tr>
+<tr><td>Fail forward</td><td>Fix the problem with another change</td><td>You cannot return, for example after a one-way data migration</td></tr></tbody></table></div>
+<p>Set the trigger before you start, such as "if login errors pass 2% after 15 minutes, back out". When the trigger is met, act on it. Do not start troubleshooting in production.</p>
+<h2>Technical effects to check</h2>
+<ul>
+<li><b>Allow and deny lists</b> may block the new version until they are updated.</li>
+<li><b>Restricted activities</b>: what must nobody do during the change?</li>
+<li><b>Restarts and downtime</b> for services and applications.</li>
+<li><b>Dependencies</b>: which other systems call this one?</li>
+<li><b>Legacy applications</b> that may not survive a new library, protocol or cipher.</li>
+</ul>
+<h2>Documentation and version control</h2>
+<p>Update network diagrams, policies and procedures before you close the ticket. A diagram that is wrong during an incident costs time. Version control stores each edit with its author, time and reason, and lets you return to a known good version. It suits configuration files as much as code.</p>
+<div class="callout trap"><strong>Common mistake</strong><p>An emergency does not cancel the process. It uses a shorter approval path, and the record is completed afterwards.</p></div>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>CAB</td><td>Change advisory board</td></tr>
+<tr><td>SOP</td><td>Standard operating procedure</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 1: General Security Concepts, topic 3</p>
+<h1>Change management: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>A firewall update succeeds, but the warehouse scanners stop working. Which step was weak?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>Impact analysis. The dependency between scanners and that firewall rule was not found, and the warehouse team was probably not consulted as a stakeholder.</p></details></li>
+<li><p>A critical patch must go out tonight. A manager says to skip approval. What do you answer?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>Use the emergency change path: a quick approval from the named person, a short test, a backout plan and a record. It takes minutes, not weeks.</p></details></li>
+<li><p>A database upgrade rewrites all tables in a new format. Halfway through, reports fail. Which plan applies?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>If the old copy can be restored within the window, back out. If the new format cannot be reversed, fail forward with a prepared fix. That is why you take a tested backup first.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 1: General Security Concepts, topic 3</p>
+<h1>Change management: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Many outages and security holes come from ordinary changes. A controlled change is tested, approved, reversible and written down.</p></div>
+<div class="callout trap"><strong>Common mistake</strong><p>An emergency does not cancel the process. It uses a shorter approval path, and the record is completed afterwards.</p></div>
+<h2>Self-check</h2>
+<details class="qa"><summary>Who approves a normal change?</summary><div class="inside">The change advisory board, or the approver it names.</div></details>
+<details class="qa"><summary>What does impact analysis look for?</summary><div class="inside">What could break, who is affected and how serious it would be.</div></details>
+<details class="qa"><summary>What is a backout plan?</summary><div class="inside">Tested steps to return to the previous state.</div></details>
+<details class="qa"><summary>What is a maintenance window for?</summary><div class="inside">Making changes when they disturb the fewest people.</div></details>
+<details class="qa"><summary>Which tool shows who changed a config and lets you go back?</summary><div class="inside">Version control.</div></details>
+<details class="qa"><summary>Why update diagrams after a change?</summary><div class="inside">People rely on them in the next change or incident.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

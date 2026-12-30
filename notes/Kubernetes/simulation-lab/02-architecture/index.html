@@ -26,10 +26,32 @@
 <tr><td>kube-proxy</td><td>Service ka traffic rasta</td><td>Us node par naye Service badlav nahi pahunchte</td></tr></tbody></table></div>
 <p>Yaad rakho: components aapas mein seedhe baat nahi karte. Sab API server ke through dekhte aur likhte hain, aur sirf API server etcd se baat karta hai.</p>
 <p>etcd ko majority chahiye. 3 members mein 1 ka failure chalta hai, 5 mein 2 ka. 4 members se koi fayda nahi, kyunki tab bhi sirf 1 ka failure chalta hai.</p>
+<h2>Do teams socho</h2>
+<p><b>Control plane</b> office hai jahan faisle hote hain. <b>Worker nodes</b> factory floor hain jahan kaam hota hai. Office kuch der band ho to machines chalti rehti hain, bas naye order nahi lagte. Isliye control plane down hone par bhi website aksar chalti rehti hai.</p>
+<h2>Pod banne ka raasta</h2>
+<ol>
+<li>API server maang ko etcd mein likhta hai.</li>
+<li>Deployment controller ReplicaSet banata hai, aur ReplicaSet controller Pods ka record banata hai.</li>
+<li>Scheduler Pod ke record mein node ka naam likhta hai. Woh khud kuch start nahi karta.</li>
+<li>Us node ka kubelet runtime se container start karwata hai.</li>
+<li>CNI plugin Pod ko IP deta hai.</li>
+<li>Readiness pass hone par Pod Service ke targets mein aata hai.</li>
+</ol>
+<h2>Node chala jaye to</h2>
+<p>Node ka kubelet lagataar "main zinda hoon" bolta hai. Yeh band ho to node <code>NotReady</code> hota hai. Default mein lagbhag 5 minute baad uske Pods hataye jate hain aur controllers doosre nodes par naye banate hain. Isi wajah se copies alag nodes par rakhna zaroori hai.</p>
+<h2>Khud dekho</h2>
+<figure class="code"><pre><code>kubectl get pods -n kube-system -o wide
+kubectl get --raw='/readyz?verbose'
+kubectl get lease -n kube-node-lease</code></pre></figure>
+<p>Managed cluster (GKE, EKS, AKS) mein control plane provider chalata hai, isliye uske saare Pods nahi dikhenge.</p>
 <h2>Khud socho</h2>
 <ol class="numbered tasks">
 <li><p><code>kubectl apply</code> ke baad Pod <code>Pending</code> par atka hai. Kaun se part par shak karoge?</p>
 <details class="answer-box"><summary>Jawab dekho</summary><p>Scheduler par, ya uske liye jagah nahi mil rahi. <code>kubectl describe pod</code> ke Events mein wajah likhi hoti hai.</p></details></li>
+<li><p>Control plane 10 minute band raha. Is beech ek Pod crash hua. Kya hoga?</p>
+<details class="answer-box"><summary>Jawab dekho</summary><p>Usi node ka kubelet container ko restart kar sakta hai. Lekin node hi chala gaya to naya Pod tab tak nahi banega jab tak control plane wapas na aaye.</p></details></li>
+<li><p>4 etcd members behtar hain ya 3?</p>
+<details class="answer-box"><summary>Jawab dekho</summary><p>3. 4 members bhi sirf 1 failure jhelte hain, aur ek member zyada sambhalna padta hai.</p></details></li>
 </ol>
 </section>
 

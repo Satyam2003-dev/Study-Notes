@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>18. Endpoint, application and email security | CompTIA Security+ SY0-801</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 4: Security Operations, topic 18</p>
+<h1>Endpoint, application and email security</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Protect the device, the code and the mailbox, because most attacks begin at one of these.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Choose between antivirus, EDR and XDR</li>
+<li>Protect a web session</li>
+<li>Explain SPF, DKIM and DMARC</li>
+</ul>
+<h2>Endpoint tools</h2>
+<div class="table-wrap"><table><thead><tr><th>Tool</th><th>Strength</th></tr></thead>
+<tbody><tr><td>Antivirus</td><td>Finds known bad files, with some guessing by behaviour</td></tr>
+<tr><td>EDR (Endpoint detection and response)</td><td>Records activity, spots suspicious behaviour, can isolate a device</td></tr>
+<tr><td>XDR (Extended detection and response)</td><td>Joins endpoint, mail, network and cloud signals</td></tr>
+<tr><td>MDM (Mobile device management)</td><td>Enforces screen lock, encryption and remote wipe on mobiles</td></tr>
+<tr><td>Allow list</td><td>Only approved programs run</td></tr>
+<tr><td>Block list</td><td>Only known bad programs are stopped</td></tr>
+<tr><td>Sandbox</td><td>Opens a suspicious file in isolation</td></tr>
+<tr><td>NAC (Network access control)</td><td>Checks identity and health before a device joins the network</td></tr></tbody></table></div>
+<p>Port security ties a switch port to certain addresses, but addresses can be copied. 802.1X asks the device or user to prove identity, so it is stronger.</p>
+<p>Phones for work can be company owned, personally owned (BYOD), or company owned with personal use allowed (COPE). With BYOD, keep company data in a managed container and wipe only that.</p>
+<h2>Safer applications</h2>
+<ul>
+<li><b>Validate input on the server.</b> Checks in the browser are a convenience and can be bypassed.</li>
+<li><b>Cookies</b>: <code>Secure</code> sends them only over HTTPS (Hypertext Transfer Protocol Secure). <code>HttpOnly</code> hides them from scripts. <code>SameSite</code> limits sending from other sites.</li>
+<li><b>Static analysis</b> reads the code. <b>Dynamic analysis</b> tests the running app. <b>Dependency scanning</b> checks libraries.</li>
+<li><b>Code signing</b> proves the publisher and that the file is unchanged. It does not prove the code is safe.</li>
+<li><b>Repositories</b>: require review, protect the main branch, scan for secrets.</li>
+</ul>
+<h2>Email</h2>
+<div class="table-wrap"><table><thead><tr><th>Record</th><th>Question</th><th>Where</th></tr></thead>
+<tbody><tr><td>SPF (Sender Policy Framework)</td><td>May this server send for the domain?</td><td>DNS (Domain Name System) text record</td></tr>
+<tr><td>DKIM (DomainKeys Identified Mail)</td><td>Is the message signed and unchanged?</td><td>Signature, with its public key in DNS</td></tr>
+<tr><td>DMARC (Domain-based Message Authentication, Reporting and Conformance)</td><td>Does it match the visible sender, and what if not?</td><td>DNS policy: none, quarantine or reject</td></tr>
+<tr><td>BIMI (Brand Indicators for Message Identification)</td><td>Which logo to show?</td><td>DNS, needs strong DMARC</td></tr></tbody></table></div>
+<p>Start DMARC at <code>none</code>, read the reports, then move to <code>quarantine</code> and <code>reject</code>. Look at a domain's records:</p>
+<figure class="code"><figcaption><span>terminal</span></figcaption><pre><code>nslookup -type=txt example.com
+nslookup -type=txt _dmarc.example.com</code></pre></figure>
+<p>These records stop others from using your exact domain. They do not stop a lookalike domain or a hijacked real account. For those you need filtering and trained people.</p>
+<div class="callout memory"><strong>Memory trick</strong><p>SPF is the <b>guest list</b>, DKIM the <b>wax seal</b>, DMARC the <b>instructions to the doorman</b>.</p></div>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>BIMI</td><td>Brand Indicators for Message Identification</td></tr>
+<tr><td>BYOD</td><td>Bring your own device</td></tr>
+<tr><td>COPE</td><td>Corporate-owned, personally enabled</td></tr>
+<tr><td>DKIM</td><td>DomainKeys Identified Mail</td></tr>
+<tr><td>DMARC</td><td>Domain-based Message Authentication, Reporting and Conformance</td></tr>
+<tr><td>DNS</td><td>Domain Name System</td></tr>
+<tr><td>EDR</td><td>Endpoint detection and response</td></tr>
+<tr><td>HTTPS</td><td>Hypertext Transfer Protocol Secure</td></tr>
+<tr><td>MDM</td><td>Mobile device management</td></tr>
+<tr><td>NAC</td><td>Network access control</td></tr>
+<tr><td>SPF</td><td>Sender Policy Framework</td></tr>
+<tr><td>XDR</td><td>Extended detection and response</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 4: Security Operations, topic 18</p>
+<h1>Endpoint, application and email security: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>A laptop shows odd behaviour, but antivirus reports nothing. Which tool helps and what can it do?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>EDR. It shows the chain of processes and can isolate the laptop from the network while you investigate.</p></details></li>
+<li><p>A mail passes SPF, but the visible From address is another domain. Which control notices this?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>DMARC, because it requires the visible sender to align with SPF or DKIM.</p></details></li>
+<li><p>A script on a page reads a user's session cookie. Which attribute was missing, and what is the root flaw?</p>
+<details class="answer-box"><summary>Show a solution</summary><p><code>HttpOnly</code> was missing. The root flaw is cross-site scripting, fixed with output encoding.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 4: Security Operations, topic 18</p>
+<h1>Endpoint, application and email security: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Protect the device, the code and the mailbox, because most attacks begin at one of these.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p>SPF is the <b>guest list</b>, DKIM the <b>wax seal</b>, DMARC the <b>instructions to the doorman</b>.</p></div>
+<h2>Self-check</h2>
+<details class="qa"><summary>Which control checks device health before network access?</summary><div class="inside">NAC.</div></details>
+<details class="qa"><summary>Which cookie flag blocks JavaScript?</summary><div class="inside">HttpOnly.</div></details>
+<details class="qa"><summary>Which email record sets the policy?</summary><div class="inside">DMARC.</div></details>
+<details class="qa"><summary>Does code signing prove there are no flaws?</summary><div class="inside">No, only the publisher and integrity.</div></details>
+<details class="qa"><summary>EDR or XDR: which joins email and cloud data?</summary><div class="inside">XDR.</div></details>
+<details class="qa"><summary>Where must input validation always happen?</summary><div class="inside">On the server.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

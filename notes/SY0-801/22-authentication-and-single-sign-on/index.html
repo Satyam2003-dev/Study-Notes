@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>22. MFA, passkeys and single sign-on | CompTIA Security+ SY0-801</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 4: Security Operations, topic 22</p>
+<h1>MFA, passkeys and single sign-on</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Use two different kinds of proof, prefer ones that cannot be phished, and guard the identity provider that opens everything.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Say whether something is real MFA</li>
+<li>Explain why a passkey resists phishing</li>
+<li>Tell SAML, OAuth and OpenID Connect apart</li>
+</ul>
+<h2>Factors</h2>
+<div class="table-wrap"><table><thead><tr><th>Factor</th><th>Example</th></tr></thead>
+<tbody><tr><td>Something you know</td><td>Password, PIN</td></tr>
+<tr><td>Something you have</td><td>Phone, hardware key, smart card</td></tr>
+<tr><td>Something you are</td><td>Fingerprint, face</td></tr>
+<tr><td>Somewhere you are</td><td>Location, a supporting signal</td></tr></tbody></table></div>
+<p>A password and a PIN are both things you know, so together they are not MFA (Multifactor authentication).</p>
+<div class="table-wrap"><table><thead><tr><th>Method</th><th>Strength</th></tr></thead>
+<tbody><tr><td>SMS code</td><td>Weakest. SIM (Subscriber identity module) swap, interception, phishing</td></tr>
+<tr><td>Authenticator app code</td><td>Better, but a fake site can still ask for it</td></tr>
+<tr><td>Push with number matching</td><td>Better, resists tapping by habit</td></tr>
+<tr><td>Hardware key or passkey (FIDO2)</td><td>Strongest. Bound to the real site</td></tr></tbody></table></div>
+<h2>Passkeys</h2>
+<p>The device creates a key pair for each site. The private key stays protected and the site keeps only the public one. At login the device signs a challenge, after your fingerprint or PIN. On a fake domain there is no matching key, so nothing can be given away. A breach of the website leaks only public keys.</p>
+<p>Backup codes replace a lost factor. Keep them offline, and use each once.</p>
+<h2>Passwords today</h2>
+<p>Current NIST (National Institute of Standards and Technology) guidance favours length over odd characters: at least 15 characters when the password is the only factor. Check new passwords against leaked lists, allow pasting so password managers work, and change them after signs of compromise instead of every 60 days. Forced changes lead to <code>Spring1</code>, <code>Spring2</code>.</p>
+<p>Biometric systems balance two errors. <b>False acceptance</b> lets a stranger in. <b>False rejection</b> keeps the right person out. The point where the rates are equal is the crossover error rate, and lower is better.</p>
+<h2>Single sign-on and federation</h2>
+<p><b>SSO</b> means one login for many applications. <b>Federation</b> extends it to another organization, without sharing passwords. The risk is concentrated: one stolen login or a broken identity provider affects all.</p>
+<div class="table-wrap"><table><thead><tr><th>Technology</th><th>Purpose</th><th>Clue</th></tr></thead>
+<tbody><tr><td>LDAP (Lightweight Directory Access Protocol)</td><td>Looks up a company directory</td><td>Port 389, or 636 for LDAPS (Lightweight Directory Access Protocol Secure)</td></tr>
+<tr><td>Kerberos</td><td>Tickets inside a Windows domain</td><td>Port 88, needs correct time</td></tr>
+<tr><td>SAML (Security Assertion Markup Language)</td><td>Signed XML statements for web SSO</td><td>Enterprise apps</td></tr>
+<tr><td>OAuth (Open Authorization) 2.0</td><td>Gives an app limited access for you</td><td>Authorization, scopes</td></tr>
+<tr><td>OpenID Connect</td><td>Adds login on top of OAuth</td><td>"Sign in with...", ID token</td></tr></tbody></table></div>
+<div class="callout trap"><strong>Common mistake</strong><p>OAuth is about permission, not identity. OpenID Connect adds the identity.</p></div>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>FIDO2</td><td>Fast Identity Online 2</td></tr>
+<tr><td>LDAP</td><td>Lightweight Directory Access Protocol</td></tr>
+<tr><td>LDAPS</td><td>Lightweight Directory Access Protocol Secure</td></tr>
+<tr><td>MFA</td><td>Multifactor authentication</td></tr>
+<tr><td>NIST</td><td>National Institute of Standards and Technology</td></tr>
+<tr><td>OAuth</td><td>Open Authorization</td></tr>
+<tr><td>PIN</td><td>Personal identification number</td></tr>
+<tr><td>SAML</td><td>Security Assertion Markup Language</td></tr>
+<tr><td>SIM</td><td>Subscriber identity module</td></tr>
+<tr><td>SMS</td><td>Short Message Service</td></tr>
+<tr><td>SSO</td><td>Single sign-on</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 4: Security Operations, topic 22</p>
+<h1>MFA, passkeys and single sign-on: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>A bank asks for a password and then the name of your first school. Is it MFA?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>No. Both are things you know.</p></details></li>
+<li><p>Users keep approving push prompts they did not start. Name the attack and two fixes.</p>
+<details class="answer-box"><summary>Show a solution</summary><p>MFA fatigue. Turn on number matching or move to passkeys, limit prompts and teach people to report them.</p></details></li>
+<li><p>A photo printing site wants to read one album from your cloud storage. Which technology, and what limits it?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>OAuth 2.0. The scope limits it to reading that data, and you can revoke the token.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 4: Security Operations, topic 22</p>
+<h1>MFA, passkeys and single sign-on: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Use two different kinds of proof, prefer ones that cannot be phished, and guard the identity provider that opens everything.</p></div>
+<div class="callout trap"><strong>Common mistake</strong><p>OAuth is about permission, not identity. OpenID Connect adds the identity.</p></div>
+<h2>Self-check</h2>
+<details class="qa"><summary>Which MFA method is weakest?</summary><div class="inside">SMS codes.</div></details>
+<details class="qa"><summary>What does a website store for a passkey?</summary><div class="inside">The public key.</div></details>
+<details class="qa"><summary>OAuth or OpenID Connect for login?</summary><div class="inside">OpenID Connect.</div></details>
+<details class="qa"><summary>Port for LDAPS?</summary><div class="inside">636.</div></details>
+<details class="qa"><summary>When should a password be changed?</summary><div class="inside">When there is a sign that it is compromised.</div></details>
+<details class="qa"><summary>Main risk of SSO?</summary><div class="inside">One compromised login opens many applications.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

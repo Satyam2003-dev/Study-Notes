@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>27. Risk management | CompTIA Security+ SY0-801</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 5: Security Program Management and Oversight, topic 27</p>
+<h1>Risk management</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Find the risks, estimate them, give each an owner, and choose a response the business can defend.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Calculate SLE and ALE</li>
+<li>Choose one of four treatments</li>
+<li>Explain appetite and residual risk</li>
+</ul>
+<h2>The process</h2>
+<div class="flow"><span>Identify assets</span><span>Find threats and weaknesses</span><span>Estimate likelihood and impact</span><span>Choose treatment</span><span>Record</span><span>Review</span></div>
+<p>A risk can be operational, financial, strategic, reputational or about compliance. The <b>risk owner</b> is usually a business manager with the authority to decide. The security team advises.</p>
+<p><b>Qualitative</b> analysis uses words or colours. It is quick and useful when data is missing. <b>Quantitative</b> analysis uses money. It helps to justify a budget.</p>
+<h2>The numbers</h2>
+<div class="table-wrap"><table><thead><tr><th>Term</th><th>Meaning</th><th>Formula</th></tr></thead>
+<tbody><tr><td>AV</td><td>Value of the asset</td><td></td></tr>
+<tr><td>EF</td><td>Share lost in one event</td><td>Percent</td></tr>
+<tr><td>SLE (Single loss expectancy)</td><td>Cost of one event</td><td>AV × EF</td></tr>
+<tr><td>ARO (Annualized rate of occurrence)</td><td>Events expected per year</td><td>Count ÷ years</td></tr>
+<tr><td>ALE (Annualized loss expectancy)</td><td>Expected yearly cost</td><td>SLE × ARO</td></tr></tbody></table></div>
+<p>Example: a server room is worth 50 lakh rupees. A flood would destroy 40%. One is expected every 10 years.</p>
+<p>SLE = 50 × 0.4 = 20 lakh. ARO = 1 ÷ 10 = 0.1. ALE = 20 × 0.1 = 2 lakh a year.</p>
+<p>A drainage system for 80,000 a year would cut the ALE to 40,000. The saving is 1.6 lakh, so it is worth about 80,000 a year net. These are estimates, not truth.</p>
+<h2>Four treatments</h2>
+<div class="table-wrap"><table><thead><tr><th>Treatment</th><th>Meaning</th></tr></thead>
+<tbody><tr><td>Mitigate</td><td>Lower the likelihood or impact</td></tr>
+<tr><td>Transfer</td><td>Share the cost, through insurance or a contract</td></tr>
+<tr><td>Avoid</td><td>Stop the activity</td></tr>
+<tr><td>Accept</td><td>Live with it, knowingly and in writing</td></tr></tbody></table></div>
+<p>Insurance pays money. It does not bring back trust, and you remain accountable.</p>
+<p><b>Inherent</b> risk exists before controls and <b>residual</b> risk remains after them. <b>Appetite</b> is how much risk leaders want to take, and <b>tolerance</b> is how far from it they will allow. A law may force a control even when the numbers say it is not worth it.</p>
+<p>The <b>risk register</b> lists each risk with its owner, score, treatment and date. A <b>business impact analysis</b> finds the most important functions and sets their RTO (Recovery time objective) and RPO (Recovery point objective).</p>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>ALE</td><td>Annualized loss expectancy</td></tr>
+<tr><td>ARO</td><td>Annualized rate of occurrence</td></tr>
+<tr><td>AV</td><td>Asset value</td></tr>
+<tr><td>EF</td><td>Exposure factor</td></tr>
+<tr><td>RPO</td><td>Recovery point objective</td></tr>
+<tr><td>RTO</td><td>Recovery time objective</td></tr>
+<tr><td>SLE</td><td>Single loss expectancy</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 5: Security Program Management and Oversight, topic 27</p>
+<h1>Risk management: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>100 laptops at 60,000 rupees each. Theft means total loss, and 5 are stolen a year. Find SLE, ARO and ALE.</p>
+<details class="answer-box"><summary>Show a solution</summary><p>SLE = 60,000 × 100% = 60,000. ARO = 5. ALE = 3,00,000 rupees.</p></details></li>
+<li><p>A control costs 4 lakh a year and lowers the ALE from 6 lakh to 3 lakh. Buy it?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>Not on numbers alone. It saves 3 lakh and costs 4. A law or danger to people could still justify it.</p></details></li>
+<li><p>A small shop stops storing card numbers and uses a payment provider. Which treatment is this?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>Avoidance of storing the data, with part of the remaining risk transferred to the provider.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 5: Security Program Management and Oversight, topic 27</p>
+<h1>Risk management: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Find the risks, estimate them, give each an owner, and choose a response the business can defend.</p></div>
+
+<h2>Self-check</h2>
+<details class="qa"><summary>Formula for ALE?</summary><div class="inside">SLE × ARO.</div></details>
+<details class="qa"><summary>One event every four years: what is the ARO?</summary><div class="inside">0.25.</div></details>
+<details class="qa"><summary>Buying cyber insurance is which treatment?</summary><div class="inside">Transfer.</div></details>
+<details class="qa"><summary>Risk left after controls?</summary><div class="inside">Residual risk.</div></details>
+<details class="qa"><summary>High, medium and low ratings are which analysis?</summary><div class="inside">Qualitative.</div></details>
+<details class="qa"><summary>Where are risks and owners recorded?</summary><div class="inside">In the risk register.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

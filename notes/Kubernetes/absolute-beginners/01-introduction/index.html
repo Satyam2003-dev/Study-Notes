@@ -12,7 +12,42 @@
 </head>
 <body>
 <main>
-<section class="page" id="ch-0" data-title="Study notes">
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Chapter 1: Start here</p>
+<h1>Introduction</h1>
+</header>
+<h2>After this topic you can</h2>
+<ul>
+<li>Explain in your own words what Kubernetes does and what it leaves to you</li>
+<li>Say how desired state differs from a list of commands</li>
+<li>Decide whether a project needs Kubernetes at all</li>
+</ul>
+<h2>The one idea to keep</h2>
+<p>You tell Kubernetes the result you want, such as "three copies of this app". It compares that with what is really running and fixes the difference, again and again. The first is the <b>desired state</b>, the second is the <b>actual state</b>, and the endless comparing is called <b>reconciliation</b>. Every later chapter is this idea applied to something new.</p>
+<h2>A small story</h2>
+<p>You run a shop website on one server. At night the server stops, and the shop is closed until you wake up. With Kubernetes you asked for three copies on several machines. One machine stops, so only two copies run. Kubernetes sees two where you asked for three and starts another. Customers may notice nothing, and you read about it in the morning.</p>
+<h2>What it does and doesn't do</h2>
+<div class="table-wrap"><table><thead><tr><th>Kubernetes does</th><th>You still do</th></tr></thead>
+<tbody><tr><td>Starts containers and restarts them</td><td>Write the app and build its image</td></tr>
+<tr><td>Replaces copies that were lost</td><td>Make the app able to run as several copies</td></tr>
+<tr><td>Gives a stable name to a group of copies</td><td>Decide who may reach it</td></tr>
+<tr><td>Rolls out a new version step by step</td><td>Test that version</td></tr>
+<tr><td>Runs storage and settings beside the app</td><td>Back up your data</td></tr></tbody></table></div>
+<h2>Do you need it?</h2>
+<p>For one small website, a single server or a simple hosting service is easier. Kubernetes starts to pay off when you have many services, several machines, frequent releases, or a need to keep running when hardware fails. Learning it on a laptop costs nothing, so learn first and decide later.</p>
+<h2>Two ways to ask</h2>
+<p><code>kubectl run web --image=nginx</code> is quick, but nothing records what you did. <code>kubectl apply -f web.yaml</code> uses a file that you can keep in Git, review and use again. Use commands to look around and to try things. Use files for anything you want to keep.</p>
+<h2>Practice</h2>
+<ol class="numbered tasks">
+<li><p>You asked for three copies and delete one by hand. What happens, and how do you really get two?</p>
+<details class="answer-box"><summary>Show the answer</summary><p>A new copy starts, because three is still the desired state. Change the number to two in the file and apply it.</p></details></li>
+<li><p>A friend has one static website and asks if they should use Kubernetes. What do you say?</p>
+<details class="answer-box"><summary>Show the answer</summary><p>Not for that. Static hosting is cheaper and needs almost no care. Kubernetes is useful to learn, but it would be extra work here.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="ch-0" data-title="Lesson and labs">
 <header class="page-head">
 <p class="where">Chapter 1: Start here</p>
 <h1>Kubernetes, made understandable.</h1>

@@ -12,7 +12,48 @@
 </head>
 <body>
 <main>
-<section class="page" id="l5" data-title="Study notes">
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Module 3: Design Resilient Architectures (26% of the exam)</p>
+<h1>Automated Recovery &amp; Testing</h1>
+</header>
+<h2>After this topic you can</h2>
+<ul>
+<li>Turn an RTO and RPO into a recovery design</li>
+<li>Tell high availability, backup and disaster recovery apart</li>
+<li>Choose what to monitor so that recovery can start by itself</li>
+</ul>
+<h2>Three different protections</h2>
+<p>They are easy to mix up, and questions rely on that.</p>
+<div class="table-wrap"><table><thead><tr><th>Protection</th><th>Protects from</th><th>Doesn't protect from</th></tr></thead>
+<tbody><tr><td>High availability, such as Multi-AZ</td><td>A failed server or zone</td><td>Someone deleting a table</td></tr>
+<tr><td>Backup</td><td>Deletion, corruption, bad releases</td><td>Downtime while you restore</td></tr>
+<tr><td>Disaster recovery in another Region</td><td>Losing a Region</td><td>Mistakes that are replicated there too</td></tr></tbody></table></div>
+<p>Replication copies mistakes within seconds. Only a point-in-time backup lets you go back to before the mistake.</p>
+<h2>Start from the two numbers</h2>
+<p><b>RPO</b> looks backwards: how much recent data may be lost? It decides how often you copy data. <b>RTO</b> looks forwards: how long may the service be down? It decides how much is already running.</p>
+<div class="table-wrap"><table><thead><tr><th>Allowed loss and downtime</th><th>Pattern</th><th>What runs before the disaster</th></tr></thead>
+<tbody><tr><td>Hours and up to a day</td><td>Backup and restore</td><td>Nothing</td></tr>
+<tr><td>Minutes and hours</td><td>Pilot light</td><td>Only the data layer</td></tr>
+<tr><td>Seconds and minutes</td><td>Warm standby</td><td>A small copy of everything</td></tr>
+<tr><td>Almost none</td><td>Active-active</td><td>Everything at full size</td></tr></tbody></table></div>
+<p>Pick the cheapest row that meets both numbers. If the question allows four hours, active-active is wrong because it costs too much.</p>
+<h2>Example</h2>
+<p>An online shop makes backups at midnight. The database is lost at 6 pm. Eighteen hours of orders are gone, so its real RPO is up to 24 hours, whatever the document says. Turning on RDS automated backups allows a restore to within about the last five minutes. That fixes the RPO. The restore still takes time, so the RTO is unchanged until there is a standby.</p>
+<h2>Recovery that starts by itself</h2>
+<p>Measure what the customer feels: failed checkouts, response time, orders per minute. CPU tells you about a machine, not about the business. Then connect the measure to an action: metric, alarm, action. The action can be Auto Scaling, a Route 53 failover, a Lambda function or a message to a person. Memory and disk space aren't in the default EC2 metrics, so install the CloudWatch agent if the alarm needs them.</p>
+<p>A plan nobody has tried is a guess. Restore a backup into a temporary environment every few months, time it, and compare the time with your RTO.</p>
+<p><b>Service change:</b> AWS <a href="https://docs.aws.amazon.com/snowball/latest/developer-guide/snowball-edge-availability-change.html" target="_blank" rel="noopener">no longer offers Snow devices to new customers</a>. It suggests DataSync over the network, or Data Transfer Terminal for physical transfer. Older practice questions may still expect Snowball.</p>
+<h2>Practice</h2>
+<ol class="numbered tasks">
+<li><p>The business accepts 15 minutes of downtime and 1 minute of lost data after a Region failure. Which pattern do you suggest?</p>
+<details class="answer-box"><summary>Show the answer</summary><p>Warm standby. A pilot light usually needs longer to start and scale the application. Active-active would work but costs more than they need.</p></details></li>
+<li><p>A developer drops a production table in an RDS Multi-AZ database. Does the standby help?</p>
+<details class="answer-box"><summary>Show the answer</summary><p>No. The drop is replicated at once. Restore to a point in time just before the mistake.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="l5" data-title="Full lesson">
 <header class="page-head">
 <p class="where">Module 3: Design Resilient Architectures (26% of the exam)</p>
 <h1>Lesson 5: Automated Recovery &amp; Testing</h1>

@@ -12,7 +12,58 @@
 </head>
 <body>
 <main>
-<section class="page" id="ch-3" data-title="Study notes">
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Chapter 4: Configuration files</p>
+<h1>YAML Introduction</h1>
+</header>
+<h2>After this topic you can</h2>
+<ul>
+<li>Read any manifest from top to bottom</li>
+<li>Find the mistake when a file is rejected</li>
+<li>Use kubectl to look up a field instead of guessing</li>
+</ul>
+<h2>Only three shapes</h2>
+<p>YAML looks strict, but it has three shapes: a value, a list and a group.</p>
+<figure class="code"><pre><code>replicas: 3            <span class="cm"># a value</span>
+ports:                 <span class="cm"># a list, each item starts with a dash</span>
+  - 80
+  - 443
+labels:                <span class="cm"># a group of named values</span>
+  app: web
+  tier: front</code></pre></figure>
+<p>Everything else is these shapes inside each other. Indentation says what belongs to what. Read a file by asking for every line: which line above am I inside?</p>
+<h2>How to read a manifest</h2>
+<ol>
+<li><code>kind</code> tells you what it is.</li>
+<li><code>metadata.name</code> tells you what it is called.</li>
+<li><code>spec</code> tells you what is wanted.</li>
+<li>For a Deployment, <code>spec.template</code> is a complete Pod description inside it.</li>
+</ol>
+<p>The most common confusion is the two <code>spec</code> parts of a Deployment. The outer one is about the group: how many, which Pods. The inner one, under <code>template</code>, is about each Pod: which image, which port.</p>
+<h2>Values that surprise people</h2>
+<div class="table-wrap"><table><thead><tr><th>You write</th><th>YAML may read</th><th>Write instead</th></tr></thead>
+<tbody><tr><td><code>version: 1.20</code></td><td>The number 1.2</td><td><code>version: "1.20"</code></td></tr>
+<tr><td><code>enabled: yes</code></td><td>True, in some readers</td><td><code>enabled: "yes"</code> if you mean the word</td></tr>
+<tr><td><code>value: 8080</code> in an env entry</td><td>A number, which is refused</td><td><code>value: "8080"</code></td></tr></tbody></table></div>
+<p>Environment variables in a manifest must be text, so numbers need quotes there.</p>
+<h2>Let the tools help</h2>
+<figure class="code"><pre><code>kubectl create deployment web --image=nginx:1.27 --dry-run=client -o yaml
+kubectl apply --dry-run=server -f web.yaml
+kubectl explain deployment.spec.replicas
+kubectl diff -f web.yaml</code></pre></figure>
+<p>The first writes a correct file for you to start from. The second lets the cluster check a file without changing anything. <code>explain</code> describes a field, and <code>diff</code> shows what an apply would change.</p>
+<p>Several objects can share a file. Put a line with <code>---</code> between them.</p>
+<h2>Practice</h2>
+<ol class="numbered tasks">
+<li><p>The error says <code>mapping values are not allowed in this context</code>. What do you check?</p>
+<details class="answer-box"><summary>Show the answer</summary><p>The line it names and the one above. Usually a colon has no space after it, a value that contains a colon needs quotes, or the indentation is wrong.</p></details></li>
+<li><p>Where do you write the image of a Deployment?</p>
+<details class="answer-box"><summary>Show the answer</summary><p>In <code>spec.template.spec.containers</code>, because the image belongs to each Pod and not to the group.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="ch-3" data-title="Lesson and labs">
 <header class="page-head">
 <p class="where">Chapter 4: Configuration files</p>
 <h1>YAML introduction</h1>

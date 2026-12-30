@@ -12,7 +12,60 @@
 </head>
 <body>
 <main>
-<section class="page" id="l3" data-title="Study notes">
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Module 2: Design Secure Architectures (30% of the exam)</p>
+<h1>Permissions &amp; Best Practices</h1>
+</header>
+<h2>After this topic you can</h2>
+<ul>
+<li>Work out whether a request is allowed when several policies apply</li>
+<li>Give access across accounts without sharing keys</li>
+<li>Match a security need to the right detection service</li>
+</ul>
+<h2>Users, roles and policies in plain words</h2>
+<p>A <b>user</b> is a fixed identity with long-term credentials. A <b>role</b> is a set of permissions that someone or something puts on for a short time and gets temporary credentials for. A <b>policy</b> is the list of what is allowed. Choose roles wherever you can: for EC2, for Lambda, for people signing in from a company directory, and for another AWS account. Temporary credentials expire, so a leaked one stops working.</p>
+<p>AWS SSO is now called <b>IAM Identity Center</b>. Exam questions use the new name.</p>
+<h2>Reading a permission question</h2>
+<p>Start from "no". Then apply three rules in order:</p>
+<ol>
+<li>An explicit deny anywhere ends it. The answer is no.</li>
+<li>Limits can only take away. Service control policies, permission boundaries and session policies never give a permission.</li>
+<li>Something must say yes: an identity policy, or a resource policy such as a bucket policy.</li>
+</ol>
+<p>For access <b>between two accounts</b>, both sides must say yes. The owner's resource policy allows the other account, and that account's own policy allows its user. Assuming a role in the owner's account is the other way.</p>
+<p>A small policy to read aloud:</p>
+<figure class="code"><pre><code>{
+  "Effect": "Allow",
+  "Action": "s3:GetObject",
+  "Resource": "arn:aws:s3:::reports/2026/*",
+  "Condition": { "Bool": { "aws:SecureTransport": "true" } }
+}</code></pre></figure>
+<p>It allows reading objects under <code>2026/</code> in the bucket <code>reports</code>, and only over HTTPS. It doesn't allow listing the bucket, because that is a different action on a different resource.</p>
+<h2>Which service answers which question</h2>
+<div class="table-wrap"><table><thead><tr><th>Question</th><th>Service</th></tr></thead>
+<tbody><tr><td>Who called this API, and when?</td><td>CloudTrail</td></tr>
+<tr><td>Is anything behaving suspiciously?</td><td>GuardDuty</td></tr>
+<tr><td>Does this resource follow our rules, and how has it changed?</td><td>AWS Config</td></tr>
+<tr><td>Does this server or image have known vulnerabilities?</td><td>Amazon Inspector</td></tr>
+<tr><td>Where can I see all findings together?</td><td>Security Hub</td></tr>
+<tr><td>How did this incident unfold?</td><td>Amazon Detective</td></tr></tbody></table></div>
+<p>Detecting isn't fixing. Findings go to EventBridge, which can start a Lambda function or a Systems Manager runbook.</p>
+<h2>Layers in the network</h2>
+<p>A security group belongs to a network interface and is stateful: if a request may come in, its reply may go out. A network ACL belongs to a subnet and is stateless, so it needs rules in both directions. Security groups have only allow rules. To block one bad address you need a network ACL or AWS WAF.</p>
+<p>To keep traffic to AWS services off the internet, use a gateway endpoint for S3 and DynamoDB, and interface endpoints for most others.</p>
+<h2>Practice</h2>
+<ol class="numbered tasks">
+<li><p>A user has an identity policy that allows <code>s3:*</code>. The account's service control policy allows only EC2 actions. Can they read from S3?</p>
+<details class="answer-box"><summary>Show the answer</summary><p>No. The SCP is a ceiling for the account. S3 isn't inside it, so the user's own permission has no effect.</p></details></li>
+<li><p>An app on EC2 must read a DynamoDB table. A colleague suggests saving an access key in a config file. What do you do?</p>
+<details class="answer-box"><summary>Show the answer</summary><p>Attach an IAM role to the instance with permission for that one table. The SDK gets temporary credentials by itself, and there is no key to leak or rotate.</p></details></li>
+<li><p>How do you block one IP address that is attacking a website behind an Application Load Balancer?</p>
+<details class="answer-box"><summary>Show the answer</summary><p>Use an AWS WAF rule on the load balancer, or a deny rule in the subnet's network ACL. A security group can't deny.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="l3" data-title="Full lesson">
 <header class="page-head">
 <p class="where">Module 2: Design Secure Architectures (30% of the exam)</p>
 <h1>Lesson 3: Permissions &amp; Best Practices</h1>

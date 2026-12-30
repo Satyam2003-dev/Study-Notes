@@ -12,7 +12,62 @@
 </head>
 <body>
 <main>
-<section class="page" id="l8" data-title="Study notes">
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Module 4: Design High-Performing Architectures (24% of the exam)</p>
+<h1>Experimentation &amp; Mechanical Sympathy</h1>
+</header>
+<h2>After this topic you can</h2>
+<ul>
+<li>Choose storage by access pattern, not by name</li>
+<li>Choose a database with a few questions</li>
+<li>Plan a fair performance test</li>
+</ul>
+<h2>Know how the tool likes to work</h2>
+<p>Mechanical sympathy means using a service in the way it was built to be used. DynamoDB is fast when you ask for one item by its key, and slow and costly when you scan the whole table. S3 is excellent for whole objects and poor as a disk for a busy database. If a design fights its tool, change the tool.</p>
+<h2>Storage in one table</h2>
+<div class="table-wrap"><table><thead><tr><th>Need</th><th>Storage</th></tr></thead>
+<tbody><tr><td>A disk for one server, general use</td><td>EBS gp3</td></tr>
+<tr><td>A database with very high, steady IOPS</td><td>EBS io2</td></tr>
+<tr><td>Large sequential reads at low cost</td><td>EBS st1</td></tr>
+<tr><td>The fastest temporary space, data may be lost</td><td>Instance store</td></tr>
+<tr><td>Files shared by many Linux servers</td><td>EFS</td></tr>
+<tr><td>Windows file shares</td><td>FSx for Windows File Server</td></tr>
+<tr><td>High-performance computing</td><td>FSx for Lustre</td></tr>
+<tr><td>Any amount of objects over HTTP</td><td>S3</td></tr></tbody></table></div>
+<p>IOPS counts small operations per second and matters for databases. Throughput counts megabytes per second and matters for large files. The question usually gives you one of the two.</p>
+<h2>Choosing a database</h2>
+<ol>
+<li>Is it for reports over huge history? Redshift.</li>
+<li>Are there relations and transactions? Aurora or RDS.</li>
+<li>Is it simple access by key at any scale? DynamoDB.</li>
+<li>Is the same thing read again and again? Put ElastiCache in front.</li>
+<li>Is it documents, a graph or time series? DocumentDB, Neptune or Timestream.</li>
+</ol>
+<p><b>Two updates to the decision tree in the lesson.</b> <a href="https://docs.aws.amazon.com/general/latest/gr/full_shutdown_services.html" target="_blank" rel="noopener">QLDB was shut down on 31 July 2025</a>, so don't choose it for a new design. Timestream for LiveAnalytics <a href="https://docs.aws.amazon.com/timestream/latest/developerguide/AmazonTimestreamForLiveAnalytics-availability-change.html" target="_blank" rel="noopener">closed to new customers in June 2025</a>, and AWS points new users to Timestream for InfluxDB.</p>
+<h2>A fair experiment</h2>
+<ol>
+<li>Write down one guess: "Graviton will handle the same load at lower cost."</li>
+<li>Change one thing only.</li>
+<li>Use a load like the real one, for long enough to pass the warm-up.</li>
+<li>Measure both speed and cost, such as cost per thousand requests.</li>
+<li>Delete everything. A CloudFormation stack makes that one step.</li>
+</ol>
+<p>Watch out for burst credits. A small volume or a T-type instance is fast at first and slows down when its credits run out, so a five-minute test can mislead you.</p>
+<h2>Placement</h2>
+<p>A <b>cluster</b> placement group puts servers close together for the lowest latency. <b>Spread</b> keeps a few important servers on separate hardware. <b>Partition</b> keeps groups apart, for systems such as Kafka or Hadoop.</p>
+<h2>Practice</h2>
+<ol class="numbered tasks">
+<li><p>A product page is read 5,000 times a second and changes once an hour. The database is struggling. What do you add?</p>
+<details class="answer-box"><summary>Show the answer</summary><p>A cache such as ElastiCache, or CloudFront if the whole page can be cached. Set the expiry to fit how often the data changes.</p></details></li>
+<li><p>Twenty Linux servers in three zones must read and write the same files. Which storage?</p>
+<details class="answer-box"><summary>Show the answer</summary><p>EFS. An EBS volume belongs to one zone and is normally attached to one server.</p></details></li>
+<li><p>A volume was fast in a short test and slow in production after an hour. What do you suspect?</p>
+<details class="answer-box"><summary>Show the answer</summary><p>Burst credits ran out. Look at the volume's credit balance, then use a type with steady performance, such as gp3 with the IOPS you need.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="l8" data-title="Full lesson">
 <header class="page-head">
 <p class="where">Module 4: Design High-Performing Architectures (24% of the exam)</p>
 <h1>Lesson 8: Experimentation &amp; Mechanical Sympathy</h1>

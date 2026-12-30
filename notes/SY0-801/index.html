@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width">
 <meta name="robots" content="noindex">
-<title>SY0-801</title>
+<title>CompTIA Security+ SY0-801</title>
 <link rel="stylesheet" href="../../shared/library.css">
 <link rel="stylesheet" href="style.css">
 <script src="../../shared/common.js"></script>
@@ -13,18 +13,264 @@
 <main>
 <section class="page" id="home" data-group="" data-title="Overview" data-kind="guide">
 <header class="page-head">
-<p class="where">Subject</p>
-<h1>SY0-801</h1>
-<p class="lead">No topics yet. This folder is ready for your notes.</p>
+<p class="where">SY0-801</p>
+<h1>CompTIA Security+ SY0-801</h1>
+<p class="lead">Study notes for the five exam domains, in simple words, with worked scenarios and questions to test yourself.</p>
+<div class="stats"><div><b>31</b><span>topics</span></div><div><b>93</b><span>practice scenarios</span></div><div><b>186</b><span>flashcards</span></div><div><b>5</b><span>domains</span></div></div>
+<div class="page-tools"><a class="btn primary" href="01-security-goals-and-strategies/index.html">Start studying</a><a class="btn" href="#flashcards">Flashcards</a><a class="btn" href="#sheet">Cheat sheet</a></div>
 </header>
-<h2>Add the first topic</h2>
-<ol class="numbered">
-<li>Copy <code>notes/_template/01-first-topic</code> into <code>notes/SY0-801</code> and rename the copy.</li>
-<li>Write your notes in its <code>index.html</code>.</li>
-<li>Add it under <code>lessons</code> in <code>notes/SY0-801/topic.js</code>.</li>
-</ol>
+<h2>Course map</h2>
 <div data-map></div>
+<h2>The exam</h2>
+<p>Up to 90 questions in 90 minutes: multiple choice and performance-based tasks. The pass mark is 750 on a scale of 100 to 900. The exam started on 17 November 2026. Check <a href="https://www.comptia.org/en-us/certifications/security/v8/">CompTIA's page</a> before you book, because details can change.</p>
+<div class="table-wrap"><table><thead><tr><th>Domain</th><th>Share of the exam</th><th>Topics here</th></tr></thead>
+<tbody><tr><td>Domain 1: General Security Concepts</td><td>16%</td><td>5</td></tr>
+<tr><td>Domain 2: Threats, Vulnerabilities, and Attacks</td><td>24%</td><td>7</td></tr>
+<tr><td>Domain 3: Security Architecture</td><td>19%</td><td>4</td></tr>
+<tr><td>Domain 4: Security Operations</td><td>27%</td><td>9</td></tr>
+<tr><td>Domain 5: Security Program Management and Oversight</td><td>14%</td><td>6</td></tr>
+</tbody></table></div>
+<p>Domains 2 and 4 make up just over half of the exam, so give them the most time.</p>
+<h2>How to study</h2>
+<ol class="numbered">
+<li><b>Understand.</b> Read the big idea and the notes.</li>
+<li><b>Decide.</b> Answer the practice scenarios before you open a solution.</li>
+<li><b>Recall.</b> Use the flashcards a day later, then a week later.</li>
+<li><b>Mark.</b> Mark a topic as revised only when you can explain it aloud.</li>
+</ol>
+<h2>In the exam</h2>
+<ul>
+<li>Performance-based tasks can take long. If one blocks you, flag it and come back.</li>
+<li>Look for words such as first, best and most likely. They decide between two good answers.</li>
+<li>Remove answers that are clearly wrong, then compare what is left.</li>
+<li>Answer from the facts in the question, not from your own workplace.</li>
+<li>CompTIA does not take points away for a wrong answer, so leave nothing empty.</li>
+</ul>
+<h2>Source</h2>
+<p class="muted">Independent notes organized by the CompTIA SY0-801 domains. Topic coverage was checked against the course “CompTIA Security+ (SY0-801) Complete Training Guide” by Alexander Oni (Packt, on O’Reilly). For the full explanations and demonstrations, watch the course.</p>
 </section>
+
+<section class="page" id="sheet" data-group="Revise" data-title="Cheat sheet" data-kind="guide">
+<header class="page-head">
+<h1>Cheat sheet</h1>
+<p class="lead">Ports, look-alike terms and formulas for the last day.</p>
+</header>
+<h2>Ports</h2>
+<div class="table-wrap"><table><thead><tr><th>Service</th><th>Port</th><th>Safer choice</th></tr></thead>
+<tbody><tr><td>FTP</td><td>21</td><td>SFTP on 22, FTPS on 990</td></tr>
+<tr><td>SSH</td><td>22</td><td></td></tr>
+<tr><td>Telnet</td><td>23</td><td>SSH</td></tr>
+<tr><td>SMTP between servers</td><td>25</td><td>STARTTLS</td></tr>
+<tr><td>Mail submission</td><td>587 or 465</td><td></td></tr>
+<tr><td>DNS</td><td>53</td><td>DNS over TLS on 853</td></tr>
+<tr><td>HTTP</td><td>80</td><td>HTTPS on 443</td></tr>
+<tr><td>Kerberos</td><td>88</td><td></td></tr>
+<tr><td>POP3</td><td>110</td><td>995</td></tr>
+<tr><td>NTP</td><td>123</td><td></td></tr>
+<tr><td>IMAP</td><td>143</td><td>993</td></tr>
+<tr><td>SNMP</td><td>161, traps on 162</td><td>Version 3</td></tr>
+<tr><td>LDAP</td><td>389</td><td>LDAPS on 636</td></tr>
+<tr><td>SMB</td><td>445</td><td>Never open to the internet</td></tr>
+<tr><td>Syslog</td><td>514</td><td>Over TLS on 6514</td></tr>
+<tr><td>RADIUS</td><td>1812 and 1813</td><td></td></tr>
+<tr><td>TACACS+</td><td>49</td><td></td></tr>
+<tr><td>RDP</td><td>3389</td><td>Behind a gateway with MFA</td></tr></tbody></table></div>
+<h2>Look-alike pairs</h2>
+<div class="table-wrap"><table><thead><tr><th>Pair</th><th>Difference</th></tr></thead>
+<tbody><tr><td>Authentication, authorization</td><td>Who you are, what you may do</td></tr>
+<tr><td>Deterrent, preventive</td><td>Discourages, stops</td></tr>
+<tr><td>Hashing, encryption</td><td>One way, two ways</td></tr>
+<tr><td>CVE, CVSS</td><td>Name, score</td></tr>
+<tr><td>Poisoning, evasion</td><td>Training data, live input</td></tr>
+<tr><td>Injection, jailbreaking</td><td>Attacks the app, attacks the safety rules</td></tr>
+<tr><td>Spraying, stuffing</td><td>Common password, leaked pair</td></tr>
+<tr><td>IDS, IPS</td><td>Alerts, blocks</td></tr>
+<tr><td>RTO, RPO</td><td>Downtime, data loss</td></tr>
+<tr><td>Owner, custodian</td><td>Accountable, hands-on</td></tr>
+<tr><td>Controller, processor</td><td>Decides, carries out</td></tr>
+<tr><td>Policy, standard</td><td>Intent, measurable rule</td></tr>
+<tr><td>BCP, DRP</td><td>Work continues, IT returns</td></tr>
+<tr><td>OAuth, OpenID Connect</td><td>Permission, login</td></tr>
+<tr><td>Audit, assessment</td><td>Formal check, advice</td></tr>
+<tr><td>Quarantine, isolation</td><td>Hold the item, cut off the system</td></tr></tbody></table></div>
+<h2>Formulas</h2>
+<div class="table-wrap"><table><thead><tr><th>Find</th><th>Formula</th></tr></thead>
+<tbody><tr><td>Single loss</td><td>SLE = asset value × exposure factor</td></tr>
+<tr><td>Yearly loss</td><td>ALE = SLE × ARO</td></tr>
+<tr><td>Value of a control</td><td>ALE before − ALE after − yearly cost</td></tr>
+<tr><td>MTTR</td><td>Total repair time ÷ repairs</td></tr>
+<tr><td>MTBF</td><td>Total running time ÷ failures</td></tr></tbody></table></div>
+<h2>First-step questions</h2>
+<ul>
+<li>Active attack: contain it.</li>
+<li>Evidence on a running computer: memory first.</li>
+<li>Employee leaves: disable the account and end sessions.</li>
+<li>Urgent change: use the emergency path, and keep a record.</li>
+<li>Strange payment request: call back on a known number.</li>
+<li>Flaw with no patch: isolate, monitor and document.</li>
+</ul>
+</section>
+
+<section class="page" id="names" data-group="Revise" data-title="Full names A to Z" data-kind="guide">
+<header class="page-head">
+<h1>Full names A to Z</h1>
+<p class="lead">Every short form used in these notes, written out.</p>
+</header>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>AAA</td><td>Authentication, authorization and accounting</td></tr>
+<tr><td>ABAC</td><td>Attribute-based access control</td></tr>
+<tr><td>AES</td><td>Advanced Encryption Standard</td></tr>
+<tr><td>AI</td><td>Artificial intelligence</td></tr>
+<tr><td>ALE</td><td>Annualized loss expectancy</td></tr>
+<tr><td>API</td><td>Application programming interface</td></tr>
+<tr><td>APT</td><td>Advanced persistent threat</td></tr>
+<tr><td>ARO</td><td>Annualized rate of occurrence</td></tr>
+<tr><td>ARP</td><td>Address Resolution Protocol</td></tr>
+<tr><td>ASLR</td><td>Address space layout randomization</td></tr>
+<tr><td>ATT&amp;CK</td><td>Adversarial Tactics, Techniques, and Common Knowledge</td></tr>
+<tr><td>AV</td><td>Asset value</td></tr>
+<tr><td>BCP</td><td>Business continuity plan</td></tr>
+<tr><td>BIMI</td><td>Brand Indicators for Message Identification</td></tr>
+<tr><td>BPA</td><td>Business partnership agreement</td></tr>
+<tr><td>BYOD</td><td>Bring your own device</td></tr>
+<tr><td>CA</td><td>Certificate authority</td></tr>
+<tr><td>CAB</td><td>Change advisory board</td></tr>
+<tr><td>CDN</td><td>Content delivery network</td></tr>
+<tr><td>CEO</td><td>Chief executive officer</td></tr>
+<tr><td>CIA</td><td>Confidentiality, integrity and availability</td></tr>
+<tr><td>CIS</td><td>Center for Internet Security</td></tr>
+<tr><td>CISA</td><td>Cybersecurity and Infrastructure Security Agency</td></tr>
+<tr><td>COPE</td><td>Corporate-owned, personally enabled</td></tr>
+<tr><td>COPPA</td><td>Children's Online Privacy Protection Act</td></tr>
+<tr><td>CRL</td><td>Certificate revocation list</td></tr>
+<tr><td>CSPM</td><td>Cloud security posture management</td></tr>
+<tr><td>CSR</td><td>Certificate signing request</td></tr>
+<tr><td>CSRF</td><td>Cross-site request forgery</td></tr>
+<tr><td>CVE</td><td>Common Vulnerabilities and Exposures</td></tr>
+<tr><td>CVSS</td><td>Common Vulnerability Scoring System</td></tr>
+<tr><td>DAC</td><td>Discretionary access control</td></tr>
+<tr><td>DDoS</td><td>Distributed denial of service</td></tr>
+<tr><td>DES</td><td>Data Encryption Standard</td></tr>
+<tr><td>DKIM</td><td>DomainKeys Identified Mail</td></tr>
+<tr><td>DLP</td><td>Data loss prevention</td></tr>
+<tr><td>DMARC</td><td>Domain-based Message Authentication, Reporting and Conformance</td></tr>
+<tr><td>DNS</td><td>Domain Name System</td></tr>
+<tr><td>DNSSEC</td><td>Domain Name System Security Extensions</td></tr>
+<tr><td>DRP</td><td>Disaster recovery plan</td></tr>
+<tr><td>ECC</td><td>Elliptic curve cryptography</td></tr>
+<tr><td>ECDHE</td><td>Elliptic Curve Diffie-Hellman Ephemeral</td></tr>
+<tr><td>EDR</td><td>Endpoint detection and response</td></tr>
+<tr><td>EF</td><td>Exposure factor</td></tr>
+<tr><td>EOI</td><td>Expression of interest</td></tr>
+<tr><td>FIDO2</td><td>Fast Identity Online 2</td></tr>
+<tr><td>FTP</td><td>File Transfer Protocol</td></tr>
+<tr><td>FTPS</td><td>File Transfer Protocol Secure</td></tr>
+<tr><td>GDPR</td><td>General Data Protection Regulation</td></tr>
+<tr><td>HIPAA</td><td>Health Insurance Portability and Accountability Act</td></tr>
+<tr><td>HR</td><td>Human resources</td></tr>
+<tr><td>HSM</td><td>Hardware security module</td></tr>
+<tr><td>HTTP</td><td>Hypertext Transfer Protocol</td></tr>
+<tr><td>HTTPS</td><td>Hypertext Transfer Protocol Secure</td></tr>
+<tr><td>IaaS</td><td>Infrastructure as a service</td></tr>
+<tr><td>IDS</td><td>Intrusion detection system</td></tr>
+<tr><td>IMAP</td><td>Internet Message Access Protocol</td></tr>
+<tr><td>IoT</td><td>Internet of Things</td></tr>
+<tr><td>IP</td><td>Internet Protocol</td></tr>
+<tr><td>IPAM</td><td>IP address management</td></tr>
+<tr><td>IPFIX</td><td>IP Flow Information Export</td></tr>
+<tr><td>IPS</td><td>Intrusion prevention system</td></tr>
+<tr><td>IPsec</td><td>Internet Protocol Security</td></tr>
+<tr><td>ISAC</td><td>Information Sharing and Analysis Center</td></tr>
+<tr><td>ISO</td><td>International Organization for Standardization</td></tr>
+<tr><td>LAN</td><td>Local area network</td></tr>
+<tr><td>LDAP</td><td>Lightweight Directory Access Protocol</td></tr>
+<tr><td>LDAPS</td><td>Lightweight Directory Access Protocol Secure</td></tr>
+<tr><td>MAC</td><td>Media Access Control address (networks), or mandatory access control (permissions)</td></tr>
+<tr><td>MD5</td><td>Message Digest 5</td></tr>
+<tr><td>MDM</td><td>Mobile device management</td></tr>
+<tr><td>MFA</td><td>Multifactor authentication</td></tr>
+<tr><td>MITRE</td><td>The name of a US non-profit organization, not a short form</td></tr>
+<tr><td>ML-DSA</td><td>Module-Lattice-Based Digital Signature Algorithm</td></tr>
+<tr><td>ML-KEM</td><td>Module-Lattice-Based Key-Encapsulation Mechanism</td></tr>
+<tr><td>MOA</td><td>Memorandum of agreement</td></tr>
+<tr><td>MOU</td><td>Memorandum of understanding</td></tr>
+<tr><td>MSA</td><td>Master service agreement</td></tr>
+<tr><td>MTBF</td><td>Mean time between failures</td></tr>
+<tr><td>MTTR</td><td>Mean time to repair</td></tr>
+<tr><td>NAC</td><td>Network access control</td></tr>
+<tr><td>NDA</td><td>Non-disclosure agreement</td></tr>
+<tr><td>NFC</td><td>Near-field communication</td></tr>
+<tr><td>NIST</td><td>National Institute of Standards and Technology</td></tr>
+<tr><td>NTP</td><td>Network Time Protocol</td></tr>
+<tr><td>OAuth</td><td>Open Authorization</td></tr>
+<tr><td>OCSP</td><td>Online Certificate Status Protocol</td></tr>
+<tr><td>OSINT</td><td>Open source intelligence</td></tr>
+<tr><td>OT</td><td>Operational technology</td></tr>
+<tr><td>PaaS</td><td>Platform as a service</td></tr>
+<tr><td>PBKDF2</td><td>Password-Based Key Derivation Function 2</td></tr>
+<tr><td>PCI DSS</td><td>Payment Card Industry Data Security Standard</td></tr>
+<tr><td>PIN</td><td>Personal identification number</td></tr>
+<tr><td>PKI</td><td>Public key infrastructure</td></tr>
+<tr><td>POP3</td><td>Post Office Protocol version 3</td></tr>
+<tr><td>QR</td><td>Quick response</td></tr>
+<tr><td>RADIUS</td><td>Remote Authentication Dial-In User Service</td></tr>
+<tr><td>RAID</td><td>Redundant array of independent disks</td></tr>
+<tr><td>RBAC</td><td>Role-based access control</td></tr>
+<tr><td>RDP</td><td>Remote Desktop Protocol</td></tr>
+<tr><td>RFC</td><td>Request for Comments</td></tr>
+<tr><td>RFI</td><td>Request for information</td></tr>
+<tr><td>RFID</td><td>Radio-frequency identification</td></tr>
+<tr><td>RFP</td><td>Request for proposal</td></tr>
+<tr><td>RFQ</td><td>Request for quotation</td></tr>
+<tr><td>RPO</td><td>Recovery point objective</td></tr>
+<tr><td>RSA</td><td>Rivest-Shamir-Adleman</td></tr>
+<tr><td>RTO</td><td>Recovery time objective</td></tr>
+<tr><td>SaaS</td><td>Software as a service</td></tr>
+<tr><td>SAML</td><td>Security Assertion Markup Language</td></tr>
+<tr><td>SASE</td><td>Secure access service edge</td></tr>
+<tr><td>SCAP</td><td>Security Content Automation Protocol</td></tr>
+<tr><td>SCIM</td><td>System for Cross-domain Identity Management</td></tr>
+<tr><td>SELinux</td><td>Security-Enhanced Linux</td></tr>
+<tr><td>SFTP</td><td>SSH File Transfer Protocol</td></tr>
+<tr><td>SHA</td><td>Secure Hash Algorithm</td></tr>
+<tr><td>SIEM</td><td>Security information and event management</td></tr>
+<tr><td>SIM</td><td>Subscriber identity module</td></tr>
+<tr><td>SLA</td><td>Service-level agreement</td></tr>
+<tr><td>SLE</td><td>Single loss expectancy</td></tr>
+<tr><td>SLO</td><td>Service-level objective</td></tr>
+<tr><td>SMB</td><td>Server Message Block</td></tr>
+<tr><td>SMS</td><td>Short Message Service</td></tr>
+<tr><td>SMTP</td><td>Simple Mail Transfer Protocol</td></tr>
+<tr><td>SNMP</td><td>Simple Network Management Protocol</td></tr>
+<tr><td>SOAR</td><td>Security orchestration, automation and response</td></tr>
+<tr><td>SOC 2</td><td>System and Organization Controls 2</td></tr>
+<tr><td>SOP</td><td>Standard operating procedure</td></tr>
+<tr><td>SOW</td><td>Statement of work</td></tr>
+<tr><td>SPF</td><td>Sender Policy Framework</td></tr>
+<tr><td>SQL</td><td>Structured Query Language</td></tr>
+<tr><td>SSD</td><td>Solid-state drive</td></tr>
+<tr><td>SSE</td><td>Security service edge</td></tr>
+<tr><td>SSH</td><td>Secure Shell</td></tr>
+<tr><td>SSL</td><td>Secure Sockets Layer</td></tr>
+<tr><td>SSO</td><td>Single sign-on</td></tr>
+<tr><td>SSRF</td><td>Server-side request forgery</td></tr>
+<tr><td>TACACS+</td><td>Terminal Access Controller Access-Control System Plus</td></tr>
+<tr><td>TLS</td><td>Transport Layer Security</td></tr>
+<tr><td>TOCTOU</td><td>Time of check to time of use</td></tr>
+<tr><td>TPM</td><td>Trusted Platform Module</td></tr>
+<tr><td>UPS</td><td>Uninterruptible power supply</td></tr>
+<tr><td>USB</td><td>Universal Serial Bus</td></tr>
+<tr><td>UTM</td><td>Unified threat management</td></tr>
+<tr><td>VLAN</td><td>Virtual local area network</td></tr>
+<tr><td>VM</td><td>Virtual machine</td></tr>
+<tr><td>VNC</td><td>Virtual Network Computing</td></tr>
+<tr><td>VPN</td><td>Virtual private network</td></tr>
+<tr><td>WAF</td><td>Web application firewall</td></tr>
+<tr><td>WIPS</td><td>Wireless intrusion prevention system</td></tr>
+<tr><td>WPA3</td><td>Wi-Fi Protected Access 3</td></tr>
+<tr><td>XDR</td><td>Extended detection and response</td></tr></tbody></table></div>
+</section>
+
 </main>
 <script src="topic.js"></script>
 <script src="../../shared/study.js"></script>

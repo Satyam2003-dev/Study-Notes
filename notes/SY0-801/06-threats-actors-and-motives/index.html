@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>6. Threats, actors and motives | CompTIA Security+ SY0-801</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 2: Threats, Vulnerabilities, and Attacks, topic 6</p>
+<h1>Threats, actors and motives</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Risk appears when a threat can reach a weakness. Knowing who would attack you, and why, tells you what to protect first.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Separate threat, vulnerability and risk</li>
+<li>Identify an actor from clues</li>
+<li>Choose a useful intelligence source</li>
+</ul>
+<h2>The basic words</h2>
+<div class="table-wrap"><table><thead><tr><th>Word</th><th>Meaning</th><th>Example</th></tr></thead>
+<tbody><tr><td>Threat</td><td>Something that could cause harm</td><td>A ransomware group</td></tr>
+<tr><td>Vulnerability</td><td>A weakness it could use</td><td>An unpatched VPN (Virtual private network) server</td></tr>
+<tr><td>Likelihood</td><td>How probable it is</td><td>High, the flaw is being used this week</td></tr>
+<tr><td>Impact</td><td>How bad it would be</td><td>Two days without orders</td></tr></tbody></table></div>
+<p>Remove either the threat or the weakness and the risk nearly disappears. You usually control only the weakness.</p>
+<h2>Who attacks</h2>
+<div class="table-wrap"><table><thead><tr><th>Actor</th><th>Place</th><th>Resources and skill</th><th>Usual motive</th></tr></thead>
+<tbody><tr><td>Unskilled attacker</td><td>Outside</td><td>Low, uses ready-made tools</td><td>Curiosity, attention</td></tr>
+<tr><td>Hacktivist</td><td>Outside</td><td>Mixed</td><td>Political or social belief</td></tr>
+<tr><td>Organized crime</td><td>Outside</td><td>High</td><td>Money</td></tr>
+<tr><td>Nation-state</td><td>Outside</td><td>Very high, patient</td><td>Espionage, disruption, influence</td></tr>
+<tr><td>Insider</td><td>Inside</td><td>Already has access</td><td>Revenge, money, or a simple mistake</td></tr>
+<tr><td>Competitor</td><td>Outside</td><td>Medium</td><td>Trade secrets</td></tr></tbody></table></div>
+<p>An insider can be harmless in intent. Sending a file to the wrong address is still an insider threat.</p>
+<h2>Motives and their signs</h2>
+<ul>
+<li><b>Extortion</b>: "pay or we publish".</li>
+<li><b>Espionage</b>: quiet, long access, documents copied.</li>
+<li><b>Financial gain</b>: payment fraud, stolen cards, crypto mining.</li>
+<li><b>Revenge</b>: damage soon after a dismissal.</li>
+<li><b>Ideology</b>: a defaced site with a slogan.</li>
+<li><b>Disruption</b>: services stopped with no demand for money.</li>
+</ul>
+<p>Judge by the goal, not the technique. Every group can send phishing mail.</p>
+<h2>Threat intelligence</h2>
+<div class="table-wrap"><table><thead><tr><th>Source</th><th>Notes</th></tr></thead>
+<tbody><tr><td>OSINT (Open source intelligence)</td><td>Free public information. Check its quality</td></tr>
+<tr><td>Commercial feed</td><td>Paid, curated</td></tr>
+<tr><td>ISAC (Information Sharing and Analysis Center)</td><td>Sharing group for one industry, such as finance or health</td></tr>
+<tr><td>Dark web monitoring</td><td>Finds leaked credentials and sale offers</td></tr></tbody></table></div>
+<div class="flow"><span>Set requirements</span><span>Collect</span><span>Process</span><span>Analyze</span><span>Share</span><span>Get feedback</span></div>
+<p>Good intelligence is timely, accurate and relevant. A feed about factory controllers is noise for a design studio. Feeds go into the firewall, SIEM (Security information and event management) and email filter so they can act on known bad addresses and files.</p>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>ISAC</td><td>Information Sharing and Analysis Center</td></tr>
+<tr><td>OSINT</td><td>Open source intelligence</td></tr>
+<tr><td>SIEM</td><td>Security information and event management</td></tr>
+<tr><td>VPN</td><td>Virtual private network</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 2: Threats, Vulnerabilities, and Attacks, topic 6</p>
+<h1>Threats, actors and motives: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>An attacker stayed in a ministry's network for eleven months, copied reports and never asked for money. Who and why?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>Most likely a nation-state, for espionage. The clues are patience, stealth and the lack of a demand.</p></details></li>
+<li><p>An accountant uploads payroll to a personal cloud drive to finish work at home. Is this a threat actor?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>Yes, an unintentional insider. Training, data loss prevention and an approved way to work from home all help.</p></details></li>
+<li><p>You can fix one of two servers today. A has a serious flaw but no network link. B has a medium flaw, faces the internet and is being attacked elsewhere. Which first?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>B. Its likelihood is far higher, and the threat can actually reach it.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 2: Threats, Vulnerabilities, and Attacks, topic 6</p>
+<h1>Threats, actors and motives: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Risk appears when a threat can reach a weakness. Knowing who would attack you, and why, tells you what to protect first.</p></div>
+
+<h2>Self-check</h2>
+<details class="qa"><summary>What two things must exist for a risk?</summary><div class="inside">A threat and a vulnerability it can use.</div></details>
+<details class="qa"><summary>Which actor has the most resources?</summary><div class="inside">Nation-state.</div></details>
+<details class="qa"><summary>Protest message on a hacked site?</summary><div class="inside">Hacktivist.</div></details>
+<details class="qa"><summary>What is an ISAC?</summary><div class="inside">A group where one industry shares threat information.</div></details>
+<details class="qa"><summary>What does OSINT mean?</summary><div class="inside">Open source intelligence, taken from public sources.</div></details>
+<details class="qa"><summary>Which step improves the next intelligence cycle?</summary><div class="inside">Feedback.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

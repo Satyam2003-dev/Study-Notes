@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>5. Hashing, signatures and PKI | CompTIA Security+ SY0-801</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 1: General Security Concepts, topic 5</p>
+<h1>Hashing, signatures and PKI</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>A hash shows whether data changed. A signature also shows who approved it. A certificate shows whose public key you hold.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Explain salting</li>
+<li>Follow a certificate chain</li>
+<li>Choose between a TPM, an HSM and a key management system</li>
+</ul>
+<h2>Hashing</h2>
+<p>A hash turns any input into a short fixed-length value. You cannot run it backwards. Change one letter and the result is completely different. Use SHA-256 or SHA-3. MD5 and SHA-1 are broken, because attackers can create two inputs with the same hash.</p>
+<figure class="code"><figcaption><span>sha256</span></figcaption><pre><code>echo -n "pay 100" | sha256sum
+echo -n "pay 900" | sha256sum   # a completely different value</code></pre></figure>
+<h2>Storing passwords</h2>
+<p>Fast hashes are bad for passwords, because an attacker can try billions per second. Use a slow method: Argon2, bcrypt or PBKDF2. That slowness is <b>key stretching</b>. A <b>salt</b> is a random value added to each password before hashing. Two users with the same password then have different hashes, and precomputed rainbow tables become useless. A salt does not need to be secret.</p>
+<h2>Digital signatures</h2>
+<div class="flow"><span>Hash the document</span><span>Encrypt the hash with the signer's private key</span><span>Receiver checks with the public key</span></div>
+<p>A signature gives integrity, authentication and non-repudiation. It does not hide the content.</p>
+<h2>PKI</h2>
+<div class="table-wrap"><table><thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody><tr><td>CA (Certificate authority)</td><td>Issues and signs certificates</td></tr>
+<tr><td>Root of trust</td><td>The top certificate, already trusted by your device. Kept offline</td></tr>
+<tr><td>Intermediate CA</td><td>Signs daily certificates so the root stays safe</td></tr>
+<tr><td>CSR (Certificate signing request)</td><td>Your request to the CA. It holds the public key, never the private key</td></tr>
+<tr><td>CRL (Certificate revocation list)</td><td>A list of cancelled certificates, published from time to time</td></tr>
+<tr><td>OCSP (Online Certificate Status Protocol)</td><td>A live check of one certificate</td></tr>
+<tr><td>Key escrow</td><td>A copy of a key held safely for recovery</td></tr></tbody></table></div>
+<p>Choose the certificate by who must trust it:</p>
+<div class="table-wrap"><table><thead><tr><th>Certificate</th><th>Good for</th></tr></thead>
+<tbody><tr><td>Third-party</td><td>Public websites, trusted by all browsers</td></tr>
+<tr><td>Self-signed</td><td>Labs. Browsers warn, because nobody vouches for it</td></tr>
+<tr><td>Wildcard <code>*.shop.example</code></td><td>Many subdomains at one level. One stolen key affects them all</td></tr></tbody></table></div>
+<h2>Hiding data without encryption</h2>
+<ul>
+<li><b>Steganography</b> hides a message inside something else, such as a photo.</li>
+<li><b>Tokenization</b> swaps a value for a meaningless stand-in. The real value sits in a vault.</li>
+<li><b>Masking</b> shows only part, such as <code>**** 4417</code>.</li>
+</ul>
+<h2>Where keys live</h2>
+<div class="table-wrap"><table><thead><tr><th>Tool</th><th>Form</th><th>Job</th></tr></thead>
+<tbody><tr><td>TPM (Trusted Platform Module)</td><td>A chip in one computer</td><td>Protects that device's keys and checks its boot</td></tr>
+<tr><td>HSM (Hardware security module)</td><td>A dedicated appliance or card</td><td>Protects many high-value keys at high speed</td></tr>
+<tr><td>Key management system</td><td>Software or a service</td><td>Creates, rotates and retires keys</td></tr>
+<tr><td>Secure enclave</td><td>A protected area of a processor</td><td>Keeps keys and biometrics away from the main system</td></tr></tbody></table></div>
+<div class="callout trap"><strong>Common mistake</strong><p>Escrow is for recovering a key. CRL and OCSP are for cancelling trust in a certificate.</p></div>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>CA</td><td>Certificate authority</td></tr>
+<tr><td>CRL</td><td>Certificate revocation list</td></tr>
+<tr><td>CSR</td><td>Certificate signing request</td></tr>
+<tr><td>HSM</td><td>Hardware security module</td></tr>
+<tr><td>MD5</td><td>Message Digest 5</td></tr>
+<tr><td>OCSP</td><td>Online Certificate Status Protocol</td></tr>
+<tr><td>PBKDF2</td><td>Password-Based Key Derivation Function 2</td></tr>
+<tr><td>PKI</td><td>Public key infrastructure</td></tr>
+<tr><td>SHA</td><td>Secure Hash Algorithm</td></tr>
+<tr><td>TPM</td><td>Trusted Platform Module</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 1: General Security Concepts, topic 5</p>
+<h1>Hashing, signatures and PKI: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>Two employees chose <code>Summer2026</code>. The stored hashes are identical. What is missing?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>A unique salt for each password. The attacker who cracks one gets both.</p></details></li>
+<li><p>Your laptop with a web server's private key is stolen. What do you do about the certificate?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>Ask the CA to revoke it, create a new key pair, send a new CSR and install the new certificate.</p></details></li>
+<li><p>A colleague opens an internal page and the browser warns that the issuer is unknown. Give the likely cause and the proper fix.</p>
+<details class="answer-box"><summary>Show a solution</summary><p>A self-signed certificate, or an internal CA the device does not trust. Issue it from the company CA and install that CA's root on company devices.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 1: General Security Concepts, topic 5</p>
+<h1>Hashing, signatures and PKI: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>A hash shows whether data changed. A signature also shows who approved it. A certificate shows whose public key you hold.</p></div>
+<div class="callout trap"><strong>Common mistake</strong><p>Escrow is for recovering a key. CRL and OCSP are for cancelling trust in a certificate.</p></div>
+<h2>Self-check</h2>
+<details class="qa"><summary>Which key creates a digital signature?</summary><div class="inside">The signer's private key.</div></details>
+<details class="qa"><summary>What does a salt defeat?</summary><div class="inside">Rainbow tables and identical hashes for identical passwords.</div></details>
+<details class="qa"><summary>CRL or OCSP: which answers about one certificate live?</summary><div class="inside">OCSP.</div></details>
+<details class="qa"><summary>What is inside a CSR?</summary><div class="inside">The public key and identity details, never the private key.</div></details>
+<details class="qa"><summary>TPM or HSM for one laptop?</summary><div class="inside">TPM.</div></details>
+<details class="qa"><summary>Message hidden inside a picture?</summary><div class="inside">Steganography.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

@@ -12,7 +12,46 @@
 </head>
 <body>
 <main>
-<section class="page" id="l7" data-title="Study notes">
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Module 4: Design High-Performing Architectures (24% of the exam)</p>
+<h1>Global &amp; Serverless Architectures</h1>
+</header>
+<h2>After this topic you can</h2>
+<ul>
+<li>Choose between CloudFront, Global Accelerator and Route 53 routing</li>
+<li>Know when serverless fits and when it doesn't</li>
+<li>Pick a multi-Region database by its write pattern</li>
+</ul>
+<h2>Bringing an app closer to users</h2>
+<div class="table-wrap"><table><thead><tr><th>Service</th><th>What it does</th><th>Choose it for</th></tr></thead>
+<tbody><tr><td>CloudFront</td><td>Keeps copies near users, for HTTP</td><td>Websites, images, video, APIs</td></tr>
+<tr><td>Global Accelerator</td><td>Two fixed IP addresses and a fast path over the AWS network, no caching</td><td>Games, voice, any TCP or UDP, fast failover</td></tr>
+<tr><td>Route 53 routing</td><td>Answers DNS with the best Region</td><td>Sending each user to a Region</td></tr></tbody></table></div>
+<p>A quick test: content that can be cached points to CloudFront. A fixed IP address or a protocol other than HTTP points to Global Accelerator.</p>
+<p>Route 53 policies also have key words. <i>Latency</i> sends users to the fastest Region, <i>geolocation</i> to one chosen by country, <i>weighted</i> splits by percentage, and <i>failover</i> moves to a backup when a health check fails.</p>
+<h2>Databases in more than one Region</h2>
+<p>Ask where writes happen. If one Region writes and others read, use Aurora Global Database or cross-Region read replicas. If every Region must write, use DynamoDB global tables. When two Regions change the same item at the same moment, the last write normally wins, so design the data to avoid that.</p>
+<h2>When serverless fits</h2>
+<p>Lambda suits short work that arrives in bursts: an upload, an API call, a message. You pay for running time and nothing while it waits.</p>
+<p>It fits badly when a job runs for more than 15 minutes, needs special hardware, or is busy all day long. For those, look at Fargate, AWS Batch or EC2.</p>
+<p>A typical path is CloudFront and S3 for the pages, API Gateway for requests, Lambda for logic, DynamoDB for data and Cognito for sign-in. Each part scales on its own, so check the weakest one. A thousand Lambda copies can overwhelm a relational database with connections. RDS Proxy shares a small set of connections between them.</p>
+<h2>Making Lambda fast</h2>
+<p>More memory also brings more CPU, so a function can finish sooner and sometimes cost less. A <i>cold start</i> is the delay when a new copy starts. Provisioned concurrency keeps copies warm, for a fee. Reserved concurrency is different: it guarantees a share of the account's limit and also caps the function.</p>
+<h2>Managed doesn't mean hidden</h2>
+<p>RDS manages the operating system and gives you no access to it. If a rule demands access, RDS Custom covers Oracle and SQL Server. Anything else that needs the operating system goes on EC2.</p>
+<h2>Practice</h2>
+<ol class="numbered tasks">
+<li><p>A multiplayer game uses UDP, and players all over the world complain about lag. What do you suggest?</p>
+<details class="answer-box"><summary>Show the answer</summary><p>Global Accelerator in front of Network Load Balancers in several Regions. CloudFront is for HTTP content, so it doesn't fit.</p></details></li>
+<li><p>A Lambda function works in tests, but the RDS database reports "too many connections" under load. What do you change?</p>
+<details class="answer-box"><summary>Show the answer</summary><p>Put RDS Proxy between them so that connections are shared. Limiting the function's concurrency also protects the database.</p></details></li>
+<li><p>A job converts large videos and takes 40 minutes each. Is Lambda right?</p>
+<details class="answer-box"><summary>Show the answer</summary><p>No. The limit is 15 minutes. Run it in a container with AWS Batch or Fargate, started by the upload event.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="l7" data-title="Full lesson">
 <header class="page-head">
 <p class="where">Module 4: Design High-Performing Architectures (24% of the exam)</p>
 <h1>Lesson 7: Global &amp; Serverless Architectures</h1>

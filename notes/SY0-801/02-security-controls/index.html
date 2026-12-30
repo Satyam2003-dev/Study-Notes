@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>2. Security controls | CompTIA Security+ SY0-801</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 1: General Security Concepts, topic 2</p>
+<h1>Security controls</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>A control has two labels. The <b>category</b> says how it is carried out. The <b>type</b> says what it does to an incident.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Classify any control by category and type</li>
+<li>Explain why one control can have several types</li>
+<li>Choose a compensating control when the ideal fix is impossible</li>
+</ul>
+<h2>Categories: how it is carried out</h2>
+<div class="table-wrap"><table><thead><tr><th>Category</th><th>Carried out by</th><th>Examples</th></tr></thead>
+<tbody><tr><td>Technical</td><td>A system</td><td>Firewall rule, encryption, MFA (Multifactor authentication), antivirus</td></tr>
+<tr><td>Managerial</td><td>Decisions and oversight</td><td>Risk assessment, security policy, vendor review</td></tr>
+<tr><td>Operational</td><td>People doing daily work</td><td>Guard patrol, awareness training, log review</td></tr>
+<tr><td>Physical</td><td>Something you can touch</td><td>Fence, lock, badge reader, bollard</td></tr></tbody></table></div>
+<p>One rule can create several controls. "Laptops must be encrypted" is managerial as a policy, technical when the system enforces it, and operational when a technician checks each device.</p>
+<h2>Types: what it does</h2>
+<div class="table-wrap"><table><thead><tr><th>Type</th><th>Purpose</th><th>When it acts</th><th>Example</th></tr></thead>
+<tbody><tr><td>Directive</td><td>Tells people what to do</td><td>Before</td><td>Acceptable use policy</td></tr>
+<tr><td>Deterrent</td><td>Makes someone decide not to try</td><td>Before</td><td>Warning sign, visible camera</td></tr>
+<tr><td>Preventive</td><td>Stops the attempt</td><td>Before</td><td>Locked door, access control list</td></tr>
+<tr><td>Detective</td><td>Notices it</td><td>During or after</td><td>IDS (Intrusion detection system) alert, log review</td></tr>
+<tr><td>Corrective</td><td>Repairs the damage</td><td>After</td><td>Restore from backup, remove malware</td></tr>
+<tr><td>Compensating</td><td>Replaces a control you cannot use</td><td>Any time</td><td>Isolating a machine that cannot be patched</td></tr></tbody></table></div>
+<h2>How to decide in a question</h2>
+<div class="flow"><span>Who or what performs it?</span><span>That gives the category</span><span>When does it act?</span><span>That narrows the type</span><span>What is its intent?</span><span>That settles the type</span></div>
+<p>A camera shows the idea. Seen by a thief, it deters. When a guard watches the recording, it detects. It does not prevent, because it cannot stop anyone.</p>
+<div class="callout trap"><strong>Common mistake</strong><p>Deterrent and preventive look alike. A sign saying "guard dog" deters. A locked gate prevents, even if the person was not afraid.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p>Types: <b>P</b>revent, <b>D</b>eter, <b>D</b>etect, <b>C</b>orrect, <b>C</b>ompensate, <b>D</b>irect. Two Cs after the event, or instead of the ideal.</p></div>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>IDS</td><td>Intrusion detection system</td></tr>
+<tr><td>MFA</td><td>Multifactor authentication</td></tr>
+<tr><td>SIEM</td><td>Security information and event management</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 1: General Security Concepts, topic 2</p>
+<h1>Security controls: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>Classify these by category and type: a turnstile, a clean desk policy, a SIEM alert, restoring a server image.</p>
+<details class="answer-box"><summary>Show a solution</summary><p>Turnstile: physical, preventive. Clean desk policy: managerial, directive. SIEM alert: technical, detective. Restoring an image: technical, corrective.</p></details></li>
+<li><p>A factory machine runs an old operating system. The vendor went out of business. Name one compensating control and explain why it is not preventive in the usual sense.</p>
+<details class="answer-box"><summary>Show a solution</summary><p>Put it on its own network segment with a strict allow list. It stands in for the missing patch, which is what makes it compensating.</p></details></li>
+<li><p>Your company only has preventive controls. What is missing?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>Detection and correction. When prevention fails, nobody would notice and nobody would be ready to recover.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 1: General Security Concepts, topic 2</p>
+<h1>Security controls: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>A control has two labels. The <b>category</b> says how it is carried out. The <b>type</b> says what it does to an incident.</p></div>
+<div class="callout trap"><strong>Common mistake</strong><p>Deterrent and preventive look alike. A sign saying "guard dog" deters. A locked gate prevents, even if the person was not afraid.</p></div>
+<div class="callout memory"><strong>Memory trick</strong><p>Types: <b>P</b>revent, <b>D</b>eter, <b>D</b>etect, <b>C</b>orrect, <b>C</b>ompensate, <b>D</b>irect. Two Cs after the event, or instead of the ideal.</p></div>
+<h2>Self-check</h2>
+<details class="qa"><summary>Which label answers "how is it implemented"?</summary><div class="inside">Category.</div></details>
+<details class="qa"><summary>A security guard's patrol is which category?</summary><div class="inside">Operational, because people carry it out. The guard's presence also deters.</div></details>
+<details class="qa"><summary>A policy document is usually which category and type?</summary><div class="inside">Managerial and directive.</div></details>
+<details class="qa"><summary>Backup restore is which type?</summary><div class="inside">Corrective.</div></details>
+<details class="qa"><summary>Which type replaces a control that is not possible?</summary><div class="inside">Compensating.</div></details>
+<details class="qa"><summary>Can one control have two types?</summary><div class="inside">Yes. A visible camera deters and also helps detect.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

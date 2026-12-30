@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>25. Data sources for investigations | CompTIA Security+ SY0-801</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 4: Security Operations, topic 25</p>
+<h1>Data sources for investigations</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Start with the question. Then choose the source that can answer it.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Match a question to a log</li>
+<li>Build a timeline</li>
+<li>Protect the integrity of evidence</li>
+</ul>
+<h2>Which log answers what</h2>
+<div class="table-wrap"><table><thead><tr><th>Question</th><th>Source</th></tr></thead>
+<tbody><tr><td>Who logged in, or failed to?</td><td>Authentication log</td></tr>
+<tr><td>Who changed a permission or setting?</td><td>Audit log</td></tr>
+<tr><td>Who entered the server room?</td><td>Badge log and camera</td></tr>
+<tr><td>What did the user do and for how long?</td><td>Accounting log</td></tr>
+<tr><td>Which address connected to which?</td><td>Firewall log or flow data</td></tr>
+<tr><td>Which program started on the PC?</td><td>Endpoint log or EDR (Endpoint detection and response)</td></tr>
+<tr><td>Which page was requested?</td><td>Web server log</td></tr>
+<tr><td>Who sent mail to whom?</td><td>Mail log</td></tr>
+<tr><td>When was the photo taken, on what device?</td><td>Metadata</td></tr>
+<tr><td>What was in the packets?</td><td>Packet capture</td></tr></tbody></table></div>
+<p>Metadata is data about data. It often helps when the content is encrypted: sender, time and size remain.</p>
+<h2>Copies of systems</h2>
+<div class="table-wrap"><table><thead><tr><th>Copy</th><th>Contains</th><th>Note</th></tr></thead>
+<tbody><tr><td>Memory dump</td><td>Running programs, keys, connections</td><td>Lost at power off</td></tr>
+<tr><td>Bit-level image</td><td>The whole disk, including deleted space</td><td>Use a write blocker</td></tr>
+<tr><td>VM snapshot</td><td>A machine at one moment</td><td>Quick, may include memory</td></tr></tbody></table></div>
+<h2>Integrity</h2>
+<p>Hash evidence when you collect it, and again when you use it. Send logs to a central store that administrators of the source cannot edit. Protect the time: same clock, stated time zone.</p>
+<h2>A small case</h2>
+<figure class="code"><figcaption><span>log extract</span></figcaption><pre><code>01:58:10 vpn   login fail  user=svc-print src=198.51.100.7
+01:58:44 vpn   login ok    user=svc-print src=198.51.100.7
+02:03:21 dc1   group add   svc-print -&gt; Domain Admins
+02:10:05 files read        user=svc-print count=8120
+02:41:37 fw    outbound    dst=198.51.100.7 bytes=6.2GB
+02:44:02 dc1   log cleared user=svc-print</code></pre></figure>
+<p>Read it as a story. A service account that should never use the VPN (Virtual private network) logs in. It becomes an administrator, which is privilege escalation. It reads thousands of files, sends 6.2 GB out, then clears the log. The central copy survives, which is why you can read this at all.</p>
+<h2>Who to involve</h2>
+<p>HR and legal before you speak to an employee. Legal and leadership for possible crimes or notification. Finance for money, the data owner for impact, and communications for the public.</p>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>EDR</td><td>Endpoint detection and response</td></tr>
+<tr><td>HR</td><td>Human resources</td></tr>
+<tr><td>MFA</td><td>Multifactor authentication</td></tr>
+<tr><td>VM</td><td>Virtual machine</td></tr>
+<tr><td>VPN</td><td>Virtual private network</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 4: Security Operations, topic 25</p>
+<h1>Data sources for investigations: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>From the case above, name the first containment step and two weaknesses that made it possible.</p>
+<details class="answer-box"><summary>Show a solution</summary><p>Disable <code>svc-print</code>, end its sessions and block the address. Weaknesses: a service account could log in through the VPN without MFA, and nobody was alerted when it joined Domain Admins.</p></details></li>
+<li><p>One log uses UTC and another uses Indian time (UTC+5:30). An event is 21:10 UTC. What is it in Indian time?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>02:40 on the next day. Convert everything to one zone before you compare.</p></details></li>
+<li><p>Your manager wants to rebuild a hacked server at once. What do you ask for first?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>Time to capture memory and take a hashed disk image or snapshot. Isolate it meanwhile.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 4: Security Operations, topic 25</p>
+<h1>Data sources for investigations: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Start with the question. Then choose the source that can answer it.</p></div>
+
+<h2>Self-check</h2>
+<details class="qa"><summary>Failed logins are in which log?</summary><div class="inside">Authentication log.</div></details>
+<details class="qa"><summary>Permission changes are in which log?</summary><div class="inside">Audit log.</div></details>
+<details class="qa"><summary>What is lost when a computer is switched off?</summary><div class="inside">Memory contents.</div></details>
+<details class="qa"><summary>Why use a write blocker?</summary><div class="inside">So that copying does not change the original disk.</div></details>
+<details class="qa"><summary>How do you prove an image is unchanged?</summary><div class="inside">Compare hashes.</div></details>
+<details class="qa"><summary>Who joins before interviewing an employee?</summary><div class="inside">HR and legal.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

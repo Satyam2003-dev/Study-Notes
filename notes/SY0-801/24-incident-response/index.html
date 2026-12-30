@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>24. Incident response | CompTIA Security+ SY0-801</title>
+<link rel="stylesheet" href="../../../shared/library.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../../shared/common.js"></script>
+</head>
+<body>
+<main>
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Domain 4: Security Operations, topic 24</p>
+<h1>Incident response</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Prepare before, contain fast, keep the evidence, and learn afterwards.</p></div>
+<h2>After this topic you can</h2>
+<ul>
+<li>Put an action in the right phase</li>
+<li>Preserve evidence</li>
+<li>Run a useful review</li>
+</ul>
+<h2>The phases</h2>
+<div class="flow"><span>Preparation</span><span>Detection</span><span>Analysis</span><span>Containment</span><span>Eradication</span><span>Recovery</span><span>Lessons learned</span></div>
+<div class="table-wrap"><table><thead><tr><th>Phase</th><th>Typical actions</th></tr></thead>
+<tbody><tr><td>Preparation</td><td>Roles, contacts, playbooks, training, tested tools</td></tr>
+<tr><td>Detection</td><td>Alerts, user reports, vendor advisories, threat hunting</td></tr>
+<tr><td>Analysis</td><td>Is it real? How serious? How far?</td></tr>
+<tr><td>Containment</td><td>Isolate hosts, disable accounts, block addresses</td></tr>
+<tr><td>Eradication</td><td>Remove malware, extra accounts and the entry point</td></tr>
+<tr><td>Recovery</td><td>Restore clean backups, check, watch closely</td></tr>
+<tr><td>Lessons learned</td><td>Root cause, report, improvements</td></tr></tbody></table></div>
+<p>An <b>event</b> is anything that happens. An <b>incident</b> harms or threatens to harm, or breaks policy. A failed login is an event. Someone inside with a stolen account is an incident.</p>
+<p><b>Isolation</b> cuts a system off. <b>Quarantine</b> holds a suspicious file, mail or device in a safe place. Leave an infected computer switched on if you need its memory, but take it off the network.</p>
+<h2>Practice before the day</h2>
+<p>A <b>tabletop</b> exercise is a talk through a story. A <b>simulation</b> has people act. <b>Threat hunting</b> searches for intruders that no alert reported, starting from a guess such as "if someone stole a token, we would see...".</p>
+<h2>Evidence</h2>
+<ul>
+<li>Collect what disappears first: memory, then network state, then disk.</li>
+<li>Work on a copy. Hash the original and the copy to show they match.</li>
+<li><b>Chain of custody</b> records each person who held the evidence, when and why.</li>
+<li>A <b>legal hold</b> stops deletion. <b>E-discovery</b> finds and delivers electronic records for a case.</li>
+</ul>
+<h2>Ransom and notification</h2>
+<p>Whether to negotiate or pay is a decision for leaders, legal and often the insurer and police, not for the technician. Payment does not guarantee recovery and can break sanctions law. Offline backups give you a choice.</p>
+<p>Laws can require notice within a short time. Under GDPR (General Data Protection Regulation) it is generally 72 hours after becoming aware. Prepare who speaks to regulators, customers and the press. If mail may be compromised, talk through another channel.</p>
+<h2>Afterwards</h2>
+<p><b>Root cause analysis</b> asks "why" until the answer is something you can fix. "A user clicked" is not a root cause. "Mail with macros was allowed, and the user had admin rights" is. Keep the review free of blame, and give each action an owner and a date.</p>
+<h2>Full names</h2>
+<div class="table-wrap"><table><thead><tr><th>Short</th><th>Full name</th></tr></thead>
+<tbody><tr><td>GDPR</td><td>General Data Protection Regulation</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="practice" data-title="Practice">
+<header class="page-head">
+<p class="where">Domain 4: Security Operations, topic 24</p>
+<h1>Incident response: practice</h1>
+<p class="lead">Decide on your own answer first. Then open the solution.</p>
+</header>
+<ol class="numbered tasks">
+<li><p>Order these: restore from backup, disable the stolen account, hold a review, delete the attacker's scheduled task.</p>
+<details class="answer-box"><summary>Show a solution</summary><p>Disable the account (containment), delete the task (eradication), restore (recovery), review (lessons learned).</p></details></li>
+<li><p>You restore a server and it is infected again within an hour. Which phase was incomplete?</p>
+<details class="answer-box"><summary>Show a solution</summary><p>Eradication. The entry point or a hidden account remained, or the backup itself was infected.</p></details></li>
+<li><p>Plan a 30-minute tabletop for a lost laptop. Write three questions.</p>
+<details class="answer-box"><summary>Show a solution</summary><p>For example: Was the disk encrypted and how do we prove it? Who decides if we must notify? How do we end the user's sessions tonight?</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="revise" data-title="Quick revision">
+<header class="page-head">
+<p class="where">Domain 4: Security Operations, topic 24</p>
+<h1>Incident response: quick revision</h1>
+</header>
+<div class="callout key"><strong>The big idea</strong><p>Prepare before, contain fast, keep the evidence, and learn afterwards.</p></div>
+
+<h2>Self-check</h2>
+<details class="qa"><summary>First priority once an incident is confirmed?</summary><div class="inside">Containment.</div></details>
+<details class="qa"><summary>Which evidence do you collect first?</summary><div class="inside">The most volatile, which is memory.</div></details>
+<details class="qa"><summary>What proves who handled evidence?</summary><div class="inside">The chain of custody.</div></details>
+<details class="qa"><summary>Removing malware and closing the hole is which phase?</summary><div class="inside">Eradication.</div></details>
+<details class="qa"><summary>Talking through a scenario around a table?</summary><div class="inside">Tabletop exercise.</div></details>
+<details class="qa"><summary>Who decides about paying a ransom?</summary><div class="inside">Leadership with legal advice.</div></details>
+</section>
+</main>
+<script src="../topic.js"></script>
+<script src="lesson.js"></script>
+<script src="../../../shared/study.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

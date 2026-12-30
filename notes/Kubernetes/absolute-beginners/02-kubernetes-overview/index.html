@@ -12,7 +12,53 @@
 </head>
 <body>
 <main>
-<section class="page" id="ch-1" data-title="Study notes">
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Chapter 2: The problem Kubernetes solves</p>
+<h1>Kubernetes Overview</h1>
+</header>
+<h2>After this topic you can</h2>
+<ul>
+<li>Explain an image, a container and a registry with one example</li>
+<li>Say what an orchestrator adds to Docker</li>
+<li>Name three things to look for in a good image</li>
+</ul>
+<h2>From your code to a running container</h2>
+<ol>
+<li>You write a <code>Dockerfile</code>, a list of steps that prepares the app.</li>
+<li><code>docker build</code> turns it into an <b>image</b>, a fixed package.</li>
+<li><code>docker push</code> stores the image in a <b>registry</b>, such as Docker Hub.</li>
+<li>Any machine can pull it and start a <b>container</b> from it.</li>
+</ol>
+<figure class="code"><pre><code>FROM python:3.12-slim
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install -r requirements.txt
+COPY . .
+CMD ["python", "app.py"]</code></pre></figure>
+<p>Each line makes a layer, and layers that haven't changed are reused. The list of libraries is copied before the code for that reason: when only your code changes, the libraries aren't installed again.</p>
+<h2>Containers are light because they share</h2>
+<p>A virtual machine brings a whole operating system. A container brings only the app and its files, and uses the kernel of the machine it runs on. So it starts fast and many fit on one machine. The separation is also weaker than between virtual machines, so don't run images you don't trust.</p>
+<h2>What is lost when a container goes</h2>
+<p>A container has its own small writable area. When the container is removed, that area goes too. Anything you want to keep belongs in a volume or a database outside it. This surprises almost everybody once.</p>
+<h2>Where Docker stops</h2>
+<p>Docker runs containers on one machine. With ten machines new questions appear: which machine has room, who restarts a container at night, how do copies find each other, how do you release without a break? An <b>orchestrator</b> answers those. Kubernetes doesn't replace images. It runs the same images you build with Docker.</p>
+<h2>Habits for good images</h2>
+<ul>
+<li>Use a fixed tag such as <code>nginx:1.27</code>, not <code>latest</code>, so you know what is running.</li>
+<li>Start from a small base image. It downloads faster and has fewer weak points.</li>
+<li>Never put a password in an image. Everyone who can pull it can read it.</li>
+</ul>
+<h2>Practice</h2>
+<ol class="numbered tasks">
+<li><p>Your app saves uploads in <code>/app/uploads</code> in the container. After an update they are gone. Why?</p>
+<details class="answer-box"><summary>Show the answer</summary><p>The update made a new container from the image, with a fresh writable area. Keep uploads in a volume or in object storage.</p></details></li>
+<li><p>Is an image or a container running when you type <code>docker ps</code>?</p>
+<details class="answer-box"><summary>Show the answer</summary><p>Containers. <code>docker ps</code> lists running containers, and <code>docker images</code> lists the images stored on the machine.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="ch-1" data-title="Lesson and labs">
 <header class="page-head">
 <p class="where">Chapter 2: The problem Kubernetes solves</p>
 <h1>Kubernetes overview</h1>

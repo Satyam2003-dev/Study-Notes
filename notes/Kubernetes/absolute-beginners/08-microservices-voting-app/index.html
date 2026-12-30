@@ -12,7 +12,57 @@
 </head>
 <body>
 <main>
-<section class="page" id="ch-7" data-title="Study notes">
+<section class="page" id="notes" data-title="Study notes">
+<header class="page-head">
+<p class="where">Chapter 8: Real application walkthrough</p>
+<h1>Microservices Voting App</h1>
+</header>
+<h2>After this topic you can</h2>
+<ul>
+<li>Explain why the voting app is split into five parts</li>
+<li>Write the order in which you would deploy it</li>
+<li>Find the broken part from the symptom</li>
+</ul>
+<h2>Follow one vote</h2>
+<ol>
+<li>You press a button in <b>voting-app</b>.</li>
+<li>It puts the vote in <b>redis</b> and answers you at once.</li>
+<li><b>worker</b> takes the vote from redis.</li>
+<li>worker saves it in <b>postgres</b>.</li>
+<li><b>result-app</b> reads postgres and shows the new total.</li>
+</ol>
+<p>The queue in the middle is the clever part. If the database is slow, people can still vote. The votes wait in redis until the worker catches up.</p>
+<h2>Which parts need a Service?</h2>
+<p>Ask who calls whom. A part that receives calls needs a Service. A part that only makes calls doesn't.</p>
+<div class="table-wrap"><table><thead><tr><th>Part</th><th>Called by</th><th>Service</th></tr></thead>
+<tbody><tr><td>voting-app</td><td>People</td><td>Reachable from outside</td></tr>
+<tr><td>redis</td><td>voting-app, worker</td><td>ClusterIP</td></tr>
+<tr><td>postgres</td><td>worker, result-app</td><td>ClusterIP</td></tr>
+<tr><td>result-app</td><td>People</td><td>Reachable from outside</td></tr>
+<tr><td>worker</td><td>Nobody</td><td>None</td></tr></tbody></table></div>
+<p>The names of the Services matter. In the common sample the code looks for hosts called <code>redis</code> and <code>db</code>, so the Services must have exactly the names the code expects. Check this first when the parts can't find each other.</p>
+<h2>A sensible order</h2>
+<p>Create the Services first, then redis and postgres, then the worker, then the two web apps. Kubernetes doesn't insist on it. A part that starts too early fails, waits and tries again, and the app settles by itself.</p>
+<h2>Finding the broken part</h2>
+<div class="table-wrap"><table><thead><tr><th>Symptom</th><th>Look at</th></tr></thead>
+<tbody><tr><td>The voting page gives an error on a click</td><td>redis and its Service</td></tr>
+<tr><td>Voting works, but the totals don't move</td><td>Logs of the worker</td></tr>
+<tr><td>The result page is empty or has an error</td><td>postgres, its password and its Service</td></tr>
+<tr><td>All votes disappeared after a restart</td><td>postgres has no persistent volume</td></tr></tbody></table></div>
+<h2>Is splitting always better?</h2>
+<p>No. Five parts mean five images, five logs and more ways to fail. A small team often does better with one application. Split when parts need different teams, different scaling or different release times.</p>
+<h2>Practice</h2>
+<ol class="numbered tasks">
+<li><p>Voting works, but the results have stood still for ten minutes. Where do you look, and with which command?</p>
+<details class="answer-box"><summary>Show the answer</summary><p>At the worker, which moves votes from redis to postgres: <code>kubectl logs deployment/worker</code>. It probably can't reach the database.</p></details></li>
+<li><p>50,000 people vote in one minute. Which part do you scale first?</p>
+<details class="answer-box"><summary>Show the answer</summary><p>voting-app, because it faces the people. redis takes the votes quickly, and the worker can catch up. Add workers if the queue keeps growing.</p></details></li>
+<li><p>Why shouldn't postgres simply be scaled to three copies like the web app?</p>
+<details class="answer-box"><summary>Show the answer</summary><p>Three separate databases would each hold different data. A database needs replication, a StatefulSet and usually an operator, or a managed database.</p></details></li>
+</ol>
+</section>
+
+<section class="page" id="ch-7" data-title="Lesson and labs">
 <header class="page-head">
 <p class="where">Chapter 8: Real application walkthrough</p>
 <h1>Microservices: the Voting App project</h1>
